@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { SECTORS, compare, PLAYS, runPlay, fmt, consolidate } from '../../engine/index.js';
+import { SECTORS, compare, fmt, consolidate, portfolioSotp } from '../../engine/index.js';
 import { Section, Card, CardHead, KpiStrip, DotRows, DotTrack, Pill, Waterfall, Status } from './Dots.jsx';
 import { InvestmentReview, useInvestmentResult } from './InvestmentReview.jsx';
 import { NewcoCalc } from './NewcoCalc.jsx';
@@ -11,21 +11,7 @@ const signed = (x) => money(x, { sign: true });
 const tone = (value) => (value > 0.5 ? 'pos' : value < -0.5 ? 'neg' : '');
 const HUES = ['var(--text)', 'var(--gold)', 'var(--pos)', 'var(--amber)', 'var(--hue-5)', 'var(--hue-6)'];
 
-export function portfolioSotp(bySector, plays) {
-  const rows = SECTORS.map((sector) => {
-    const comparison = compare(sector, bySector[sector.id] ?? {});
-    return { id: sector.id, name: sector.name, baseEv: comparison.base.ev, ev: comparison.scn.ev, uplift: comparison.valueCreated };
-  });
-  const playRows = PLAYS.map((play) => ({ play, result: runPlay(play, plays[play.id]?.params), enabled: !!plays[play.id]?.on }));
-  const activePlays = playRows.filter((row) => row.enabled);
-  const baseEv = rows.reduce((sum, row) => sum + row.baseEv, 0);
-  const operating = rows.reduce((sum, row) => sum + row.uplift, 0);
-  const playValue = activePlays.reduce((sum, item) => sum + item.result.value, 0);
-  const cash = activePlays.reduce((sum, item) => sum + item.result.cash, 0);
-  return { rows, playRows, activePlays, baseEv, operating, playValue, cash, total: baseEv + operating + playValue };
-}
-
-export function PortfolioView({ investment, setInvestment, bySector, plays, setPlays, intercompany = [], setIntercompany = () => {}, onOpenSector, reference, setReference, labView, setLabView }) {
+export function PortfolioView({ investment, setInvestment, bySector, plays, setPlays, intercompany = [], setIntercompany = () => {}, onOpenSector, reference, setReference, labView, setLabView, onLoadCase }) {
   const review = useInvestmentResult(investment.input);
   const portfolio = useMemo(() => portfolioSotp(bySector, plays), [bySector, plays]);
   const [view, setView] = useState('mix');
@@ -50,7 +36,8 @@ export function PortfolioView({ investment, setInvestment, bySector, plays, setP
     </header>
 
     <PortfolioLab view={labView} setView={setLabView} portfolio={portfolio} onToggle={toggle}
-      review={review} reference={reference} setReference={setReference} />
+      review={review} reference={reference} setReference={setReference} caseDraft={{ bySector, plays, investment: investment.input }}
+      canLoadCase={investment.ballots.length === 0} onLoadCase={onLoadCase} />
 
     <Section id="pl-value" n={2} title="Portfolio value" sub="Pick a measure. Hover a business to isolate it; click to open its value plan.">
       <Card className="chart-card">
@@ -92,44 +79,6 @@ export function PortfolioView({ investment, setInvestment, bySector, plays, setP
 
     <InvestmentReview state={investment} setState={setInvestment} review={review} onExploreRisk={showRisk} />
   </div>;
-}
-
-function LiveImpact({ portfolio, plays, onToggle }) {
-  const active = portfolio.activePlays;
-  const beforePlays = portfolio.baseEv + portfolio.operating;
-  const bridge = {
-    start: beforePlays,
-    end: portfolio.total,
-    steps: active.map(({ play, result }) => ({ id: play.id, label: play.title, delta: result.value })),
-  };
-  const contributions = PLAYS.map((play) => ({ play, value: runPlay(play, plays[play.id]?.params).value, enabled: !!plays[play.id]?.on }));
-  const max = Math.max(1, ...contributions.map(({ value }) => Math.abs(value)));
-
-  return <Section id="pl-impact" n={1} title="Live impact" sub="See how portfolio plays move enterprise value and net cash."
-    actions={<button type="button" className="ghost" onClick={() => document.getElementById('pl-plays')?.scrollIntoView({ block: 'start' })}>
-      Tune play assumptions
-    </button>}>
-    <Card className="impact-board">
-      <KpiStrip items={[
-        { id: 'total', label: 'Portfolio value', value: money(portfolio.total), sub: `Before plays ${money(beforePlays)}` },
-        { id: 'plays', label: 'Value from plays', value: signed(portfolio.playValue), sub: `${active.length} of ${PLAYS.length} active`, color: 'var(--gold)' },
-        { id: 'cash', label: 'Net cash', value: signed(portfolio.cash), color: portfolio.cash >= 0 ? 'var(--pos)' : 'var(--neg)' },
-      ]} />
-      <div className="impact-controls" role="group" aria-label="Live impact play toggles">
-        {contributions.map(({ play, enabled }) => <button key={play.id} type="button"
-          className="ghost" aria-pressed={enabled} onClick={() => onToggle(play.id)}>{play.title}</button>)}
-      </div>
-      <div className="impact-bridge">
-        <Waterfall bridge={bridge} startLabel="Before plays" endLabel="Portfolio value" format={money} height={260} />
-      </div>
-      <details className="impact-breakdown">
-        <summary>Value by play</summary>
-        <DotRows valueWidth={96} rows={contributions.map(({ play, value, enabled }) => ({
-          label: play.title, to: Math.abs(value) / max, tone: enabled ? (value >= 0 ? 'pos' : 'neg') : 'faint', value: signed(value), dim: !enabled,
-        }))} />
-      </details>
-    </Card>
-  </Section>;
 }
 
 const TYPICAL = [

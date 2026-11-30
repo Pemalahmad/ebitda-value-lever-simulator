@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.0 (2026-12-01): Saved portfolio cases and committee comparison
+
+- Save and reopen named cases with operating assumptions, portfolio plays and a GCC allocation proposal. The recorded results stay fixed while you work on another case.
+- Compare portfolio value, play cash and stress side by side. Change the baseline or apply the same allocation choice to all selected cases.
+- Export a printable committee report and a JSON record of the selected cases, full assumptions and model results.
+
 ## 1.12.0 (2026-12-01): Portfolio Lab risk and valuation workspace
 
 - Compare enterprise value and cash by play, preview assumptions before including a play and pin a reference to measure changes.

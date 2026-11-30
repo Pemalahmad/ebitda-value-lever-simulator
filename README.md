@@ -3,8 +3,8 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-120%20passing-1b9a59)
-![Checks](https://img.shields.io/badge/workbook%20checks-88-121212)
+![Tests](https://img.shields.io/badge/tests-125%20passing-1b9a59)
+![Checks](https://img.shields.io/badge/workbook%20checks-89-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -40,7 +40,7 @@ An investment or strategy team in Dubai needs answers to five questions. Each ta
 | **Value Plan** | What is a business worth if we pull these levers? | EBITDA variance bridge, KPIs to watch, rolling 12 months, assumption sensitivity, balanced scorecard, business case, board memo, 100-day value-creation tracker |
 | **Portfolio Lab** | What drives value, and how does a proposed allocation hold up under stress? | Value and cash comparison, risk and return plot, scenario matrix, committee workflow |
 
-A **Checks** button in the top bar runs 88 consistency checks across all five tabs and lists the data that is still missing.
+A **Checks** button in the top bar runs 89 consistency checks across all five tabs and lists the data that is still missing.
 
 ## The five tabs
 
@@ -115,6 +115,7 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 - **Live impact.** Compare enterprise value and cash impact across all seven plays. Pin a reference and see how the totals change as you revise the case. The value bridge shows operating and play contributions to portfolio EV.
 - **Allocation risk.** Plot Hold, Pilot and Full by expected return and stressed expected shortfall. Select an allocation to inspect headroom against the four risk limits.
 - **Stress matrix.** Compare up to 20 one-year scenarios in absolute return or against Hold. Select a cell to see the scenario P/L and the contribution of each factor.
+- **Saved cases.** Keep named snapshots in this browser. Compare portfolio value, play cash and one-year stress by case, choose a baseline and export a printable committee report or the underlying assumptions and results as JSON.
 - **Portfolio value:** each dot is 1% of portfolio EV. Hover a business to isolate it, click to open its value plan. Switch to the value bridge, the operating value or the plays.
 - **Consolidation:** an intercompany elimination helper with balance checks.
 - **Portfolio plays:** seven transparent corporate-finance plays (REIT carve-out, subsidiary IPO, land-bank JV, asset-light hospitality, platform consolidation, bolt-on M&A, master-planned launch).
@@ -128,6 +129,8 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 ![Allocation risk and limit headroom](docs/screenshot-allocation-risk.png)
 
 ![Stress matrix and selected scenario attribution](docs/screenshot-stress-matrix.png)
+
+![Saved cases with operating value, cash and stress results side by side](docs/screenshot-saved-cases.png)
 
 ## Analysis toolkit
 
@@ -177,7 +180,7 @@ Five editable templates: logistics hub, specialist clinic, F&B group, B2B softwa
 
 ### Workbook checks and missing data
 
-The **Checks** button runs 88 checks for the example workbook. Saved plans add their own checks.
+The **Checks** button runs 89 checks for the example workbook. Saved plans add their own checks.
 
 - **Operating models:**
   - lever ranges and scenario presets;
@@ -223,7 +226,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 120 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 125 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API |
 | `npm run pulse` | Refreshes the Live Market snapshot |
@@ -293,7 +296,7 @@ data/pulse/              live market snapshot written by CI
 scripts/                 market refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   120 tests, including security and tooling
+tests/                   125 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 

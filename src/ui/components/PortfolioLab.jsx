@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { fmt } from '../../engine/index.js';
 import { Card, KpiStrip, Segmented } from './Dots.jsx';
 import { AllocationRisk } from './AllocationRisk.jsx';
+import { PortfolioCases } from './PortfolioCases.jsx';
 
 const { money } = fmt;
 const signed = (value) => money(value, { sign: true });
 const tone = (value) => value > 0 ? 'pos' : value < 0 ? 'neg' : '';
-const VIEWS = [['impact', 'Live impact'], ['risk', 'Allocation risk'], ['stress', 'Stress matrix']];
+const VIEWS = [['impact', 'Live impact'], ['risk', 'Allocation risk'], ['stress', 'Stress matrix'], ['cases', 'Saved cases']];
 const VALUE_VIEWS = [['plays', 'EV & cash by play'], ['bridge', 'Value bridge']];
 
 const axisNumber = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
@@ -111,7 +112,7 @@ function PlayDetail({ row, onToggle }) {
   </aside>;
 }
 
-export function PortfolioLab({ view, setView, portfolio, onToggle, review, reference, setReference }) {
+export function PortfolioLab({ view, setView, portfolio, onToggle, review, reference, setReference, caseDraft, canLoadCase, onLoadCase }) {
   const [valueView, setValueView] = useState('plays');
   const [selected, setSelected] = useState(portfolio.playRows[0].play.id);
   const [allocation, setAllocation] = useState(null);
@@ -124,7 +125,7 @@ export function PortfolioLab({ view, setView, portfolio, onToggle, review, refer
     <Card className="impact-board">
       <div className="lab-toolbar">
         <Segmented value={view} onChange={setView} options={VIEWS} label="Portfolio Lab views" />
-        <span className="lab-label">{valuation ? 'Illustrative operating models · AED' : 'GCC allocation · one-year model'}</span>
+        <span className="lab-label">{valuation ? 'Illustrative operating models · AED' : view === 'cases' ? 'Valuation and allocation' : 'GCC allocation · one-year model'}</span>
       </div>
       {valuation ? <>
         <div className="lab-value-summary">
@@ -151,7 +152,8 @@ export function PortfolioLab({ view, setView, portfolio, onToggle, review, refer
           </div>
           <PlayDetail row={detail} onToggle={onToggle} />
         </div>
-      </> : <AllocationRisk view={view} result={review.result} error={review.error}
+      </> : view === 'cases' ? <PortfolioCases draft={caseDraft} portfolio={portfolio} review={review}
+        canLoad={canLoadCase} onLoad={onLoadCase} /> : <AllocationRisk view={view} result={review.result} error={review.error}
         allocation={allocation} setAllocation={setAllocation} scenario={scenario} setScenario={setScenario}
         measure={stressMeasure} setMeasure={setStressMeasure} />}
     </Card>

@@ -15,3 +15,5 @@ export { logicChecks, dataGaps } from './checks.js';
 export { STATUSES, PLAN_MONTHS, WINDOW_DAYS, DEFAULT_THRESHOLD, trackPlan, trackerChecks, plannedByMonth, leverRunRates, planTargets, newPlan, rebasePlan, addInitiative, removeInitiative, updateInitiative, setActual, setMilestone, normalisePlan, planToCsv, planFromCsv, csvCell, examplePlan, EXAMPLE_TARGETS, dayNo, addDays, isIso } from './tracker.js';
 export { GCC_MARKETS, STRESS_FACTORS, ALLOCATION_LABELS, INVESTMENT_SCHEMA, exampleInvestment, investmentInputs, evaluateInvestment,
   adverseWeights, weightedTailLoss, investmentStressDrivers, investmentBallot, addInvestmentBallot, orderedAssessments, investmentMinutes } from './investment.js';
+export { portfolioSotp, capturePortfolioCase, readPortfolioCase, portfolioCaseSettings, comparePortfolioCases,
+  PORTFOLIO_CASE_SCHEMA, PORTFOLIO_COMPARISON_SCHEMA } from './portfolioCases.js';

@@ -8,6 +8,7 @@ import { PLAYS, runPlay } from './plays.js';
 import { reconciles, lineBridge, rolling12 } from './variance.js';
 import { trackerChecks } from './tracker.js';
 import { evaluateInvestment, investmentStressDrivers } from './investment.js';
+import { portfolioSotp } from './portfolioCases.js';
 
 const close = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
 
@@ -40,6 +41,17 @@ export function logicChecks({ bySector = {}, plays = {}, official, pulse, tracke
     const r = runPlay(p, plays[p.id]?.params);
     add('Portfolio plays', `${p.title}: value equals its bridge lines`, close(r.value, r.lines.reduce((a, l) => a + l.value, 0)), `${r.lines.length} lines.`);
   }
+
+  const portfolio = portfolioSotp(bySector, plays);
+  const beforePlays = SECTORS.reduce((total, sector) => {
+    const c = compare(sector, bySector[sector.id] ?? {});
+    return total + c.scn.ev + c.cashRelease;
+  }, 0);
+  add('Portfolio lab', 'Case value and cash reconcile to the operating models and included plays',
+    close(portfolio.total, beforePlays + portfolio.activePlays.reduce((total, { result }) =>
+      total + result.lines.reduce((value, line) => value + line.value, 0), 0))
+    && close(portfolio.cash, PLAYS.reduce((total, play) => total + (plays[play.id]?.on ? runPlay(play, plays[play.id].params).cash : 0), 0)),
+    'Reconciled scenario value and net cash to the figures used in the saved case comparison.');
 
   // 100-day value-creation tracker: one block of checks per saved plan.
   for (const plan of Object.values(trackers)) {

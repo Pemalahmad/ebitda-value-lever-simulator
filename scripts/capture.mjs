@@ -15,6 +15,12 @@ await new Promise((ok) => server.listen(0, ok));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch({ args: ['--use-angle=metal', '--force-color-profile=srgb'] });
 
+async function saveCase(page, name) {
+  await page.getByRole('button', { name: 'Saved cases', exact: true }).click();
+  await page.getByLabel('Case name').fill(name);
+  await page.getByRole('button', { name: 'Save case', exact: true }).click();
+}
+
 async function shot(name, { width = 1600, height = 1000, hash = '', tab, full = false, action, selector, colorScheme = 'light' } = {}) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, colorScheme });
   await page.goto(url + hash);
@@ -47,6 +53,18 @@ await shot('screenshot-portfolio', { hash: '#tab=portfolio&s=hospitality&occupan
 } });
 await shot('screenshot-allocation-risk', { hash: '#tab=risk', selector: '#pl-impact', colorScheme: 'dark' });
 await shot('screenshot-stress-matrix', { hash: '#tab=stress', selector: '#pl-impact', colorScheme: 'dark' });
+await shot('screenshot-saved-cases', { hash: '#tab=cases', selector: '#pl-impact', height: 1500, action: async (page) => {
+  await saveCase(page, 'Baseline');
+  await page.getByRole('button', { name: 'Live impact', exact: true }).click();
+  await page.getByRole('button', { name: 'Toggle REIT carve-out & capital recycling in live impact' }).click();
+  await saveCase(page, 'Capital recycling');
+  await page.getByRole('button', { name: 'Live impact', exact: true }).click();
+  await page.getByRole('button', { name: 'Toggle REIT carve-out & capital recycling in live impact' }).click();
+  await page.getByRole('button', { name: 'Toggle Bolt-on acquisition in live impact' }).click();
+  await page.getByText('Portfolio exposures and decision limits', { exact: true }).click();
+  await page.getByLabel('Country concentration cap (%)', { exact: true }).fill('28');
+  await saveCase(page, 'Selective M&A');
+} });
 await shot('screenshot-mobile', { width: 390, height: 844, hash: '#s=hospitality&occupancy=79&labourPOR=152' });
 if (!process.argv.includes('--portfolio')) {
   await shot('screenshot-market', { height: 1400 });
@@ -141,6 +159,13 @@ if (process.argv.includes('--gif')) {
     await page.waitForTimeout(250);
     await frame(6);
   }
+  await saveCase(page, 'Expansion');
+  await impact.getByRole('button', { name: 'Live impact', exact: true }).click();
+  await impact.getByRole('button', { name: 'Toggle REIT carve-out & capital recycling in live impact' }).click();
+  await saveCase(page, 'Platform only');
+  await impact.locator('.case-comparison-head').evaluate((element) => element.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(300);
+  await frame(9);
   await page.locator('#investment-recommendation').evaluate((element) => element.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(300);
   await frame(8);

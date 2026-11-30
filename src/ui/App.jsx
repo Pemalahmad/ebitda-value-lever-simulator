@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { getSector, baseLevers, evaluate, investmentByLever, examplePlan } from '../engine/index.js';
+import { getSector, baseLevers, evaluate, investmentByLever, examplePlan, portfolioCaseSettings } from '../engine/index.js';
 import { LeverPanel } from './components/Levers.jsx';
 import { ValuePlanView } from './components/ValuePlanView.jsx';
 import { initialInvestmentReview } from './components/InvestmentReview.jsx';
@@ -21,7 +21,7 @@ const TABS = [
 ];
 // Old links (#tab=simulator, scorecard, case, memo) open the matching section of the Value Plan.
 const LEGACY = { simulator: 'vp-value', scorecard: 'vp-scorecard', case: 'vp-case', memo: 'vp-memo', tracker: 'vp-tracker' };
-const LAB_LINKS = { investment: 'pl-investment', risk: 'pl-impact', stress: 'pl-impact' };
+const LAB_LINKS = { investment: 'pl-investment', risk: 'pl-impact', stress: 'pl-impact', cases: 'pl-impact' };
 const WIDE = ['pulse', 'market', 'entry', 'portfolio'];
 const THEME_KEY = 'market-tracker-theme';
 
@@ -47,7 +47,7 @@ export default function App() {
   const [portfolioReference, setPortfolioReference] = useState(null);
   const [investment, setInvestment] = useState(initialInvestmentReview);
   const [investmentLink, setInvestmentLink] = useState(initial.tab === 'investment');
-  const [labView, setLabView] = useState(['risk', 'stress'].includes(initial.tab) ? initial.tab : 'impact');
+  const [labView, setLabView] = useState(['risk', 'stress', 'cases'].includes(initial.tab) ? initial.tab : 'impact');
   const [intercompany, setIntercompany] = useState([]);
   const [checksOpen, setChecksOpen] = useState(false);
   const [theme, setTheme] = useState(initialTheme);
@@ -119,6 +119,14 @@ export default function App() {
     setActiveScenario(null);
     setBySector((s) => (s[id] ? s : { ...s, [id]: baseLevers(getSector(id)) }));
   };
+  const loadPortfolioCase = (saved) => {
+    if (investment.ballots.length) throw new Error('The current proposal is locked to collected assessments.');
+    const settings = portfolioCaseSettings(saved);
+    setBySector(settings.bySector);
+    setPlays(settings.plays);
+    setActiveScenario(null);
+    setInvestment({ ...initialInvestmentReview(), input: settings.investment });
+  };
   const share = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -159,7 +167,7 @@ export default function App() {
       <main className={`layout ${WIDE.includes(tab) ? 'wide' : ''}`}>
         {tab === 'value' && <LeverPanel sector={sector} levers={levers} cost={cost} onChange={setLever} onReset={reset} onScenario={applyScenario} activeScenario={activeScenario} />}
         <div className="center" key={tab}>
-          {tab === 'portfolio' && <PortfolioView investment={investment} setInvestment={setInvestment} bySector={bySector} plays={plays} setPlays={setPlays} reference={portfolioReference} setReference={setPortfolioReference}
+          {tab === 'portfolio' && <PortfolioView investment={investment} setInvestment={setInvestment} bySector={bySector} plays={plays} setPlays={setPlays} reference={portfolioReference} setReference={setPortfolioReference} onLoadCase={loadPortfolioCase}
             labView={labView} setLabView={(view) => { setInvestmentLink(false); setLabView(view); }} intercompany={intercompany} setIntercompany={setIntercompany} onOpenSector={(id) => { pickSector(id); go('value'); }} />}
           {tab === 'pulse' && <PulseView />}
           {tab === 'market' && <MarketView />}
