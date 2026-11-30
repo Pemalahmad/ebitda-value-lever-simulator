@@ -23,7 +23,7 @@ function saveJson(kind, payload) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function useInvestmentResult(input) {
+export function useInvestmentResult(input) {
   return useMemo(() => {
     try { return { result: evaluateInvestment(input) }; }
     catch (error) { return { error: error.message }; }
@@ -43,9 +43,9 @@ function Position({ label, value, change, allowed = Object.keys(ALLOCATION_LABEL
 
 const field = (source, key, value) => ({ ...source, [key]: value });
 
-export function InvestmentReview({ state, setState }) {
+export function InvestmentReview({ state, setState, review, onExploreRisk }) {
   const { input, ballots, revealed, revisions, minute } = state;
-  const { result, error: modelError } = useInvestmentResult(input);
+  const { result, error: modelError } = review;
   const [ballot, setBallot] = useState(newBallot);
   const [feedback, setFeedback] = useState({ text: '', error: false });
   const [minuteFeedback, setMinuteFeedback] = useState({ text: '', error: false });
@@ -143,8 +143,8 @@ export function InvestmentReview({ state, setState }) {
       </Card>
 
       <Card>
-        <CardHead title="Allocation stress test" right={<button className="ghost" type="button" disabled={!result}
-          onClick={() => saveJson('results', { inputs: result.inputs, model: { recommendation: result.recommendation, options: result.options, scenarioCorrelation: result.scenarioCorrelation, breakEvenReturnPct: result.breakEvenReturnPct } })}>Download model results</button>} />
+        <CardHead title="Allocation stress test" right={<div className="page-actions"><button className="ghost" type="button" onClick={onExploreRisk}>Explore allocation risk</button><button className="ghost" type="button" disabled={!result}
+          onClick={() => saveJson('results', { inputs: result.inputs, model: { recommendation: result.recommendation, options: result.options, scenarioCorrelation: result.scenarioCorrelation, breakEvenReturnPct: result.breakEvenReturnPct } })}>Download model results</button></div>} />
         {modelError ? <p role="alert" className="neg">{modelError}</p> : <>
           <p id="investment-recommendation" role="status"><strong>Model preference · {ALLOCATION_LABELS[result.recommendation]}</strong>
             {' · '}{result.recommendation === 'hold' ? 'A new allocation needs to pass every limit and improve on Hold under stress.'

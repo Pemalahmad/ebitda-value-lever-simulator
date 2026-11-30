@@ -14,4 +14,4 @@ export { newcoPlan, newcoChecks, NEWCO_PRESETS, NEWCO_FIELDS } from './newco.js'
 export { logicChecks, dataGaps } from './checks.js';
 export { STATUSES, PLAN_MONTHS, WINDOW_DAYS, DEFAULT_THRESHOLD, trackPlan, trackerChecks, plannedByMonth, leverRunRates, planTargets, newPlan, rebasePlan, addInitiative, removeInitiative, updateInitiative, setActual, setMilestone, normalisePlan, planToCsv, planFromCsv, csvCell, examplePlan, EXAMPLE_TARGETS, dayNo, addDays, isIso } from './tracker.js';
 export { GCC_MARKETS, STRESS_FACTORS, ALLOCATION_LABELS, INVESTMENT_SCHEMA, exampleInvestment, investmentInputs, evaluateInvestment,
-  adverseWeights, weightedTailLoss, investmentBallot, addInvestmentBallot, orderedAssessments, investmentMinutes } from './investment.js';
+  adverseWeights, weightedTailLoss, investmentStressDrivers, investmentBallot, addInvestmentBallot, orderedAssessments, investmentMinutes } from './investment.js';

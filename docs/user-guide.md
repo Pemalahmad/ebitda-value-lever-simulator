@@ -71,9 +71,14 @@ the levers that answer it. Prefer short payback, manageable risks and working-ca
 headline move.
 
 
-## Live impact in Portfolio Lab
+## Portfolio Lab analysis
 
-The overview at the top of **Portfolio Lab** shows portfolio value, value from plays and net cash. Turn plays on or off from this panel to update the waterfall. Use **Tune play assumptions** to open the detailed controls. Changes there update the same overview.
+- **Live impact** compares the potential enterprise value and net cash effects of all seven plays on one scale. Select a row to see its calculation and use **Tune play assumptions** to open its inputs. You can adjust a play while it is excluded. Only included plays affect the totals.
+- **Pin case for comparison** keeps the current enterprise value and net cash as a reference for the browser session. The **Value bridge** traces each operating and play contribution from baseline to scenario enterprise value.
+- **Allocation risk** compares expected return and stressed expected shortfall. Select an allocation to see headroom against its liquidity, country concentration, tail-loss and worst-stress limits.
+- **Stress matrix** shares the selected allocation with the risk plot. Switch between scenario **Return** and **vs Hold**, then select a cell to inspect profit or loss and the factor contributions. The selected allocation's worst scenarios appear first.
+
+Share links can open the risk plot or stress matrix. Export the proposal JSON to share its assumptions.
 
 ## GCC investment review
 

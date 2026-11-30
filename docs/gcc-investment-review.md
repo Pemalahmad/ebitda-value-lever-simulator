@@ -35,3 +35,10 @@ In the example, 25% of the portfolio is already exposed to Saudi Arabia. An 8% p
 Start the workspace build and run `python scripts/smoke-investment.py http://127.0.0.1:4179` with Chrome and Selenium installed in a test environment. The smoke test tightens the country cap, checks the ranking, collects three independent views, verifies the speaking order and inspects exported dissent. It also checks the exported math using a second implementation.
 
 Run `python scripts/verify-investment.py path/to/export.json` on the model results or minutes. It reconstructs returns with rational arithmetic and verifies the adverse distribution using its cumulative probability bound. On Windows, pywinauto can drive an approved desktop workbook or file-selection dialog to pass the same exported JSON to this verifier. Browser actions use Selenium. The verifier accepts a local file and computes results without a browser or vendor account. [Selenium waits](https://www.selenium.dev/documentation/webdriver/waits/) · [pywinauto documentation](https://pywinauto.readthedocs.io/en/latest/)
+
+
+## Reading the stress matrix
+
+The matrix shows the modeled one-year return for each allocation and scenario. **vs Hold** shows the difference from the Hold return in that same scenario in percentage points.
+
+The scenario detail breaks the selected return into the blended base return, five shock contributions and the one-time entry cost. Each shock contribution uses the allocation-weighted sensitivity. Funding spread sensitivities apply per 100 basis points. Contributions sum to the scenario return before display rounding. Scenario P/L multiplies that return by the portfolio value entered in the proposal.

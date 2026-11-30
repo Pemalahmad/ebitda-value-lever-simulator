@@ -112,8 +112,24 @@ export function weightedTailLoss(values, probabilities, tailMass) {
   return Math.max(0, -tailReturn / tailMass);
 }
 
-const scenarioReturn = (sleeve, scenario) => sleeve.returnPct + total(STRESS_FACTORS.map(({ id, unit }) =>
-  sleeve[id] * scenario[id] / (unit === 'bps' ? 100 : 1)));
+const factorImpact = (sleeve, scenario, { id, unit }) =>
+  sleeve[id] * scenario[id] / (unit === 'bps' ? 100 : 1);
+
+const scenarioReturn = (sleeve, scenario) => sleeve.returnPct + total(STRESS_FACTORS.map((factor) =>
+  factorImpact(sleeve, scenario, factor)));
+
+/** Contributions in percentage points for a normalized investment case and modeled allocation. */
+export function investmentStressDrivers({ current, candidate, scenarios }, allocation, index) {
+  const weight = allocation / 100;
+  const scenario = scenarios[index];
+  const blend = (existing, proposed) => (1 - weight) * existing + weight * proposed;
+  return [
+    { label: 'Base return', value: blend(current.returnPct, candidate.returnPct) },
+    ...STRESS_FACTORS.map((factor) => ({ label: factor.label,
+      value: blend(factorImpact(current, scenario, factor), factorImpact(candidate, scenario, factor)) })),
+    { label: 'Entry cost', value: -(weight * candidate.entryCost) },
+  ];
+}
 
 export function evaluateInvestment(raw) {
   const inputs = investmentInputs(raw);

@@ -56,11 +56,16 @@ def run(base_url):
                 return [value.text for value in impact.find_elements(By.CSS_SELECTOR, ".kpi-value")]
 
             wait.until(lambda _: impact_values() == ["AED 39.21bn", "AED 0.0m", "AED 0.0m"])
-            quick = button("REIT carve-out & capital recycling")
-            quick.click()
+            button("Pin case for comparison").click()
+            quick_selector = "[aria-label='Toggle REIT carve-out & capital recycling in live impact']"
+            quick = impact.find_element(By.CSS_SELECTOR, quick_selector)
+            quick.send_keys(Keys.SPACE)
             wait.until(lambda _: impact_values() == ["AED 40.49bn", "+AED 1.29bn", "+AED 1.01bn"])
             assert quick.get_attribute("aria-pressed") == "true"
-            assert "REIT carve-out" in impact.find_element(By.CSS_SELECTOR, "svg[role='img']").get_attribute("textContent")
+            assert "+AED 1.29bn EV" in impact.find_element(By.CLASS_NAME, "lab-reference").text
+            button("Value bridge").click()
+            assert "REIT carve-out" in impact.find_element(By.CSS_SELECTOR, "ol[aria-label='Enterprise value bridge']").text
+            button("EV & cash by play").click()
             button("Tune play assumptions").click()
             detail = driver.find_element(By.CSS_SELECTOR, "#pl-plays [aria-label='Include REIT carve-out & capital recycling']")
             assert detail.get_attribute("aria-pressed") == "true"
@@ -69,8 +74,33 @@ def run(base_url):
             wait.until(lambda _: impact_values()[2] != "+AED 1.01bn")
             detail.click()
             wait.until(lambda _: impact_values() == ["AED 39.21bn", "AED 0.0m", "AED 0.0m"])
-            assert quick.get_attribute("aria-pressed") == "false"
-            print("Verified the full-width Live Impact board, exact play outputs and shared controls.")
+            assert impact.find_element(By.CSS_SELECTOR, quick_selector).get_attribute("aria-pressed") == "false"
+            button("Tune play assumptions").click()
+            previously = impact.find_element(By.CSS_SELECTOR, ".lab-inspector .lab-metric-list").get_attribute("textContent")
+            stake.send_keys(Keys.ARROW_RIGHT)
+            wait.until(lambda _: previously != impact.find_element(By.CSS_SELECTOR, ".lab-inspector .lab-metric-list").get_attribute("textContent"))
+            assert impact_values() == ["AED 39.21bn", "AED 0.0m", "AED 0.0m"]
+            assert impact.find_element(By.CSS_SELECTOR, quick_selector).get_attribute("aria-pressed") == "false"
+            button("Clear reference").click()
+            print("Verified the full-width Live Impact board, reference deltas, bridge and excluded play preview.")
+
+            driver.get(home + "?verify=risk#tab=risk")
+            detail = wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, "[aria-label='Selected allocation']"))
+            wait.until(lambda _: "Pilot · 8%" in detail.text and "17.12%" in detail.text)
+            button("Full · 20%").click()
+            assert "Country concentration" in detail.text and "Limit breach" in detail.text and "-5.00 pp" in detail.text
+            button("Stress matrix").click()
+            stress = wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, "[aria-label='Selected stress scenario']"))
+            assert "Demand and liquidity shock" in stress.text and "-19.31%" in stress.text
+            pilot = driver.find_element(By.CSS_SELECTOR, "[aria-label='Shipping disruption, Pilot, -3.75%']")
+            pilot.send_keys(Keys.SPACE)
+            assert "Shipping disruption" in stress.text and "Funding spread" in stress.text and "-3.18 pp" in stress.text
+            button("vs Hold").click()
+            assert driver.find_element(By.CSS_SELECTOR, "[aria-label='Shipping disruption, Pilot, +0.30 pp']").get_attribute("aria-pressed") == "true"
+            button("Allocation risk").click()
+            assert "Pilot · 8%" in driver.find_element(By.CSS_SELECTOR, "[aria-label='Selected allocation']").text
+            assert "tab=risk" in driver.current_url
+            print("Verified risk headroom, synchronized allocation selection, stress returns and factor attribution.")
 
             driver.get(home + "?verify=investment#tab=investment")
             preference = (By.ID, "investment-recommendation")
@@ -89,6 +119,21 @@ def run(base_url):
 
             button("Download proposal JSON").click()
             proposal = json.loads(downloaded("proposal").read_text(encoding="utf-8"))
+            dense = {**proposal, "inputs": {**proposal["inputs"], "scenarios": [
+                {**scenario, "label": f'{scenario["label"]} {index + 1}', "weight": scenario["weight"] / 4}
+                for scenario in proposal["inputs"]["scenarios"] for index in range(4)
+            ]}}
+            dense_path = work / "dense-proposal.json"
+            dense_path.write_text(json.dumps(dense), encoding="utf-8")
+            control("Import proposal JSON").send_keys(str(dense_path))
+            wait.until(lambda browser: "Proposal loaded" in browser.find_element(By.ID, "pl-investment").text)
+            button("Explore allocation risk").click()
+            button("Stress matrix").click()
+            matrix = driver.find_element(By.CSS_SELECTOR, "[aria-label='Scenario comparison matrix']")
+            assert len(matrix.find_elements(By.CSS_SELECTOR, "tbody tr")) == 20
+            assert driver.execute_script("return arguments[0].scrollHeight > arguments[0].clientHeight", matrix)
+            control("Import proposal JSON").send_keys(str(downloaded("proposal")))
+            wait.until(lambda browser: len(browser.find_elements(By.CSS_SELECTOR, ".lab-stress-matrix tbody tr")) == 5)
             fixture = (
                 ("Committee chair", 1, "chair", "pilot"), ("Senior member", 2, "member", "pilot"),
                 ("New member", 1, "member", "hold"),
@@ -126,13 +171,21 @@ def run(base_url):
                 themes[0].click()
             wait.until(lambda browser: browser.find_element(By.TAG_NAME, "html").get_attribute("data-theme") == "dark")
             driver.set_window_size(390, 840)
-            assert driver.execute_script("return document.documentElement.scrollWidth <= window.innerWidth")
-            driver.find_element(By.CSS_SELECTOR, "[role='tab'][aria-selected='true']").click()
-            mobile = driver.find_element(By.ID, "pl-impact")
             assert driver.execute_script("""
-                const card = arguments[0].querySelector('.impact-board');
-                return card.getBoundingClientRect().right <= window.innerWidth && card.scrollWidth <= card.clientWidth + 1;
-            """, mobile)
+                const nav = document.querySelector('.top > .tabs');
+                const { left, right } = nav.getBoundingClientRect();
+                return document.documentElement.scrollWidth <= window.innerWidth && Array.from(nav.children).every(tab => {
+                    const rect = tab.getBoundingClientRect();
+                    return rect.left >= left && rect.right <= right;
+                });
+            """)
+            driver.find_element(By.CSS_SELECTOR, "[role='tab'][aria-selected='true']").click()
+            for view in ["Live impact", "Allocation risk", "Stress matrix"]:
+                button(view).click()
+                assert driver.execute_script("""
+                    const card = document.querySelector('.impact-board');
+                    return card.getBoundingClientRect().right <= window.innerWidth && card.scrollWidth <= card.clientWidth + 1;
+                """)
             violations = [entry for entry in driver.get_log("browser") if "content security policy" in entry["message"].lower()]
             assert not violations, violations
             print("Verified stress ranking, tighter risk cap, private collection, chair-last discussion and exported dissent in Chrome.")

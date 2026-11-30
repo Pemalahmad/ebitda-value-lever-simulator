@@ -1,10 +1,10 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { SECTORS, compare, PLAYS, runPlay, fmt, consolidate } from '../../engine/index.js';
-import { PageHead, Section, Contents, Card, CardHead, KpiStrip, DotRows, DotTrack, Pill, Waterfall, Status, Dot } from './Dots.jsx';
-import { InvestmentReview } from './InvestmentReview.jsx';
+import { Section, Card, CardHead, KpiStrip, DotRows, DotTrack, Pill, Waterfall, Status } from './Dots.jsx';
+import { InvestmentReview, useInvestmentResult } from './InvestmentReview.jsx';
 import { NewcoCalc } from './NewcoCalc.jsx';
 import { SpotCard } from './Effects.jsx';
-import { SwarmCursor } from './SwarmCursor.jsx';
+import { PortfolioLab, ValueBridge } from './PortfolioLab.jsx';
 
 const { money } = fmt;
 const signed = (x) => money(x, { sign: true });
@@ -16,44 +16,41 @@ export function portfolioSotp(bySector, plays) {
     const comparison = compare(sector, bySector[sector.id] ?? {});
     return { id: sector.id, name: sector.name, baseEv: comparison.base.ev, ev: comparison.scn.ev, uplift: comparison.valueCreated };
   });
-  const activePlays = PLAYS.filter((play) => plays[play.id]?.on).map((play) => ({ play, result: runPlay(play, plays[play.id].params) }));
+  const playRows = PLAYS.map((play) => ({ play, result: runPlay(play, plays[play.id]?.params), enabled: !!plays[play.id]?.on }));
+  const activePlays = playRows.filter((row) => row.enabled);
   const baseEv = rows.reduce((sum, row) => sum + row.baseEv, 0);
   const operating = rows.reduce((sum, row) => sum + row.uplift, 0);
   const playValue = activePlays.reduce((sum, item) => sum + item.result.value, 0);
   const cash = activePlays.reduce((sum, item) => sum + item.result.cash, 0);
-  return { rows, activePlays, baseEv, operating, playValue, cash, total: baseEv + operating + playValue };
+  return { rows, playRows, activePlays, baseEv, operating, playValue, cash, total: baseEv + operating + playValue };
 }
 
-export function PortfolioView({ investment, setInvestment, bySector, plays, setPlays, intercompany = [], setIntercompany = () => {}, onOpenSector }) {
-  const scope = useRef(null);
+export function PortfolioView({ investment, setInvestment, bySector, plays, setPlays, intercompany = [], setIntercompany = () => {}, onOpenSector, reference, setReference, labView, setLabView }) {
+  const review = useInvestmentResult(investment.input);
   const portfolio = useMemo(() => portfolioSotp(bySector, plays), [bySector, plays]);
   const [view, setView] = useState('mix');
   const [focus, setFocus] = useState(null);
   const toggle = (id) => setPlays((current) => ({ ...current, [id]: { on: !current[id]?.on, params: current[id]?.params ?? {} } }));
-  const setParam = (id, key, value) => setPlays((current) => ({ ...current, [id]: { on: true, params: { ...(current[id]?.params ?? {}), [key]: value } } }));
+  const setParam = (id, key, value) => setPlays((current) => ({ ...current, [id]: { on: !!current[id]?.on, params: { ...(current[id]?.params ?? {}), [key]: value } } }));
   const change = portfolio.total - portfolio.baseEv;
 
-  // Bridge: baseline -> each model's operating uplift -> each active play -> scenario value.
-  const steps = [
-    ...portfolio.rows.filter((r) => Math.abs(r.uplift) > 0.5).map((r) => ({ label: `${r.name}: levers`, delta: r.uplift })),
-    ...portfolio.activePlays.map(({ play, result }) => ({ label: play.title, delta: result.value })),
-  ];
-  const lo = portfolio.baseEv * 0.92;
-  const hi = Math.max(portfolio.baseEv, portfolio.total, ...steps.reduce((acc, s) => { const last = acc.length ? acc.at(-1) : portfolio.baseEv; return [...acc, last + s.delta]; }, [])) * 1.01;
-  const sc = (v) => Math.max(0, (v - lo) / (hi - lo || 1));
-  let cum = portfolio.baseEv;
-  const bridgeRows = [{ label: 'Baseline portfolio EV', from: 0, to: sc(portfolio.baseEv), tone: 'ink', value: money(portfolio.baseEv) },
-    ...steps.map((s) => { const r = { label: s.label, from: sc(cum), to: sc(cum + s.delta), tone: s.delta >= 0 ? 'pos' : 'neg', value: signed(s.delta) }; cum += s.delta; return r; }),
-    { label: 'Scenario value', from: 0, to: sc(portfolio.total), tone: 'accent', value: money(portfolio.total) }];
+  const maxPlay = Math.max(1, ...portfolio.playRows.map(({ result }) => Math.abs(result.value)));
+  const links = [['pl-impact', 'Analysis'], ['pl-value', 'Portfolio value'], ['pl-ic', 'Consolidation'],
+    ['pl-plays', 'Portfolio plays'], ['pl-newco', 'New company case'], ['pl-investment', 'GCC review']];
+  const showRisk = () => {
+    setLabView('risk');
+    document.getElementById('pl-impact')?.scrollIntoView({ block: 'start' });
+  };
 
-  return <div className="doc" ref={scope}>
-    <SwarmCursor scope={scope} />
-    <PageHead status={`Six illustrative operating models · ${portfolio.activePlays.length} of ${PLAYS.length} plays active`} title="Portfolio lab" muted="sum of the parts"
-      sub="Combine the six operating models into one portfolio, then switch on financing and portfolio plays and watch the value move. A scenario workspace, not a valuation of any named company." />
+  return <div className="doc lab-doc">
+    <header className="lab-page-head">
+      <div><h2>Portfolio Lab</h2><p>Model enterprise value, test GCC allocations and review decisions.</p></div>
+      <nav aria-label="Portfolio Lab sections">{links.map(([id, label]) =>
+        <button key={id} type="button" onClick={() => document.getElementById(id)?.scrollIntoView({ block: 'start' })}>{label}</button>)}</nav>
+    </header>
 
-    <Contents items={[{ id: 'pl-impact', label: 'Live impact' }, { id: 'pl-value', label: 'Portfolio value' }, { id: 'pl-ic', label: 'Consolidation' }, { id: 'pl-plays', label: 'Portfolio plays' }, { id: 'pl-newco', label: 'New company case' }, { id: 'pl-investment', label: 'GCC investment review' }]} />
-
-    <LiveImpact portfolio={portfolio} plays={plays} onToggle={toggle} />
+    <PortfolioLab view={labView} setView={setLabView} portfolio={portfolio} onToggle={toggle}
+      review={review} reference={reference} setReference={setReference} />
 
     <Section id="pl-value" n={2} title="Portfolio value" sub="Pick a measure. Hover a business to isolate it; click to open its value plan.">
       <Card className="chart-card">
@@ -64,9 +61,11 @@ export function PortfolioView({ investment, setInvestment, bySector, plays, setP
           { id: 'plays', label: 'Value from plays', value: signed(portfolio.playValue), sub: `net cash ${signed(portfolio.cash)}` },
         ]} />
         {view === 'mix' && <Composition rows={portfolio.rows} focus={focus} setFocus={setFocus} onOpen={onOpenSector} />}
-        {view === 'bridge' && <div className="pad"><Waterfall bridge={{ start: portfolio.baseEv, end: portfolio.total, steps: steps.map((x, i) => ({ id: `s${i}`, ...x })) }} startLabel="Baseline EV" endLabel="Scenario value" format={(v) => money(v)} /></div>}
+        {view === 'bridge' && <ValueBridge portfolio={portfolio} />}
         {view === 'ops' && <div className="pad"><DotRows valueWidth={110} onRow={(r) => onOpenSector(r.id)} rows={portfolio.rows.map((r) => ({ id: r.id, label: r.name, to: Math.abs(r.uplift) / Math.max(1, ...portfolio.rows.map((x) => Math.abs(x.uplift))), tone: r.uplift >= 0 ? 'pos' : 'neg', value: Math.abs(r.uplift) < 0.5 ? '—' : signed(r.uplift), dim: Math.abs(r.uplift) < 0.5 }))} /><p className="w-foot">{portfolio.operating ? 'Click a business to open its levers.' : 'No levers moved yet. Click a business to open its value plan.'}</p></div>}
-        {view === 'plays' && <div className="pad"><DotRows valueWidth={110} rows={PLAYS.map((p) => { const on = plays[p.id]?.on; const r = runPlay(p, plays[p.id]?.params); return { label: p.title, to: Math.abs(r.value) / Math.max(1, ...PLAYS.map((x) => Math.abs(runPlay(x, plays[x.id]?.params).value))), tone: on ? (r.value >= 0 ? 'pos' : 'neg') : 'faint', value: signed(r.value), dim: !on }; })} /><p className="w-foot">Faded rows are plays not yet switched on; their value is what they would add.</p></div>}
+        {view === 'plays' && <div className="pad"><DotRows valueWidth={110} rows={portfolio.playRows.map(({ play, result, enabled }) => ({
+          label: play.title, to: Math.abs(result.value) / maxPlay, tone: enabled ? (result.value >= 0 ? 'pos' : 'neg') : 'faint', value: signed(result.value), dim: !enabled,
+        }))} /><p className="w-foot">Faded rows show the potential value of plays excluded from the case.</p></div>}
       </Card>
     </Section>
 
@@ -74,27 +73,24 @@ export function PortfolioView({ investment, setInvestment, bySector, plays, setP
       <Eliminations bySector={bySector} flows={intercompany} setFlows={setIntercompany} />
     </Section>
 
-    <Section id="pl-plays" n={4} title="Portfolio plays" sub="Switch a play on and tune its assumptions. Changes update Live Impact and the portfolio figures.">
-      <div className="play-grid">{PLAYS.map((play) => {
-        const state = plays[play.id];
-        const result = runPlay(play, state?.params);
-        const max = Math.max(1, ...PLAYS.map((x) => Math.abs(runPlay(x, plays[x.id]?.params).value)));
-        return <SpotCard key={play.id} className={`play-card ${state?.on ? 'on' : ''}`}>
-          <header><div><span className="w-eyebrow">{play.archetype}</span><h4>{play.title}</h4></div><button type="button" className={`switch ${state?.on ? 'on' : ''}`} onClick={() => toggle(play.id)} aria-pressed={!!state?.on} aria-label={`Include ${play.title}`}><span /></button></header>
+    <Section id="pl-plays" n={4} title="Portfolio plays" sub="Tune any play to preview its effect. Switch it on to include it in the portfolio totals.">
+      <div className="play-grid">{portfolio.playRows.map(({ play, result, enabled }) => (
+        <SpotCard key={play.id} id={`pl-play-${play.id}`} className={`play-card ${enabled ? 'on' : ''}`}>
+          <header><div><span className="w-eyebrow">{play.archetype}</span><h4>{play.title}</h4></div><button type="button" className={`switch ${enabled ? 'on' : ''}`} onClick={() => toggle(play.id)} aria-pressed={enabled} aria-label={`Include ${play.title}`}><span /></button></header>
           <p className="play-sum">{play.summary}</p>
-          <div className="play-value"><b className={tone(result.value)}>{signed(result.value)}</b><DotTrack to={Math.abs(result.value) / max} tone={state?.on ? (result.value >= 0 ? 'pos' : 'neg') : 'faint'} slots={30} /></div>
-          {state?.on && <div className="play-params">{play.params.map((parameter) => <label key={parameter.id} className="pp"><span className="pp-top"><span>{parameter.label}</span><b className="mono">{fmt.unitValue(result.params[parameter.id], parameter.unit === 'AED' && parameter.base > 1000 ? 'AED' : parameter.unit, parameter.step < 1 ? 1 : 0)}</b></span><input type="range" min={parameter.min} max={parameter.max} step={parameter.step} value={result.params[parameter.id]} onChange={(event) => setParam(play.id, parameter.id, Number(event.target.value))} /></label>)}</div>}
+          <div className="play-value"><b className={tone(result.value)}>{signed(result.value)}</b><DotTrack to={Math.abs(result.value) / maxPlay} tone={enabled ? (result.value >= 0 ? 'pos' : 'neg') : 'faint'} slots={30} /></div>
+          <details className="play-setup" open={enabled || undefined}><summary>Play assumptions</summary><div className="play-params">{play.params.map((parameter) => <label key={parameter.id} className="pp"><span className="pp-top"><span>{parameter.label}</span><b className="mono">{fmt.unitValue(result.params[parameter.id], parameter.unit === 'AED' && parameter.base > 1000 ? 'AED' : parameter.unit, parameter.step < 1 ? 1 : 0)}</b></span><input type="range" min={parameter.min} max={parameter.max} step={parameter.step} value={result.params[parameter.id]} onChange={(event) => setParam(play.id, parameter.id, Number(event.target.value))} /></label>)}</div></details>
           <div className="play-lines">{result.lines.map((line) => <div key={line.label}><span>{line.label}</span><Pill value={line.value}>{signed(line.value)}</Pill></div>)}</div>
-          {state?.on && (result.risks.length > 0 || result.notes.length > 0) && <details className="play-more"><summary>Notes and risks</summary>{result.notes.map((note) => <p key={note} className="muted sm">{note}</p>)}{result.risks.map((risk) => <p key={risk} className="risk-line">{risk}</p>)}</details>}
-        </SpotCard>;
-      })}</div>
+          {enabled && (result.risks.length > 0 || result.notes.length > 0) && <details className="play-more"><summary>Notes and risks</summary>{result.notes.map((note) => <p key={note} className="muted sm">{note}</p>)}{result.risks.map((risk) => <p key={risk} className="risk-line">{risk}</p>)}</details>}
+        </SpotCard>
+      ))}</div>
     </Section>
 
     <Section id="pl-newco" n={5} title="New company case: capex and opex" sub="Size a company you might invest in: set-up capex, the opex build, working capital and tax, through to funding need, breakeven, IRR and exit value.">
       <NewcoCalc />
     </Section>
 
-    <InvestmentReview state={investment} setState={setInvestment} />
+    <InvestmentReview state={investment} setState={setInvestment} review={review} onExploreRisk={showRisk} />
   </div>;
 }
 

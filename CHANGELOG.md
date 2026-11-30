@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.12.0 (2026-12-01): Portfolio Lab risk and valuation workspace
+
+- Compare enterprise value and cash by play, preview assumptions before including a play and pin a reference to measure changes.
+- Trace changes from baseline to scenario enterprise value in the value bridge.
+- Compare allocation risk and return, review limit headroom and drill down into factor contributions across up to 20 stress scenarios.
+- Open the risk and stress views by link and reach all five main tabs at phone widths.
+
 ## 1.11.0 (2026-12-01): GCC investment review and a full-width Live Impact overview
 
 - Live Impact leads Portfolio Lab with a full-width value and cash overview, quick play toggles and the waterfall.

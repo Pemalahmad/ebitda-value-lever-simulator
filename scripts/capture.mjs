@@ -15,8 +15,8 @@ await new Promise((ok) => server.listen(0, ok));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch({ args: ['--use-angle=metal', '--force-color-profile=srgb'] });
 
-async function shot(name, { width = 1600, height = 1000, hash = '', tab, full = false, action, selector } = {}) {
-  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, colorScheme: 'light' });
+async function shot(name, { width = 1600, height = 1000, hash = '', tab, full = false, action, selector, colorScheme = 'light' } = {}) {
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, colorScheme });
   await page.goto(url + hash);
   await page.addStyleTag({ content: '.toasts{display:none!important}' });
   await page.waitForTimeout(500);
@@ -39,9 +39,15 @@ if (process.argv.includes('--investment')) {
 
 const scenario = '#s=urbanServices&tab=value&utilisation=76&subShare=22&sla=1.8&dso=78&leadDays=32';
 await shot('screenshot-portfolio', { hash: '#tab=portfolio&s=hospitality&occupancy=78&labourPOR=155', selector: '#pl-impact', height: 1000, action: async (page) => {
-  for (const name of ['Include REIT carve-out & capital recycling', 'Include Platform consolidation', 'Include Asset-light hospitality expansion']) await page.getByRole('button', { name }).click();
+  await page.getByRole('button', { name: 'Pin case for comparison' }).click();
+  for (const play of ['Platform consolidation', 'Asset-light hospitality expansion', 'REIT carve-out & capital recycling']) {
+    await page.getByRole('button', { name: `Toggle ${play} in live impact` }).click();
+  }
   await page.mouse.move(1, 1);
 } });
+await shot('screenshot-allocation-risk', { hash: '#tab=risk', selector: '#pl-impact', colorScheme: 'dark' });
+await shot('screenshot-stress-matrix', { hash: '#tab=stress', selector: '#pl-impact', colorScheme: 'dark' });
+await shot('screenshot-mobile', { width: 390, height: 844, hash: '#s=hospitality&occupancy=79&labourPOR=152' });
 if (!process.argv.includes('--portfolio')) {
   await shot('screenshot-market', { height: 1400 });
   await shot('screenshot-pulse', { height: 1400, tab: 'Live Market' });
@@ -56,7 +62,6 @@ if (!process.argv.includes('--portfolio')) {
   await shot('screenshot-consolidation', { hash: '#tab=portfolio', selector: '#pl-ic', height: 1400, action: async (page) => { await page.getByRole('button', { name: 'Load typical flows' }).click(); await page.waitForTimeout(300); } });
   await shot('screenshot-newco', { hash: '#tab=portfolio', selector: '#pl-newco', height: 1500 });
   await shot('screenshot-checks', { height: 1000, action: async (page) => { await page.locator('.checks-btn').click(); await page.getByRole('tab', { name: /Missing data/ }).click(); await page.waitForTimeout(300); } });
-  await shot('screenshot-mobile', { width: 390, height: 844, hash: '#s=hospitality&occupancy=79&labourPOR=152' });
   await shot('screenshot-dark', { height: 1400, action: async (page) => {
     await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   } });
@@ -123,13 +128,18 @@ if (process.argv.includes('--gif')) {
   await page.getByRole('tab', { name: 'Portfolio Lab' }).click();
   const impact = page.locator('#pl-impact');
   await impact.evaluate((section) => section.scrollIntoView({ block: 'start' }));
-  const quickPlays = impact.getByRole('group', { name: 'Live impact play toggles' });
-  await quickPlays.waitFor();
+  await impact.getByRole('group', { name: 'Portfolio Lab views' }).waitFor();
   await frame(4);
-  for (const name of ['REIT carve-out & capital recycling', 'Platform consolidation']) {
-    await quickPlays.getByRole('button', { name, exact: true }).click();
+  await impact.getByRole('button', { name: 'Pin case for comparison' }).click();
+  for (const play of ['REIT carve-out & capital recycling', 'Platform consolidation']) {
+    await impact.getByRole('button', { name: `Toggle ${play} in live impact` }).click();
     await page.waitForTimeout(250);
     await frame(5);
+  }
+  for (const view of ['Allocation risk', 'Stress matrix']) {
+    await impact.getByRole('button', { name: view, exact: true }).click();
+    await page.waitForTimeout(250);
+    await frame(6);
   }
   await page.locator('#investment-recommendation').evaluate((element) => element.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(300);
