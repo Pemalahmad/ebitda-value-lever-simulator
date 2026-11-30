@@ -80,6 +80,15 @@ headline move.
 
 Share links can open the risk plot or stress matrix. Export the proposal JSON to share its assumptions.
 
+## Save and compare portfolio cases
+
+1. Open **Portfolio Lab → Saved cases**. Name and save the working case. Change its plays, operating levers or GCC proposal and save the next case.
+2. Select the cases to compare and choose a **Baseline case**. Value and net cash deltas recalculate against that case. Use **Stress allocation** to compare each model preference or the same Hold, Pilot or Full choice across all selected cases.
+3. Open **Scenario returns** to compare shared scenarios. When the scenario names, weights or shocks differ, each case shows its own scenario results.
+4. Choose **Export committee report** to download a printable HTML report. **Download comparison JSON** includes the selected cases, the operating and stress assumptions, the precise results and the model version.
+
+Saved cases stay in this browser. **Load into Lab** restores the saved operating levers, play settings and GCC proposal as a working case. When the active proposal is locked to collected assessments, you can still compare and export saved cases. Committee assessments and decision minutes are managed in GCC investment review.
+
 ## GCC investment review
 
 Open **Portfolio Lab → GCC investment review**. Set the market, current portfolio exposure, candidate economics and risk limits. Open the scenario editor to change the oil, demand, freight, refinancing and FX assumptions. Scenario weights must total 100 percent. The synthetic example is available under **Load example**.

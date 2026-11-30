@@ -120,6 +120,27 @@ def verify_report(report):
     return recommendation
 
 
+def verify_comparison(report):
+    if report.get("kind") != "committee-comparison":
+        raise ValueError("Expected a committee comparison export")
+    cases = report["cases"]
+    by_id = {case["id"]: case for case in cases}
+    if len(by_id) != len(cases) or report["baselineId"] not in by_id:
+        raise ValueError("Each case needs a unique ID and the baseline must be included")
+    baseline = by_id[report["baselineId"]]["portfolio"]
+    for case in cases:
+        value = case["portfolio"]
+        delta = case["deltaToBaselineAedMillions"]
+        if abs(value["total"] - (value["baseEv"] + value["operating"] + value["playValue"])) > TOLERANCE:
+            raise ValueError(f"Operating value does not reconcile for {case['name']}")
+        if max(abs(delta["value"] - value["total"] + baseline["total"]),
+               abs(delta["cash"] - value["cash"] + baseline["cash"])) > TOLERANCE:
+            raise ValueError(f"Baseline delta does not reconcile for {case['name']}")
+        verify_report({"schema": "value-lever/gcc-investment/1", "kind": "results",
+                       "inputs": case["assumptions"]["investment"], "model": case["stress"]})
+    return len(cases)
+
+
 def read_export(path):
     if path.stat().st_size > 256_000:
         raise ValueError("Choose an investment results or minutes export under 256 KB")
@@ -131,7 +152,12 @@ if __name__ == "__main__":
     parser.add_argument("export", type=Path)
     args = parser.parse_args()
     try:
-        result = verify_report(read_export(args.export))
+        report = read_export(args.export)
+        if report.get("schema") == "value-lever/portfolio-comparison/1":
+            count = verify_comparison(report)
+            print(f"Verified operating value, comparison deltas and stress calculations for {count} saved cases.")
+            raise SystemExit(0)
+        result = verify_report(report)
     except (ValueError, TypeError, KeyError, OSError) as error:
         parser.exit(1, f"Verification failed: {error}\n")
     print(f"Verified scenario returns, weighted profits, tail losses, correlation, break-even, limits and preference ({result}).")

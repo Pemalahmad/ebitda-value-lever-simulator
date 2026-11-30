@@ -102,6 +102,68 @@ def run(base_url):
             assert "tab=risk" in driver.current_url
             print("Verified risk headroom, synchronized allocation selection, stress returns and factor attribution.")
 
+            driver.get(home + "?verify=cases#tab=cases")
+
+            def save_case(name):
+                control("Case name").send_keys(name)
+                button("Save case").click()
+                wait.until(lambda browser: f"Saved {name}." in browser.find_element(By.CLASS_NAME, "case-capture").text)
+
+            save_case("Baseline")
+            button("Live impact").click()
+            driver.find_element(By.CSS_SELECTOR, quick_selector).send_keys(Keys.SPACE)
+            button("Saved cases").click()
+            save_case("Capital recycling")
+
+            button("GCC review").click()
+            driver.find_element(By.XPATH, "//summary[normalize-space()='Portfolio exposures and decision limits']").click()
+            cap = control("Country concentration cap (%)")
+            cap.clear()
+            cap.send_keys("28")
+            wait.until(lambda browser: "Hold" in browser.find_element(By.ID, "investment-recommendation").text)
+            button("Saved cases").click()
+            save_case("Tighter country limit")
+            driver.refresh()
+            comparison_selector = "[aria-label='Value, cash and allocation comparison']"
+            compare = wait.until(lambda browser: browser.find_element(By.CSS_SELECTOR, comparison_selector))
+
+            def comparison_row(label):
+                row = compare.find_element(By.XPATH, f".//tr[th[normalize-space()='{label}']]")
+                return [cell.text for cell in row.find_elements(By.TAG_NAME, "td")]
+
+            wait.until(lambda _: comparison_row("Portfolio value (AED)") == ["AED 39.21bn", "AED 40.49bn", "AED 40.49bn"])
+            assert comparison_row("Net cash from plays (AED)") == ["AED 0.0m", "+AED 1.01bn", "+AED 1.01bn"]
+            assert comparison_row("Stress allocation") == ["Pilot · 8%", "Pilot · 8%", "Hold · 0%"]
+            Select(control("Baseline case")).select_by_visible_text("Capital recycling")
+            assert comparison_row("Value vs baseline (AED)") == ["−AED 1.29bn", "Baseline", "AED 0.0m"]
+            Select(control("Stress allocation")).select_by_value("pilot")
+            assert comparison_row("Risk limits") == ["Within limits", "Within limits", "Country concentration"]
+            driver.find_element(By.XPATH, "//summary[normalize-space()='Scenario returns']").click()
+            assert len(driver.find_elements(By.CSS_SELECTOR, "[aria-label='Returns by shared scenario'] tbody tr")) == 5
+
+            def case_file(extension):
+                return wait.until(lambda _: next(work.glob(f"portfolio-committee-*.{extension}"), None))
+
+            button("Export committee report").click()
+            report = case_file("html").read_text(encoding="utf-8")
+            assert "Committee case comparison" in report and "Country concentration" in report and "Tighter country limit" in report
+            assert "Returns by shared scenario" in report and "Demand and liquidity shock" in report
+            button("Download comparison JSON").click()
+            saved_json = case_file("json")
+            verify(saved_json)
+            content = json.loads(saved_json.read_text(encoding="utf-8"))
+            assert len(content["cases"]) == 3 and content["allocation"] == "pilot"
+            assert all("ballots" not in item for item in content["cases"])
+            driver.find_element(By.CSS_SELECTOR, "[aria-label='Load Tighter country limit into the Lab']").send_keys(Keys.SPACE)
+            wait.until(lambda browser: "Loaded Tighter country limit" in browser.find_element(By.CLASS_NAME, "case-capture").text)
+            assert "Hold" in driver.find_element(By.ID, "investment-recommendation").text
+            assert comparison_row("Portfolio value (AED)") == ["AED 39.21bn", "AED 40.49bn", "AED 40.49bn"]
+            remove = driver.find_element(By.CSS_SELECTOR, "[aria-label='Delete Tighter country limit']")
+            remove.send_keys(Keys.SPACE)
+            button("Confirm delete").click()
+            wait.until(lambda _: comparison_row("Portfolio value (AED)") == ["AED 39.21bn", "AED 40.49bn"])
+            print("Verified three saved cases after reload, baseline rebasing, allocation selection, exports, load and delete.")
+
             driver.get(home + "?verify=investment#tab=investment")
             preference = (By.ID, "investment-recommendation")
             wait.until(lambda browser: "Pilot" in browser.find_element(*preference).text)
@@ -180,12 +242,14 @@ def run(base_url):
                 });
             """)
             driver.find_element(By.CSS_SELECTOR, "[role='tab'][aria-selected='true']").click()
-            for view in ["Live impact", "Allocation risk", "Stress matrix"]:
+            for view in ["Live impact", "Allocation risk", "Stress matrix", "Saved cases"]:
                 button(view).click()
                 assert driver.execute_script("""
                     const card = document.querySelector('.impact-board');
                     return card.getBoundingClientRect().right <= window.innerWidth && card.scrollWidth <= card.clientWidth + 1;
                 """)
+            assert not driver.find_element(By.CSS_SELECTOR, "[aria-label='Load Baseline into the Lab']").is_enabled()
+            assert button("Export committee report").is_enabled()
             violations = [entry for entry in driver.get_log("browser") if "content security policy" in entry["message"].lower()]
             assert not violations, violations
             print("Verified stress ranking, tighter risk cap, private collection, chair-last discussion and exported dissent in Chrome.")
