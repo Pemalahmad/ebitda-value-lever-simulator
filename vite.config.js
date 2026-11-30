@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { CASE_BACKEND_ORIGIN } from './src/config/caseBackend.js';
 
 // Content-Security-Policy for the built site. GitHub Pages cannot send headers, so it goes in a meta tag,
 // added only to production builds (the dev server needs inline scripts for hot reload).
@@ -10,7 +11,7 @@ export const CSP = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob:",
-  "connect-src 'self'",
+  `connect-src 'self' ${CASE_BACKEND_ORIGIN}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",

@@ -1,13 +1,14 @@
 // URL (shareable scenarios) and local progress persistence.
 import { SECTORS, normalisePlan, examplePlan } from '../engine/index.js';
+import { parseWorkspaceLink } from './sharedCaseClient.js';
 
 export function readHash() {
   const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
   const s = params.get('s');
   const sector = SECTORS.find((x) => x.id === s) ? s : SECTORS[0].id;
   const levers = {};
-  for (const [k, v] of params.entries()) if (k !== 's' && k !== 'tab' && Number.isFinite(Number(v))) levers[k] = Number(v);
-  return { sector, levers, tab: params.get('tab') || 'market' };
+  for (const [k, v] of params.entries()) if (!['s', 'tab', 'workspace', 'access'].includes(k) && Number.isFinite(Number(v))) levers[k] = Number(v);
+  return { sector, levers, tab: params.get('tab') || 'market', invitation: parseWorkspaceLink(params) };
 }
 
 export function writeHash(sectorId, levers, base, tab) {

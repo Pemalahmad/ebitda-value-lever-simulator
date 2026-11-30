@@ -87,7 +87,16 @@ Share links can open the risk plot or stress matrix. Export the proposal JSON to
 3. Open **Scenario returns** to compare shared scenarios. When the scenario names, weights or shocks differ, each case shows its own scenario results.
 4. Choose **Export committee report** to download a printable HTML report. **Download comparison JSON** includes the selected cases, the operating and stress assumptions, the precise results and the model version.
 
-Saved cases stay in this browser. **Load into Lab** restores the saved operating levers, play settings and GCC proposal as a working case. When the active proposal is locked to collected assessments, you can still compare and export saved cases. Committee assessments and decision minutes are managed in GCC investment review.
+Cases saved under **This browser** stay on that device. **Load into Lab** restores the saved operating levers, play settings and GCC proposal as a working case. When the active proposal is locked to collected assessments, you can still compare and export saved cases. Committee assessments and decision minutes are managed in GCC investment review.
+
+## Share a committee case library
+
+1. In **Portfolio Lab → Saved cases**, choose **Create committee workspace**. Save the **private editor link** somewhere secure so you can reopen the workspace as an editor on another device.
+2. In **This browser**, choose **Publish** for each saved case you want to share. To capture a new case in the shared library, choose **Shared cases → Save shared case**.
+3. Choose **Create view-only link** and send it to committee members through your team’s approved channel. Anyone with that link can open the shared library, choose a baseline, compare the cases and export the report. Keep links within the committee.
+4. **Shared cases** refreshes automatically while open. Use **Refresh shared cases** to check for changes immediately. Editors can remove published cases or revoke all view-only links. Removing a shared case leaves any browser copy available.
+
+**Disconnect** removes access from that browser. To reconnect, open a workspace link. The shared library includes published case snapshots. The separate GCC review workflow handles independent assessments and minutes.
 
 ## GCC investment review
 

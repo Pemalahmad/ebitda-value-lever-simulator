@@ -11,7 +11,7 @@ const signed = (x) => money(x, { sign: true });
 const tone = (value) => (value > 0.5 ? 'pos' : value < -0.5 ? 'neg' : '');
 const HUES = ['var(--text)', 'var(--gold)', 'var(--pos)', 'var(--amber)', 'var(--hue-5)', 'var(--hue-6)'];
 
-export function PortfolioView({ investment, setInvestment, bySector, plays, setPlays, intercompany = [], setIntercompany = () => {}, onOpenSector, reference, setReference, labView, setLabView, onLoadCase }) {
+export function PortfolioView({ investment, setInvestment, bySector, plays, setPlays, intercompany = [], setIntercompany = () => {}, onOpenSector, reference, setReference, labView, setLabView, onLoadCase, caseInvitation, clearInvitation }) {
   const review = useInvestmentResult(investment.input);
   const portfolio = useMemo(() => portfolioSotp(bySector, plays), [bySector, plays]);
   const [view, setView] = useState('mix');
@@ -37,7 +37,7 @@ export function PortfolioView({ investment, setInvestment, bySector, plays, setP
 
     <PortfolioLab view={labView} setView={setLabView} portfolio={portfolio} onToggle={toggle}
       review={review} reference={reference} setReference={setReference} caseDraft={{ bySector, plays, investment: investment.input }}
-      canLoadCase={investment.ballots.length === 0} onLoadCase={onLoadCase} />
+      canLoadCase={investment.ballots.length === 0} onLoadCase={onLoadCase} caseInvitation={caseInvitation} clearInvitation={clearInvitation} />
 
     <Section id="pl-value" n={2} title="Portfolio value" sub="Pick a measure. Hover a business to isolate it; click to open its value plan.">
       <Card className="chart-card">
