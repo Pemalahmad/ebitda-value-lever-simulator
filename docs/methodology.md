@@ -126,3 +126,8 @@ The official aggregates are hand-curated from DLD and Dubai Media Office publica
 - The model is static run-rate economics with no seasonality, financing or capex lifecycle.
 - Levers interact only through the explicit mechanisms above.
 - Deterministic only. A Monte Carlo range is on the roadmap.
+
+
+## GCC investment decisions
+
+The Portfolio Lab review uses a one-year factor scenario model and compares allocations under an explicit probability uncertainty budget. See the [model specification, risk limits and worked example](gcc-investment-review.md).

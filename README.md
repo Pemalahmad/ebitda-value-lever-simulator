@@ -3,8 +3,8 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-111%20passing-1b9a59)
-![Checks](https://img.shields.io/badge/workbook%20checks-85-121212)
+![Tests](https://img.shields.io/badge/tests-119%20passing-1b9a59)
+![Checks](https://img.shields.io/badge/workbook%20checks-87-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -40,7 +40,7 @@ An investment or strategy team in Dubai needs answers to five questions. Each ta
 | **Value Plan** | What is a business worth if we pull these levers? | EBITDA variance bridge, KPIs to watch, rolling 12 months, assumption sensitivity, balanced scorecard, business case, board memo, 100-day value-creation tracker |
 | **Portfolio Lab** | What is the group worth, and what would a new company add? | Sum of the parts, intercompany eliminations, portfolio plays, new-company capex and opex case |
 
-A **Checks** button in the top bar runs 85 consistency checks across all five tabs and lists the data that is still missing.
+A **Checks** button in the top bar runs 87 consistency checks across all five tabs and lists the data that is still missing.
 
 ## The five tabs
 
@@ -112,12 +112,16 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 
 ### Portfolio Lab
 
+- **Live impact:** Portfolio Lab opens with a full-width value and cash overview, quick play toggles and the waterfall. Open **Tune play assumptions** to edit the inputs.
 - **Portfolio value:** each dot is 1% of portfolio EV. Hover a business to isolate it, click to open its value plan. Switch to the value bridge, the operating value or the plays.
 - **Consolidation:** an intercompany elimination helper with balance checks.
-- **Portfolio plays:** seven transparent corporate-finance plays (REIT carve-out, subsidiary IPO, land-bank JV, asset-light hospitality, platform consolidation, bolt-on M&A, master-planned launch). A **live-impact panel beside the cards** redraws its waterfall, scenario value and net cash the moment a play is switched on or a slider moves.
+- **Portfolio plays:** seven transparent corporate-finance plays (REIT carve-out, subsidiary IPO, land-bank JV, asset-light hospitality, platform consolidation, bolt-on M&A, master-planned launch).
 - **New company case:** a capex and opex calculator for a company you might invest in.
+- **GCC investment review:** compare Hold, Pilot and Full under editable scenarios. Test liquidity and concentration limits, stress losses and a portfolio return break-even. Capture independent assessments and export minutes with dissent. [Method and committee workflow](docs/gcc-investment-review.md)
 
-![Portfolio Lab](docs/screenshot-portfolio.png)
+![GCC investment allocation stress test](docs/screenshot-investment.png)
+
+![Portfolio Lab with the full-width Live Impact panel](docs/screenshot-portfolio.png)
 
 ## Analysis toolkit
 
@@ -213,7 +217,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 111 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 119 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API |
 | `npm run pulse` | Refreshes the Live Market snapshot |
@@ -283,7 +287,7 @@ data/pulse/              live market snapshot written by CI
 scripts/                 market refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   111 tests, including security and tooling
+tests/                   119 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 
