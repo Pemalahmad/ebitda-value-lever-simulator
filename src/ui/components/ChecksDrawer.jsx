@@ -8,12 +8,12 @@ import PULSE from '../../../data/pulse/pulse.json';
 const optional = import.meta.glob('../../../data/market/dld-aggregate.json', { eager: true, import: 'default' });
 const AGG = Object.values(optional)[0] ?? null;
 
-export function useChecks(bySector, plays, intercompany, trackers) {
+export function useChecks(bySector, plays, intercompany, trackers, investment) {
   return useMemo(() => {
-    const checks = logicChecks({ bySector, plays, official: OFFICIAL, pulse: PULSE, trackers });
+    const checks = logicChecks({ bySector, plays, official: OFFICIAL, pulse: PULSE, trackers, investment });
     const gaps = dataGaps({ official: OFFICIAL, pulse: PULSE, aggregate: AGG, bySector, intercompany });
     return { checks, gaps, fails: checks.filter((c) => c.status === 'fail').length, warns: checks.filter((c) => c.status === 'warn').length };
-  }, [bySector, plays, intercompany, trackers]);
+  }, [bySector, plays, intercompany, trackers, investment]);
 }
 
 export function ChecksButton({ result, onOpen }) {

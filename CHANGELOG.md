@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0 (2026-12-01): GCC investment review and a full-width Live Impact overview
+
+- Live Impact leads Portfolio Lab with a full-width value and cash overview, quick play toggles and the waterfall.
+- Portfolio Lab adds GCC investment stress tests for Hold, Pilot and Full. Compare expected return, probability stress, tail loss, liquidity, concentration, correlation and break-even.
+- Collect independent committee assessments before opening discussion. Export the decision, conditions, revisions and dissent with the model results.
+
 ## 1.10.1 (2026-11-26): Agent guide, skills, ship-check and papercuts
 
 - **AGENTS.md:** a short guide for any contributor or coding agent: stack, commands, the release rule, security constraints and the one-palette design rule, plus two always-on rules (run ship-check before pushing; log papercuts).

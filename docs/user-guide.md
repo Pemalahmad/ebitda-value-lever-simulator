@@ -69,3 +69,14 @@ The app has five tabs that share one layout: a page header, numbered sections an
 **Tip:** use Live Market to find the question, Market Tracker to validate it, and the Value Plan to test only
 the levers that answer it. Prefer short payback, manageable risks and working-capital gains over the largest
 headline move.
+
+
+## Live impact in Portfolio Lab
+
+The overview at the top of **Portfolio Lab** shows portfolio value, value from plays and net cash. Turn plays on or off from this panel to update the waterfall. Use **Tune play assumptions** to open the detailed controls. Changes there update the same overview.
+
+## GCC investment review
+
+Open **Portfolio Lab → GCC investment review**. Set the market, current portfolio exposure, candidate economics and risk limits. Open the scenario editor to change the oil, demand, freight, refinancing and FX assumptions. Scenario weights must total 100 percent. The synthetic example is available under **Load example**.
+
+Compare **Hold**, **Pilot** and **Full** in the stress test. Download the proposal before collecting initial assessments. Each member can open the same proposal on their device and send the chair an assessment file through the team's approved channel. After collection, open discussion, record changes of view and export the minutes with the decision, dissent and follow-up conditions. [Detailed workflow and calculations](gcc-investment-review.md)

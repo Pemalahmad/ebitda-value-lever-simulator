@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { getSector, baseLevers, evaluate, investmentByLever, examplePlan } from '../engine/index.js';
 import { LeverPanel } from './components/Levers.jsx';
 import { ValuePlanView } from './components/ValuePlanView.jsx';
+import { initialInvestmentReview } from './components/InvestmentReview.jsx';
 import { PortfolioView } from './components/PortfolioView.jsx';
 import { MarketView } from './components/MarketView.jsx';
 import { PulseView } from './components/PulseView.jsx';
@@ -37,11 +38,13 @@ function initialTheme() {
 export default function App() {
   const initial = useMemo(readHash, []);
   const [sectorId, setSectorId] = useState(initial.sector);
-  const [tab, setTab] = useState(LEGACY[initial.tab] ? 'value' : TABS.some((t) => t.id === initial.tab) ? initial.tab : 'pulse');
+  const [tab, setTab] = useState(initial.tab === 'investment' ? 'portfolio' : LEGACY[initial.tab] ? 'value' : TABS.some((t) => t.id === initial.tab) ? initial.tab : 'pulse');
   const [bySector, setBySector] = useState(() => ({ [initial.sector]: { ...baseLevers(getSector(initial.sector)), ...initial.levers } }));
   const [activeScenario, setActiveScenario] = useState(null);
   const [shared, setShared] = useState(false);
   const [plays, setPlays] = useState({});
+  const [investment, setInvestment] = useState(initialInvestmentReview);
+  const [investmentLink, setInvestmentLink] = useState(initial.tab === 'investment');
   const [intercompany, setIntercompany] = useState([]);
   const [checksOpen, setChecksOpen] = useState(false);
   const [theme, setTheme] = useState(initialTheme);
@@ -51,11 +54,11 @@ export default function App() {
   const levers = bySector[sectorId] ?? baseLevers(sector);
   const e = useMemo(() => evaluate(sector, levers), [sector, levers]);
   const cost = useMemo(() => investmentByLever(sector, levers), [sector, levers]);
-  const checks = useChecks(bySector, plays, intercompany, trackers);
+  const checks = useChecks(bySector, plays, intercompany, trackers, investment.input);
 
-  useEffect(() => writeHash(sectorId, levers, baseLevers(sector), tab), [sectorId, levers, sector, tab]);
-  useEffect(() => { const id = LEGACY[initial.tab]; if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 60); }, [initial.tab]);
-  const go = (id) => { setTab(id); window.scrollTo({ top: 0 }); };
+  useEffect(() => writeHash(sectorId, levers, baseLevers(sector), tab === 'portfolio' && investmentLink ? 'investment' : tab), [sectorId, levers, sector, tab, investmentLink]);
+  useEffect(() => { const id = initial.tab === 'investment' ? 'pl-investment' : LEGACY[initial.tab]; if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 60); }, [initial.tab]);
+  const go = (id) => { setInvestmentLink(false); setTab(id); window.scrollTo({ top: 0 }); };
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try { window.localStorage.setItem(THEME_KEY, theme); } catch { /* Keep the in-session preference. */ }
@@ -145,7 +148,7 @@ export default function App() {
       <main className={`layout ${WIDE.includes(tab) ? 'wide' : ''}`}>
         {tab === 'value' && <LeverPanel sector={sector} levers={levers} cost={cost} onChange={setLever} onReset={reset} onScenario={applyScenario} activeScenario={activeScenario} />}
         <div className="center" key={tab}>
-          {tab === 'portfolio' && <PortfolioView bySector={bySector} plays={plays} setPlays={setPlays} intercompany={intercompany} setIntercompany={setIntercompany} onOpenSector={(id) => { pickSector(id); go('value'); }} />}
+          {tab === 'portfolio' && <PortfolioView investment={investment} setInvestment={setInvestment} bySector={bySector} plays={plays} setPlays={setPlays} intercompany={intercompany} setIntercompany={setIntercompany} onOpenSector={(id) => { pickSector(id); go('value'); }} />}
           {tab === 'pulse' && <PulseView />}
           {tab === 'market' && <MarketView />}
           {tab === 'entry' && <EntryView />}

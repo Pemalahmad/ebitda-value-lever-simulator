@@ -7,10 +7,11 @@ import { businessCase, npv } from './businessCase.js';
 import { PLAYS, runPlay } from './plays.js';
 import { reconciles, lineBridge, rolling12 } from './variance.js';
 import { trackerChecks } from './tracker.js';
+import { evaluateInvestment } from './investment.js';
 
 const close = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
 
-export function logicChecks({ bySector = {}, plays = {}, official, pulse, trackers = {}, now = Date.now() } = {}) {
+export function logicChecks({ bySector = {}, plays = {}, official, pulse, trackers = {}, investment, now = Date.now() } = {}) {
   const out = [];
   const add = (area, title, ok, detail, level = 'fail') => out.push({ area, title, status: ok ? 'pass' : level, detail });
 
@@ -45,6 +46,21 @@ export function logicChecks({ bySector = {}, plays = {}, official, pulse, tracke
     const s = SECTORS.find((x) => x.id === plan?.sectorId);
     if (!s) continue;
     for (const c of trackerChecks(s, plan, bySector[s.id])) add(`100-day tracker · ${s.name}`, c.title, c.ok, c.detail, c.level);
+  }
+
+  if (investment) {
+    try {
+      const { inputs, options, recommendation } = evaluateInvestment(investment);
+      const profitMatches = options.every((option) =>
+        close(option.netProfitAed, inputs.portfolioValue * option.returns.reduce((sum, value, index) =>
+          sum + value * inputs.scenarios[index].weight / 10_000, 0)));
+      add('GCC investment review', 'Scenario profits reconcile to the weighted returns', profitMatches, 'Compared each allocation’s profit with its weighted scenario results.');
+      const candidate = options.find((option) => option.id === recommendation);
+      add('GCC investment review', 'Model preference honors the allocation limits',
+        recommendation === 'hold' || (candidate.eligible && candidate.robustDelta > 0), 'A new allocation needs positive stressed improvement and every risk limit to pass.');
+    } catch (error) {
+      add('GCC investment review', 'Proposal assumptions are valid', false, error.message);
+    }
   }
 
   if (official) {

@@ -1,5 +1,5 @@
 // Capture README screenshots and the demo GIF from the built app.
-//   npm run build && node scripts/capture.mjs [--gif]
+//   npm run build && node scripts/capture.mjs [--portfolio] [--gif]
 // Needs Playwright: `npm i -D playwright` (or set PLAYWRIGHT_PATH to an existing install).
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
@@ -30,40 +30,50 @@ async function shot(name, { width = 1600, height = 1000, hash = '', tab, full = 
   console.log('wrote', name);
 }
 
-const scenario = '#s=urbanServices&tab=value&utilisation=76&subShare=22&sla=1.8&dso=78&leadDays=32';
-await shot('screenshot-portfolio', { hash: '#tab=portfolio&s=hospitality&occupancy=78&labourPOR=155', height: 1500, action: async (page) => {
-  for (const name of ['Include REIT carve-out & capital recycling', 'Include Platform consolidation', 'Include Asset-light hospitality expansion']) await page.getByRole('button', { name }).click();
-} });
-await shot('screenshot-market', { height: 1400 });
-await shot('screenshot-pulse', { height: 1400, tab: 'Live Market' });
-await shot('screenshot-entry', { height: 1300, tab: 'Market Entry' });
-await shot('screenshot-value', { hash: scenario, height: 1300 });
-for (const [name, id] of [['screenshot-scorecard', '#vp-scorecard'], ['screenshot-business-case', '#vp-case'], ['screenshot-memo', '#vp-memo']]) {
-  await shot(name, { hash: scenario, selector: id, height: 1300 });
+await shot('screenshot-investment', { hash: '#tab=investment', selector: '#pl-investment .invest-stack > article:nth-child(2)', height: 1000 });
+if (process.argv.includes('--investment')) {
+  await browser.close();
+  await new Promise((ok) => server.close(ok));
+  process.exit();
 }
-await shot('screenshot-variance', { hash: scenario, selector: '#vp-drivers', height: 1300 });
-await shot('screenshot-sensitivity', { hash: scenario, selector: '#vp-sens', height: 1300 });
-await shot('screenshot-tracker', { hash: scenario.replace('tab=value', 'tab=tracker'), selector: '#vp-tracker', height: 1300, action: (page) => page.addStyleTag({ content: '.top,.contents{position:static!important}' }) });
-await shot('screenshot-consolidation', { hash: '#tab=portfolio', selector: '#pl-ic', height: 1400, action: async (page) => { await page.getByRole('button', { name: 'Load typical flows' }).click(); await page.waitForTimeout(300); } });
-await shot('screenshot-newco', { hash: '#tab=portfolio', selector: '#pl-newco', height: 1500 });
-await shot('screenshot-checks', { height: 1000, action: async (page) => { await page.locator('.checks-btn').click(); await page.getByRole('tab', { name: /Missing data/ }).click(); await page.waitForTimeout(300); } });
-await shot('screenshot-mobile', { width: 390, height: 844, hash: '#s=hospitality&occupancy=79&labourPOR=152' });
-await shot('screenshot-dark', { height: 1400, action: async (page) => {
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+
+const scenario = '#s=urbanServices&tab=value&utilisation=76&subShare=22&sla=1.8&dso=78&leadDays=32';
+await shot('screenshot-portfolio', { hash: '#tab=portfolio&s=hospitality&occupancy=78&labourPOR=155', selector: '#pl-impact', height: 1000, action: async (page) => {
+  for (const name of ['Include REIT carve-out & capital recycling', 'Include Platform consolidation', 'Include Asset-light hospitality expansion']) await page.getByRole('button', { name }).click();
+  await page.mouse.move(1, 1);
 } });
-await shot('screenshot-scenarios', { selector: '.scenario-workspace', action: async (page) => {
-  const lightMode = page.getByRole('button', { name: 'Switch to light mode' });
-  if (await lightMode.isVisible()) await lightMode.click();
-  await page.getByRole('option', { name: /Growth/ }).click();
-  await page.getByRole('button', { name: /Open comparison Growth/ }).click();
-  await page.waitForTimeout(850);
-} });
-await shot('screenshot-import-lab', { selector: '.import-lab', action: async (page) => {
-  const lightMode = page.getByRole('button', { name: 'Switch to light mode' });
-  if (await lightMode.isVisible()) await lightMode.click();
-  await page.locator('#dld-import-file').setInputFiles('tests/fixtures/dld-synthetic.csv');
-  await page.getByText('Validation passed').waitFor({ state: 'visible' });
-} });
+if (!process.argv.includes('--portfolio')) {
+  await shot('screenshot-market', { height: 1400 });
+  await shot('screenshot-pulse', { height: 1400, tab: 'Live Market' });
+  await shot('screenshot-entry', { height: 1300, tab: 'Market Entry' });
+  await shot('screenshot-value', { hash: scenario, height: 1300 });
+  for (const [name, id] of [['screenshot-scorecard', '#vp-scorecard'], ['screenshot-business-case', '#vp-case'], ['screenshot-memo', '#vp-memo']]) {
+    await shot(name, { hash: scenario, selector: id, height: 1300 });
+  }
+  await shot('screenshot-variance', { hash: scenario, selector: '#vp-drivers', height: 1300 });
+  await shot('screenshot-sensitivity', { hash: scenario, selector: '#vp-sens', height: 1300 });
+  await shot('screenshot-tracker', { hash: scenario.replace('tab=value', 'tab=tracker'), selector: '#vp-tracker', height: 1300, action: (page) => page.addStyleTag({ content: '.top,.contents{position:static!important}' }) });
+  await shot('screenshot-consolidation', { hash: '#tab=portfolio', selector: '#pl-ic', height: 1400, action: async (page) => { await page.getByRole('button', { name: 'Load typical flows' }).click(); await page.waitForTimeout(300); } });
+  await shot('screenshot-newco', { hash: '#tab=portfolio', selector: '#pl-newco', height: 1500 });
+  await shot('screenshot-checks', { height: 1000, action: async (page) => { await page.locator('.checks-btn').click(); await page.getByRole('tab', { name: /Missing data/ }).click(); await page.waitForTimeout(300); } });
+  await shot('screenshot-mobile', { width: 390, height: 844, hash: '#s=hospitality&occupancy=79&labourPOR=152' });
+  await shot('screenshot-dark', { height: 1400, action: async (page) => {
+    await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  } });
+  await shot('screenshot-scenarios', { selector: '.scenario-workspace', action: async (page) => {
+    const lightMode = page.getByRole('button', { name: 'Switch to light mode' });
+    if (await lightMode.isVisible()) await lightMode.click();
+    await page.getByRole('option', { name: /Growth/ }).click();
+    await page.getByRole('button', { name: /Open comparison Growth/ }).click();
+    await page.waitForTimeout(850);
+  } });
+  await shot('screenshot-import-lab', { selector: '.import-lab', action: async (page) => {
+    const lightMode = page.getByRole('button', { name: 'Switch to light mode' });
+    if (await lightMode.isVisible()) await lightMode.click();
+    await page.locator('#dld-import-file').setInputFiles('tests/fixtures/dld-synthetic.csv');
+    await page.getByText('Validation passed').waitFor({ state: 'visible' });
+  } });
+}
 
 if (process.argv.includes('--gif')) {
   const frames = '/tmp/evls-frames';
@@ -111,12 +121,18 @@ if (process.argv.includes('--gif')) {
     await frame(6);
   }
   await page.getByRole('tab', { name: 'Portfolio Lab' }).click();
-  await page.waitForTimeout(300);
+  const impact = page.locator('#pl-impact');
+  await impact.evaluate((section) => section.scrollIntoView({ block: 'start' }));
+  const quickPlays = impact.getByRole('group', { name: 'Live impact play toggles' });
+  await quickPlays.waitFor();
   await frame(4);
-  for (let i = 0; i < 14; i++) { await page.mouse.move(420 + i * 40, 520 + Math.sin(i / 2) * 60); await page.waitForTimeout(40); await frame(); }
-  for (const name of ['Include REIT carve-out & capital recycling', 'Include Platform consolidation']) { await page.getByRole('button', { name }).click(); await page.waitForTimeout(200); await frame(3); }
-  await page.locator('.kpi', { hasText: 'Scenario value' }).first().click();
-  await page.waitForTimeout(250);
+  for (const name of ['REIT carve-out & capital recycling', 'Platform consolidation']) {
+    await quickPlays.getByRole('button', { name, exact: true }).click();
+    await page.waitForTimeout(250);
+    await frame(5);
+  }
+  await page.locator('#investment-recommendation').evaluate((element) => element.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(300);
   await frame(8);
   await page.getByRole('tab', { name: 'Market Entry' }).click();
   await page.waitForTimeout(300);

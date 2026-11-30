@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { SECTORS, compare, PLAYS, runPlay, fmt, consolidate } from '../../engine/index.js';
 import { PageHead, Section, Contents, Card, CardHead, KpiStrip, DotRows, DotTrack, Pill, Waterfall, Status, Dot } from './Dots.jsx';
+import { InvestmentReview } from './InvestmentReview.jsx';
 import { NewcoCalc } from './NewcoCalc.jsx';
 import { SpotCard } from './Effects.jsx';
 import { SwarmCursor } from './SwarmCursor.jsx';
@@ -23,7 +24,7 @@ export function portfolioSotp(bySector, plays) {
   return { rows, activePlays, baseEv, operating, playValue, cash, total: baseEv + operating + playValue };
 }
 
-export function PortfolioView({ bySector, plays, setPlays, intercompany = [], setIntercompany = () => {}, onOpenSector }) {
+export function PortfolioView({ investment, setInvestment, bySector, plays, setPlays, intercompany = [], setIntercompany = () => {}, onOpenSector }) {
   const scope = useRef(null);
   const portfolio = useMemo(() => portfolioSotp(bySector, plays), [bySector, plays]);
   const [view, setView] = useState('mix');
@@ -50,15 +51,17 @@ export function PortfolioView({ bySector, plays, setPlays, intercompany = [], se
     <PageHead status={`Six illustrative operating models · ${portfolio.activePlays.length} of ${PLAYS.length} plays active`} title="Portfolio lab" muted="sum of the parts"
       sub="Combine the six operating models into one portfolio, then switch on financing and portfolio plays and watch the value move. A scenario workspace, not a valuation of any named company." />
 
-    <Contents items={[{ id: 'pl-value', label: 'Portfolio value' }, { id: 'pl-ic', label: 'Consolidation' }, { id: 'pl-plays', label: 'Portfolio plays' }, { id: 'pl-newco', label: 'New company case' }]} />
+    <Contents items={[{ id: 'pl-impact', label: 'Live impact' }, { id: 'pl-value', label: 'Portfolio value' }, { id: 'pl-ic', label: 'Consolidation' }, { id: 'pl-plays', label: 'Portfolio plays' }, { id: 'pl-newco', label: 'New company case' }, { id: 'pl-investment', label: 'GCC investment review' }]} />
 
-    <Section id="pl-value" n={1} title="Portfolio value" sub="Pick a measure. Hover a business to isolate it; click to open its value plan.">
+    <LiveImpact portfolio={portfolio} plays={plays} onToggle={toggle} />
+
+    <Section id="pl-value" n={2} title="Portfolio value" sub="Pick a measure. Hover a business to isolate it; click to open its value plan.">
       <Card className="chart-card">
         <KpiStrip active={view} onSelect={setView} items={[
           { id: 'mix', label: 'Modelled portfolio EV', money: portfolio.baseEv, sub: 'six baselines' },
           { id: 'bridge', label: 'Scenario value', money: portfolio.total, delta: `${((change / portfolio.baseEv) * 100).toFixed(1)}%`, tone: tone(change) },
           { id: 'ops', label: 'Operating value created', money: portfolio.operating, sign: true, tone: tone(portfolio.operating) },
-          { id: 'plays', label: 'Value from plays', money: portfolio.playValue, sign: true, sub: `net cash ${signed(portfolio.cash)}` },
+          { id: 'plays', label: 'Value from plays', value: signed(portfolio.playValue), sub: `net cash ${signed(portfolio.cash)}` },
         ]} />
         {view === 'mix' && <Composition rows={portfolio.rows} focus={focus} setFocus={setFocus} onOpen={onOpenSector} />}
         {view === 'bridge' && <div className="pad"><Waterfall bridge={{ start: portfolio.baseEv, end: portfolio.total, steps: steps.map((x, i) => ({ id: `s${i}`, ...x })) }} startLabel="Baseline EV" endLabel="Scenario value" format={(v) => money(v)} /></div>}
@@ -67,12 +70,11 @@ export function PortfolioView({ bySector, plays, setPlays, intercompany = [], se
       </Card>
     </Section>
 
-    <Section id="pl-ic" n={2} title="Consolidation and intercompany eliminations" sub="Sales between the six businesses inflate group revenue. Add each flow once; the helper removes it and checks that the eliminations balance.">
+    <Section id="pl-ic" n={3} title="Consolidation and intercompany eliminations" sub="Sales between the six businesses inflate group revenue. Add each flow once; the helper removes it and checks that the eliminations balance.">
       <Eliminations bySector={bySector} flows={intercompany} setFlows={setIntercompany} />
     </Section>
 
-    <Section id="pl-plays" n={3} title="Portfolio plays" sub="Switch a play on and tune its assumptions. The value bar and the portfolio figures above update as you drag.">
-      <div className="plays-live">
+    <Section id="pl-plays" n={4} title="Portfolio plays" sub="Switch a play on and tune its assumptions. Changes update Live Impact and the portfolio figures.">
       <div className="play-grid">{PLAYS.map((play) => {
         const state = plays[play.id];
         const result = runPlay(play, state?.params);
@@ -86,38 +88,52 @@ export function PortfolioView({ bySector, plays, setPlays, intercompany = [], se
           {state?.on && (result.risks.length > 0 || result.notes.length > 0) && <details className="play-more"><summary>Notes and risks</summary>{result.notes.map((note) => <p key={note} className="muted sm">{note}</p>)}{result.risks.map((risk) => <p key={risk} className="risk-line">{risk}</p>)}</details>}
         </SpotCard>;
       })}</div>
-      <LiveImpact portfolio={portfolio} plays={plays} />
-      </div>
     </Section>
 
-    <Section id="pl-newco" n={4} title="New company case: capex and opex" sub="Size a company you might invest in: set-up capex, the opex build, working capital and tax, through to funding need, breakeven, IRR and exit value.">
+    <Section id="pl-newco" n={5} title="New company case: capex and opex" sub="Size a company you might invest in: set-up capex, the opex build, working capital and tax, through to funding need, breakeven, IRR and exit value.">
       <NewcoCalc />
     </Section>
+
+    <InvestmentReview state={investment} setState={setInvestment} />
   </div>;
 }
 
-// Sits beside the play cards and redraws as plays are switched on or their sliders move.
-function LiveImpact({ portfolio, plays }) {
+function LiveImpact({ portfolio, plays, onToggle }) {
   const active = portfolio.activePlays;
-  const opsStart = portfolio.baseEv + portfolio.operating;
-  const bridge = { start: opsStart, end: portfolio.total, steps: active.map(({ play, result }) => ({ id: play.id, label: play.title, delta: result.value })) };
-  const max = Math.max(1, ...PLAYS.map((p) => Math.abs(runPlay(p, plays[p.id]?.params).value)));
-  return (
-    <aside className="live-impact">
-      <Card>
-        <span className="w-eyebrow">Live impact <i className="live-dot" aria-hidden="true" /></span>
-        <KpiStrip items={[
-          { id: 'tot', label: 'Scenario value', money: portfolio.total },
-          { id: 'pv', label: 'From plays', money: portfolio.playValue, sign: true },
-          { id: 'cash', label: 'Net cash', money: portfolio.cash, sign: true },
-        ]} />
-        {active.length ? <Waterfall bridge={bridge} startLabel="Before plays" endLabel="With plays" format={(v) => money(v)} height={260} />
-          : <p className="empty-card">Switch on a play to see it here. Each card's value is already shown below its title.</p>}
-        <span className="w-eyebrow" style={{ marginTop: 14 }}>Every play, value if switched on</span>
-        <DotRows valueWidth={96} rows={PLAYS.map((p) => { const on = plays[p.id]?.on; const r = runPlay(p, plays[p.id]?.params); return { label: p.title, to: Math.abs(r.value) / max, tone: on ? (r.value >= 0 ? 'pos' : 'neg') : 'faint', value: signed(r.value), dim: !on }; })} />
-      </Card>
-    </aside>
-  );
+  const beforePlays = portfolio.baseEv + portfolio.operating;
+  const bridge = {
+    start: beforePlays,
+    end: portfolio.total,
+    steps: active.map(({ play, result }) => ({ id: play.id, label: play.title, delta: result.value })),
+  };
+  const contributions = PLAYS.map((play) => ({ play, value: runPlay(play, plays[play.id]?.params).value, enabled: !!plays[play.id]?.on }));
+  const max = Math.max(1, ...contributions.map(({ value }) => Math.abs(value)));
+
+  return <Section id="pl-impact" n={1} title="Live impact" sub="See how portfolio plays move enterprise value and net cash."
+    actions={<button type="button" className="ghost" onClick={() => document.getElementById('pl-plays')?.scrollIntoView({ block: 'start' })}>
+      Tune play assumptions
+    </button>}>
+    <Card className="impact-board">
+      <KpiStrip items={[
+        { id: 'total', label: 'Portfolio value', value: money(portfolio.total), sub: `Before plays ${money(beforePlays)}` },
+        { id: 'plays', label: 'Value from plays', value: signed(portfolio.playValue), sub: `${active.length} of ${PLAYS.length} active`, color: 'var(--gold)' },
+        { id: 'cash', label: 'Net cash', value: signed(portfolio.cash), color: portfolio.cash >= 0 ? 'var(--pos)' : 'var(--neg)' },
+      ]} />
+      <div className="impact-controls" role="group" aria-label="Live impact play toggles">
+        {contributions.map(({ play, enabled }) => <button key={play.id} type="button"
+          className="ghost" aria-pressed={enabled} onClick={() => onToggle(play.id)}>{play.title}</button>)}
+      </div>
+      <div className="impact-bridge">
+        <Waterfall bridge={bridge} startLabel="Before plays" endLabel="Portfolio value" format={money} height={260} />
+      </div>
+      <details className="impact-breakdown">
+        <summary>Value by play</summary>
+        <DotRows valueWidth={96} rows={contributions.map(({ play, value, enabled }) => ({
+          label: play.title, to: Math.abs(value) / max, tone: enabled ? (value >= 0 ? 'pos' : 'neg') : 'faint', value: signed(value), dim: !enabled,
+        }))} />
+      </details>
+    </Card>
+  </Section>;
 }
 
 const TYPICAL = [
