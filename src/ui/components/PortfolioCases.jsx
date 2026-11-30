@@ -1,9 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { version } from '../../../package.json';
 import { ALLOCATION_LABELS, GCC_MARKETS, capturePortfolioCase, comparePortfolioCases, fmt } from '../../engine/index.js';
 import { loadPortfolioCases, observePortfolioCases, removePortfolioCase, savePortfolioCase } from '../caseStorage.js';
 import { caseCommitteeReport, caseComparisonJson, caseComparisonRows, casePercent } from '../caseReport.js';
-import { Pill } from './Dots.jsx';
+import { Pill, Segmented } from './Dots.jsx';
+import { CommitteeWorkspace, useCommitteeWorkspace } from './CommitteeWorkspace.jsx';
+
+const EMPTY_CASES = [];
 
 function download(filename, type, content) {
   const url = URL.createObjectURL(new Blob([content], { type }));
@@ -27,47 +30,82 @@ function ComparisonTable({ label, comparison, rows, withContext = false }) {
   </div>;
 }
 
-export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad }) {
-  const [cases, setCases] = useState(loadPortfolioCases);
+export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invitation, clearInvitation }) {
+  const workspace = useCommitteeWorkspace(invitation, clearInvitation);
+  const [shared, setShared] = useState(() => !!workspace.session);
+  const [localCases, setLocalCases] = useState(loadPortfolioCases);
+  const [busy, setBusy] = useState(false);
   const [name, setName] = useState('');
   const [excluded, setExcluded] = useState([]);
   const [baseline, setBaseline] = useState(null);
   const [allocation, setAllocation] = useState('preferred');
   const [message, setMessage] = useState(null);
   const [pendingDelete, setPendingDelete] = useState(null);
-  useEffect(() => observePortfolioCases(setCases), []);
+  useEffect(() => observePortfolioCases(setLocalCases), []);
 
-  const selected = cases.filter(({ id }) => !excluded.includes(id));
-  const comparison = comparePortfolioCases(selected, baseline, allocation);
+  const connected = !!workspace.data;
+  const editor = workspace.data?.role === 'editor';
+  const writable = !shared || editor;
+  const cases = shared ? workspace.data?.cases ?? EMPTY_CASES : localCases;
+  const selected = useMemo(() => cases.filter(({ id }) => !excluded.includes(id)), [cases, excluded]);
+  const comparison = useMemo(() => comparePortfolioCases(selected, baseline, allocation), [selected, baseline, allocation]);
+  const showShared = (next) => {
+    setShared(next);
+    setPendingDelete(null);
+    setMessage(null);
+  };
   const report = (type) => {
     const exportedAt = new Date().toISOString();
     const filename = `portfolio-committee-${exportedAt.slice(0, 10)}`;
     if (type === 'html') download(`${filename}.html`, 'text/html;charset=utf-8', caseCommitteeReport(comparison, exportedAt));
     else download(`${filename}.json`, 'application/json', JSON.stringify(caseComparisonJson(comparison, exportedAt), null, 2) + '\n');
   };
-  const save = (event) => {
+  const save = async (event) => {
     event.preventDefault();
+    setBusy(true);
     try {
       const item = capturePortfolioCase({ ...draft, id: crypto.randomUUID(), name, savedAt: new Date().toISOString(), modelVersion: version });
-      try { savePortfolioCase(item); }
-      catch { throw new Error('The browser could not save this case. Check available site storage and try again.'); }
-      setCases(loadPortfolioCases());
+      if (shared) await workspace.mutate('publish', item);
+      else {
+        try { savePortfolioCase(item); }
+        catch { throw new Error('The browser could not save this case. Check available site storage and try again.'); }
+        setLocalCases(loadPortfolioCases());
+      }
       setName('');
-      setMessage({ text: `Saved ${item.name}.` });
+      setMessage({ text: `Saved ${item.name}${shared ? ' to the committee workspace' : ''}.` });
     } catch (error) {
       setMessage({ text: error.message, error: true });
+    } finally {
+      setBusy(false);
     }
   };
-  const remove = (item) => {
+  const publish = async (item) => {
+    setBusy(true);
     try {
-      removePortfolioCase(item.id);
-      setCases(loadPortfolioCases());
+      await workspace.mutate('publish', item);
+      setMessage({ text: `Published ${item.name} to the committee workspace.` });
+    } catch (error) {
+      setMessage({ text: error.message, error: true });
+    } finally {
+      setBusy(false);
+    }
+  };
+  const remove = async (item) => {
+    setBusy(true);
+    try {
+      if (shared) await workspace.mutate('remove', item.id);
+      else {
+        removePortfolioCase(item.id);
+        setLocalCases(loadPortfolioCases());
+      }
       setExcluded((current) => current.filter((id) => id !== item.id));
       if (baseline === item.id) setBaseline(null);
       setPendingDelete(null);
       setMessage({ text: `Deleted ${item.name}.` });
-    } catch {
-      setMessage({ text: 'The browser could not delete this case.', error: true });
+    } catch (error) {
+      setMessage({ text: shared ? error.message : 'The browser could not delete this case.', error: true });
+    } finally {
+      setBusy(false);
     }
   };
   const load = (item) => {
@@ -80,24 +118,32 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad }) {
   };
 
   return <div className="case-workspace">
+    <CommitteeWorkspace workspace={workspace} showShared={showShared} />
+    {(workspace.session || shared) && <div className="committee-scope">
+      <Segmented value={shared ? 'shared' : 'local'} onChange={(value) => showShared(value === 'shared')}
+        options={[['local', 'This browser'], ['shared', 'Shared cases']]} label="Case library" />
+      {shared && connected && <span>{editor ? 'Editor' : 'View-only'} · Syncs across devices</span>}
+    </div>}
     <div className="case-capture">
       <div>
-        <h3>Save the working case</h3>
+        <h3>{writable ? `Save the working case${shared ? ' to the workspace' : ''}` : 'Working case'}</h3>
         <p>{fmt.money(portfolio.total)} portfolio value · {fmt.money(portfolio.cash, { sign: true })} net cash from plays
           {review.result && ` · ${ALLOCATION_LABELS[review.result.recommendation]} model preference`}</p>
       </div>
-      <form onSubmit={save}>
+      {writable && <form onSubmit={save}>
         <label>Case name<input value={name} maxLength={80} required onChange={(event) => setName(event.target.value)} placeholder="e.g. Capital recycling" /></label>
-        <button type="submit" className="btn primary" disabled={!review.result || !name.trim()}>Save case</button>
-      </form>
-      {!review.result && <p className="neg">{review.error} <button className="lab-text-button" type="button"
+        <button type="submit" className="btn primary" disabled={busy || !review.result || !name.trim()}>{shared ? 'Save shared case' : 'Save case'}</button>
+      </form>}
+      {writable && !review.result && <p className="neg">{review.error} <button className="lab-text-button" type="button"
         onClick={() => document.getElementById('pl-investment')?.scrollIntoView({ block: 'start' })}>Open GCC proposal</button></p>}
       {message && <p role={message.error ? 'alert' : 'status'} className={message.error ? 'neg' : ''}>{message.text}</p>}
     </div>
 
     <div className="case-library">
-      <header><h3>Saved cases</h3><span>{selected.length} of {cases.length} selected · Stored in this browser</span></header>
-      {!cases.length ? <p>Save your first case, change the assumptions, then save another to compare.</p> : <>
+      <header><h3>{shared ? 'Shared case library' : 'Saved cases'}</h3><span>{selected.length} of {cases.length} selected · {shared ? 'Committee workspace' : 'Stored in this browser'}</span></header>
+      {!cases.length ? <p>{shared
+        ? connected ? 'Published cases will appear here.' : 'Open a workspace link to view the shared library.'
+        : 'Save your first case, change the assumptions, then save another to compare.'}</p> : <>
         {!canLoad && <p className="muted">The current proposal is locked to collected assessments. You can still compare and export saved cases.</p>}
         <ul aria-label="Saved portfolio cases">{cases.map((item) => <li key={item.id}>
           <label className="case-library-choice">
@@ -111,10 +157,12 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad }) {
           <div className="case-library-actions">
             {comparison.baselineId === item.id && <Pill>Baseline</Pill>}
             <button type="button" className="ghost sm" disabled={!canLoad} aria-label={`Load ${item.name} into the Lab`} onClick={() => load(item)}>Load into Lab</button>
-            {pendingDelete === item.id ? <>
-              <button type="button" className="ghost sm neg" onClick={() => remove(item)}>Confirm delete</button>
+            {!shared && editor && (workspace.data.cases.some(({ id }) => id === item.id) ? <Pill>Published</Pill>
+              : <button type="button" className="ghost sm" disabled={busy} aria-label={`Publish ${item.name}`} onClick={() => publish(item)}>Publish</button>)}
+            {writable && (pendingDelete === item.id ? <>
+              <button type="button" className="ghost sm neg" disabled={busy} onClick={() => remove(item)}>Confirm delete</button>
               <button type="button" className="ghost sm" onClick={() => setPendingDelete(null)}>Cancel</button>
-            </> : <button type="button" className="ghost sm" aria-label={`Delete ${item.name}`} onClick={() => setPendingDelete(item.id)}>Delete</button>}
+            </> : <button type="button" className="ghost sm" aria-label={`Delete ${item.name}`} onClick={() => setPendingDelete(item.id)}>Delete</button>)}
           </div>
         </li>)}</ul>
       </>}

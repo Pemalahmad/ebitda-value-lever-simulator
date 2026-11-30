@@ -7,6 +7,7 @@
 //   POST /api/simulate  {sector, levers}   -> comparison, scorecard, business case, game state
 //   POST /api/sensitivity {sector, levers} -> bridge, tornado, leverage
 //   POST /api/memo      {sector, levers}   -> board memo (text/markdown)
+import { CASE_BACKEND_ORIGIN } from '../src/config/caseBackend.js';
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
@@ -26,7 +27,7 @@ export const SECURITY_HEADERS = {
   'cross-origin-opener-policy': 'same-origin',
   'cross-origin-resource-policy': 'same-origin',
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
-  'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+  'content-security-policy': `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' ${CASE_BACKEND_ORIGIN}; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'`,
 };
 
 const json = (res, code, body) => {

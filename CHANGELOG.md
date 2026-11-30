@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.14.0 (2026-12-01): Share saved portfolio cases across devices
+
+- Publish existing browser-saved cases or save new cases directly to a private committee workspace.
+- Give committee members a view-only link to the shared case comparisons and exports. Editors can publish and delete shared cases and revoke old viewer links.
+- Browser-only cases stay available in their original library. Removing a shared case leaves its browser copy available.
+
+
 ## 1.13.0 (2026-12-01): Saved portfolio cases and committee comparison
 
 - Save and reopen named cases with operating assumptions, portfolio plays and a GCC allocation proposal. The recorded results stay fixed while you work on another case.

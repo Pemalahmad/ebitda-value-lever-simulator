@@ -38,6 +38,7 @@ function initialTheme() {
 
 export default function App() {
   const initial = useMemo(readHash, []);
+  const [caseInvitation, setCaseInvitation] = useState(initial.invitation);
   const [sectorId, setSectorId] = useState(initial.sector);
   const [tab, setTab] = useState(Object.hasOwn(LAB_LINKS, initial.tab) ? 'portfolio' : LEGACY[initial.tab] ? 'value' : TABS.some((t) => t.id === initial.tab) ? initial.tab : 'pulse');
   const [bySector, setBySector] = useState(() => ({ [initial.sector]: { ...baseLevers(getSector(initial.sector)), ...initial.levers } }));
@@ -129,7 +130,12 @@ export default function App() {
   };
   const share = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      const url = new URL(window.location.href);
+      const params = new URLSearchParams(url.hash.slice(1));
+      params.delete('workspace');
+      params.delete('access');
+      url.hash = params;
+      await navigator.clipboard.writeText(url.href);
       setShared(true);
       setTimeout(() => setShared(false), 1500);
     } catch {
@@ -167,7 +173,7 @@ export default function App() {
       <main className={`layout ${WIDE.includes(tab) ? 'wide' : ''}`}>
         {tab === 'value' && <LeverPanel sector={sector} levers={levers} cost={cost} onChange={setLever} onReset={reset} onScenario={applyScenario} activeScenario={activeScenario} />}
         <div className="center" key={tab}>
-          {tab === 'portfolio' && <PortfolioView investment={investment} setInvestment={setInvestment} bySector={bySector} plays={plays} setPlays={setPlays} reference={portfolioReference} setReference={setPortfolioReference} onLoadCase={loadPortfolioCase}
+          {tab === 'portfolio' && <PortfolioView investment={investment} setInvestment={setInvestment} bySector={bySector} plays={plays} setPlays={setPlays} reference={portfolioReference} setReference={setPortfolioReference} onLoadCase={loadPortfolioCase} caseInvitation={caseInvitation} clearInvitation={setCaseInvitation}
             labView={labView} setLabView={(view) => { setInvestmentLink(false); setLabView(view); }} intercompany={intercompany} setIntercompany={setIntercompany} onOpenSector={(id) => { pickSector(id); go('value'); }} />}
           {tab === 'pulse' && <PulseView />}
           {tab === 'market' && <MarketView />}
