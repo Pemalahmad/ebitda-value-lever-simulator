@@ -48,8 +48,9 @@ export function SpotCard({ className = '', children, ...rest }) {
 }
 
 // A small burst of accent dots on every click inside the app.
-export function Sparks({ children }) {
+export function Sparks({ children, enabled = true }) {
   const t = useTokens();
+  if (!enabled) return children;
   return <ClickSpark sparkColor={[t.accent, t.touch]} shape="dot" sparkCount={8} sparkRadius={22} sparkWidth={2.2} duration={420} randomness={0.35} className="sparks">{children}</ClickSpark>;
 }
 

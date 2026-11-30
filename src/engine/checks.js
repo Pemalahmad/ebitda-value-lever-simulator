@@ -7,7 +7,7 @@ import { businessCase, npv } from './businessCase.js';
 import { PLAYS, runPlay } from './plays.js';
 import { reconciles, lineBridge, rolling12 } from './variance.js';
 import { trackerChecks } from './tracker.js';
-import { evaluateInvestment } from './investment.js';
+import { evaluateInvestment, investmentStressDrivers } from './investment.js';
 
 const close = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
 
@@ -55,6 +55,11 @@ export function logicChecks({ bySector = {}, plays = {}, official, pulse, tracke
         close(option.netProfitAed, inputs.portfolioValue * option.returns.reduce((sum, value, index) =>
           sum + value * inputs.scenarios[index].weight / 10_000, 0)));
       add('GCC investment review', 'Scenario profits reconcile to the weighted returns', profitMatches, 'Compared each allocation’s profit with its weighted scenario results.');
+      const driversMatch = options.every((option) => option.returns.every((value, index) => {
+        const drivers = investmentStressDrivers(inputs, option.allocation, index);
+        return close(value, drivers.reduce((sum, driver) => sum + driver.value, 0));
+      }));
+      add('GCC investment review', 'Stress drivers reconcile to every scenario return', driversMatch, 'Summed the base return, factor contributions and entry cost for each allocation and stress.');
       const candidate = options.find((option) => option.id === recommendation);
       add('GCC investment review', 'Model preference honors the allocation limits',
         recommendation === 'hold' || (candidate.eligible && candidate.robustDelta > 0), 'A new allocation needs positive stressed improvement and every risk limit to pass.');

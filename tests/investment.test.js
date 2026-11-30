@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exampleInvestment, evaluateInvestment, weightedTailLoss, adverseWeights,
+import { exampleInvestment, evaluateInvestment, weightedTailLoss, adverseWeights, investmentStressDrivers,
   investmentBallot, addInvestmentBallot, orderedAssessments, investmentMinutes, INVESTMENT_SCHEMA } from '../src/engine/index.js';
 import { logicChecks } from '../src/engine/checks.js';
 
@@ -19,6 +19,17 @@ test('the synthetic proposal qualifies at pilot size and fails the country cap a
   close(result.breakEvenReturnPct, 10.0185);
   assert.ok(result.scenarioCorrelation > 0.9 && result.scenarioCorrelation <= 1);
   assert.deepEqual(full.breaches, ['Country concentration']);
+});
+
+test('scenario attribution reconciles to the modeled return and scales funding shocks in basis points', () => {
+  const { inputs, options } = evaluateInvestment(exampleInvestment());
+  const drivers = investmentStressDrivers(inputs, options[1].allocation, 4);
+  assert.deepEqual(drivers.map(({ label }) => label), ['Base return', 'Oil', 'Local demand', 'Freight cost', 'Funding spread', 'FX translation', 'Entry cost']);
+  drivers.forEach(({ value }, index) => close(value, [7.48, -5.91, -11.732, -2.772, -6.356, -1.1424, -0.16][index]));
+  for (const option of options) {
+    option.returns.forEach((outcome, index) =>
+      close(investmentStressDrivers(inputs, option.allocation, index).reduce((sum, { value }) => sum + value, 0), outcome));
+  }
 });
 
 test('probability stress transfers partial mass without violating probability bounds', () => {
@@ -97,8 +108,8 @@ test('minutes preserve first assessments, chair-last order, revisions and dissen
   }), /Explain each change/);
 });
 
-test('the workbook checks expose both an invalid proposal and the two calculation checks', () => {
+test('the workbook checks expose both an invalid proposal and the calculation checks', () => {
   const checks = (investment) => logicChecks({ investment }).filter((check) => check.area === 'GCC investment review');
-  assert.deepEqual(checks(proposal).map(({ status }) => status), ['pass', 'pass']);
+  assert.deepEqual(checks(proposal).map(({ status }) => status), ['pass', 'pass', 'pass']);
   assert.deepEqual(checks({ ...proposal, targetPct: NaN }).map(({ status }) => status), ['fail']);
 });

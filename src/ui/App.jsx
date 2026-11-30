@@ -13,14 +13,15 @@ import { Sparks } from './components/Effects.jsx';
 import { readHash, writeHash, loadTrackers, saveTrackers } from './state.js';
 
 const TABS = [
-  { id: 'pulse', label: 'Live Market' },
-  { id: 'market', label: 'Market Tracker' },
-  { id: 'entry', label: 'Market Entry' },
-  { id: 'value', label: 'Value Plan' },
-  { id: 'portfolio', label: 'Portfolio Lab' },
+  { id: 'pulse', label: 'Live Market', compact: 'Markets' },
+  { id: 'market', label: 'Market Tracker', compact: 'Tracker' },
+  { id: 'entry', label: 'Market Entry', compact: 'Entry' },
+  { id: 'value', label: 'Value Plan', compact: 'Value plan' },
+  { id: 'portfolio', label: 'Portfolio Lab', compact: 'Portfolio' },
 ];
 // Old links (#tab=simulator, scorecard, case, memo) open the matching section of the Value Plan.
 const LEGACY = { simulator: 'vp-value', scorecard: 'vp-scorecard', case: 'vp-case', memo: 'vp-memo', tracker: 'vp-tracker' };
+const LAB_LINKS = { investment: 'pl-investment', risk: 'pl-impact', stress: 'pl-impact' };
 const WIDE = ['pulse', 'market', 'entry', 'portfolio'];
 const THEME_KEY = 'market-tracker-theme';
 
@@ -38,13 +39,15 @@ function initialTheme() {
 export default function App() {
   const initial = useMemo(readHash, []);
   const [sectorId, setSectorId] = useState(initial.sector);
-  const [tab, setTab] = useState(initial.tab === 'investment' ? 'portfolio' : LEGACY[initial.tab] ? 'value' : TABS.some((t) => t.id === initial.tab) ? initial.tab : 'pulse');
+  const [tab, setTab] = useState(Object.hasOwn(LAB_LINKS, initial.tab) ? 'portfolio' : LEGACY[initial.tab] ? 'value' : TABS.some((t) => t.id === initial.tab) ? initial.tab : 'pulse');
   const [bySector, setBySector] = useState(() => ({ [initial.sector]: { ...baseLevers(getSector(initial.sector)), ...initial.levers } }));
   const [activeScenario, setActiveScenario] = useState(null);
   const [shared, setShared] = useState(false);
   const [plays, setPlays] = useState({});
+  const [portfolioReference, setPortfolioReference] = useState(null);
   const [investment, setInvestment] = useState(initialInvestmentReview);
   const [investmentLink, setInvestmentLink] = useState(initial.tab === 'investment');
+  const [labView, setLabView] = useState(['risk', 'stress'].includes(initial.tab) ? initial.tab : 'impact');
   const [intercompany, setIntercompany] = useState([]);
   const [checksOpen, setChecksOpen] = useState(false);
   const [theme, setTheme] = useState(initialTheme);
@@ -56,8 +59,16 @@ export default function App() {
   const cost = useMemo(() => investmentByLever(sector, levers), [sector, levers]);
   const checks = useChecks(bySector, plays, intercompany, trackers, investment.input);
 
-  useEffect(() => writeHash(sectorId, levers, baseLevers(sector), tab === 'portfolio' && investmentLink ? 'investment' : tab), [sectorId, levers, sector, tab, investmentLink]);
-  useEffect(() => { const id = initial.tab === 'investment' ? 'pl-investment' : LEGACY[initial.tab]; if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 60); }, [initial.tab]);
+  const portfolioRoute = investmentLink ? 'investment' : labView === 'impact' ? 'portfolio' : labView;
+  const route = tab === 'portfolio' ? portfolioRoute : tab;
+  useEffect(() => writeHash(sectorId, levers, baseLevers(sector), route), [sectorId, levers, sector, route]);
+  useEffect(() => {
+    const id = Object.hasOwn(LAB_LINKS, initial.tab) ? LAB_LINKS[initial.tab] : LEGACY[initial.tab];
+    if (id) {
+      const scroll = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 60);
+      return () => clearTimeout(scroll);
+    }
+  }, [initial.tab]);
   const go = (id) => { setInvestmentLink(false); setTab(id); window.scrollTo({ top: 0 }); };
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -132,7 +143,7 @@ export default function App() {
         </div>
         <nav className="tabs" role="tablist" aria-label="Sections">
           {TABS.map((t) => (
-            <button key={t.id} role="tab" aria-selected={tab === t.id} className={`tab ${tab === t.id ? 'on' : ''}`} onClick={() => go(t.id)}>{t.label}</button>
+            <button key={t.id} role="tab" aria-label={t.label} aria-selected={tab === t.id} className={`tab ${tab === t.id ? 'on' : ''}`} onClick={() => go(t.id)}><span className="tab-full">{t.label}</span><span className="tab-compact">{t.compact}</span></button>
           ))}
         </nav>
         <div className="player">
@@ -140,15 +151,16 @@ export default function App() {
           <button className="ghost sm icon-btn" onClick={() => setTheme((value) => value === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
           </button>
-          <button className="ghost sm" onClick={share} title="Copy a link to this exact view"><Icon name="link" size={14} /> {shared ? 'Copied' : 'Share'}</button>
+          <button className="ghost sm share-btn" onClick={share} aria-label={shared ? 'Link copied' : 'Share'} title="Copy a link to this view"><Icon name="link" size={14} /><span>{shared ? 'Copied' : 'Share'}</span></button>
         </div>
       </header>
 
-      <Sparks>
+      <Sparks enabled={tab !== 'portfolio'}>
       <main className={`layout ${WIDE.includes(tab) ? 'wide' : ''}`}>
         {tab === 'value' && <LeverPanel sector={sector} levers={levers} cost={cost} onChange={setLever} onReset={reset} onScenario={applyScenario} activeScenario={activeScenario} />}
         <div className="center" key={tab}>
-          {tab === 'portfolio' && <PortfolioView investment={investment} setInvestment={setInvestment} bySector={bySector} plays={plays} setPlays={setPlays} intercompany={intercompany} setIntercompany={setIntercompany} onOpenSector={(id) => { pickSector(id); go('value'); }} />}
+          {tab === 'portfolio' && <PortfolioView investment={investment} setInvestment={setInvestment} bySector={bySector} plays={plays} setPlays={setPlays} reference={portfolioReference} setReference={setPortfolioReference}
+            labView={labView} setLabView={(view) => { setInvestmentLink(false); setLabView(view); }} intercompany={intercompany} setIntercompany={setIntercompany} onOpenSector={(id) => { pickSector(id); go('value'); }} />}
           {tab === 'pulse' && <PulseView />}
           {tab === 'market' && <MarketView />}
           {tab === 'entry' && <EntryView />}
