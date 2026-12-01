@@ -50,3 +50,12 @@ test('time ticks fall inside the view and are spaced for the width', () => {
   assert.ok(ticks.length >= 2 && ticks.length <= 12);
   assert.ok(ticks.every(({ index, label }) => index >= 0 && index < 1000 && typeof label === 'string' && label));
 });
+
+test('study axes use round steps that cover the data', async () => {
+  const { niceScale } = await import('../src/ui/components/quant/niceScale.js');
+  assert.deepEqual(niceScale(54.55, 220.6, 5).ticks, [50, 100, 150, 200, 250]);
+  assert.deepEqual(niceScale(-4.37, 4.03, 6).ticks, [-6, -4, -2, 0, 2, 4, 6]);
+  assert.deepEqual(niceScale(0, .45, 4).ticks, [0, .2, .4, .6]);
+  const flat = niceScale(100, 100);
+  assert.ok(flat.min < 100 && flat.max > 100, 'a flat series still gets a range');
+});
