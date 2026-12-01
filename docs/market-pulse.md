@@ -8,6 +8,7 @@ with a journal that holds each decision to account. **It is a reading aid, not i
 
 | Widget | What it answers |
 |---|---|
+| **Alert rules** | Conditions you set and switch on or off: a deal's stated size against a portfolio sector's value, a market move over 1 day, 1 week or 1 month in percent or standard deviations (the log move over the daily volatility of the 60 trading days before it, scaled by √days), a GCC fund move by fund and direction, the marked portfolio's change, or words in headlines from the last 3 days. Each rule shows its current reading, so a quiet rule shows how far it is from firing. Firing rules put an ALERT marker on the deals, fund moves (also in the Quant Lab), market rows and headlines they point at. Rules stay in the browser; five examples are loaded until you change them. |
 | **Top signals** | Which moves crossed a threshold today, ranked Act now / Watch / Tailwind, each with why it matters here and the data or headlines behind it. |
 | **Markets** | DFM, Tadawul, MSCI UAE, Emaar, Emaar Development, Emirates NBD, DEWA, Salik; S&P 500, STOXX 600, Nikkei, emerging markets; Brent, gold, copper; the dollar index (the dirham is pegged to it), EUR/USD, the US 10-year yield; VIX and dry-bulk freight. 1-day, 1-week, 1-month and 3-month change with a 3-month trend line. |
 | **Trade, maritime and logistics** | The Strait of Hormuz, the Red Sea and Bab el-Mandeb, and the Suez Canal: headlines in the last 3 days, why each matters to the Gulf, with freight and oil alongside. |

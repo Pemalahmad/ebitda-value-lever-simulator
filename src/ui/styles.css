@@ -2371,3 +2371,35 @@ button.overview-cell:hover { background: var(--panel-2); }
   .fund-line { grid-template-columns: auto minmax(0, 1fr); }
   .fund-line a, .fund-size { grid-column: 1 / -1; }
 }
+
+/* Alert rules (Market pulse) and the markers they leave on other widgets */
+.alerts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .38fr); gap: 16px; align-items: start; }
+.alerts-main, .alert-add { padding: 18px 20px; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); min-width: 0; }
+.alerts-summary { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.alerts-summary b { color: var(--text); font-size: 15px; }
+.alert-list { list-style: none; margin: 0; padding: 0; }
+.alert-list > li { padding: 10px 0; border-top: 1px solid var(--line); }
+.alert-list > li:first-child { border-top: 0; }
+.alert-list > li.off .alert-text { opacity: .55; }
+.alert-line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; }
+.alert-text b { display: block; font-size: 13.5px; font-weight: 600; }
+.alert-text small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.alert-list > li.firing .alert-text b::before { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 7px 1px 0; border-radius: 50%; background: var(--neg); }
+.alert-switch { position: relative; width: 32px; height: 18px; padding: 0; border: 1px solid var(--line-2); border-radius: 9px; background: var(--panel-2); cursor: pointer; transition: background .15s ease-out, border-color .15s ease-out; }
+.alert-switch i { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--muted); transition: transform .15s ease-out, background .15s ease-out; }
+.alert-switch[aria-checked='true'] { background: var(--text); border-color: var(--text); }
+.alert-switch[aria-checked='true'] i { transform: translateX(14px); background: var(--panel); }
+.alert-switch:focus-visible, .alert-del:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.alert-del { width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 17px; line-height: 1; cursor: pointer; }
+.alert-del:hover { background: var(--panel-2); color: var(--neg); }
+.alert-hits { list-style: none; margin: 8px 0 0 44px; padding: 0; display: grid; gap: 6px; font-size: 12.5px; }
+.alert-hits a { color: var(--text); }
+.alert-hits small { display: block; color: var(--muted); font-size: 11.5px; }
+.alert-method { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.alert-add h4 { margin: 0 0 10px; font-size: 14px; }
+.alert-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.alert-form select, .alert-form input { min-width: 0; width: 100%; }
+.alert-preview { margin: 12px 0 0; padding: 9px 11px; border-radius: 8px; background: var(--panel-2); font-size: 13px; }
+.alert-mark { display: inline-block; padding: 0 6px; border-radius: 4px; background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); font-size: 10.5px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; vertical-align: 1px; white-space: nowrap; }
+@media (max-width: 900px) { .alerts { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .alert-line { grid-template-columns: auto minmax(0, 1fr) auto; } .alert-line .chip { grid-column: 2; justify-self: start; grid-row: 2; } .alert-hits { margin-left: 0; } }

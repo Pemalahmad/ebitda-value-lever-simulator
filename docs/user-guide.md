@@ -7,16 +7,19 @@ The app has five tabs that share one layout: a page header, numbered sections an
 
 1. Start with **Since your last visit**: new deals, the biggest moves, and how much the marked portfolio changed.
    Press **Mark as seen** once you have read it.
-2. Check **Portfolio, marked to market**: pick a period to see each business moved with its listed peers. Click a
+2. Set your **alert rules**: pick what to watch for (deal size, a market move in % or σ, a GCC fund move, the
+   portfolio mark, headline words), check the sentence, and add it. Switch rules off or delete them; firing
+   rules mark what they point at across the page and in the Quant Lab.
+3. Check **Portfolio, marked to market**: pick a period to see each business moved with its listed peers. Click a
    sector to open its value plan.
-3. Read the **KPIs to watch**. Each market shows its move, its trigger and how close it is. Past the
+4. Read the **KPIs to watch**. Each market shows its move, its trigger and how close it is. Past the
    trigger it becomes a signal; upside in UAE equities shows as a tailwind.
-4. Click a headline figure (Brent, MSCI UAE, S&P 500, US 10-year, gold, VIX) to redraw the chart; hover
+5. Click a headline figure (Brent, MSCI UAE, S&P 500, US 10-year, gold, VIX) to redraw the chart; hover
    it for exact values.
-5. Open rows in the **signal register** for the headlines behind each signal.
-6. Use the **markets** folder tabs, the **chokepoints**, **country movement** and **news by theme** for
+6. Open rows in the **signal register** for the headlines behind each signal.
+7. Use the **markets** folder tabs, the **chokepoints**, **country movement** and **news by theme** for
    context. Click a market row to chart it.
-7. Write the call in the **decision journal**: stance, conviction, thesis, what would change your mind,
+8. Write the call in the **decision journal**: stance, conviction, thesis, what would change your mind,
    review date. Notes stay in the browser; export them to keep a copy.
 
 ## 2. Market Tracker: is the evidence there

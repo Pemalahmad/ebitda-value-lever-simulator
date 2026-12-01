@@ -3,7 +3,7 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-236%20passing-1b9a59)
+![Tests](https://img.shields.io/badge/tests-246%20passing-1b9a59)
 ![Checks](https://img.shields.io/badge/workbook%20checks-90-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
@@ -50,6 +50,7 @@ Refreshed every 15 minutes during GCC trading hours (every six hours otherwise) 
 
 - **Since your last visit:** new deals, the biggest market moves and the change in the marked portfolio since you last opened the page (kept only in your browser).
 - **Portfolio, marked to market:** the six modelled businesses moved with their listed Dubai peers (Emaar Development, Emaar Properties, DEWA, Salik, MSCI UAE) over 1 day to 3 months, with the rule and a worked example shown.
+- **Alert rules:** conditions you set (a deal of 5% or more of a sector, DEWA moving 2σ in a day, any GCC fund selling, the marked portfolio moving 5% in a month, words in the headlines), each showing its current reading; firing rules mark the deals, fund moves, markets and headlines they point at. Kept in your browser.
 - **Deal flow:** GCC deals read from the headlines (M&A, listings, financing, contracts, launches), sized in AED and tied to the portfolio sectors and listings they touch.
 
 - **Headline chart:** switch between Brent, MSCI UAE, S&P 500, US 10-year yield, gold and VIX; hover for the exact value and date.
@@ -244,7 +245,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 236 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 246 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API |
 | `npm run pulse` | Refreshes the Live Market snapshot |
@@ -314,7 +315,7 @@ data/pulse/              live market snapshot written by CI
 scripts/                 market refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   236 tests, including security and tooling
+tests/                   246 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 
