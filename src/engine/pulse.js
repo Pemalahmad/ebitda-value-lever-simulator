@@ -184,3 +184,16 @@ export const reviewDue = (n, now = Date.now()) => !n.closed && Date.parse(n.revi
 export function snapshotLevels(pulse, ids = ['dfm', 'emaar', 'brent', 'us10y', 'dxy', 'vix']) {
   return Object.fromEntries(pulse.markets.filter((m) => ids.includes(m.id)).map((m) => [m.id, m.series.at(-1)[1]]));
 }
+
+// Markets whose latest price differs between two pulse snapshots: { id: 'up' | 'down' }.
+export function changedMarkets(prev, next) {
+  const before = Object.fromEntries((prev?.markets ?? []).map((m) => [m.id, m.series.at(-1)?.[1]]));
+  const out = {};
+  for (const m of next?.markets ?? []) {
+    const was = before[m.id];
+    const now = m.series.at(-1)?.[1];
+    if (was == null || now == null || now === was) continue;
+    out[m.id] = now > was ? 'up' : 'down';
+  }
+  return out;
+}

@@ -48,6 +48,12 @@ export const FEEDS = [
   { name: 'gCaptain', url: 'https://gcaptain.com/feed/', kind: 'Maritime' },
   { name: 'Splash247', url: 'https://splash247.com/feed/', kind: 'Maritime' },
   { name: 'Shipping chokepoints', url: gnews('(Strait of Hormuz OR Red Sea shipping OR Bab el-Mandeb OR Suez Canal) when:3d'), kind: 'Maritime (via Google News)', topic: true },
+  // Deal flow for the deal detector: GCC M&A, listings, financing, awarded contracts and project launches.
+  { name: 'GCC deals: M&A', url: gnews('(acquisition OR acquires OR merger OR stake) (UAE OR Dubai OR "Abu Dhabi" OR Saudi OR Qatar OR Kuwait OR Bahrain) when:7d'), kind: 'Deal flow (via Google News)', topic: true },
+  { name: 'GCC deals: listings', url: gnews('(IPO OR listing OR debut) (DFM OR ADX OR Tadawul OR "Boursa Kuwait" OR "Qatar Stock Exchange") when:7d'), kind: 'Deal flow (via Google News)', topic: true },
+  { name: 'GCC deals: financing', url: gnews('(sukuk OR bond OR loan OR "raises") (UAE OR Dubai OR "Abu Dhabi" OR Saudi OR Qatar) billion when:7d'), kind: 'Deal flow (via Google News)', topic: true },
+  { name: 'GCC deals: contracts', url: gnews('("awards contract" OR "contract worth" OR "awarded" OR concession) (UAE OR Dubai OR Saudi OR Qatar OR Kuwait OR Oman) when:7d'), kind: 'Deal flow (via Google News)', topic: true },
+  { name: 'GCC deals: property launches', url: gnews('(launches OR unveils) (project OR tower OR community OR hotel OR mall) (Dubai OR "Abu Dhabi" OR Riyadh OR Doha) when:7d'), kind: 'Deal flow (via Google News)', topic: true },
 ];
 
 async function get(url, ms = 20000) {

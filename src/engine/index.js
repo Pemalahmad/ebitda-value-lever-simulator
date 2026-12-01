@@ -23,3 +23,4 @@ export { DATASETS, SIGNALS, syntheticBars, priceDataQuality, parsePriceSeries, p
   executionComparison } from './quantResearch.js';
 export { GCC_EQUITY_VENUES, compareGccStrategies, decodeGccArchive, decodeGccBars, parseGccPriceCsv, tradingDate } from './gccMarket.js';
 export * from './charts/index.js';
+export { parseAmountAedBn, dealKind, dealSectors, dealListings, detectDeals, dealExposure } from './deals.js';
