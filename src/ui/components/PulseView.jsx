@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import PULSE from '../../../data/pulse/pulse.json';
+import { useLivePulse } from '../livePulse.js';
+import { detectDeals, dealExposure, portfolioSotp } from '../../engine/index.js';
+import BUNDLED from '../../../data/pulse/pulse.json';
 import { PageHead, Section, Card, CardHead, KpiStrip, DotLine, FolderTabs, Pill, Status, DotTrack } from './Dots.jsx';
 import { CHOKEPOINTS, CHECKLIST, STANCES, byCountry, byTheme, classify, noteErrors, reviewDue, signals, snapshotLevels, stats } from '../../engine/pulse.js';
 
@@ -35,7 +37,7 @@ function Headline({ n }) {
 function loadJournal() { try { return JSON.parse(localStorage.getItem(JOURNAL_KEY) ?? '[]'); } catch { return []; } }
 function saveJournal(j) { try { localStorage.setItem(JOURNAL_KEY, JSON.stringify(j)); } catch { /* storage blocked */ } }
 
-function Journal({ sigs }) {
+function Journal({ sigs, pulse: PULSE }) {
   const [notes, setNotes] = useState(loadJournal);
   const blank = { title: '', stance: 'Hold', thesis: '', disconfirm: '', conviction: 3, horizon: '12 months', reviewOn: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10), signals: [], checks: [] };
   const [draft, setDraft] = useState(blank);
@@ -108,24 +110,26 @@ function Journal({ sigs }) {
 }
 
 export function PulseView() {
-  const sigs = useMemo(() => signals(PULSE), []);
-  const themes = useMemo(() => byTheme(PULSE.news), []);
-  const countries = useMemo(() => byCountry(PULSE.news), []);
+  const live = useLivePulse(BUNDLED);
+  const PULSE = live.pulse;
+  const sigs = useMemo(() => signals(PULSE), [PULSE]);
+  const themes = useMemo(() => byTheme(PULSE.news), [PULSE]);
+  const countries = useMemo(() => byCountry(PULSE.news), [PULSE]);
   const [theme, setTheme] = useState('all');
   const [country, setCountry] = useState('all');
   const [focus, setFocus] = useState('brent');
   const [group, setGroup] = useState(GROUPS[0]);
   const [openSig, setOpenSig] = useState(null);
-  const rows = useMemo(() => PULSE.markets.map((m) => ({ ...m, s: stats(m.series, m) })), []);
+  const rows = useMemo(() => PULSE.markets.map((m) => ({ ...m, s: stats(m.series, m) })), [PULSE]);
   const recent = PULSE.news.filter((n) => Date.now() - Date.parse(n.published) <= 3 * 864e5).map((n) => ({ ...n, ...classify(n.title) }));
   const filtered = PULSE.news.map((n) => ({ ...n, ...classify(n.title) }))
     .filter((n) => (theme === 'all' || n.themes.includes(theme)) && (country === 'all' || n.countries.includes(country)));
-  const live = PULSE.sources.filter((s) => s.ok).length;
+  const liveSources = PULSE.sources.filter((s) => s.ok).length;
   const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
 
   return (
     <div className="doc">
-      <PageHead status={`Data as of ${stamp(PULSE.generatedAt)} · ${live}/${PULSE.sources.length} sources live`} title="Market pulse" muted="for a Dubai portfolio"
+      <PageHead status={`Data as of ${stamp(PULSE.generatedAt)} · ${liveSources}/${PULSE.sources.length} sources live · ${live.status === 'live' ? `checked ${live.checkedAt ? 'just now' : ''}, refreshes every 15 min in GCC market hours` : 'refreshes every 15 min in GCC market hours'}`} title="Market pulse" muted="for a Dubai portfolio"
         sub={<>What moved, what it means, and what the local papers are saying, in one read before the investment committee. Delayed quotes; not investment advice. Live maps of conflicts and shipping: <a href="https://www.worldmonitor.app/" target="_blank" rel="noreferrer">World Monitor</a>.</>} />
 
       <Section n={1} title="Headline markets" sub="Pick a market to redraw the three-month chart. On the right, the KPIs to watch against the thresholds that trigger a signal.">
@@ -141,7 +145,11 @@ export function PulseView() {
         </div>
       </Section>
 
-      <Section n={2} title="Signal register" sub="Every signal past its threshold, once. Open a row for the evidence and the headlines behind it.">
+      <Section n={2} title="Deal flow" sub="GCC deals in the last 14 days, read from the headlines: what kind, how big, and which of the portfolio's sectors and tracked listings each one touches.">
+        <DealFlow pulse={PULSE} byId={byId} />
+      </Section>
+
+      <Section n={3} title="Signal register" sub="Every signal past its threshold, once. Open a row for the evidence and the headlines behind it.">
         <Card className="register">
           {sigs.length === 0 ? <p className="empty-card">No market or news signal past its threshold today.</p> : (
             <div className="table-wrap"><table className="data reg-table">
@@ -165,7 +173,7 @@ export function PulseView() {
         </Card>
       </Section>
 
-      <Section n={3} title="Markets" sub="Dubai and GCC first, then the global drivers that reach Dubai through the dollar peg, oil and capital flows.">
+      <Section n={4} title="Markets" sub="Dubai and GCC first, then the global drivers that reach Dubai through the dollar peg, oil and capital flows.">
         <FolderTabs value={group} onChange={setGroup} tabs={GROUPS.map((g) => ({ id: g, label: g, count: rows.filter((r) => r.group === g).length }))} />
         <Card className="folder-body">
           <div className="table-wrap">
@@ -177,7 +185,7 @@ export function PulseView() {
                     {Date.now() - Date.parse(r.s.asOf) > 4 * 864e5
                       ? <div className="neg" style={{ fontSize: 11 }}>Last updated {r.s.asOf}; source unavailable since then</div>
                       : r.s.stale && <div className="muted" style={{ fontSize: 11 }}>Recent history not published by the source</div>}</td>
-                  <td className="r">{num(r.s.last)}{r.unit ? <span className="muted"> {r.unit}</span> : r.currency && r.currency !== 'USD' ? <span className="muted"> {r.currency}</span> : null}</td>
+                  <td className={`r${live.changed[r.id] ? ` tick tick-${live.changed[r.id]}` : ''}`} key={`${r.id}-${live.changedAt ?? 0}`}>{num(r.s.last)}{r.unit ? <span className="muted"> {r.unit}</span> : r.currency && r.currency !== 'USD' ? <span className="muted"> {r.currency}</span> : null}</td>
                   {['d1', 'w1', 'm1', 'm3'].map((k) => { const v = r.s[k]; return <td key={k} className="r">{v == null ? <span className="muted">—</span> : <Pill tone={tone(r.invert ? -v : v)}>{pct(v)}</Pill>}</td>; })}
                   <td className="r">{r.s.monthly ? <span className="muted">—</span> : <Spark series={r.series} color={r.s.m3 != null && (r.invert ? r.s.m3 > 0 : r.s.m3 < 0) ? 'var(--neg)' : 'var(--text)'} />}</td>
                 </tr>))}
@@ -188,7 +196,7 @@ export function PulseView() {
         </Card>
       </Section>
 
-      <Section n={4} title="Trade, countries and news" sub="Shipping chokepoints, who is in the news, and the local headlines by theme.">
+      <Section n={5} title="Trade, countries and news" sub="Shipping chokepoints, who is in the news, and the local headlines by theme.">
       <div className="grid-2">
         <section className="card">
           <h3>Trade, maritime and logistics</h3>
@@ -235,13 +243,13 @@ export function PulseView() {
 
       </Section>
 
-      <Section n={5} title="Decision journal" sub="Write the call before you make it, and review it against what moved.">
-      <Journal sigs={sigs} />
+      <Section n={6} title="Decision journal" sub="Write the call before you make it, and review it against what moved.">
+      <Journal sigs={sigs} pulse={PULSE} />
       </Section>
 
-      <Section n={6} title="Sources" sub="Refreshed every 6 hours; failed sources keep their last good data.">
+      <Section n={7} title="Sources" sub="Refreshed every 15 minutes in GCC market hours and every 6 hours otherwise; failed sources keep their last good data.">
       <section className="card">
-        <p className="card-sub">Refreshed every 6 hours. If a source fails, its last good data is kept and marked here. Prices: Yahoo Finance delayed quotes. News: each publisher's own feed, or Google News where the site blocks direct reading. Only headlines and links are stored.</p>
+        <p className="card-sub">Refreshed every 15 minutes during GCC trading hours (Sunday to Friday) and every 6 hours otherwise; an open page picks up each refresh within a minute. If a source fails, its last good data is kept and marked here. Prices: Yahoo Finance delayed quotes. News: each publisher's own feed, or Google News where the site blocks direct reading. Only headlines and links are stored.</p>
         <div className="chips">{PULSE.sources.map((s) => <span key={s.name} className={`chip sm ${s.ok ? '' : 'neg'}`} title={s.ok ? `${s.kind}: ${s.count}` : `${s.kind}: ${s.error}`}>{s.ok ? '●' : '○'} {s.name}</span>)}</div>
       </section>
       </Section>
@@ -272,4 +280,61 @@ function WatchList({ byId }) {
       <p className="w-foot">The ring marks the trigger. Past it, the signal enters the register below.</p>
     </Card>
   );
+}
+
+const KIND_ORDER = ['M&A', 'IPO & listing', 'Financing', 'Contract', 'Project launch', 'Results'];
+const LISTING_SHORT = { emaar: 'Emaar', 'emaar-dev': 'Emaar Development', enbd: 'Emirates NBD', dewa: 'DEWA', salik: 'Salik' };
+const aedBn = (v) => `AED ${v >= 10 ? Math.round(v) : v.toFixed(v >= 1 ? 1 : 2)}bn`;
+
+// Deals read from the headlines, sized in AED and tied to the portfolio's sectors and tracked listings.
+function DealFlow({ pulse, byId }) {
+  const deals = useMemo(() => detectDeals(pulse.news, { now: Date.parse(pulse.generatedAt), windowDays: 14 }), [pulse]);
+  const sectors = useMemo(() => portfolioSotp({}, {}).rows.map((r) => ({ id: r.id, name: r.name, baseEv: r.baseEv / 1000 })), []);
+  const [kind, setKind] = useState('all');
+  const [sector, setSector] = useState('all');
+  const shown = deals.filter((d) => (kind === 'all' || d.kind === kind) && (sector === 'all' || d.sectors.includes(sector)));
+  const disclosed = deals.reduce((sum, d) => sum + (d.amountAedBn ?? 0), 0);
+  const touching = deals.filter((d) => d.sectors.length || d.listings.length).length;
+  const bySector = sectors.map((s) => {
+    const list = deals.filter((d) => d.sectors.includes(s.id));
+    return { ...s, count: list.length, value: list.reduce((sum, d) => sum + (d.amountAedBn ?? 0), 0) };
+  });
+  const total = sectors.reduce((sum, s) => sum + s.baseEv, 0);
+  return <div className="deal-flow">
+    <div className="deal-flow-main">
+      <p className="deal-summary"><b>{deals.length}</b> deals in 14 days · <b>{aedBn(disclosed)}</b> in stated amounts across {deals.filter((d) => d.amountAedBn != null).length} deals (cumulative figures can overlap) · <b>{touching}</b> touch the portfolio's sectors or tracked listings</p>
+      <div className="chips deal-kinds">
+        <button type="button" className={`chip ${kind === 'all' ? 'on' : ''}`} onClick={() => setKind('all')}>All <span className="muted">{deals.length}</span></button>
+        {KIND_ORDER.map((k) => { const n = deals.filter((d) => d.kind === k).length; return n > 0 && <button type="button" key={k} className={`chip ${kind === k ? 'on' : ''}`} onClick={() => setKind(k)}>{k} <span className="muted">{n}</span></button>; })}
+        {sector !== 'all' && <button type="button" className="chip on" onClick={() => setSector('all')}>{sectors.find((x) => x.id === sector)?.name} ×</button>}
+      </div>
+      {shown.length === 0 ? <p className="muted">No deals match this filter in the last 14 days.</p> : <ol className="deal-list">
+        {shown.slice(0, 30).map((d) => {
+          const exposure = dealExposure(d, sectors);
+          return <li key={d.link}>
+            <div className="deal-line">
+              <span className="deal-kind">{d.kind}</span>
+              <a href={d.link} target="_blank" rel="noreferrer">{d.title}</a>
+              {d.amountAedBn != null && <b className="deal-size">{aedBn(d.amountAedBn)}</b>}
+            </div>
+            <p className="deal-meta">{d.source} · {ago(d.published)}{d.reports > 1 ? ` · reported ${d.reports} times` : ''}</p>
+            {(exposure.length > 0 || d.listings.length > 0) && <ul className="deal-impact">
+              {exposure.map((e) => <li key={e.id}><b>{e.name}</b> · {Math.round(e.portfolioShare * 100)}% of portfolio EV ({aedBn(e.ev)}){e.sizeVsSector != null ? ` · deal size = ${Math.round(e.sizeVsSector * 100)}% of the sector's value` : ''}</li>)}
+              {d.listings.map((id) => { const m = byId[id]; return m && <li key={id}><b>{LISTING_SHORT[id] ?? m.label}</b> · {num(m.s.last)} {m.currency} · 1D <span className={tone(m.s.d1)}>{pct(m.s.d1)}</span> · 1M <span className={tone(m.s.m1)}>{pct(m.s.m1)}</span></li>; })}
+            </ul>}
+          </li>;
+        })}
+      </ol>}
+    </div>
+    <aside className="deal-sectors" aria-label="Deals by portfolio sector">
+      <h4>Where the deals land</h4>
+      <p className="muted">Deals naming each sector, against the sector's share of modelled portfolio EV ({aedBn(total)}).</p>
+      <ul>{bySector.map((s) => <li key={s.id}><button type="button" className={sector === s.id ? 'on' : ''} aria-pressed={sector === s.id} onClick={() => setSector(sector === s.id ? 'all' : s.id)} disabled={!s.count}>
+        <span>{s.name}<small>{Math.round(s.baseEv / total * 100)}% of EV · {aedBn(s.baseEv)}</small></span>
+        <b>{s.count}</b><small>{s.value ? aedBn(s.value) : '—'}</small>
+        <i style={{ width: `${Math.min(100, s.count / Math.max(1, ...bySector.map((x) => x.count)) * 100)}%` }} />
+      </button></li>)}</ul>
+      <p className="muted deal-method">How a deal is read: the headline's wording sets its kind (acquire, IPO, sukuk, contract, launch, results); a stated amount is converted to AED at pegged rates; sector and listing names set what it touches. Rewordings of one story within four days count once. Headlines only; not investment advice.</p>
+    </aside>
+  </div>;
 }
