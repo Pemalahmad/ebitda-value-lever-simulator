@@ -49,17 +49,49 @@ const day = (seconds) => new Date(seconds * 1000).toISOString().slice(0, 10);
 const round = (value) => Math.round(value * 10_000) / 10_000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Adjusted OHLCV rows: each bar's prices are scaled by Yahoo's adjclose/close for that day
+// (dividends, splits and bonus shares), then by `divisor`. Days with a missing adjclose keep
+// factor 1. Rows that are not internally consistent OHLC are dropped.
 export function toRows(result, divisor = 1) {
   const times = result?.timestamp ?? [];
   const quote = result?.indicators?.quote?.[0] ?? {};
+  const adj = result?.indicators?.adjclose?.[0]?.adjclose ?? [];
+  // A day without adjclose takes the last known adjustment factor (or the next one at the start),
+  // so it stays on the same adjusted scale as its neighbours instead of jumping to raw prices.
+  const factors = times.map((_, i) => (Number.isFinite(adj[i]) && adj[i] > 0 && quote.close?.[i] > 0 ? adj[i] / quote.close[i] : null));
+  for (let i = 1; i < factors.length; i += 1) factors[i] ??= factors[i - 1];
+  for (let i = factors.length - 2; i >= 0; i -= 1) factors[i] ??= factors[i + 1];
   const byDay = new Map();
   times.forEach((time, i) => {
-    const close = quote.close?.[i];
-    if (!Number.isFinite(close) || close <= 0) return;
+    const raw = [quote.open?.[i], quote.high?.[i], quote.low?.[i], quote.close?.[i]];
+    if (!raw.every((v) => Number.isFinite(v) && v > 0)) return;
+    const factor = factors[i] ?? 1;
+    const [open, high, low, close] = raw.map((v) => round(v * factor / divisor));
+    if (!(low <= Math.min(open, close) && Math.max(open, close) <= high)) return;
     const volume = quote.volume?.[i];
-    byDay.set(day(time), [day(time), round(close / divisor), Number.isFinite(volume) && volume >= 0 ? volume : null]);
+    byDay.set(day(time), [day(time), open, high, low, close, Number.isFinite(volume) && volume >= 0 ? volume : null]);
   });
   return [...byDay.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+}
+
+// Bad prints in the source: a jump of more than 40% from the last good close that comes back
+// within 20% of it inside 5 sessions (e.g. Qatar banks at 10x for a day, Mabanee at 0.0005 KWD
+// for several days). Those rows are dropped; a move that holds is kept.
+export function dropSpikes(rows, { jump = .4, back = .2, span = 5 } = {}) {
+  const out = [];
+  let i = 0;
+  while (i < rows.length) {
+    const prev = out.at(-1)?.[4];
+    const move = prev ? rows[i][4] / prev - 1 : 0;
+    if (Math.abs(move) > jump) {
+      let j = i + 1;
+      while (j < rows.length && j <= i + span && Math.abs(rows[j][4] / prev - 1) >= back) j += 1;
+      if (j < rows.length && j <= i + span) { i = j; continue; }
+    }
+    out.push(rows[i]);
+    i += 1;
+  }
+  return out;
 }
 
 async function chart(symbol) {
@@ -89,7 +121,7 @@ async function main() {
       const id = `${country.toLowerCase()}-${symbol}`;
       let rows;
       try {
-        rows = toRows(await chart(symbol + market.suffix), market.divisor);
+        rows = dropSpikes(toRows(await chart(symbol + market.suffix), market.divisor));
         if (rows.length < MIN_ROWS) throw new Error(`only ${rows.length} sessions`);
         await writeFile(`${OUT}${id}.json`, JSON.stringify(rows));
       } catch (error) {
@@ -108,9 +140,9 @@ async function main() {
   const catalog = {
     source: 'https://finance.yahoo.com/',
     provider: 'Yahoo Finance daily chart history',
-    version: 6,
+    version: 7,
     updated: new Date().toISOString().slice(0, 10),
-    adjustment: 'Unadjusted closing prices',
+    adjustment: 'Adjusted for dividends, splits and bonus shares',
     instruments,
   };
   await writeFile(`${OUT}catalog.json`, `${JSON.stringify(catalog, null, 1)}\n`);

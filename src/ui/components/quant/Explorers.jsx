@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { ChartsTool } from './charts/ChartsTool.jsx';
 import {
   DISTRIBUTIONS, FRONTIER_ASSETS, efficientFrontier, histogram, linearRegression, monteCarlo, normalDensity,
   overfitExperiment, regressionExperiment, sampleDistribution,
@@ -6,10 +7,12 @@ import {
 import { Experiment, Legend, QuantChart, Select, Slider, decimal, pct } from './QuantChart.jsx';
 
 export const EXPLORERS = [
-  ['monte', 'Monte Carlo'], ['frontier', 'Efficient Frontier'], ['clt', 'Central Limit Theorem'],
+  ['charts', 'Charts'], ['monte', 'Monte Carlo'], ['frontier', 'Efficient Frontier'], ['clt', 'Central Limit Theorem'],
   ['overfit', 'Overfitting Visualizer'], ['distribution', 'Distribution Explorer'], ['regression', 'Regression Playground'],
 ];
 const DEFAULTS = {
+  charts: { country: 'AE', id: 'ae-EMAAR', timeframe: 'D', costBps: 8, slippageBps: 5, split: .65,
+    layers: { profile: true, liquidity: true, levels: false, rsi: true, smc: true, zones: true, targets: true, cisd: true, trades: false } },
   monte: { drift: 7, volatility: 20, months: 36, paths: 600, seed: 42, chart: 'fan', sample: false },
   frontier: { correlation: 15, cap: 100, hurdle: 2.5, rank: 45, returns: [10, 4.5, 7.5] },
   clt: { family: 'exponential', size: 12, seed: 42 },
@@ -154,7 +157,7 @@ function Regression({ settings: s, update }) {
 export function Explorers({ tool }) {
   const [settings, setSettings] = useState(DEFAULTS);
   const update = (key, value) => setSettings((current) => ({ ...current, [tool]: { ...current[tool], [key]: value } }));
-  const active = { monte: MonteCarlo, frontier: Frontier, clt: Distribution, overfit: Overfit, distribution: Distribution, regression: Regression }[tool];
+  const active = { charts: ChartsTool, monte: MonteCarlo, frontier: Frontier, clt: Distribution, overfit: Overfit, distribution: Distribution, regression: Regression }[tool];
   const Tool = active ?? MonteCarlo;
   return <Tool key={tool} settings={settings[tool]} update={update} clt={tool === 'clt'} />;
 }

@@ -1311,6 +1311,9 @@ table.data tr.clickable { cursor: pointer; }
   --text: #111114; --muted: #6C6C77; --gold: #105BFF; --gold-2: #0A47D6; --touch: #FE8500; --accent: var(--gold);
   --pos: #16915A; --neg: #E5484D; --amber: #B7791F; --track: #E8E8EC; --hue-5: #FE8500; --hue-6: #A9A9B3;
   --shadow: 0 1px 2px rgba(17,17,20,.04), 0 10px 30px -18px rgba(17,17,20,.14);
+  /* Night desk: the chart-panel palette (Quant Lab Charts and Explorers), dark in both themes. */
+  --chart-bg: #0f1318; --chart-grid: #1d232b; --chart-text: #e8eaee; --chart-muted: #7a828d;
+  --chart-up: #26a17b; --chart-down: #e0525a; --chart-signal: #f0b43c;
 }
 :root[data-theme='dark'] {
   --bg: #0E0E12; --panel: #17171C; --panel-2: #1F1F26; --line: #2A2A33; --line-2: #3B3B47;
@@ -1955,4 +1958,65 @@ html, body { overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) {
   .quant-workspaces .seg::before { transition: none; }
+}
+
+/* Quant Lab Charts (Night desk). */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.quant-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .3fr); gap: 14px; padding: 14px clamp(10px, 1.6vw, 22px) 20px; }
+.quant-charts-stage { align-self: start; min-width: 0; padding: 14px 14px 10px; border-radius: var(--radius); background: var(--chart-bg); color: var(--chart-text); }
+.quant-charts-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.quant-charts-head h4 { margin: 2px 0 0; font-size: clamp(22px, 3vw, 34px); font-weight: 400; letter-spacing: -.03em; color: var(--chart-text); }
+.quant-charts-head h4 small { margin-left: 10px; font-size: 13px; letter-spacing: 0; color: var(--chart-muted); }
+.quant-charts-venue { font-size: 12px; color: var(--chart-muted); }
+.quant-charts-stage .seg { border-color: var(--chart-grid); background: transparent; }
+.quant-charts-stage .seg button { color: var(--chart-muted); }
+.quant-charts-stage .seg button.on { background: var(--chart-text); color: var(--chart-bg); }
+.quant-charts-hint { margin: 8px 0 0; font-size: 11.5px; color: var(--chart-muted); }
+.quant-charts-placeholder { display: grid; place-items: center; height: 500px; color: var(--chart-muted); }
+.chart-canvas { position: relative; outline: none; touch-action: none; cursor: crosshair; user-select: none; }
+.chart-canvas:focus-visible { box-shadow: 0 0 0 2px var(--chart-signal); border-radius: 6px; }
+.chart-canvas canvas { position: absolute; inset: 0; }
+.chart-readout { position: absolute; top: 6px; left: 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--chart-muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+.chart-readout b { font-weight: 500; color: var(--chart-text); }
+.chart-readout time { color: var(--chart-text); }
+.chart-up { color: var(--chart-up); }
+.chart-down { color: var(--chart-down); }
+.chart-splitter { position: absolute; left: 0; height: 8px; cursor: row-resize; }
+.chart-splitter:hover { background: color-mix(in srgb, var(--chart-text) 8%, transparent); }
+.quant-charts-side { grid-row: span 2; display: grid; align-content: start; gap: 12px; min-width: 0; }
+.quant-charts-group { margin: 0; padding: 14px; border: 0; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); display: grid; gap: 8px; }
+.quant-charts-group h5, .quant-charts-group legend { margin: 0; font-size: 13px; font-weight: 600; color: var(--text); }
+.quant-charts-group legend { float: left; width: 100%; margin-bottom: 6px; }
+.quant-charts-layers label { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text); cursor: pointer; }
+.quant-charts-layers input { accent-color: var(--text); }
+.quant-levels, .quant-setups { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.quant-levels li { display: grid; grid-template-columns: 1fr auto 40px; gap: 8px; align-items: baseline; padding: 5px 0; border-top: 1px solid var(--line); font-size: 12px; }
+.quant-levels li span { color: var(--muted); }
+.quant-levels b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.quant-levels small { text-align: end; color: var(--muted); font-variant-numeric: tabular-nums; }
+.quant-setups li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 12px; }
+.quant-setups small { display: block; color: var(--muted); }
+.quant-setups .chart-up { color: var(--pos); } .quant-setups .chart-down { color: var(--neg); }
+.quant-charts-note { margin: 0; font-size: 12px; color: var(--muted); }
+.quant-charts-backtest { grid-column: 1; align-self: start; padding: 16px; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); min-width: 0; overflow-x: auto; }
+.quant-charts-backtest > header { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.quant-charts-backtest h5 { margin: 0; font-size: 15px; }
+.quant-charts-backtest header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.quant-charts-backtest table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.quant-charts-backtest th, .quant-charts-backtest td { padding: 8px 10px; text-align: end; border-top: 1px solid var(--line); white-space: nowrap; }
+.quant-charts-backtest th:first-child, .quant-charts-backtest thead th:first-child { text-align: start; }
+.quant-charts-backtest thead th { border-top: 0; color: var(--muted); font-weight: 500; }
+.quant-charts-backtest .chart-up { color: var(--pos); } .quant-charts-backtest .chart-down { color: var(--neg); }
+.quant-charts-costs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.quant-charts-backtest details { margin-top: 12px; font-size: 12px; color: var(--muted); }
+.quant-charts-backtest details p { margin: 6px 0; }
+/* The other Explorers tools adopt the Night desk chart panel. */
+.quant-explorers .quant-plot { padding: 10px; border-radius: 12px; background: var(--chart-bg); }
+.quant-explorers .quant-plot .quant-axis, .quant-explorers .quant-plot text { fill: var(--chart-muted); }
+.quant-explorers .quant-plot .quant-gridline { stroke: var(--chart-grid); }
+.quant-explorers .quant-plot .quant-hover { fill: var(--chart-text); stroke: var(--chart-bg); }
+@media (max-width: 900px) {
+  .quant-charts { grid-template-columns: 1fr; }
+  .quant-charts-side { grid-row: auto; }
+  .quant-charts-costs { grid-template-columns: 1fr; }
 }

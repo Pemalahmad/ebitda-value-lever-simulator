@@ -1,0 +1,76 @@
+// Pure helpers for the Charts canvas: visible range, zoom, pan, price scale and axis ticks.
+// A view is { start, end } in bar indices (end exclusive, fractional while zooming).
+
+const MIN_BARS = 20;
+const clampView = (start, span, count) => {
+  const s = Math.max(0, Math.min(start, count - span));
+  return { start: s, end: s + span };
+};
+
+export function initialView(count) {
+  const span = Math.min(count, 120);
+  return { start: count - span, end: count };
+}
+
+// Scale the span by `factor` around `anchor` (0 = left edge, 1 = right edge of the plot).
+export function zoomView(view, count, factor, anchor = 1) {
+  const span = view.end - view.start;
+  const next = Math.max(Math.min(MIN_BARS, count), Math.min(count, span * factor));
+  const pivot = view.start + span * anchor;
+  return clampView(pivot - next * anchor, next, count);
+}
+
+export function panView(view, count, deltaBars) {
+  return clampView(view.start + deltaBars, view.end - view.start, count);
+}
+
+export const visibleRange = (bars, view) => [Math.max(0, Math.floor(view.start)), Math.min(bars.length, Math.ceil(view.end))];
+
+export function priceScale(bars, view, pad = .06) {
+  const [from, to] = visibleRange(bars, view);
+  let min = Infinity;
+  let max = -Infinity;
+  for (let i = from; i < to; i += 1) { min = Math.min(min, bars[i].low); max = Math.max(max, bars[i].high); }
+  if (!Number.isFinite(min)) return { min: 0, max: 1 };
+  const room = (max - min || max * .01 || 1) * pad;
+  return { min: min - room, max: max + room };
+}
+
+export function niceTicks(min, max, target = 6) {
+  const raw = (max - min) / target;
+  if (!(raw > 0)) return [min];
+  const base = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * base).reduce((best, s) => (Math.abs(s - raw) < Math.abs(best - raw) ? s : best));
+  const ticks = [];
+  const digits = Math.max(0, -Math.floor(Math.log10(step)) + 2);
+  for (let t = Math.ceil(min / step) * step; t <= max + 1e-12; t += step) ticks.push(Number(t.toFixed(digits)));
+  return ticks;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// Label the first bar of each year, month or week depending on how much time is visible,
+// keeping at least 80 px between labels.
+export function timeTicks(bars, view, width) {
+  const [from, to] = visibleRange(bars, view);
+  if (to - from < 2) return [];
+  const days = (bars[to - 1].time - bars[from].time) / 86_400_000;
+  const mode = days > 900 ? 'year' : days > 75 ? 'month' : 'day';
+  const key = (d) => (mode === 'year' ? d.getUTCFullYear() : mode === 'month' ? d.getUTCFullYear() * 12 + d.getUTCMonth() : Math.floor(d.getTime() / 86_400_000));
+  const label = (d) => (mode === 'year' ? String(d.getUTCFullYear()) : mode === 'month' ? `${MONTHS[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}` : `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`);
+  const pxPerBar = width / (view.end - view.start);
+  const out = [];
+  let lastKey = null;
+  let lastX = -Infinity;
+  for (let i = from; i < to; i += 1) {
+    const d = new Date(bars[i].time);
+    const k = key(d);
+    if (k === lastKey) continue;
+    lastKey = k;
+    const x = (i - view.start) * pxPerBar;
+    if (x - lastX < 80 || i === from) continue;
+    out.push({ index: i, label: label(d) });
+    lastX = x;
+  }
+  return out;
+}

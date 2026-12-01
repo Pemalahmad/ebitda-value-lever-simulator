@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.20.0 (2026-12-01): Charts
+
+- New **Charts** explorer, first in Quant Lab Explorers: canvas candles with volume on all 40 bundled GCC listings (UAE first), daily, weekly or monthly, with scroll/pinch zoom, drag pan, keyboard control and a crosshair readout, on the Night desk chart panel.
+- Overlays: volume profile with POC and value area, liquidity hunter (buy- and sell-side pools, sweeps), level reader, RSI 14 in a resizable pane, SMC structure (BOS, CHoCH, order blocks, fair-value gaps), confluence target zones, SMC targets and HTF sweep + CISD. Every overlay uses only bars up to the one it marks.
+- Setup backtests for HTF sweep + CISD, BOS + order-block retest and liquidity sweep reversal after fees and slippage, with holdout and all-trade statistics and trades drawn on the chart. Stops that gap fill at the open.
+- The GCC history now carries adjusted open, high, low, close and volume (a day missing its adjusted close keeps the neighbouring adjustment), and drops bad source prints (for example one-day 10x Qatar bank prices in 2011 and Mabanee at 0.0005 KWD in 2017).
+- The other Explorers charts adopt the Night desk chart panel.
+
 ## 1.19.0 (2026-12-01): Live GCC history in Quant Lab, UAE first
 
 - Market Replay now backtests 40 listings across the UAE (Dubai Financial Market), Saudi Arabia, Qatar, Kuwait and Bahrain with daily closes from 2010 to the latest session, no CSV needed. A new Market picker opens on the UAE (Emaar).

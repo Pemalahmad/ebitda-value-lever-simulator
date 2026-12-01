@@ -9,7 +9,7 @@ const WORKSPACES = [['replay', 'Market Replay'], ['explore', 'Explorers'], ['res
 
 export default function QuantLab() {
   const [workspace, setWorkspace] = useState('replay');
-  const [tool, setTool] = useState('monte');
+  const [tool, setTool] = useState('charts');
   return <div className="quant-lab">
     <header className="quant-heading">
       <div><h3>Quant Lab</h3><p>Backtest GCC equities and explore portfolio risk.</p></div>
@@ -18,7 +18,7 @@ export default function QuantLab() {
       </div>
     </header>
     <div hidden={workspace !== 'replay'}><MarketReplay /></div>
-    <div hidden={workspace !== 'explore'}>
+    <div className="quant-explorers" hidden={workspace !== 'explore'}>
       <nav className="quant-explorer-nav" aria-label="Quant explorers">{EXPLORERS.map(([id, label]) =>
         <button key={id} type="button" aria-pressed={tool === id} onClick={() => setTool(id)}>{label}</button>)}</nav>
       <div className="quant-explorer-select"><Select label="Explorer" value={tool} options={EXPLORERS} onChange={setTool} /></div>
