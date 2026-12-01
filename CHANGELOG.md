@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.25.0 (2026-12-01): Live data and deal flow
+
+- **Near-live refresh:** prices and headlines now refresh every 15 minutes during GCC trading hours (05:00–12:59 UTC, Sunday to Friday) and every 6 hours otherwise. Each refresh publishes `live/pulse.json`; an open Live Market page re-reads it every minute and when the tab comes back into view, updates every figure, and flashes the prices that moved (green up, red down). Quotes stay delayed and every figure keeps its "as of" time; nothing is simulated.
+- **Deal flow:** a new Live Market section reads GCC deals out of the headlines (M&A, IPOs and listings, bonds, sukuk and loans, awarded contracts, project launches, results), converts stated amounts to AED at pegged rates, merges rewordings and the same deal stated in two currencies, and ties each deal to the portfolio sectors and tracked listings it names: share of portfolio EV, deal size against the sector's value, and the listing's 1-day and 1-month move. A side panel shows where the deals land by sector and filters the list. Five Google News deal searches were added to the sources.
+- New engine module `deals.js` and `changedMarkets` in the pulse engine; new `scripts/smoke-pulse.mjs` proves an open page picks up a newer snapshot without a reload.
+
 ## 1.24.0 (2026-12-01): Connected Market Tracker, no dead space
 
 - **Market Tracker:** the four headline widgets are one **Market overview** card (recorded value, transactions, active investors, current period), each with its change against the year before and a small bar series.

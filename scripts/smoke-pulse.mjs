@@ -1,0 +1,45 @@
+// Live Market smoke test: deal flow renders and filters, and an open page picks up a newer
+// live/pulse.json without a reload. Run against a built site with Playwright (or set PLAYWRIGHT_PATH).
+import assert from 'node:assert/strict';
+const pw = await import(process.env.PLAYWRIGHT_PATH || 'playwright');
+const { chromium } = pw.default ?? pw;
+const browser = await chromium.launch();
+const base = new URL(process.argv[2]);
+const errors = [];
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 920 }, reducedMotion: 'no-preference' });
+  page.on('pageerror', ({ message }) => errors.push(message));
+  page.on('console', (entry) => { if (/content security policy/i.test(entry.text())) errors.push(entry.text()); });
+  // Serve the real snapshot first; later serve a newer one with Emaar's last price moved.
+  const live = new URL('live/pulse.json', base).href;
+  const original = await (await page.request.get(live)).json();
+  const emaar = original.markets.find((m) => m.id === 'emaar');
+  const moved = Math.round(emaar.series.at(-1)[1] * 1.02 * 100) / 100;
+  let payload = original;
+  await page.route(live + '*', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(payload) }));
+  base.hash = 'tab=pulse';
+  await page.goto(base.href);
+  const flow = page.locator('.deal-flow');
+  await flow.waitFor();
+  const all = await flow.locator('.deal-list > li').count();
+  assert.ok(all > 0, 'deals are listed');
+  const kinds = flow.locator('.deal-kinds button');
+  await kinds.nth(1).click();
+  const filtered = await flow.locator('.deal-list > li').count();
+  assert.ok(filtered > 0 && filtered <= all, 'a kind filter narrows the list');
+  await kinds.first().click();
+
+  payload = { ...original, generatedAt: new Date(Date.parse(original.generatedAt) + 15 * 60_000).toISOString(),
+    markets: original.markets.map((m) => (m.id === 'emaar' ? { ...m, series: [...m.series.slice(0, -1), [m.series.at(-1)[0], moved]] } : m)) };
+  await page.getByRole('tab', { name: 'Dubai & GCC' }).click().catch(() => {});
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  const row = page.locator('tr', { has: page.locator('td:first-child', { hasText: /^Emaar Properties$/ }) });
+  await row.locator('td.tick-up').waitFor({ timeout: 10_000 });
+  assert.match(await row.innerText(), new RegExp(moved.toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace('.', '\\.')));
+  await page.setViewportSize({ width: 320, height: 850 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Live Market fits 320px');
+  assert.deepEqual(errors, []);
+  console.log(`Verified ${all} deals with kind filters, and a newer live/pulse.json picked up without a reload (Emaar ${moved}, flashed up), and the 320px fit.`);
+} finally {
+  await browser.close();
+}

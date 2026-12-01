@@ -134,7 +134,7 @@ try {
     el.dispatchEvent(event);
     return { same: el.dataset.span === before, scrolled: !event.defaultPrevented };
   });
-  assert.deepEqual(idle, { same: true, scrolled: true });
+  assert.deepEqual(idle, { same: true, scrolled: true }, `unfocused wheel: ${JSON.stringify(idle)}`);
   // Main-thread cost of 20 wheel zooms and a full-width drag pan on 4,000+ daily bars.
   const busy = await page.evaluate(async () => {
     const el = document.querySelector('.chart-canvas');
@@ -284,7 +284,7 @@ try {
     }), `Quant Lab fits ${width}px`);
     await button('Strategy research').click();
   }
-  assert.deepEqual(errors, []);
+  assert.deepEqual(errors, [], `page errors: ${JSON.stringify(errors)}`);
   console.log('Verified historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, Charts overlays, zoom, timeframes, five markets and setup backtests, the listing picker, the ⌘K palette, CSV drag and drop, all seven explorers and 17 research topics, and 320–1440px navigation.');
 } finally {
   await browser.close();
