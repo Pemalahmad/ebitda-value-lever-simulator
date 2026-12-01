@@ -43,10 +43,10 @@ The history fetch drops bad source prints: a close more than 40% from the last g
 | Tool | What to vary | How to read it |
 | --- | --- | --- |
 | Charts | Market, listing, timeframe, overlays, fees, slippage and holdout share | See [Charts](#charts) above. |
-| Monte Carlo | Annual drift, volatility, horizon and path count | Follow the 5th, 25th, 50th, 75th and 95th percentiles or inspect terminal outcomes. The model evolves an index starting at 100 with independent monthly lognormal shocks. |
+| Monte Carlo | Annual drift, volatility, horizon and path count | Leads with the share of paths that finish below 100. The fan shows the 5th, 25th, median, 75th and 95th percentiles, labelled at the right edge; the side histogram shows where paths finish, in red below the start. Hover for any month. Independent monthly lognormal shocks from an index of 100. |
 | Efficient Frontier | Three asset return assumptions, common correlation, maximum weight and risk-free rate | Enumerates all feasible long-only weights in 1% steps. Risk is the square root of (w^{T}\Sigma w), and expected return is (w^{T}\mu). Select a point to see its allocation. |
-| Central Limit Theorem | Source distribution and observations per mean | Compares the histogram of (\sqrt{n}\bar{x}) to the standard normal. Every source is centered at zero with unit population variance, and draws are independent. |
-| Overfitting Visualizer | Number of trials and the training and holdout lengths | Chooses the sample Sharpe winner from training only. All trials have zero population mean and fresh holdout draws. The gap illustrates selection bias. |
+| Central Limit Theorem | Source distribution and observations per mean | Leads with the skew left after averaging n draws, against the skew of single draws (about 2 for the exponential, falling roughly as 2 / √n). The main panel compares √n × sample mean with the normal curve; the inset shows the source draws themselves. |
+| Overfitting Visualizer | Number of trials and the training and holdout lengths | A slope chart joins each trial's training Sharpe to its holdout Sharpe. The training winner (gold) and the top-10% average (dashed) fall back toward zero, because every trial has zero true edge: selection picked luck. |
 | Distribution Explorer | Normal, exponential, Student t with three degrees of freedom, and bimodal draws | Compare density, dispersion, percentiles and observations outside two standard deviations. The chart clips its display at ±4. Summary metrics use the whole sample. |
 | Regression Playground | True slope, noise, training share and a training outlier | Fit an intercept and slope by ordinary least squares. Inspect training R², holdout RMSE and residuals. |
 

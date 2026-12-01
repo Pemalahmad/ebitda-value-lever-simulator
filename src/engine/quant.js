@@ -168,3 +168,16 @@ export function overfitExperiment({ seed = 42, trials = 96, trainBars = 84, test
   const winner = points.reduce((best, point) => point.x > best.x ? point : best);
   return { points, winner, decay: winner.x - winner.y };
 }
+
+// Sample skewness (Fisher–Pearson, population moments): 0 for symmetric data, positive for a right tail.
+export function skewness(values) {
+  const n = values.length;
+  if (n < 3) return 0;
+  const mean = values.reduce((sum, v) => sum + v, 0) / n;
+  let m2 = 0;
+  let m3 = 0;
+  for (const v of values) { const d = v - mean; m2 += d * d; m3 += d * d * d; }
+  m2 /= n;
+  m3 /= n;
+  return m2 > 0 ? m3 / m2 ** 1.5 : 0;
+}

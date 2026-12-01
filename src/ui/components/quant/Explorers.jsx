@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { ChartsTool } from './charts/ChartsTool.jsx';
+import { CltStudy, MonteCarloStudy, OverfitStudy } from './Studies.jsx';
 import {
-  DISTRIBUTIONS, FRONTIER_ASSETS, efficientFrontier, histogram, linearRegression, monteCarlo, normalDensity,
-  overfitExperiment, regressionExperiment, sampleDistribution,
+  DISTRIBUTIONS, FRONTIER_ASSETS, efficientFrontier, histogram, linearRegression, normalDensity,
+  regressionExperiment, sampleDistribution,
 } from '../../../engine/index.js';
 import { Experiment, Legend, QuantChart, Select, Slider, decimal, pct } from './QuantChart.jsx';
 
@@ -23,36 +24,6 @@ const series = (values, key) => values.map(({ x, [key]: y }) => ({ x, y }));
 const percentInput = (value) => `${decimal(value)}%`;
 const seedControl = (settings, update) => <button type="button" className="ghost quant-seed" onClick={() => update('seed', settings.seed + 1)}>
   Resample · seed {settings.seed}</button>;
-
-function MonteCarlo({ settings: s, update }) {
-  const { drift, volatility, months, paths, seed } = s;
-  const data = useMemo(() => monteCarlo({ drift: drift / 100, volatility: volatility / 100, months, paths, seed }),
-    [drift, volatility, months, paths, seed]);
-  const final = data.fan.at(-1);
-  const terminalBins = histogram(data.terminals, Math.min(...data.terminals) - .01, Math.max(...data.terminals) + .01);
-  const fan = s.chart === 'fan';
-  return <Experiment title="Monte Carlo" description="Simulate an index starting at 100 and see how its range of outcomes widens with time."
-    controls={<>
-      <Slider label="Annual drift" value={s.drift} min={-25} max={35} step={.5} onChange={(v) => update('drift', v)} format={percentInput} />
-      <Slider label="Annual volatility" value={s.volatility} min={0} max={60} onChange={(v) => update('volatility', v)} format={percentInput} />
-      <Slider label="Horizon (months)" value={s.months} min={6} max={120} step={6} onChange={(v) => update('months', v)} />
-      <Slider label="Simulation paths" value={s.paths} min={200} max={2000} step={200} onChange={(v) => update('paths', v)} />
-      <Select label="Chart view" value={s.chart} onChange={(v) => update('chart', v)} options={[[ 'fan', 'Percentile fan'], ['terminal', 'Terminal distribution']]} />
-      {fan && <label className="quant-check"><input type="checkbox" checked={s.sample} onChange={(event) => update('sample', event.target.checked)} /> Show sample paths</label>}
-      {seedControl(s, update)}
-    </>} readout={[[ 'Median terminal value', decimal(final.median)], ['5th–95th percentile', `${decimal(final.low)}–${decimal(final.high)}`],
-      ['Paths below starting value', pct(data.lossProbability)]]}
-    note="Lognormal paths use constant annual drift and volatility with independent monthly shocks. Bands describe simulated outcomes under those inputs.">
-    {fan
-      ? <><QuantChart label="Monte Carlo percentile fan" xLabel="Month" yLabel="Index (start 100)" horizontal={100}
-        lines={[...(s.sample ? data.samples.map((path) => line(path, 'faint', false, true)) : []), line(series(data.fan, 'median'), 'accent', true)]}
-        bands={[{ low: series(data.fan, 'low'), high: series(data.fan, 'high'), ink: 'faint' },
-          { low: series(data.fan, 'lower'), high: series(data.fan, 'upper'), ink: 'accent' }]} />
-        <Legend items={[[ 'Median', 'accent'], ['25th–75th percentile', 'mid'], ['5th–95th percentile', 'faint']]} /></>
-      : <QuantChart label="Monte Carlo terminal distribution" xLabel="Terminal index" yLabel="Density" vertical={100}
-        bars={[{ data: terminalBins, ink: 'accent' }]} />}
-  </Experiment>;
-}
 
 function Frontier({ settings: s, update }) {
   const { returns, cap, correlation, hurdle } = s;
@@ -107,24 +78,6 @@ function Distribution({ settings: s, update, clt }) {
   </Experiment>;
 }
 
-function Overfit({ settings: s, update }) {
-  const result = useMemo(() => overfitExperiment(s), [s]);
-  return <Experiment title="Overfitting Visualizer" description="Search zero-edge strategies for the strongest training Sharpe, then test the winner on fresh observations."
-    controls={<>
-      <Slider label="Strategy trials" value={s.trials} min={8} max={512} step={8} onChange={(v) => update('trials', v)} />
-      <Slider label="Training bars" value={s.trainBars} min={21} max={252} step={21} onChange={(v) => update('trainBars', v)} />
-      <Slider label="Holdout bars" value={s.testBars} min={21} max={252} step={21} onChange={(v) => update('testBars', v)} />
-      {seedControl(s, update)}
-    </>} readout={[[ 'Winner trial', decimal(result.winner.id)], ['Training Sharpe', decimal(result.winner.x)],
-      ['Holdout Sharpe', decimal(result.winner.y)], ['Training minus holdout', decimal(result.decay)]]}
-    note="Every trial draws independent normal returns with mean zero. This experiment illustrates selection bias and leaves the holdout untouched during selection.">
-    <QuantChart label="Training versus holdout Sharpe by strategy trial" xLabel="Training Sharpe" yLabel="Holdout Sharpe"
-      diagonal horizontal={0} points={[{ data: result.points, ink: 'muted', radius: 3, dim: true },
-        { data: [result.winner], ink: 'touch', radius: 7 }]} />
-    <Legend items={[[ 'Strategy trial', 'muted'], ['Training winner', 'touch']]} />
-  </Experiment>;
-}
-
 function Regression({ settings: s, update }) {
   const { slope, noise, outlier, seed, train } = s;
   const data = useMemo(() => regressionExperiment({ slope, noise, outlier, seed }), [slope, noise, outlier, seed]);
@@ -154,7 +107,7 @@ function Regression({ settings: s, update }) {
 export function Explorers({ tool }) {
   const [settings, setSettings] = useState(DEFAULTS);
   const update = (key, value) => setSettings((current) => ({ ...current, [tool]: { ...current[tool], [key]: value } }));
-  const active = { charts: ChartsTool, monte: MonteCarlo, frontier: Frontier, clt: Distribution, overfit: Overfit, distribution: Distribution, regression: Regression }[tool];
-  const Tool = active ?? MonteCarlo;
+  const active = { charts: ChartsTool, monte: MonteCarloStudy, frontier: Frontier, clt: CltStudy, overfit: OverfitStudy, distribution: Distribution, regression: Regression }[tool];
+  const Tool = active ?? MonteCarloStudy;
   return <Tool key={tool} settings={settings[tool]} update={update} clt={tool === 'clt'} />;
 }
