@@ -63,7 +63,7 @@ The app has five tabs that share one layout: a page header, numbered sections an
 
 ## Quant Lab
 
-Open **Portfolio Lab → Quant Lab → Market Replay**. Select a Saudi listing or choose **Import GCC data** to run your own daily history. Change the trading window, lookback, fees and slippage to compare strategies on the same observations. Use the session slider or move across the chart to inspect the strategy values on a specific day. The Saudi archive ends on 23 April 2020.
+Open **Portfolio Lab → Quant Lab → Market Replay**. Choose a **Market** (the UAE opens first, then Saudi Arabia, Qatar, Kuwait and Bahrain) and a **Listing**, or choose **Import a CSV** to run your own daily history. Change the trading window, lookback, fees and slippage to compare strategies on the same observations. Use the session slider or move across the chart to inspect the strategy values on a specific day. Bundled prices are refreshed every six hours.
 
 Use **Explorers** to change one assumption at a time and inspect the chart and readout. A seed reproduces the same experiment.
 

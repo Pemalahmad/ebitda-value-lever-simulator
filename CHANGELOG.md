@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.19.0 (2026-12-01): Live GCC history in Quant Lab, UAE first
+
+- Market Replay now backtests 40 listings across the UAE (Dubai Financial Market), Saudi Arabia, Qatar, Kuwait and Bahrain with daily closes from 2010 to the latest session, no CSV needed. A new Market picker opens on the UAE (Emaar).
+- `npm run gcc-history` (scripts/fetch-gcc-history.mjs) refreshes the archive from Yahoo Finance's daily chart history in CI every six hours, converts Boursa Kuwait fils to dinars, and keeps the last good file for any listing that fails. It replaces the fixed 2020 Saudi snapshot and its Kaggle builder. Oman and Abu Dhabi listings still use CSV import.
+- Quant Lab design brought back to the app's paper style: no gradient bands or tinted chart panels, no blue underlines or left accent bars, no diamond marker; plain black pills for every selected tab and open charts with hairline gridlines.
+
 ## 1.18.2 (2026-12-01): Native dialog drawer and announced slider values
 
 - The workbook checks drawer is now a native modal `<dialog>`: focus stays inside while it is open, the page behind is inert, Escape and a backdrop click close it, and focus returns to the Checks button.

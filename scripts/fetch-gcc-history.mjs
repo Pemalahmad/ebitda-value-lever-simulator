@@ -1,0 +1,121 @@
+// Refresh Quant Lab's GCC daily price history from Yahoo Finance's public chart endpoint.
+// Writes public/market-history/<id>.json as [[YYYY-MM-DD, close, volume], ...] plus catalog.json.
+// Runs in CI every 6 hours (see .github/workflows/ci.yml). A listing that fails keeps its
+// previous file, so one bad request never empties the archive.
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const OUT = fileURLToPath(new URL('../public/market-history/', import.meta.url));
+const SINCE = Date.UTC(2010, 0, 1) / 1000;
+const MIN_ROWS = 60;
+
+// Country -> exchange code (matches GCC_EQUITY_VENUES), Yahoo suffix, price divisor to the
+// trading currency (Boursa Kuwait quotes in fils), and the listings bundled for that market.
+export const MARKETS = {
+  AE: { venue: 'XDFM', suffix: '.AE', divisor: 1, listings: [
+    ['EMAAR', 'Emaar Properties', 'Real Estate'], ['EMIRATESNBD', 'Emirates NBD', 'Financials'],
+    ['DIB', 'Dubai Islamic Bank', 'Financials'], ['DEWA', 'Dubai Electricity and Water Authority', 'Utilities'],
+    ['SALIK', 'Salik', 'Industrials'], ['DU', 'Emirates Integrated Telecommunications (du)', 'Telecommunications'],
+    ['AIRARABIA', 'Air Arabia', 'Industrials'], ['ARMX', 'Aramex', 'Industrials'],
+    ['EMAARDEV', 'Emaar Development', 'Real Estate'], ['PARKIN', 'Parkin', 'Industrials'],
+  ] },
+  SA: { venue: 'XSAU', suffix: '.SR', divisor: 1, listings: [
+    ['2222', 'Saudi Aramco', 'Energy'], ['1120', 'Al Rajhi Bank', 'Financials'],
+    ['1180', 'Saudi National Bank', 'Financials'], ['2010', 'SABIC', 'Materials'],
+    ['7010', 'Saudi Telecom Company', 'Telecommunications'], ['1211', "Ma'aden", 'Materials'],
+    ['1150', 'Alinma Bank', 'Financials'], ['1010', 'Riyad Bank', 'Financials'],
+    ['2280', 'Almarai', 'Consumer Staples'], ['4013', 'Dr. Sulaiman Al Habib', 'Health Care'],
+  ] },
+  QA: { venue: 'DSMD', suffix: '.QA', divisor: 1, listings: [
+    ['QNBK', 'Qatar National Bank', 'Financials'], ['IQCD', 'Industries Qatar', 'Industrials'],
+    ['QIBK', 'Qatar Islamic Bank', 'Financials'], ['ORDS', 'Ooredoo', 'Telecommunications'],
+    ['MARK', 'AlRayan Bank', 'Financials'], ['CBQK', 'Commercial Bank of Qatar', 'Financials'],
+    ['QGTS', 'Qatar Gas Transport (Nakilat)', 'Energy'], ['MPHC', 'Mesaieed Petrochemical', 'Materials'],
+  ] },
+  KW: { venue: 'XKUW', suffix: '.KW', divisor: 1000, listings: [
+    ['NBK', 'National Bank of Kuwait', 'Financials'], ['KFH', 'Kuwait Finance House', 'Financials'],
+    ['ZAIN', 'Zain', 'Telecommunications'], ['BOUBYAN', 'Boubyan Bank', 'Financials'],
+    ['MABANEE', 'Mabanee', 'Real Estate'], ['GBK', 'Gulf Bank', 'Financials'],
+    ['HUMANSOFT', 'Humansoft', 'Consumer Discretionary'],
+  ] },
+  BH: { venue: 'XBAH', suffix: '.BH', divisor: 1, listings: [
+    ['NBB', 'National Bank of Bahrain', 'Financials'], ['BBK', 'Bank of Bahrain and Kuwait', 'Financials'],
+    ['ALBH', 'Aluminium Bahrain (Alba)', 'Materials'], ['GFH', 'GFH Financial Group', 'Financials'],
+    ['BISB', 'Bahrain Islamic Bank', 'Financials'],
+  ] },
+};
+
+const day = (seconds) => new Date(seconds * 1000).toISOString().slice(0, 10);
+const round = (value) => Math.round(value * 10_000) / 10_000;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export function toRows(result, divisor = 1) {
+  const times = result?.timestamp ?? [];
+  const quote = result?.indicators?.quote?.[0] ?? {};
+  const byDay = new Map();
+  times.forEach((time, i) => {
+    const close = quote.close?.[i];
+    if (!Number.isFinite(close) || close <= 0) return;
+    const volume = quote.volume?.[i];
+    byDay.set(day(time), [day(time), round(close / divisor), Number.isFinite(volume) && volume >= 0 ? volume : null]);
+  });
+  return [...byDay.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+}
+
+async function chart(symbol) {
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}`
+    + `?period1=${SINCE}&period2=${Math.floor(Date.now() / 1000)}&interval=1d`;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const response = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (value-lever market history)' } });
+    if (response.status === 429) { await sleep(5000 * (attempt + 1)); continue; }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const result = (await response.json()).chart?.result?.[0];
+    if (!result) throw new Error('empty result');
+    return result;
+  }
+  throw new Error('rate limited');
+}
+
+async function previous(file) {
+  try { return JSON.parse(await readFile(OUT + file, 'utf8')); } catch { return null; }
+}
+
+async function main() {
+  await mkdir(OUT, { recursive: true });
+  const instruments = [];
+  const failed = [];
+  for (const [country, market] of Object.entries(MARKETS)) {
+    for (const [symbol, name, sector] of market.listings) {
+      const id = `${country.toLowerCase()}-${symbol}`;
+      let rows;
+      try {
+        rows = toRows(await chart(symbol + market.suffix), market.divisor);
+        if (rows.length < MIN_ROWS) throw new Error(`only ${rows.length} sessions`);
+        await writeFile(`${OUT}${id}.json`, JSON.stringify(rows));
+      } catch (error) {
+        rows = await previous(`${id}.json`);
+        failed.push(`${id} (${error.message}${rows ? ', kept previous file' : ''})`);
+        if (!rows) continue;
+      }
+      instruments.push({ id, symbol, name, sector, country, venue: market.venue,
+        first: rows[0][0], last: rows.at(-1)[0], count: rows.length });
+      await sleep(400);
+    }
+  }
+  if (!instruments.length) throw new Error('No GCC history could be fetched.');
+  const keep = new Set(['catalog.json', ...instruments.map(({ id }) => `${id}.json`)]);
+  for (const file of await readdir(OUT)) if (file.endsWith('.json') && !keep.has(file)) await rm(OUT + file);
+  const catalog = {
+    source: 'https://finance.yahoo.com/',
+    provider: 'Yahoo Finance daily chart history',
+    version: 6,
+    updated: new Date().toISOString().slice(0, 10),
+    adjustment: 'Unadjusted closing prices',
+    instruments,
+  };
+  await writeFile(`${OUT}catalog.json`, `${JSON.stringify(catalog, null, 1)}\n`);
+  console.log(`gcc-history: ${instruments.length} listings across ${new Set(instruments.map((i) => i.country)).size} markets, latest ${instruments.map((i) => i.last).sort().at(-1)}`);
+  if (failed.length) console.log(`gcc-history: ${failed.length} issue(s): ${failed.join('; ')}`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((error) => { console.error(`gcc-history: ${error.message}`); process.exit(1); });
