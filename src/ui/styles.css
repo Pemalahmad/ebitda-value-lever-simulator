@@ -2074,7 +2074,7 @@ html, body { overflow-x: clip; }
 .study-panel.inset { flex: 0 0 220px; padding-left: 12px; border-left: 1px solid var(--chart-grid); }
 .study-caption { margin: 0 0 6px; font-size: 12px; color: var(--chart-text); }
 .study-caption.muted { margin-top: 8px; color: var(--chart-muted); line-height: 1.45; }
-.study-plot { display: block; max-width: 100%; height: auto; overflow: visible; font-family: inherit; font-variant-numeric: tabular-nums; touch-action: pan-y; }
+.study-plot { display: block; max-width: 100%; height: auto; overflow: hidden; font-family: inherit; font-variant-numeric: tabular-nums; touch-action: pan-y; }
 .study-grid { stroke: var(--chart-grid); stroke-width: 1; }
 .study-axis { stroke: var(--chart-muted); stroke-width: 1; opacity: .6; }
 .study-tick { font-size: 11px; fill: var(--chart-muted); }
@@ -2106,3 +2106,44 @@ html, body { overflow-x: clip; }
 @media (max-width: 620px) { .study-panel.inset { flex-basis: 100%; padding-left: 0; border-left: 0; } }
 .study .study-figures > div { justify-items: start; text-align: start; }
 .study .study-figures dd { text-align: start; justify-self: start; }
+
+/* Shared Quant Lab charts: round scales, one typeface, quiet axes, line keys. */
+.quant-plot svg { font-family: inherit; font-variant-numeric: tabular-nums; }
+.quant-axis { font-size: 11px; font-family: inherit; fill: var(--muted); }
+.quant-axis-title { fill: var(--text); font-size: 11.5px; }
+.quant-hover { font-size: 11.5px; font-weight: 500; font-family: inherit; }
+.quant-key { gap: 6px 18px; margin: 10px 0 0; }
+.quant-key li { gap: 8px; font-size: 12px; color: var(--muted); }
+.quant-key i { width: 14px; height: 2px; border-radius: 1px; }
+.quant-explorers .quant-plot { padding: 14px 12px 6px; }
+.quant-explorers .quant-plot .quant-axis-title { fill: var(--chart-text); }
+/* Inks on the Night desk panel: the key series in signal amber, references in chart text. */
+.quant-explorers [data-ink] { --trace: var(--chart-signal); }
+.quant-explorers [data-ink="muted"] { --trace: var(--chart-muted); }
+.quant-explorers [data-ink="touch"] { --trace: var(--chart-text); }
+.quant-explorers [data-ink="pos"] { --trace: var(--chart-up); }
+.quant-explorers [data-ink="neg"] { --trace: var(--chart-down); }
+.quant-explorers [data-ink="faint"] { --trace: color-mix(in srgb, var(--chart-text) 14%, var(--chart-bg)); }
+.quant-explorers [data-ink="mid"] { --trace: color-mix(in srgb, var(--chart-text) 30%, var(--chart-bg)); }
+.quant-explorers .quant-guide { stroke: var(--chart-muted); opacity: 1; stroke-dasharray: 3 4; }
+.study-figure.column { flex-direction: column; align-items: stretch; }
+.study-cloud { fill: var(--chart-text); fill-opacity: .16; }
+.study-cloud.big { fill-opacity: .45; }
+.study-frontier { fill: none; stroke: var(--chart-text); stroke-width: 2; stroke-linejoin: round; }
+.study-ring { fill: none; stroke: var(--chart-down); stroke-width: 1.5; }
+.study-bar.tail { fill: var(--chart-down); fill-opacity: .75; }
+.study-mix { display: flex; gap: 2px; min-height: 34px; margin: 4px 0 6px; border-radius: 6px; overflow: hidden; font-size: 12px; }
+.study-mix-part { display: flex; align-items: center; gap: 6px; flex-basis: 0; min-width: 0; padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--chart-bg); }
+.study-mix-part b { font-weight: 600; }
+.study-mix-part.equities { background: var(--chart-signal); }
+.study-mix-part.bonds { background: var(--chart-text); }
+.study-mix-part.real { background: var(--chart-muted); }
+.study-end, .study-tick, .study-column { paint-order: stroke; stroke: var(--chart-bg); stroke-width: 4px; stroke-linejoin: round; }
+
+/* Quant Lab numbers use the page typeface with tabular figures, not a second (mono) face. */
+.quant-lab { --mono: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.quant-lab :is(td, dd, output, b, .replay-tape, .replay-close) { font-variant-numeric: tabular-nums; }
+.study-mix { min-width: 0; max-width: 100%; }
+.study-figure.column > * { min-width: 0; max-width: 100%; }
+@media (max-width: 520px) { .study-mix-part { padding: 0 6px; font-size: 11px; } .study-mix-part b + * { display: none; } }
+@media (max-width: 520px) { .study-answer strong { font-size: clamp(32px, 10vw, 44px); white-space: normal; } }

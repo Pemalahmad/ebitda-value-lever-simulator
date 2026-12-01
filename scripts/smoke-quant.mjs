@@ -207,7 +207,7 @@ try {
   await button('Distribution Explorer').click();
   await chart('Distribution histogram').waitFor();
   await quant.getByLabel('Source distribution').selectOption('bimodal');
-  await quant.getByRole('list', { name: 'Chart legend' }).getByText('Bimodal', { exact: true }).waitFor();
+  await quant.locator('.study-caption').getByText(/^Bimodal, standardized/).waitFor();
 
   await button('Regression Playground').click();
   await chart('Regression fit with training and holdout points').waitFor();
