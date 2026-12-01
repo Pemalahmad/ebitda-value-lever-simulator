@@ -6,6 +6,7 @@ import { caseCommitteeReport, caseComparisonJson, caseComparisonRows, casePercen
 import { Pill, Segmented } from './Dots.jsx';
 import { CommitteeWorkspace, useCommitteeWorkspace } from './CommitteeWorkspace.jsx';
 import { CaseReview } from './CaseReview.jsx';
+import { CommitteeInbox } from './CommitteeInbox.jsx';
 import { REVIEW_PHASES } from '../caseReview.js';
 
 const EMPTY_CASES = [];
@@ -130,6 +131,10 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
 
   return <div className="case-workspace">
     <CommitteeWorkspace workspace={workspace} showShared={showShared} />
+    {connected && (editor || workspace.data?.role === 'member') && <CommitteeInbox workspace={workspace} openCase={(id) => {
+      if (shared && id === caseId) document.getElementById('pl-case-review')?.scrollIntoView({ block: 'start' });
+      else { showShared(true); setCaseId(id); }
+    }} />}
     {(workspace.session || shared) && <div className="committee-scope">
       <Segmented value={shared ? 'shared' : 'local'} onChange={(value) => showShared(value === 'shared')}
         options={[['local', 'This browser'], ['shared', 'Shared cases']]} label="Case library" />

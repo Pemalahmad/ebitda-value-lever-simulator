@@ -34,11 +34,16 @@ async function sampleReview(page) {
   };
   // Build the documentation preview with synthetic data and no production writes.
   const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'apikey, content-type' };
+  const deadlineAt = '2026-12-01T09:00:00.000Z';
   await page.route(`${CASE_BACKEND_ORIGIN}/rest/v1/rpc/portfolio_case_workspace`, (route) => route.fulfill({
-    headers, json: { role: 'editor', cases: [sample], members: [], reviews: { [sample.id]: { phase: 'decided', decision } } },
+    headers, json: { role: 'editor', cases: [sample], members: [], reviews: { [sample.id]: { phase: 'decided', decision } },
+      unreadNotifications: 2, notifications: [
+        { id: 'notice-1', caseId: sample.id, kind: 'deadline_passed', deadlineAt, eligible: 3, submitted: 2, createdAt: deadlineAt },
+        { id: 'notice-2', caseId: sample.id, kind: 'all_voted', eligible: 2, submitted: 2, createdAt: '2026-12-01T08:30:00.000Z' },
+      ] },
   }));
   await page.route(`${CASE_BACKEND_ORIGIN}/rest/v1/rpc/portfolio_case_review`, (route) => route.fulfill({
-    headers, json: { phase: 'decided', decision, submitted: 2, votes: [
+    headers, json: { phase: 'decided', decision, deadlineAt, submitted: 2, votes: [
       { name: 'Investment lead', position: 'conditional', comment: 'Advance the pilot once the funding terms are confirmed.' },
       { name: 'Risk lead', position: 'hold', comment: 'Review the cash requirement under a higher funding spread.' },
     ], comments: [
@@ -96,6 +101,10 @@ await shot('screenshot-saved-cases', { hash: '#tab=cases', selector: '#pl-impact
   await saveCase(page, 'Selective M&A');
 } });
 await shot('screenshot-case-review', { hash: '#tab=cases', selector: '#pl-case-review', height: 1000, action: sampleReview });
+await shot('screenshot-review-notifications', { hash: '#tab=cases', selector: '.committee-inbox', action: async (page) => {
+  await sampleReview(page);
+  await page.locator('.committee-inbox summary').click();
+} });
 await shot('screenshot-mobile', { width: 390, height: 844, hash: '#s=hospitality&occupancy=79&labourPOR=152' });
 if (!process.argv.includes('--portfolio')) {
   await shot('screenshot-market', { height: 1400 });
@@ -203,6 +212,8 @@ if (process.argv.includes('--gif')) {
   await sampleReview(page);
   await page.waitForTimeout(300);
   await frame(9);
+  await page.locator('.committee-inbox summary').click();
+  await frame(7);
   await page.getByRole('tab', { name: 'Market Entry' }).click();
   await page.waitForTimeout(300);
   await frame(8);

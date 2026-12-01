@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.16.0 (2026-12-01): Committee voting deadlines and alerts
+
+- Set or change a voting deadline in Dubai time and choose how early to remind members who still need to vote.
+- Voting closes at the deadline while submissions stay sealed. The chair receives an inbox alert when all active members have voted or the deadline passes.
+- Members receive an inbox alert when the chair records the final decision. Scheduled alerts are queued while the Lab is closed.
+
 ## 1.15.0 (2026-12-01): Private committee votes and shared case decisions
 
 - Invite named members to vote and leave comments on shared cases. Each member can update their own sealed vote before discussion.

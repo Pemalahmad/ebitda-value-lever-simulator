@@ -66,7 +66,9 @@ async function request(endpoint, session, action, value, signal) {
       'Committee member not found.', 'Shared case not found.', 'Voting is closed.', 'Choose a position and enter a comment.',
       'The vote is no longer collecting.', 'Discussion is closed.', 'Enter a discussion comment.',
       'This case has reached its discussion comment limit.', 'Open discussion before recording a final decision.',
-      'Enter the decision, chair name, rationale and any required conditions.', 'Enter a valid follow-up date.'];
+      'Enter the decision, chair name, rationale and any required conditions.', 'Enter a valid follow-up date.',
+      'The voting deadline has passed.', 'Choose a future voting deadline.', 'Choose a valid voting deadline and reminder.',
+      'Choose a valid voting reminder.', 'The deadline can only change while votes are sealed.'];
     throw new Error(safe.includes(problem.message) ? problem.message : 'The workspace could not complete the request. Try again.');
   }
   return response.json();
