@@ -293,10 +293,10 @@ try {
   await button('GCC fund moves').click();
   const funds = quant.locator('.fund-moves');
   await funds.waitFor();
-  assert.equal(await funds.locator('.fund-side li').count(), 8, 'all eight GCC funds listed');
+  assert.equal(await funds.locator('.fund-tile').count(), 8, 'all eight GCC funds listed');
   const moves = await funds.locator('.fund-list > li').count();
   assert.ok(moves > 0, 'fund moves listed');
-  const busiest = funds.locator('.fund-side button:not([disabled])').first();
+  const busiest = funds.locator('.fund-tile:not([disabled])').first();
   await busiest.click();
   const narrowed = await funds.locator('.fund-list > li').count();
   assert.ok(narrowed > 0 && narrowed <= moves, 'a fund filter narrows the list');

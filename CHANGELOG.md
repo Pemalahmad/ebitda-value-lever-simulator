@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.28.1 (2026-12-01): GCC fund moves redesigned
+
+- **Layout:** the fund-moves view now follows the Quant Lab study layout: the answer first (number of moves, busiest fund, largest stated size), a row of figures (buys, sells, raises, reported-only, stated size), one control strip with the eight funds as compact tiles plus direction filters and sort, the list at full width, and the rules folded under "How moves are read". The tall side panel, its four-line wrapped names and the floating rules strip are gone.
+- **Workspace switcher:** the Quant Lab switcher was a three-column grid, so the fourth option wrapped under the others and overlapped the heading. It is now four columns (two by two on phones).
+- **One story:** fund headlines that start with their subject ("Newcastle owners PIF…") now merge with the other reports of the same story; the Kuwait fund's xScale and Equinix data-centre reports are one move.
+
 ## 1.28.0 (2026-12-01): GCC fund moves in the Quant Lab
 
 - **GCC fund moves:** a new Quant Lab workspace for PIF, ADIA, Mubadala, ADQ, QIA, KIA, the Investment Corporation of Dubai and the Oman Investment Authority. Each move shows the fund, the direction (buy, sell, raise, partner, launch), whether it is announced or only reported, where the target is, the size in AED where the headline states one, the number of reports, and the portfolio sectors and Dubai listings it touches. Sort biggest or latest first; filter by direction or by fund. A side panel counts each fund's moves, buys, sells and stated sizes. The rules are written out under the list.

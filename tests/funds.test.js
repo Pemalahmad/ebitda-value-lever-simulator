@@ -99,3 +99,14 @@ test('deal flow merges the same story told twice with a shared name', () => {
   assert.equal(deals.length, 4);
   assert.equal(deals.find((d) => /Newcastle/.test(d.title)).reports, 3);
 });
+
+test('two headlines that both start with the same name are one story', () => {
+  const moves = fundMoves([
+    at(6, "Newcastle owners PIF 'start process to sell part of club' as £5billion plan hatched"),
+    at(6, 'Newcastle owner PIF looking to sell up to 25 per cent of club through new shares - The Athletic'),
+    at(5, 'PIF To Sell 25% Stake In Newcastle United To Fund Infrastructure Projects'),
+    at(5, 'PIF sells stake in Riyadh hotel group'),
+  ], { now: NOW });
+  assert.equal(moves.length, 2, 'the Newcastle reports merge; the hotel sale stays separate');
+  assert.equal(moves.find((m) => /Newcastle/.test(m.title)).reports, 3);
+});
