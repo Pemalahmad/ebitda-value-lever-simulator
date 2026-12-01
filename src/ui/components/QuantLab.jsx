@@ -1,15 +1,17 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { onNavigation } from '../navigation.js';
 import { Segmented } from './Dots.jsx';
 import { EXPLORERS, Explorers } from './quant/Explorers.jsx';
 import { Research } from './quant/Research.jsx';
 import { Select } from './quant/QuantChart.jsx';
 import { MarketReplay } from './quant/MarketReplay.jsx';
 
-const WORKSPACES = [['replay', 'Market Replay'], ['explore', 'Explorers'], ['research', 'Strategy research']];
+import { QUANT_WORKSPACES as WORKSPACES } from '../routes.js';
 
 export default function QuantLab() {
   const [workspace, setWorkspace] = useState('replay');
   const [tool, setTool] = useState('charts');
+  useEffect(() => onNavigation(['workspace', 'tool'], ({ workspace: w, tool: t }) => { if (w) setWorkspace(w); if (t) setTool(t); }), []);
   return <div className="quant-lab">
     <header className="quant-heading">
       <div><h3>Quant Lab</h3><p>Backtest GCC equities and explore portfolio risk.</p></div>
