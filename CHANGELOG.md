@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14.1 (2026-12-01): Move to React 19 and Vite 8
+
+- Upgrade react and react-dom to 19.3, vite to 8.4 and @vitejs/plugin-react to 6.3 together, replacing four separate Dependabot updates that could not build on their own.
+- Tests, data pulse, skill lint, CLI memo and production build all pass; the app renders with no console errors.
+
 ## 1.14.0 (2026-12-01): Share saved portfolio cases across devices
 
 - Publish existing browser-saved cases or save new cases directly to a private committee workspace.
