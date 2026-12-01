@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.29.0 (2026-12-02): Alert rules
+
+- **Alert rules** on Live Market (new section 2): set conditions and the page checks them on every data refresh. Five kinds: a deal's stated size as a share of a portfolio sector's value; a market move over 1 day, 1 week or 1 month, in percent or in standard deviations, up, down or either way; a GCC fund move by fund and direction; the marked portfolio's change over a period; and words in the last 3 days of headlines. Each rule reads as one sentence, shows its current reading (for example "DEWA 1D −0.7%, 0.6σ"), and can be switched off or deleted. Five example rules load until you change them; rules stay in this browser.
+- **Markers:** a firing rule puts an ALERT marker on the deals, market rows, headlines and the portfolio-marks section it points at, and on fund moves in the Quant Lab.
+- **Standard deviations:** the log move divided by the daily volatility of the 60 trading days before it, scaled by the square root of the days. Markets with only monthly history say so instead of guessing.
+- New engine module `alerts.js` (`evaluateAlerts`, `moveSigma`, `describeRule`, `validRule`, `alertTargets`) with 10 tests; the Live Market smoke test adds, switches off and deletes a rule.
+
 ## 1.28.1 (2026-12-01): GCC fund moves redesigned
 
 - **Layout:** the fund-moves view now follows the Quant Lab study layout: the answer first (number of moves, busiest fund, largest stated size), a row of figures (buys, sells, raises, reported-only, stated size), one control strip with the eight funds as compact tiles plus direction filters and sort, the list at full width, and the rules folded under "How moves are read". The tall side panel, its four-line wrapped names and the floating rules strip are gone.

@@ -5,6 +5,7 @@ import { dealExposure } from '../../../engine/deals.js';
 import { portfolioSotp } from '../../../engine/portfolioCases.js';
 import { stats } from '../../../engine/pulse.js';
 import { Segmented } from '../Dots.jsx';
+import { AlertMark, useAlerts } from '../AlertRules.jsx';
 
 const DAY = 864e5;
 const ACTIONS = ['Buy', 'Sell', 'Raise', 'Partner', 'Launch'];
@@ -13,7 +14,8 @@ const LISTING = { emaar: 'Emaar', 'emaar-dev': 'Emaar Development', enbd: 'Emira
 const aedBn = (v) => `AED ${v >= 10 ? Math.round(v) : v.toFixed(v >= 1 ? 1 : 2)}bn`;
 const pct = (x) => (x == null ? '—' : `${x >= 0 ? '+' : '−'}${Math.abs(x * 100).toFixed(1)}%`);
 const ago = (iso, now) => { const h = (now - Date.parse(iso)) / 36e5; return h < 1 ? 'under 1 h ago' : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} d ago`; };
-const SECTORS = portfolioSotp({}, {}).rows.map((r) => ({ id: r.id, name: r.name, baseEv: r.baseEv / 1000 }));
+const ROWS = portfolioSotp({}, {}).rows.map((r) => ({ id: r.id, name: r.name, baseEv: r.baseEv }));
+const SECTORS = ROWS.map((r) => ({ ...r, baseEv: r.baseEv / 1000 }));
 
 export function FundMoves({ pulse }) {
   const now = pulse ? Date.parse(pulse.generatedAt) : Date.now();
@@ -23,6 +25,7 @@ export function FundMoves({ pulse }) {
   const [fund, setFund] = useState('all');
   const [action, setAction] = useState('all');
   const [sort, setSort] = useState('size');
+  const alerted = useAlerts(pulse, ROWS).targets.funds;
   if (!pulse) return <p className="quant-empty">Market data is loading.</p>;
 
   const oldest = all.reduce((t, m) => Math.min(t, Date.parse(m.published)), now);
@@ -80,7 +83,7 @@ export function FundMoves({ pulse }) {
               <a href={m.link} target="_blank" rel="noreferrer">{m.title}</a>
               <b className={`fund-size ${m.amountAedBn == null ? 'muted' : ''}`}>{m.amountAedBn == null ? 'size not disclosed' : aedBn(m.amountAedBn)}</b>
             </div>
-            <p className="fund-meta"><span className={m.status === 'Reported' ? 'amber' : ''}>{m.status === 'Reported' ? 'Reported, not confirmed' : 'Announced'}</span> · target {m.region === 'Not stated' ? 'location not stated' : m.region === 'Abroad' ? 'abroad' : 'in the GCC'} · <bdi>{m.source}</bdi> · {ago(m.published, now)}{m.reports > 1 ? ` · ${m.reports} reports` : ''}</p>
+            <p className="fund-meta">{alerted.has(m.link) && <><AlertMark />{' '}</>}<span className={m.status === 'Reported' ? 'amber' : ''}>{m.status === 'Reported' ? 'Reported, not confirmed' : 'Announced'}</span> · target {m.region === 'Not stated' ? 'location not stated' : m.region === 'Abroad' ? 'abroad' : 'in the GCC'} · <bdi>{m.source}</bdi> · {ago(m.published, now)}{m.reports > 1 ? ` · ${m.reports} reports` : ''}</p>
             {(exposure.length > 0 || m.listings.length > 0) && <ul className="fund-impact">
               {exposure.map((e) => <li key={e.id}><b>{e.name}</b> · {Math.round(e.portfolioShare * 100)}% of portfolio EV{e.sizeVsSector != null ? ` · move = ${Math.round(e.sizeVsSector * 100)}% of the sector's value` : ''}</li>)}
               {m.listings.map((id) => byId[id] && <li key={id}><b>{LISTING[id]}</b> · 1D <span className={byId[id].s.d1 >= 0 ? 'pos' : 'neg'}>{pct(byId[id].s.d1)}</span> · 1M <span className={byId[id].s.m1 >= 0 ? 'pos' : 'neg'}>{pct(byId[id].s.m1)}</span></li>)}
