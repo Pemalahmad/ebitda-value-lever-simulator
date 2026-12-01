@@ -129,3 +129,15 @@ test('intraday strategy flattens across a session boundary and omits the overnig
   assert.deepEqual([boundary.exposure, boundary.grossReturn, boundary.benchmark], [0, 0, 0]);
   close(boundary.cost, .001);
 });
+
+test('skewness is zero for symmetric data, positive for a right tail and shrinks with averaging', async () => {
+  const { skewness } = await import('../src/engine/index.js');
+  assert.equal(skewness([1, 2, 3, 4, 5]), 0);
+  assert.ok(skewness([1, 1, 1, 2, 9]) > 1);
+  assert.ok(skewness([9, 8, 8, 8, 1]) < 0);
+  assert.equal(skewness([3, 3, 3]), 0, 'no spread, no skew');
+  const source = sampleDistribution({ family: 'exponential', sampleSize: 1, seed: 3 }).values;
+  const means = sampleDistribution({ family: 'exponential', sampleSize: 16, seed: 3 }).values;
+  assert.ok(Math.abs(skewness(source) - 2) < .3, 'exponential skew is about 2');
+  assert.ok(Math.abs(skewness(means) - .5) < .2, 'means of 16 keep about 2 / √16 of it');
+});

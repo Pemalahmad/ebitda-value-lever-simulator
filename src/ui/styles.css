@@ -2056,3 +2056,53 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .file-drop { transition: none; } }
 .listing-popup .search-option { flex-direction: column; align-items: stretch; gap: 1px; }
 .listing-popup .search-label { white-space: normal; }
+
+/* Explorer studies (Monte Carlo, CLT, Overfitting): answer first, one chart per question. */
+.study .quant-visual { display: grid; gap: 18px; align-content: start; }
+.study-head h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.study-answer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 0; }
+.study-answer strong { font-size: clamp(44px, 6vw, 72px); font-weight: 300; line-height: .95; letter-spacing: -.04em; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.study-answer > span { flex: 1 1 300px; max-width: 56ch; font-size: 15px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
+.study-arrow { color: var(--muted); font-weight: 300; }
+.study .study-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0; margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; box-shadow: none; }
+.study .study-figures > div { display: grid; gap: 4px; padding: 12px 16px 0 0; border: 0; background: none; }
+.study .study-figures dt { font-size: 12px; color: var(--muted); }
+.study .study-figures dd { margin: 0; font-family: inherit; font-size: 20px; font-weight: 400; letter-spacing: -.01em; color: var(--text); font-variant-numeric: tabular-nums; }
+.study-figure { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; min-width: 0; padding: 18px 16px 12px; border-radius: 12px; background: var(--chart-bg); color: var(--chart-text); }
+.study-figure > :first-child { flex: 1 1 auto; min-width: 0; }
+.study-panel { min-width: 0; }
+.study-panel.inset { flex: 0 0 220px; padding-left: 12px; border-left: 1px solid var(--chart-grid); }
+.study-caption { margin: 0 0 6px; font-size: 12px; color: var(--chart-text); }
+.study-caption.muted { margin-top: 8px; color: var(--chart-muted); line-height: 1.45; }
+.study-plot { display: block; max-width: 100%; height: auto; overflow: visible; font-family: inherit; font-variant-numeric: tabular-nums; touch-action: pan-y; }
+.study-grid { stroke: var(--chart-grid); stroke-width: 1; }
+.study-axis { stroke: var(--chart-muted); stroke-width: 1; opacity: .6; }
+.study-tick { font-size: 11px; fill: var(--chart-muted); }
+.study-column { font-size: 12px; fill: var(--chart-text); }
+.study-baseline { stroke: var(--chart-muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.study-band { stroke: none; fill: var(--chart-text); }
+.study-band.outer { fill-opacity: .07; }
+.study-band.inner { fill-opacity: .14; }
+.study-path { fill: none; stroke: var(--chart-text); stroke-opacity: .12; stroke-width: .75; }
+.study-median { fill: none; stroke: var(--chart-signal); stroke-width: 2; stroke-linejoin: round; }
+.study-end { font-size: 11.5px; fill: var(--chart-muted); }
+.study-end.strong { fill: var(--chart-signal); }
+.study-end.value { fill: var(--chart-text); }
+.study-end.value.strong { fill: var(--chart-signal); font-weight: 600; }
+.study-cursor { stroke: var(--chart-text); stroke-opacity: .35; stroke-dasharray: 2 3; }
+.study-dot { fill: var(--chart-text); stroke: var(--chart-bg); stroke-width: 1.5; }
+.study-dot.strong { fill: var(--chart-signal); }
+.study-readout { font-size: 11.5px; fill: var(--chart-text); paint-order: stroke; stroke: var(--chart-bg); stroke-width: 4px; stroke-linejoin: round; }
+.study-margin { fill: var(--chart-text); fill-opacity: .35; }
+.study-margin.loss { fill: var(--chart-down); fill-opacity: .7; }
+.study-bar { fill: var(--chart-text); fill-opacity: .42; }
+.study-bar.faint { fill-opacity: .28; }
+.study-trial { stroke: var(--chart-text); stroke-opacity: .09; stroke-width: 1; }
+.study-trial.top { stroke-opacity: .32; }
+.study-average { stroke: var(--chart-text); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.study-winner { stroke: var(--chart-signal); stroke-width: 2.5; stroke-linecap: round; }
+.study-note { margin: 0; max-width: 80ch; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.study-resample { justify-self: start; }
+@media (max-width: 620px) { .study-panel.inset { flex-basis: 100%; padding-left: 0; border-left: 0; } }
+.study .study-figures > div { justify-items: start; text-align: start; }
+.study .study-figures dd { text-align: start; justify-self: start; }
