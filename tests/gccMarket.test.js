@@ -26,13 +26,13 @@ test('bundled GCC history covers the UAE and four more markets, decodes cleanly 
   assert.throws(() => decodeGccArchive([], instruments[0]), /catalog/);
 });
 
-test('fetch rows are adjusted OHLCV, valid, deduped and fils-converted', async () => {
+test('fetch rows are adjusted OHLCV, valid, deduped and fils-converted; a missing adjclose carries the last factor', async () => {
   const { toRows } = await import('../scripts/fetch-gcc-history.mjs');
   const t = (d) => Date.parse(`${d}T09:00:00Z`) / 1000;
   const rows = toRows({ timestamp: [t('2026-11-27'), t('2026-11-30'), t('2026-12-01')],
     indicators: { quote: [{ open: [900, 880, 10], high: [910, 890, 9], low: [870, 870, 8], close: [880, 885, 9], volume: [6, 10, 7] }],
       adjclose: [{ adjclose: [440, null, 9] }] } }, 1000);
-  assert.deepEqual(rows, [['2026-11-27', 0.45, 0.455, 0.435, 0.44, 6], ['2026-11-30', 0.88, 0.89, 0.87, 0.885, 10]]);
+  assert.deepEqual(rows, [['2026-11-27', 0.45, 0.455, 0.435, 0.44, 6], ['2026-11-30', 0.44, 0.445, 0.435, 0.4425, 10]]);
 });
 
 test('every bundled listing decodes to valid OHLC bars', () => {

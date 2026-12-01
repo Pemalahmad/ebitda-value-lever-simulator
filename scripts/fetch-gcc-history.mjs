@@ -56,11 +56,16 @@ export function toRows(result, divisor = 1) {
   const times = result?.timestamp ?? [];
   const quote = result?.indicators?.quote?.[0] ?? {};
   const adj = result?.indicators?.adjclose?.[0]?.adjclose ?? [];
+  // A day without adjclose takes the last known adjustment factor (or the next one at the start),
+  // so it stays on the same adjusted scale as its neighbours instead of jumping to raw prices.
+  const factors = times.map((_, i) => (Number.isFinite(adj[i]) && adj[i] > 0 && quote.close?.[i] > 0 ? adj[i] / quote.close[i] : null));
+  for (let i = 1; i < factors.length; i += 1) factors[i] ??= factors[i - 1];
+  for (let i = factors.length - 2; i >= 0; i -= 1) factors[i] ??= factors[i + 1];
   const byDay = new Map();
   times.forEach((time, i) => {
     const raw = [quote.open?.[i], quote.high?.[i], quote.low?.[i], quote.close?.[i]];
     if (!raw.every((v) => Number.isFinite(v) && v > 0)) return;
-    const factor = Number.isFinite(adj[i]) && adj[i] > 0 ? adj[i] / raw[3] : 1;
+    const factor = factors[i] ?? 1;
     const [open, high, low, close] = raw.map((v) => round(v * factor / divisor));
     if (!(low <= Math.min(open, close) && Math.max(open, close) <= high)) return;
     const volume = quote.volume?.[i];

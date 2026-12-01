@@ -96,7 +96,7 @@ export function ChartsTool({ settings: s, update }) {
     if (on.liquidity) {
       // Untouched pools: the three nearest to price on each side, only the nearest labelled.
       const close = bars[last].close;
-      const open = ctx.pools.filter((p) => live(last, p.swept, p.broken) && p.known <= last);
+      const open = ctx.pools.filter((p) => live(last, p.swept, p.broken, p.superseded) && p.known <= last);
       for (const side of ['buy', 'sell']) {
         const near = open.filter((p) => p.side === side).sort((a, b) => Math.abs(a.price - close) - Math.abs(b.price - close)).slice(0, 3);
         near.forEach((p, k) => {

@@ -56,3 +56,25 @@ test('highs further apart than the tolerance do not form a pool', () => {
   const pivots = [{ kind: 'high', index: 3, known: 5, price: 20 }, { kind: 'high', index: 9, known: 11, price: 20.5 }];
   assert.deepEqual(liquidityPools(bars, pivots, Array(16).fill(1), .25), []);
 });
+
+// The pools a reader sees at bar i, as plain data.
+const poolsAt = (pools, i) => pools
+  .filter((p) => p.known <= i && (p.superseded == null || p.superseded > i))
+  .map((p) => ({ side: p.side, price: p.price, known: p.known, swept: p.swept != null && p.swept <= i ? p.swept : null, broken: p.broken != null && p.broken <= i ? p.broken : null }))
+  .sort((a, b) => a.known - b.known || a.price - b.price);
+
+test('liquidity pools never change in the past when later bars arrive', async () => {
+  const { atr } = await import('../src/engine/charts/index.js');
+  const { decodeGccBars } = await import('../src/engine/gccMarket.js');
+  const { readFileSync } = await import('node:fs');
+  for (const id of ['ae-EMAAR', 'ae-DU', 'ae-ARMX']) {
+    const all = decodeGccBars(JSON.parse(readFileSync(`public/market-history/${id}.json`, 'utf8')),
+      JSON.parse(readFileSync('public/market-history/catalog.json', 'utf8')).instruments.find((x) => x.id === id));
+    const full = liquidityPools(all, swings(all), atr(all));
+    for (const cut of [Math.floor(all.length / 2), Math.floor(all.length * .8)]) {
+      const bars = all.slice(0, cut);
+      const prefix = liquidityPools(bars, swings(bars), atr(bars));
+      for (const i of [cut - 400, cut - 150, cut - 1]) assert.deepEqual(poolsAt(full, i), poolsAt(prefix, i), `${id} cut ${cut} bar ${i}`);
+    }
+  }
+});
