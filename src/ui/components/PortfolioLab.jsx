@@ -114,7 +114,7 @@ function PlayDetail({ row, onToggle }) {
   </aside>;
 }
 
-export function PortfolioLab({ view, setView, portfolio, onToggle, review, reference, setReference, caseDraft, canLoadCase, onLoadCase, caseInvitation, clearInvitation }) {
+export function PortfolioLab({ pulse, view, setView, portfolio, onToggle, review, reference, setReference, caseDraft, canLoadCase, onLoadCase, caseInvitation, clearInvitation }) {
   const [valueView, setValueView] = useState('plays');
   const [selected, setSelected] = useState(portfolio.playRows[0].play.id);
   const [allocation, setAllocation] = useState(null);
@@ -154,7 +154,7 @@ export function PortfolioLab({ view, setView, portfolio, onToggle, review, refer
           </div>
           <PlayDetail row={detail} onToggle={onToggle} />
         </div>
-      </> : view === 'quant' ? <Suspense fallback={<p className="quant-empty" role="status">Loading Quant Lab…</p>}><QuantLab /></Suspense>
+      </> : view === 'quant' ? <Suspense fallback={<p className="quant-empty" role="status">Loading Quant Lab…</p>}><QuantLab pulse={pulse} /></Suspense>
         : view === 'cases' ? <PortfolioCases draft={caseDraft} portfolio={portfolio} review={review}
         canLoad={canLoadCase} onLoad={onLoadCase} invitation={caseInvitation} clearInvitation={clearInvitation} /> : <AllocationRisk view={view} result={review.result} error={review.error}
         allocation={allocation} setAllocation={setAllocation} scenario={scenario} setScenario={setScenario}

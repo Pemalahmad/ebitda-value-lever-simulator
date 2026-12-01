@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFeed } from '../src/engine/pulse.js';
+import { fundOf } from '../src/engine/funds.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'data/pulse/pulse.json');
@@ -53,6 +54,10 @@ export const FEEDS = [
   { name: 'GCC deals: listings', url: gnews('(IPO OR listing OR debut) (DFM OR ADX OR Tadawul OR "Boursa Kuwait" OR "Qatar Stock Exchange") when:7d'), kind: 'Deal flow (via Google News)', topic: true },
   { name: 'GCC deals: financing', url: gnews('(sukuk OR bond OR loan OR "raises") (UAE OR Dubai OR "Abu Dhabi" OR Saudi OR Qatar) billion when:7d'), kind: 'Deal flow (via Google News)', topic: true },
   { name: 'GCC deals: contracts', url: gnews('("awards contract" OR "contract worth" OR "awarded" OR concession) (UAE OR Dubai OR Saudi OR Qatar OR Kuwait OR Oman) when:7d'), kind: 'Deal flow (via Google News)', topic: true },
+  // GCC sovereign and state funds, for the Quant Lab fund-moves view.
+  { name: 'GCC funds: PIF and QIA', url: gnews('("Public Investment Fund" OR PIF OR "Qatar Investment Authority" OR QIA) (stake OR acquires OR invests OR sells OR bond OR "joint venture") when:7d'), kind: 'Fund moves (via Google News)', topic: true },
+  { name: 'GCC funds: Abu Dhabi', url: gnews('(Mubadala OR ADIA OR "Abu Dhabi Investment Authority" OR ADQ) (stake OR acquires OR invests OR sells OR bond OR "joint venture") when:7d'), kind: 'Fund moves (via Google News)', topic: true },
+  { name: 'GCC funds: Kuwait, Dubai, Oman', url: gnews('("Kuwait Investment Authority" OR "Investment Corporation of Dubai" OR "Oman Investment Authority") when:7d'), kind: 'Fund moves (via Google News)', topic: true },
   { name: 'GCC deals: property launches', url: gnews('(launches OR unveils) (project OR tower OR community OR hotel OR mall) (Dubai OR "Abu Dhabi" OR Riyadh OR Doha) when:7d'), kind: 'Deal flow (via Google News)', topic: true },
 ];
 
@@ -113,6 +118,8 @@ for (const f of FEEDS) {
     news.push(...previous.news.filter((n) => n.feed === f.name && now - Date.parse(n.published) <= 7 * DAY));
   }
 }
+// Fund headlines are kept for 90 days, so the fund-moves view builds a history beyond the feeds' 7-day reach.
+news.push(...previous.news.filter((n) => fundOf(n.title) && now - Date.parse(n.published) <= 90 * DAY));
 const seen = new Set();
 const deduped = news.filter((n) => { const k = n.title.toLowerCase().replace(/\W+/g, ' ').trim(); if (seen.has(k)) return false; seen.add(k); return true; })
   .sort((a, b) => Date.parse(b.published) - Date.parse(a.published));

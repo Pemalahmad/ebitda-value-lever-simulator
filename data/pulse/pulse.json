@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T14:47:37.055Z",
+ "generatedAt": "2026-12-01T18:14:23.841Z",
  "markets": [
   {
    "id": "dfm",
@@ -785,7 +785,7 @@
     ],
     [
      "2026-12-01",
-     22.54
+     22.71
     ]
    ]
   },
@@ -3457,7 +3457,7 @@
     ],
     [
      "2026-12-01",
-     7378.8799
+     7398.6499
     ]
    ]
   },
@@ -3995,7 +3995,7 @@
     ],
     [
      "2026-12-01",
-     647.03
+     648.76
     ]
    ]
   },
@@ -4498,10 +4498,6 @@
     [
      "2026-11-30",
      60070.75
-    ],
-    [
-     "2026-12-01",
-     60355.8516
     ]
    ]
   },
@@ -5023,7 +5019,7 @@
     ],
     [
      "2026-12-01",
-     60.235
+     60.29
     ]
    ]
   },
@@ -5546,7 +5542,7 @@
     ],
     [
      "2026-12-01",
-     91.65
+     91.82
     ]
    ]
   },
@@ -6069,7 +6065,7 @@
     ],
     [
      "2026-12-01",
-     3654.8999
+     3625.1001
     ]
    ]
   },
@@ -6592,7 +6588,7 @@
     ],
     [
      "2026-12-01",
-     5.6045
+     5.589
     ]
    ]
   },
@@ -7114,7 +7110,7 @@
     ],
     [
      "2026-12-01",
-     104.412
+     104.694
     ]
    ]
   },
@@ -7652,7 +7648,7 @@
     ],
     [
      "2026-12-01",
-     1.0892
+     1.0866
     ]
    ]
   },
@@ -8175,7 +8171,7 @@
     ],
     [
      "2026-12-01",
-     5
+     5.054
     ]
    ]
   },
@@ -8706,7 +8702,7 @@
     ],
     [
      "2026-12-01",
-     20.72
+     19.63
     ]
    ]
   },
@@ -9228,18 +9224,417 @@
     ],
     [
      "2026-12-01",
-     13.01
+     13.3298
     ]
    ]
   }
  ],
  "news": [
   {
+   "title": "Report casts doubt on US economic pressure forcing Iranian concessions",
+   "link": "https://www.thenationalnews.com/business/economy/2026/12/01/report-casts-doubt-on-us-economic-pressure-forcing-iranian-concessions/",
+   "published": "2026-12-01T17:46:14.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Ajman Free Zones Authority first to win 'Salesforce' digital award",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUU1jbS1CXzhEWk1wUkt3UGh4QU8ydzN5TXBXWmM3akplSS1pQ2JXc0hFSzlvOVRkSEp4QmRoR0tRWmJGT3BCdF82V1YzSGZNSnJzTzFmWnozcHVucUtsaUJ1S1ltbzFKR2tJVjBsX1N0cDY4aHRxYjg3eUN2MEZYRWl5TU5MRWwxRWRmV0dR?oc=5",
+   "published": "2026-12-01T17:41:57.000Z",
+   "source": "WAM (Emirates News Agency)",
+   "feed": "WAM (Emirates News Agency)"
+  },
+  {
+   "title": "Redefining Luxury: Atelio opens Dubai’s first Rimadesio Monobrand Showroom",
+   "link": "https://gulfnews.com/gn-focus/company-news/redefining-luxury-atelio-opens-dubais-first-rimadesio-monobrand-showroom-1.500768097",
+   "published": "2026-12-01T17:38:57.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "Middle East Association roadshow taps 'incredibly strong' interest from UK businesses",
+   "link": "https://www.thenationalnews.com/business/uk/2026/12/01/middle-east-association-roadshow-taps-incredibly-strong-interest-from-uk-businesses/",
+   "published": "2026-12-01T17:38:11.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Oscar-winning actor Sir Michael Caine dies",
+   "link": "https://www.thenationalnews.com/arts-culture/2026/12/01/oscar-winning-actor-sir-michael-caine-dies/",
+   "published": "2026-12-01T17:29:07.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "EMPER Perfumes Creates History: A fragrant tribute to the UAE",
+   "link": "https://gulfnews.com/business/corporate-news/emper-perfumes-creates-history-a-fragrant-tribute-to-the-uae-1.500768081",
+   "published": "2026-12-01T17:25:27.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "Hezbollah blocks Beirut roads after cabinet refers explosives case to top security court",
+   "link": "https://www.thenationalnews.com/news/mena/2026/12/01/hezbollah-blocks-roads-in-beirut-after-cabinet-refers-explosives-case-to-lebanons-top-security-court/",
+   "published": "2026-12-01T17:24:26.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "SCCI launches Sharjah Promotions with thousands outlets discounts",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNenF2aUJ3VkdPcVBJR0dJT09lWkVfUHNTXzRtUml5STNuZjZJdHZ4VVFicC1xdjN3WXVEM1M3dkVBUTE1Ml84RGk0YzF3X0ZvOXV2NUlvTGNmZmxMeWNxVjBCTmt6eDJjOFlyeGI2b3ZmaU5rTHVweXJ1ZlVMQWVTTU5tdS1uU1lmWnRocHhn?oc=5",
+   "published": "2026-12-01T17:22:38.000Z",
+   "source": "WAM (Emirates News Agency)",
+   "feed": "WAM (Emirates News Agency)"
+  },
+  {
+   "title": "UAE President on 55th Eid Al Etihad: UAE to continue expanding cooperation, building development partnerships, and supporting peace",
+   "link": "https://gulfnews.com/uae/uae-president-on-55th-eid-al-etihad-uae-to-continue-expanding-cooperation-building-development-partnerships-and-supporting-peace-1.500767861",
+   "published": "2026-12-01T17:22:24.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "Norwegian ammonia bunkering network takes shape with triple order",
+   "link": "https://splash247.com/norwegian-ammonia-bunkering-network-takes-shape-with-triple-order/",
+   "published": "2026-12-01T17:08:57.000Z",
+   "source": "Splash247",
+   "feed": "Splash247"
+  },
+  {
+   "title": "British actor Michael Caine has died",
+   "link": "https://gulfnews.com/entertainment/british-actor-michael-caine-has-died-1.500768068",
+   "published": "2026-12-01T17:03:45.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "Pyxis buys out boss’s kamsarmax stake in $6.7m deal",
+   "link": "https://splash247.com/pyxis-buys-out-bosss-kamsarmax-stake-in-6-7m-deal/",
+   "published": "2026-12-01T16:58:25.000Z",
+   "source": "Splash247",
+   "feed": "Splash247"
+  },
+  {
+   "title": "Who Is Ameesha Basera? The woman linked to Rishabh Pant",
+   "link": "https://gulfnews.com/sport/cricket/who-is-ameesha-basera-the-woman-linked-to-rishabh-pant-1.500768043",
+   "published": "2026-12-01T16:52:36.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "US decision to attack Iran a 'clear miscalculation', says Guterres",
+   "link": "https://www.thenationalnews.com/news/2026/12/01/us-decision-to-attack-iran-a-clear-miscalculation-says-guterres/",
+   "published": "2026-12-01T16:52:36.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Ministry of Interior strengthens global policing role with international leadership position",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNUnFCYmN4MEVsU0sySGJXbXRLdzhGTkt1ZWZxdGxhRlJ4c1JRaXJFMXBGckVSMFV2eVU3WTJDbTY5SWpTem9EOE1VTldGR2JGVTJCRks4OU9KQzNDZ2tjQnlkamFwLXJxNHQxaTlYSXBLV1F0cXNtSk5mWFRHdUJveVZfUnpQUE5zMUxGVUdkcXBDUQ?oc=5",
+   "published": "2026-12-01T16:52:23.000Z",
+   "source": "WAM (Emirates News Agency)",
+   "feed": "WAM (Emirates News Agency)"
+  },
+  {
+   "title": "Transocean completes landmark $5.8bn Valaris deal",
+   "link": "https://splash247.com/transocean-completes-landmark-5-8bn-valaris-deal/",
+   "published": "2026-12-01T16:50:16.000Z",
+   "source": "Splash247",
+   "feed": "Splash247"
+  },
+  {
+   "title": "Oil up nearly 5% on supply concerns amid rising regional tension",
+   "link": "https://www.thenationalnews.com/business/energy/2026/12/01/oil-up-nearly-5-on-supply-concerns-amid-rising-regional-tension/",
+   "published": "2026-12-01T16:33:42.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "SoftBank Sells Additional 1.5% Stake In Lenskart For $200 Mn",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQb0h3UHdRX2I1MTVhLUhobzhGZ2lWX3pmak9hMklXeWdtZVpJZXgzRWVYQ205emdyQ29BU1FiUUU2RlJmald4LUJKcXVXWnNEYmFEd2FGeUxpTDJ3d28yaEtNaF9fdHdtVHFuRnp4eWZHRlY3b0JZMzRZLVBtanVzOHdSdG5NYmhkMC1JNDhSVXFKMVduUlhCNUxnQ0gwOGpydXFTM1VNYmVZTlZYU0gwcWZkSDBRdw?oc=5",
+   "published": "2026-12-01T16:32:04.000Z",
+   "source": "TradingView",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "Sharjah announces free public parking for Eid Al Etihad holidays",
+   "link": "https://gulfnews.com/living-in-uae/transport/sharjah-announces-free-public-parking-for-eid-al-etihad-holidays-1.500767989",
+   "published": "2026-12-01T16:27:18.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "Will Virat Kohli, MS Dhoni feature in SA20?",
+   "link": "https://gulfnews.com/sport/cricket/will-virat-kohli-ms-dhoni-feature-in-sa20-1.500768001",
+   "published": "2026-12-01T16:25:28.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "President praises national solidarity and resilience as UAE celebrates 55th Eid Al Etihad",
+   "link": "https://www.thenationalnews.com/news/uae/2026/12/01/president-praises-national-solidarity-and-resilience-as-uae-celebrates-55th-eid-al-etihad/",
+   "published": "2026-12-01T16:18:44.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Tesla registrations rise across Europe in November, Norway bucks trend",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMFEwbWdSOEtNaTlDS2lxM25zLWhQNmNMdkFsMm96bGNRUkttRDFKcVlteG1jNlRIX1NrVzhEOGNMYkl4d0JFNGtTWFFLSzgyanRJN3dqUXFXZktBVWZJQWRvS0tWZTh4MDhFYlhVT0lnZnlJVzN3Tm5XVk5sQTItWjVBb1NmQW5SRllOTWNINlh6VmF3ejR2cXlfN2dBQ2tzaENkU045bF9RSjly?oc=5",
+   "published": "2026-12-01T16:15:00.000Z",
+   "source": "Zawya",
+   "feed": "Zawya"
+  },
+  {
+   "title": "Abu Dhabi to reduce speed limit from 160km/h to 140km/h on major highway",
+   "link": "https://gulfnews.com/living-in-uae/transport/abu-dhabi-to-reduce-speed-limit-from-160kmh-to-140kmh-on-major-highway-1.500767950",
+   "published": "2026-12-01T16:12:49.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "UAE bans AI-generated images of Sheikh Zayed on vehicles during Eid Al Etihad",
+   "link": "https://gulfnews.com/uae/uae-bans-ai-generated-images-of-sheikh-zayed-on-vehicles-during-eid-al-etihad-1.500767966",
+   "published": "2026-12-01T16:09:38.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "Canadian Coast Guard Takes Delivery of First Arctic and Offshore Patrol Ship",
+   "link": "https://gcaptain.com/canadian-coast-guard-takes-delivery-of-first-arctic-and-offshore-patrol-ship/",
+   "published": "2026-12-01T16:07:03.000Z",
+   "source": "gCaptain",
+   "feed": "gCaptain"
+  },
+  {
+   "title": "British couple jailed in Iran resume hunger strike",
+   "link": "https://www.thenationalnews.com/news/uk/2026/12/01/british-couple-jailed-in-iran-resume-hunger-strike/",
+   "published": "2026-12-01T16:06:07.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Iran war exposed Britain's inability to rapidly reinforce Gulf, defence experts warn",
+   "link": "https://www.thenationalnews.com/news/mena/2026/12/01/iran-war-exposed-britains-inability-to-rapidly-reinforce-gulf-defence-experts-warn/",
+   "published": "2026-12-01T16:05:41.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Cyprus ready to join Europe's passport-free travel zone: EU",
+   "link": "https://gulfnews.com/world/europe/cyprus-ready-to-join-europes-passport-free-travel-zone-eu-1.500767913",
+   "published": "2026-12-01T16:04:01.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "US Exim Bank faces December renewal deadline",
+   "link": "https://www.thenationalnews.com/news/us/2026/12/01/exim-bank-deadline-us/",
+   "published": "2026-12-01T16:03:37.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Dubai Islamic Bank acquires Emirates Islamic Bank: Meet the M&A advisors",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZU1oalpfRE14VGVRdkZieFRjU1c1MWg1cDJVM0lJZjZIck5Ycml2cC1VTng5MUdRclhoYjAzTjdvdzJ4alZ2TFlIcFg1V0k3OEhnSkFNeWVSWXI5VzNxRzRiWnh4Tk1EbkM5d3RJcnFMc0gzbm12am9vVUIta09LOGJfX2JxTHdIODE2T2x0WUo2Tll1QTZ4SHZtRm9WTnYwMGtQYzBMUEl3Sm5jQnBENERrbUY3dm_SAbcBQVVfeXFMT2VNaGpaX0RNeFRlUXZGYnhUY1NXNTFoNXAyVTNJSWY2SHJOWHJpdnAtVU54OTFHUXJYaGIwM043b3cyeGpWdkxZSHBYNVdJNzhIZ0pBTXllUllyOVczcUc0Ylp4eE5NRG5DOXd0SXJxTHNIM25tdmpvb1VCLWtPSzhiX19icUx3SDgxNk9sdFlKNk5ZdUE2eEh2bUZvVk52MDBrUGMwTFBJd0puY0JwRDREa21GN3Zv?oc=5",
+   "published": "2026-12-01T16:02:04.000Z",
+   "source": "Consultancy-me.com",
+   "feed": "GCC deals: M&A"
+  },
+  {
+   "title": "Mirasol named CEO of the Year in Dubai",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSl90S1FES3pZaWROSVphV1RDZS1LVGlLN0VGQXJOaDZTRFExU214bkVUY2FaXy1WNGhZd0NzdDhZS1RCQ2hlMjkxc1NhdkxvS21tUmlaNkJWcV9Pd2RIVWl1MzdVSDRZTFVfcjZvRkdZZlBuNnI1T0ljR2x6MEJ0UFlyY05NNm0y0gGPAUFVX3lxTFAxRlJVMkFmRE1tWUtsenNrQjVqcVZ2V2Y0Y1Q1MTl6eDBxNEpDYmNXdFJnbUxYd0pYTHJsbExkeHlOcUVCWEJTR3hXeDh0U3kwdkFJQk1QN0g3djN4V0l1XzFtX0FTbXJfVDFKcklNLTBFeTJtdzR2TTNRaVZIOEVTMjByWUhmc1ZWNk1semFz?oc=5",
+   "published": "2026-12-01T16:00:00.000Z",
+   "source": "Philstar.com",
+   "feed": "GCC deals: contracts"
+  },
+  {
+   "title": "HORECA Riyadh celebrates 15 editions of excellence, resilience and industry collaboration",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNZEdMUVhkWnB5cENsSU92VmZjelRCREhHU0VDdnJKbkpWbF9oaU9hdnBRaE5TMzdEaUtWQU1BNHJ6RWpOWDBKek9DYkxwbWw3T09QYTE3WHhOZGw4cnE3Smk5OWNiUFEyc0hSRWtzOFUwZ2FMZVdncXI3ZDk1M0w4RlFBVHo1U2V6MmREdDlkbVR1R3U0dGtYbDBWYnhtSFY5bURnN0ZicnRkaWduNGxBaEpEOVBZT2ZvbGtTUC0xVTlZcEpzaDRmdUhwV3l2Nl95WWM4SDd5SnA0U0V4MlUtcDNqcFZxamhNM2c?oc=5",
+   "published": "2026-12-01T15:57:00.000Z",
+   "source": "Zawya",
+   "feed": "Zawya"
+  },
+  {
+   "title": "Dubai Fitness Challenge 2026 concludes landmark 10th edition",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOLUxpVjRZVndqRnNFRmkyZUlTMFliQ1JWT1duMjg1U0JlTVpWLVpkdUxpX0d6cEFRaS1veTdNRjVHMGcta2hnLVJ1MEJYSTk5aldKb2l2cW43RlJIMUs0b0RhQ0RyX2FnZzBSM2hJcDJiU1o2X0JEbGx3c2tEQU5CUlh3MHZmdVR4eFJ3X2NB?oc=5",
+   "published": "2026-12-01T15:55:58.000Z",
+   "source": "WAM (Emirates News Agency)",
+   "feed": "WAM (Emirates News Agency)"
+  },
+  {
+   "title": "UAE and Pakistan cricket boards announce strategic partnership",
+   "link": "https://www.thenationalnews.com/sport/cricket/2026/12/01/uae-and-pakistan-cricket-boards-announce-strategic-partnership/",
+   "published": "2026-12-01T15:55:38.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Abu Dhabi Exchange to List Grayscale’s Bitcoin ETF Starting Dec. 9",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4xdTdqTGM4aGsxVllzcW9Nb05ucGdBZDU3RHBpV1ZDcjdzYVl1dWVIMWVnMHdYRFpoT2FYUkZrMDZERzY2ay0xLWdCVVNBa3p6MllnRUh2a0N2UXplSmRRQU5pbzdLVEhjMDZKS21OWUFJdUtRal93?oc=5",
+   "published": "2026-12-01T15:42:53.000Z",
+   "source": "Bitcoin Magazine",
+   "feed": "GCC deals: listings"
+  },
+  {
+   "title": "'UAE society stands as a unique example of solidarity, social responsibility and mutual respect'",
+   "link": "https://www.thenationalnews.com/news/uae/2026/12/01/uae-national-day-sheikh-mohamed-full-text-message-emirati-eid-al-etihad/",
+   "published": "2026-12-01T15:40:28.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Eid Al Etihad embodies UAE’s legacy of determination, vision, dedication: Abdullah bin Zayed",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPWGtfYnVudkdkenl5MEppVDh1MkhLaWV4cW0td3lYcmpoMDNkU1QtTDVXQ21nempnUk1NT2JXWmxGNGxKcHFQbVVvd19TdzVyZkt0RlFIY0w2RFJNdy1JTEVzcENaZmhJUjRHalJxZGNuRm1KN1lhUTJHUjhxMHRnak5UalRkYUlULUZGVEp0Um9xeWhKdkI4?oc=5",
+   "published": "2026-12-01T15:33:51.000Z",
+   "source": "WAM (Emirates News Agency)",
+   "feed": "WAM (Emirates News Agency)"
+  },
+  {
+   "title": "More than decorations: Why Emiratis dress up their cars for UAE National Day, from an Emirati",
+   "link": "https://gulfnews.com/uae/more-than-decorations-why-emiratis-dress-up-their-cars-for-uae-national-day-from-an-emirati-1.500763533",
+   "published": "2026-12-01T15:31:07.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "Gold ticks higher as traders await key US jobs data",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWi1mUVJoMkc1dVVyUmNObWlNMXF6c0VEMU5PY3FSOTBGOFRtRG9XZ3h5NDU0ZTdBa0RzQVE3MTdidlUyWDQzalBCc2w2MlJ0Um4tOTRjYVk0QmFtb2tKMlgyYm1hd0hIRmhvQVlHcmFRTEN1dVRiZ1RRT3pEZDhyOUZaS2JzaTZKXzNPTzlGMExVaG93T0IyRA?oc=5",
+   "published": "2026-12-01T15:28:00.000Z",
+   "source": "Zawya",
+   "feed": "Zawya"
+  },
+  {
+   "title": "Watch: Cristiano Ronaldo Jr. trains with dad in Al Nassr first-team training",
+   "link": "https://gulfnews.com/sport/football/watch-cristiano-ronaldo-jr-trains-with-dad-in-al-nassr-first-team-training-1.500767896",
+   "published": "2026-12-01T15:27:41.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "US LNG Flowing to Europe as Premium Over Asia at Four-Year High",
+   "link": "https://gcaptain.com/us-lng-flowing-to-europe-as-premium-over-asia-at-four-year-high/",
+   "published": "2026-12-01T15:26:00.000Z",
+   "source": "gCaptain",
+   "feed": "gCaptain"
+  },
+  {
+   "title": "Captured Assad general faces extradition to France, which may save his life",
+   "link": "https://www.thenationalnews.com/news/mena/2026/12/01/captured-assad-general-faces-extradition-to-france-that-may-save-his-life/",
+   "published": "2026-12-01T15:20:03.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Netomi introduces AI software to reshape websites as customers browse",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWkdwNllTZXdGZjVCb3MtM0NaUXc0M1pjMXJaMEd5N0VWNlhoaDdPSFZROWVtMklKY1BJTXBnNWhzNEEzQzlZV0dkVUdvMUZfNHNNYmN3UmpZQ0hWeXV0TmpacUtYWGNfVjhrN2k2R1VXd0J6MkFUd3lUcl8wNXQwUjVRSEVKd3UzWGNZOVhJRDVMdGJnUWVBXzNZNjEzSlk1SFRGeHJR?oc=5",
+   "published": "2026-12-01T15:19:16.000Z",
+   "source": "Superpower Daily",
+   "feed": "GCC deals: listings"
+  },
+  {
+   "title": "Russian Cargo Ship Feared Sunk Near Egypt After Crew Rescued",
+   "link": "https://gcaptain.com/russian-cargo-ship-feared-sunk-near-egypt-after-crew-rescued/",
+   "published": "2026-12-01T15:15:09.000Z",
+   "source": "gCaptain",
+   "feed": "gCaptain"
+  },
+  {
+   "title": "UAE flag, thematic lighting adorn Dubai streets, landmarks as nation welcomes 55th Eid Al Etihad",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNa3gxUk9iNGRsUGhEbjJGZDR6elVYNHpLXzk0LVNwT2poZXJkWm9Vdk50UFpTUkREaXp1bUgzRlRFbW52UHJWZXdnSGx0d19wWnJ2aDV6YjVfTk9MU2VhdmlGOEg5NDVwUHI4Wllxa29ya1Z2ZzZMYm83MkFFNU9uR2NRQU11ZGRZZERjOA?oc=5",
+   "published": "2026-12-01T15:11:09.000Z",
+   "source": "WAM (Emirates News Agency)",
+   "feed": "WAM (Emirates News Agency)"
+  },
+  {
+   "title": "Christine Lagarde set to become WEF chairwoman this week after board rule change",
+   "link": "https://www.thenationalnews.com/business/economy/2026/12/01/christine-lagarde-set-to-become-wef-chairwoman-this-week-after-board-rule-change/",
+   "published": "2026-12-01T15:10:08.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Gulf News readers celebrate the UAE’s 55th National Day",
+   "link": "https://gulfnews.com/uae/gulf-news-readers-celebrate-the-uaes-55th-national-day-1.500767252",
+   "published": "2026-12-01T15:04:57.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "Dubai airport expects more than 12.29 million passengers during holiday travel rush",
+   "link": "https://gulfnews.com/business/aviation/dubai-airport-expects-more-than-1229-million-passengers-during-holiday-travel-rush-1.500767834",
+   "published": "2026-12-01T15:03:17.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "Dubai population nears 4.85 million after adding nearly 267,000 residents in 2026",
+   "link": "https://gulfnews.com/uae/dubai-population-nears-485-million-after-adding-nearly-267000-residents-in-2026-1.500767766",
+   "published": "2026-12-01T15:02:54.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "Saudi PIF Allocates $10.9B In Green Bond Proceeds To 119 Projects",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOa1FmNnB3azRCbHYwZHFGTS1Ta185SjZmY09kdWMzMmZiZFZQeGdPSzVCNDRTYnM5aUlNVUQxeEJodm5PdjFGdXJQTnlQMXdGSEZhRllOeDNrdmttN25ZdWtzM3pPc2ptRFhTOGdQb0gyZERtOUdmOTFtUHowdmlPR1hSWkNINHpabkJDdkxBUVVHNk5YZkNwME5tV0s4SEVObUZpSzl3cmJGcV90aHMwNzBUVkFjWE0?oc=5",
+   "published": "2026-12-01T15:02:52.000Z",
+   "source": "Forbes Middle East",
+   "feed": "GCC deals: financing"
+  },
+  {
+   "title": "Eisenkot edges closer to new Israeli government",
+   "link": "https://www.thenationalnews.com/news/mena/2026/12/01/eisenkot-edges-closer-to-new-israeli-government/",
+   "published": "2026-12-01T15:01:30.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "UN Shipping Agency Unlikely to Agree on Carbon Price, Sources Say",
+   "link": "https://gcaptain.com/un-shipping-agency-unlikely-to-agree-on-carbon-price-sources-say/",
+   "published": "2026-12-01T14:59:17.000Z",
+   "source": "gCaptain",
+   "feed": "gCaptain"
+  },
+  {
+   "title": "Five who helped ‘Knightsbridge killer’ flee UK viewed Egypt flights hours after stabbing",
+   "link": "https://www.thenationalnews.com/news/uk/2026/12/01/five-who-helped-knightsbridge-killer-flee-viewed-egypt-flights-hours-after-stabbing/",
+   "published": "2026-12-01T14:57:01.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Abu Dhabi Exchange to List Grayscale BTC, ETH ETFs on December 9",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQ0tYZFE5YU1vcUtjY29QbDdjd3l6S0JHb3ZvRjItenJkWkEyeWc5UU1oaFZzTU1yTEpNMTlMY0gxeWhjQ2czUXI0Z3FSalRoakFOSXpmOS1vUmlOc3JuUFZHWTUwdnZqOXJFbnBPT2FoeXZxY1pxck90b1lobUhadWFGOHVRc1FoNV9NNGJKMkRKVzdN?oc=5",
+   "published": "2026-12-01T14:48:45.000Z",
+   "source": "FXDailyReport.Com",
+   "feed": "GCC deals: listings"
+  },
+  {
+   "title": "Nvidia's Jensen Huang believes he didn't share sensitive information",
+   "link": "https://www.thenationalnews.com/future/technology/2026/12/01/jensen-huang-congressional-hearing-nvidia/",
+   "published": "2026-12-01T14:47:04.000Z",
+   "source": "The National",
+   "feed": "The National"
+  },
+  {
+   "title": "Moving the UAE forward: Why the future of cities is about people, not buildings",
+   "link": "https://gulfnews.com/uae/dubai/moving-the-uae-forward-why-the-future-of-cities-is-about-people-not-buildings-1.500767831",
+   "published": "2026-12-01T14:44:43.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
+   "title": "UAE strongly condemns attacks by Israeli settlers on two churches in occupied West Bank",
+   "link": "https://gulfnews.com/uae/government/uae-strongly-condemns-israeli-settler-attacks-on-two-churches-in-occupied-west-bank-1.500767676",
+   "published": "2026-12-01T14:33:09.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
    "title": "PIF fully allocates $11bn in green bond proceeds to fund 119 projects",
    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZmo0MmRsTkVEdXU1S1YtQjVfR3JnQXpoTXB0WUV5VzAzOXdkaEFXQlJWeWt5OHVmTl9lR1UwYVFZVTM1VnlYdmlGVkNqMlFVYzNTbnptbVJRck5rOHJnMzQza3hOVzV6NlZ1cFNoR2d4dUtyNHRCRy1VbHhrZUJxekdEb0Mza2pobXl1VHk4Wm9QMUlneUlObUQxODhyaVQwV2VwdEExNDZjQU1iWlVn?oc=5",
    "published": "2026-12-01T14:31:08.000Z",
    "source": "Arab News",
-   "feed": "GCC deals: financing"
+   "feed": "GCC funds: PIF and QIA"
   },
   {
    "title": "UAE National Day: From nurses to chefs, meet residents working while country celebrates",
@@ -9249,18 +9644,18 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "Hamdan bin Mohammed meets with Chairman of Maersk",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMTU3Mmp6VURoNUpjT0hhMm4yUGNSVGh2V1hwakFvQTFHVU5xc2ZnbFo5WFlVeUViV3Rnb2l3YU91NTI3eThXeVR3UnFDOWNTQW5Ob3IyZ0hiQXBBTXhlRlZUWUhscXUtRExDREQ4WHJhRnlUVTZyd2RsLWhzbWlGQm1GQjVjb2hKTExyUg?oc=5",
-   "published": "2026-12-01T14:23:12.000Z",
-   "source": "WAM (Emirates News Agency)",
-   "feed": "WAM (Emirates News Agency)"
-  },
-  {
    "title": "Son runs over parents, killing both, in dispute over family home",
    "link": "https://gulfnews.com/world/asia/india/son-runs-over-parents-killing-both-in-dispute-over-family-home-1.500767795",
    "published": "2026-12-01T14:23:01.000Z",
    "source": "Gulf News",
    "feed": "Gulf News"
+  },
+  {
+   "title": "Adib raises Dh1.75 billion as rights issue attracts over Dh13 billion in subscriptions",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQmprZDlMeU9aZlktM2pfWGFvQTkzM0NseFJDVXI4bHUwRUxhNndHRFAwWVZ0SUFINGdHNFY5VV9MZ1c3TXl4VWJlWWFpcmExZTUzV2lLSkNLeVN6WXl3cXZVVk9GTGlOLTVZeEZPNUU3V0daZVhSNnByajF4XzNCWk0wUUJKTmNzMERZRGRhWVFnWmd2eWpoNHVrS0VkalduU0UzaDg5RDZZZFBCVGZTM2E1Sm95eFNhVjBCWkJvcWnSAcgBQVVfeXFMTmZ0NEJaUUVHam5YQnBOVF85aW9LYjVLanhPS3BlSDZlTEEyOEI2S2I5M0c1Mmd1cGxfOHFGbXhEYnhxV3BLSFFBVGhNQjhRYUdubWxKbklfeVhXN1kxY1J4UHpwRkxyTFZYdXRvS1ZmQUp2aXhxaFZzam5fS1JNUVhqVzZyaDc4YW1ydjRrREpyQmpnbE91cFIzTEJ1UEdpb18xQ0Z5ZUV3Z2phbnJGRGlBSUFkUUhZcEhiNmljYUZCamMzZ1dmcW4?oc=5",
+   "published": "2026-12-01T14:21:29.000Z",
+   "source": "Khaleej Times",
+   "feed": "GCC deals: financing"
   },
   {
    "title": "UAE weather tomorrow: Rains expected on National Day; low of 23ºC in Dubai",
@@ -9305,13 +9700,6 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "Emirates opens new retail store in Amman, expanding its presence in Jordan",
-   "link": "https://gulfnews.com/business/aviation/emirates-opens-new-retail-store-in-amman-expanding-its-presence-in-jordan-1.500767780",
-   "published": "2026-12-01T14:03:17.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
    "title": "The ‘Emirati signal’ to the world: Actions speak louder than narratives",
    "link": "https://www.thenationalnews.com/opinion/comment/2026/12/02/uae-diplomacy-action-global-rankings-national-day-eid-al-etihad/",
    "published": "2026-12-01T14:00:00.000Z",
@@ -9324,20 +9712,6 @@
    "published": "2026-12-01T13:58:00.000Z",
    "source": "Zawya",
    "feed": "Zawya"
-  },
-  {
-   "title": "India’s Lok Sabha passes Delimitation Bill: What changes and what happens next?",
-   "link": "https://gulfnews.com/world/asia/india/indias-lok-sabha-passes-delimitation-bill-what-changes-and-what-happens-next-1.500767770",
-   "published": "2026-12-01T13:55:32.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "One home, countless dreams: Gulf News celebrates 55 glorious years of the UAE",
-   "link": "https://gulfnews.com/uae/one-home-countless-dreams-gulf-news-celebrates-55-glorious-years-of-the-uae-1.500767728",
-   "published": "2026-12-01T13:54:58.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
   },
   {
    "title": "Abu Dhabi Police share video warning public against breaking law over National Day",
@@ -9361,13 +9735,6 @@
    "feed": "GCC deals: listings"
   },
   {
-   "title": "UAE weather: Rain expected from Wednesday to Friday, temperatures to drop over weekend",
-   "link": "https://gulfnews.com/uae/weather/uae-weather-rain-expected-from-wednesday-to-friday-temperatures-to-drop-over-weekend-1.500767753",
-   "published": "2026-12-01T13:52:41.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
    "title": "Gauteng Legislature calls for integrated Human Immunodeficiency Virus (HIV) and Tuberculosis (TB) response as Gauteng marks World Acquired Immunodeficiency Syndrome (AIDS) Day",
    "link": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxQSkc4S3ROVHVpeGVnQXZEVUFkT2NnaFpEZmItMk1hME1uU2YzaER2d3B4X1laY1Jya2NnbDJqN3J6MG93Q3dtR09oNXBwQkxGcExmMDd4Z0JJdG5vZlYtRUlucENmNXhKYTN6cmRobWhOUEk1azFiQUsyOGtsLXBIMjZLam9HZUQ0SXhKenZzZnVzVy1ERldEVXY5eFFkaFllVHZFakRJc0xzRVpuR0wxSXRXWHc2VS1fYTBtQllmdUtrWHRDRGhRNXI4TGh6bHNfNVV0VEwzNnVjVjNtRlZuZDhyUGE0OGZsNkFKUTA1TzZqdkFtb0pRd3RTbWctMFR4bUdOeXlfdURDM1RJd1FVZmdFbFBFS2NtU18wcjhUc1BFSmZaczh1YnNNNllxaVFlaFZQX1RmdTFGZ3dJRzNpNTdhZ0NNMFo0bV9kRGV4ZlZDRmZBbHMtUTNn?oc=5",
    "published": "2026-12-01T13:51:00.000Z",
@@ -9389,18 +9756,18 @@
    "feed": "The National"
   },
   {
+   "title": "UAE turns to India for $800 million BrahMos missiles deal as Iran war raises concerns over US arms supplies",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPNENPWUJ2ZjNiTS1DLXROWGwzaGVScmxfMXVmb1NITHZHaWRlWVZBbktYYmswZ3h2bXZRQndDTzhCeG9hcTFTTGdPNFktdEdxTFkta1pnMFdBWl93MS1LRnRZX0ctOEN1Z2VVT2VmQ2JZMTBhem9RSjdKaFZqN0piejdEcTRoZkJ2NWFsbktydXhmdFJHMEtPd3ZWNi1XaWRKYVhLSzg1dGs0UFdVcGpkOWNDcmZTanNVaUYxbE9vVnpUcVQ3NzJqSW1IdWNldlVxUWhkY1MyMkdTclVha25BMnB4Nlc1OXJXcmdUeHVTRWkyRVQy?oc=5",
+   "published": "2026-12-01T13:36:23.000Z",
+   "source": "Livemint",
+   "feed": "GCC deals: financing"
+  },
+  {
    "title": "Fatima bint Mubarak receives wife of Turkish President",
    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNMGVhQlhHUWlhbkZqcl9iLXZhZFlsZEVzZmx1dC1aUi1ITVRtYU45MEJyUVBlaGptUUg5TWRjekNIS1ZwdDRVV1EtM0g5MGc1WDNhM0pxeFhEeS1kWGtONzJZUUFTT2VYTkhfVXNseFdtVzRQR256RVFCTjBOaWpaSlBod24zZw?oc=5",
    "published": "2026-12-01T13:34:53.000Z",
    "source": "WAM (Emirates News Agency)",
    "feed": "WAM (Emirates News Agency)"
-  },
-  {
-   "title": "OGold launches Layla, an AI-powered assistant transforming how customers invest in gold and silver",
-   "link": "https://gulfnews.com/business/corporate-news/ogold-launches-layla-an-ai-powered-assistant-transforming-how-customers-invest-in-gold-and-silver-1.500767742",
-   "published": "2026-12-01T13:33:11.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
   },
   {
    "title": "Antiquities star Zahi Hawas sues rival Egyptologist for defamation",
@@ -9410,27 +9777,6 @@
    "feed": "The National"
   },
   {
-   "title": "India lawmakers vote to expand parliament, redraw constituencies",
-   "link": "https://gulfnews.com/world/asia/india/india-lawmakers-vote-to-expand-parliament-by-50-speaker-1.500767727",
-   "published": "2026-12-01T13:32:42.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "Saudi Aramco Said to Eye Stake in Bharat Petroleum's New Refinery in India",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUFREbU5McjVmYTlSN19BQkZOMnZmY0tmRWVTaXNGZlEzVjRtaDJiOWVTdlcwWWQxLVhheURBSXNOTXk2eHd0bVBjNlpPa2RDTU96NWZzc0VZYjdZN1F5SEhzVnVYOG9jN0NYVllxQ2Q4YWlVbjJOampfVUUtUEtrb2hMb2VPWXBIZDZVOWtiYnlsN2RCQXhUVEtZeEFKR1BHeEwzLVdGU09sSFRCemhIOWhwaVd3ZjdveHJncFJ5eHE1Ry11NUE?oc=5",
-   "published": "2026-12-01T13:32:17.000Z",
-   "source": "marketscreener.com",
-   "feed": "GCC deals: M&A"
-  },
-  {
-   "title": "Shrapnel hits UK ambassador's residence in Kyiv: UK PM",
-   "link": "https://gulfnews.com/world/europe/shrapnel-hits-uk-ambassadors-residence-in-kyiv-uk-pm-1.500767704",
-   "published": "2026-12-01T13:29:46.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
    "title": "QatarEnergy signs long-term LNG supply deal with India in expansion push",
    "link": "https://www.thenationalnews.com/business/energy/2026/12/01/qatarenergy-signs-long-term-lng-supply-deal-with-india-in-expansion-push/",
    "published": "2026-12-01T13:28:03.000Z",
@@ -9438,11 +9784,11 @@
    "feed": "The National"
   },
   {
-   "title": "'This case should not be here': Duterte's lawyers challenge ICC drug war prosecution",
-   "link": "https://gulfnews.com/world/asia/philippines/this-case-should-not-be-here-dutertes-lawyers-challenge-icc-drug-war-prosecution-1.500767475",
-   "published": "2026-12-01T13:23:07.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
+   "title": "PIF allocates full $10.9bn of green bond proceeds",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8xYm5pU1ZCSjNoakpWN2Y5OXhsY0x1R0lkNGptOUJfVWxQUXlMNGtFUHlwQTlhQlhEWjl6RWxuUU1ZakJWOXRzUlU5eXNXRFFOU3RhZ285N2JIbUxnVDI2NXJkLWZvVTFNNDZMb05Td1dvQlhkWDJJ?oc=5",
+   "published": "2026-12-01T13:22:31.000Z",
+   "source": "MEED",
+   "feed": "GCC funds: PIF and QIA"
   },
   {
    "title": "President Herminie Receives Commemorative Coin Marking 50 Years of Seychelles’ Independence",
@@ -9452,38 +9798,10 @@
    "feed": "Zawya"
   },
   {
-   "title": "Trinity Rental announces luxury car experiences for visitors exploring Dubai’s supercar culture",
-   "link": "https://gulfnews.com/friday/friday-partner/trinity-rental-announces-luxury-car-experiences-for-visitors-exploring-dubais-supercar-culture-1.500767722",
-   "published": "2026-12-01T13:18:46.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "Pakistan, Russia eye closer defence ties in Moscow",
-   "link": "https://gulfnews.com/world/asia/pakistan/pakistan-russia-eye-closer-defence-ties-in-moscow-1.500767721",
-   "published": "2026-12-01T13:18:38.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
    "title": "OpenAI Abu Dhabi listing, Trump resigning? Saxo’s 2027 ‘outrageous’ predictions",
    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTQzaHlnWWhEeW9ORXo5RGtuM0pqX1FqUjhYbHdLVmVZUXhiU0VEVXUzUkpOZnM1dnltN042elFPSjlzY3VwR0lPbkJZaGwtQ0w1ZnRaWldzNlF1b25zNlNCUDZJM2RMS1BfQ3lxMUxmUGd5Wm9yYTZRVmQ5QUdIU2lvNDYxMHBVYVpZcEozeTl4anNIUGZpdExHX2o2cmxMRlVaTkt6d2RTNlU5U015NXNR0gG6AUFVX3lxTE1LSnZ6c21zNFpuN2ZHakNDSy1fc21lTDNWYUNXTGd2X0VfQ3h1VjVjU0VDOUJ0MzlpMjhLcXJ0bk81UjVtUUVOT0pSVXJueHdrSV94SUNwdGtXSGNXelpLZ2c1V3AzdGJqOWRuaWZ4QV9HUEhzVC1pdTBVd1ZlcWx3bWc5TW42cU9QRS1hdGtudW4wb2JUTld2a0VjSzRlLUdMZS16ZUhxckhlbnJBT2NSdzZZQkVQUFljZw?oc=5",
    "published": "2026-12-01T13:17:12.000Z",
    "source": "Khaleej Times",
-   "feed": "GCC deals: listings"
-  },
-  {
-   "title": "Trisha Krishnan rules out politics, distances herself from fan groups using her name",
-   "link": "https://gulfnews.com/entertainment/south-indian/trisha-krishnan-rules-out-politics-distances-herself-from-fan-groups-using-her-name-1.500767715",
-   "published": "2026-12-01T13:16:09.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "Saxo's 2027 Outrageous Predictions Will The Outrageous Become Reality?",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOc3BMdHB0eFA4X1VreHJ3OTdXM0x4c2czZ1l5RFNkTGxkaGZ1VEJQemVFZ2RUOFNxMW9Hc0xkNUNkQWpBeXFJWFgxYlJEeHdiY3JrbWZ3VVVhTkJmbDJzY2JpemdtWDY0N0lKaHdLUGJJSHRsLTZGM1JyR0Y2VnNRUk1NdWxwb0NoVjFKSURHZW02OUhZb0pXb0czRWJFQkU?oc=5",
-   "published": "2026-12-01T13:15:42.000Z",
-   "source": "MENAFN.com",
    "feed": "GCC deals: listings"
   },
   {
@@ -9515,42 +9833,14 @@
    "feed": "Zawya"
   },
   {
-   "title": "Egyptian girl, 14, dies on flight to Saudi Arabia while travelling with family for Umrah",
-   "link": "https://gulfnews.com/world/mena/egyptian-girl-14-dies-on-flight-to-saudi-arabia-while-travelling-with-family-for-umrah-1.500767679",
-   "published": "2026-12-01T13:00:27.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
+   "title": "SoftBank sells $200M Lenskart stake in fresh exit",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOem5TbzJkU2hoZjRvWWprUzlEb1hVMnNDaUc2c29OZnZ3ZG1SQkd5UWJhNE9fbGJJZHJZVnVWZ3BpeFFXeWktNC13UDRhM3lFR25aTzFXcjBDV1hnWUZjaWR0MDVWMjJPOEIxTFV6TmFhN2JSTURwM1RlbndxekFRemYyc3hlcEdTTVE?oc=5",
+   "published": "2026-12-01T12:59:05.000Z",
+   "source": "Dealroom",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
-   "title": "Fight zombies, explore virtual worlds and watch movies without leaving home",
-   "link": "https://gulfnews.com/best-buys/BestBuys-lifestyle/fight-zombies-explore-virtual-worlds-and-watch-movies-without-leaving-home-1.500766767",
-   "published": "2026-12-01T13:00:00.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "Boehringer Ingelheim builds on CRM United campaign with football-themed museum event in Dubai",
-   "link": "https://gulfnews.com/uae/health/boehringer-ingelheim-builds-on-crm-united-campaign-with-football-themed-museum-event-in-dubai-1.500767658",
-   "published": "2026-12-01T12:58:28.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "Eid Al Etihad: Abu Dhabi motorists offered four-black-point reduction for safe driving during celebrations",
-   "link": "https://gulfnews.com/uae/eid-al-etihad-abu-dhabi-motorists-offered-four-black-point-reduction-for-safe-driving-during-celebrations-1.500767438",
-   "published": "2026-12-01T12:56:29.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "UAE tightens rules on AI use to prevent misuse of national symbols and deepfakes",
-   "link": "https://gulfnews.com/uae/ajman/uae-tightens-rules-on-ai-use-to-prevent-misuse-of-national-symbols-and-deepfakes-1.500767686",
-   "published": "2026-12-01T12:54:39.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "UAE drivers can get 40 per cent discount on traffic fines in Umm Al Quwain",
+   "title": "UAE drivers offered 40 per cent discount on traffic fines in Umm Al Quwain",
    "link": "https://www.thenationalnews.com/news/uae/2026/12/01/uae-drivers-can-get-40-per-cent-discount-on-traffic-fines-in-umm-al-quwain/",
    "published": "2026-12-01T12:52:08.000Z",
    "source": "The National",
@@ -9564,46 +9854,11 @@
    "feed": "Gulf News"
   },
   {
-   "title": "Abu Dhabi's free Festival of Health returns this December: Dates, locations and activities",
-   "link": "https://gulfnews.com/uae/health/abu-dhabis-free-festival-of-health-returns-this-december-dates-locations-and-activities-1.500767677",
-   "published": "2026-12-01T12:48:50.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "Saudi Arabia shares higher at close of trade; Tadawul All Share up 0.34%",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOVVo4LXNvOUt3ZF93V0VfOUlMUnRvbFhMaE52MTZud29laUd2Q3dTT18wTHoyTmxOREozaTZfbUgwOGVfYmFKLUx5RE0weXUxOUJhWDZ0cUZPQ2g2SllJZTlzejRRSERNU1FtaVpmTFlxM0hGTlFUTjZGZTF5VG9taXdSeHBiVEo0TWVFOWRTeG9hTU1hSlZ1UEQ2RG43X3lYbzAyaE14U0xaSnZ4eHgxRUdIRHl5Ym0tVm84aTVjZlNLb1E?oc=5",
-   "published": "2026-12-01T12:45:00.000Z",
-   "source": "Investing.com UK",
-   "feed": "GCC deals: listings"
-  },
-  {
-   "title": "Emirates named world’s best airline for inflight entertainment, wins award for Starlink innovation",
-   "link": "https://gulfnews.com/business/aviation/emirates-named-worlds-best-airline-for-inflight-entertainment-wins-award-for-starlink-innovation-1.500767657",
-   "published": "2026-12-01T12:42:48.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "World Cup winner Andres Iniesta joins UAE National Day celebrations",
-   "link": "https://gulfnews.com/sport/world-cup-winner-andres-iniesta-joins-uae-national-day-celebrations-1.500767576",
-   "published": "2026-12-01T12:40:28.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
    "title": "UAE government issues digital bond on Euroclear’s D-FMI",
    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUmNBOWIzSXhmeXBiSDBYR0psZUpyQ0Ztc0NXME1Ha0dzNFRBQ1NiZE1JSXREZm1kUzl4SGxmUS1vTF84OTY1NGFvT2JmeE8tNTBiWm54eDlMdzdqeVprNS0zaXhrUjhpOE4tWmRfQTFFMVE1cG9nUE1Qejk0U1lwbWZEdE1OU2h6ZkRRSXdsZw?oc=5",
    "published": "2026-12-01T12:40:15.000Z",
    "source": "Ledger Insights",
    "feed": "GCC deals: financing"
-  },
-  {
-   "title": "Iran dreamt of becoming a regional powerhouse by 2025: What went wrong?",
-   "link": "https://gulfnews.com/world/mena/iran-dreamed-of-becoming-a-regional-powerhouse-by-2025-what-went-wrong-1.500767360",
-   "published": "2026-12-01T12:36:43.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
   },
   {
    "title": "Sharjah announces free public parking for 2 days on Eid Al Etihad",
@@ -9620,39 +9875,11 @@
    "feed": "The National"
   },
   {
-   "title": "Guggenheim Abu Dhabi reveals new details of its art collection, curatorial vision",
-   "link": "https://gulfnews.com/uae/abu-dhabi/guggenheim-abu-dhabi-reveals-new-details-of-its-art-collection-curatorial-vision-1.500767492",
-   "published": "2026-12-01T12:35:45.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "BPCL discusses sale of refinery stake in southern India project to Saudi Aramco",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNalNuVllYVnEydzRJTFR1N0JTSGZlTVF6ZHU2ZFRoS1U1azNsd1JiU2dWd0Q1elBTMVMzTkdyVnlod0pYUHZ5dWFILVhDSEJOd0x1RUpTcjh3S29mUmdLZHYtamJaRDlCNXNaWW55S0R0RXFqdG80cV9WNFFvQjFWQ0VVYzRtTXF4OWR4WGRR?oc=5",
-   "published": "2026-12-01T12:35:35.000Z",
-   "source": "Traders Union",
-   "feed": "GCC deals: M&A"
-  },
-  {
-   "title": "Medcare doctors rescue a 12-year-old boy with life threating bleeding",
-   "link": "https://gulfnews.com/gn-focus/company-news/medcare-doctors-rescue-a-12-year-old-boy-with-life-threating-bleeding-1.500767638",
-   "published": "2026-12-01T12:34:21.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
    "title": "How a Houthi Blockade in the Red Sea Tightens Iran’s Grip on Global Energy Supplies",
    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOXV1NXBjcGJ6b2tGVG4zMTZPTTVFRjRkd3RLN2ZQRVRONGUzLWoyVUMyVEJwcHplSlpWRndNZk5jSXRxM3Y4aElFYjZEOWprcGpHQjNZNmY5Q0lsa1Bqd3FUTkozbHJJZkFGYjZTbU1JVGYwejlDbW1HcUlPRU5waGQ0S25URTNDRmZzV2hHSkt3ekhsTEduWG9JNDUzSXYyaEVWcmR6ZnJrTXlqUWJxblFR?oc=5",
    "published": "2026-12-01T12:33:11.000Z",
    "source": "EnergyNow",
    "feed": "Shipping chokepoints"
-  },
-  {
-   "title": "Minerva Virtual Academy joins BSME, pioneering online British education in Middle East",
-   "link": "https://gulfnews.com/gn-focus/company-news/minerva-virtual-academy-joins-bsme-pioneering-online-british-education-in-middle-east-1.500767629",
-   "published": "2026-12-01T12:31:17.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
   },
   {
    "title": "EAD unveils RCE Abu Dhabi's 2026–2030 strategy",
@@ -9662,13 +9889,6 @@
    "feed": "WAM (Emirates News Agency)"
   },
   {
-   "title": "French economy slides into technical recession: Why does it matter?",
-   "link": "https://gulfnews.com/business/economy/french-economy-slides-into-technical-recession-why-does-it-matter-1.500767521",
-   "published": "2026-12-01T12:29:53.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
    "title": "Suez Canal chief named among Lloyd’s List Intelligence’s 100 most influential maritime figures for 2026",
    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9hSlZVYW0zME51MHNwbXdzQnZ5Nm9PTlpFVEd6bElnVEtQNUlkOFY4d0NHek85RV9WNTVHaVhrNVFEYTcwRmdJTWFaUUV2cWg3VnRiWm80Vkk?oc=5",
    "published": "2026-12-01T12:29:24.000Z",
@@ -9676,25 +9896,25 @@
    "feed": "Shipping chokepoints"
   },
   {
-   "title": "Roger Federer and Rafael Nadal reunite on court in nostalgic moment",
-   "link": "https://gulfnews.com/sport/tennis/roger-federer-and-rafael-nadal-reunite-on-court-in-nostalgic-moment-1.500767619",
-   "published": "2026-12-01T12:24:09.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
+   "title": "News by CNBC TV18 on TradingView, 2026-12-01 — cnbctv:763bf1550094b:0",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5OZmhyM09tNHAxT1c3THZfeEVQMnZMNWdjaXl3bW5Vd1ZFZGNRdzg2eTJFZUJVc1gtRlRXYy1uLWR0dFREMmtpRjFEeVY4aUluT3JkeGJrTmJ6UzgxTjhhY0VxMFVXY3c?oc=5",
+   "published": "2026-12-01T12:27:34.000Z",
+   "source": "TradingView",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
-   "title": "Dubai Holding Community Management to unveil transformed Al Ittihad Park on Eid Al Etihad",
-   "link": "https://gulfnews.com/business/corporate-news/dubai-holding-community-management-to-unveil-transformed-al-ittihad-park-on-eid-al-etihad-1.500767607",
-   "published": "2026-12-01T12:22:15.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
+   "title": "Oil Prices Rise After Ship Attacks, US-Iran Talks Deadlock",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSXFwRjliNjJSakhhNDA1YlQ3S20zRG82UUhOMnhxanFONHdpT09sWlVGb3Q4RmRqbTBzSWg4RVVKb3piREVQUjI1cFphaVpiQi03Y1IyMFRWMmkwOEc2RVN0bF9jajNiYWdHWU84SGcycGwzY2N2czV0NHJhOHlrc3JfSXMtYTQzS3dBLTZhN3FHdw?oc=5",
+   "published": "2026-12-01T12:24:02.000Z",
+   "source": "EnergyNow.com",
+   "feed": "Shipping chokepoints"
   },
   {
-   "title": "Flying to Switzerland or Iceland? New EU passenger data rules explained",
-   "link": "https://gulfnews.com/business/aviation/flying-to-switzerland-or-iceland-new-eu-passenger-data-rules-explained-1.500767581",
-   "published": "2026-12-01T12:13:57.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
+   "title": "UAE demands Israel takes 'full responsibility' for settler attacks on West Bank churches",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUDRzcjJ0RjdValhLd1RhaUJSdS1yQVAxa1VlZjFOUUNUV0taU24wcnZNVHFvNmZTMmc2RXhNUDh3QUpyalFEbVZNODVsNmttZnFhZl9CQlNla1NaNGJVR3J2VWJHSHJjcTZ0S1d4TnpScEU2S1c3ZWt0bE1Cdms3ZVk0MlRtTE04dE5VSzJieG3SAZgBQVVfeXFMTzhmLVMxN0tZUUw2aE1wTmhQRldpbjBtOXVlcDFlWTd3cEU3Z2c5ZGF0Mm1UVUhsRUFTVGVEajNHOWRNZDFDUUF6QVFxTHVwdkJUTjQ3YkJoTlZpbFJkbThhRWFMNXdCRlUzVGlYazdXM3U2dndCNll4M09pTXdwcHQxV3FZWXVhODJDSU5nak5xeUVUOWNxbng?oc=5",
+   "published": "2026-12-01T12:16:32.000Z",
+   "source": "Khaleej Times",
+   "feed": "Khaleej Times"
   },
   {
    "title": "BPCL in talks to sell 20% stake in new Southern India refinery to Saudi Aramco, source says",
@@ -9704,18 +9924,11 @@
    "feed": "GCC deals: M&A"
   },
   {
-   "title": "Pantone's 2027 Color of the Year is Aqua Splash, a bold swim away from Cloud Dancer",
-   "link": "https://gulfnews.com/lifestyle/pantones-2027-color-of-the-year-is-aqua-splash-a-bold-swim-away-from-cloud-dancer-1.500767582",
-   "published": "2026-12-01T12:09:16.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "The kitchen shortcut you didn't know you needed: 5 best blenders in 2026",
-   "link": "https://gulfnews.com/best-buys/home-and-kitchen/the-kitchen-shortcut-you-didnt-know-you-needed-5-best-blenders-in-2026-1.500766283",
-   "published": "2026-12-01T12:05:19.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
+   "title": "UAE National Day: Umm Al Quwain Police announce 40% discount on traffic fines",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNeDFROWRYUUFIVWdZa0ZvWjBkNXd5WFRCUTBVbTVpSDNzVEtNSXNJZWk1RHpZVDZTdS1GWVZScEVVVFpFdm1FTnJxc0xpRzlSQ1czLWY5WWRPXzZLYWlFazlYSEVmeGRFT1pLbmhjX0NWVFE1RUxvcmE0ZnYxVElqTTBUXzJVdlUxSm8yUnhqcmpMa1RRWnFyN01ieUZaVDA0Z2t6TWU0LUJhQzDSAbMBQVVfeXFMTnNPWGo4T2J2QXN5YWVDS1B6Xy1aR0YxQzNucVQ3enBHeGd2cUdCbTRUd3ZJbXdtMk1aRnJ4MkpIUmQyVFFua3dGbVF3WmNsQS1HZERFR1dWT01Tb1RObEMwNGFhNnJDSkFfQ0gyc2RmRUVMYzhhb2RzbXZ4cmwwTVBNUWk5ZXZ6S2NrZjNHd29DQklDY014ZGVHcjFTN0d6YTVUMERwTjRnakw0dG0zNzU1VWM?oc=5",
+   "published": "2026-12-01T12:04:03.000Z",
+   "source": "Khaleej Times",
+   "feed": "Khaleej Times"
   },
   {
    "title": "Woodside and Chevron wrap up major Australian offshore asset deal",
@@ -9725,25 +9938,11 @@
    "feed": "Splash247"
   },
   {
-   "title": "Global Youth Water Envoys to present key priorities at UN Water Conference in Abu Dhabi",
-   "link": "https://gulfnews.com/uae/abu-dhabi/global-youth-water-envoys-to-present-key-priorities-at-un-water-conference-in-abu-dhabi-1.500767557",
-   "published": "2026-12-01T11:59:33.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "The $800,000 door to America is closing fast",
-   "link": "https://gulfnews.com/gn-focus/company-news/the-800000-door-to-america-is-closing-fast-1.500767562",
-   "published": "2026-12-01T11:58:59.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "Diabetes clinic visits in UAE rise 5.9% as Emirates Health Services records 23,588 visits",
-   "link": "https://gulfnews.com/uae/diabetes-clinic-visits-in-uae-rise-59-as-emirates-health-services-records-23588-visits-1.500767556",
-   "published": "2026-12-01T11:54:34.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
+   "title": "ZOI brings over 1,000 global connectivity leaders together at ME GCCM 2026 in Muscat",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPcXBtV1p4ckZPcDZ5Wm03ZUw4R3luVUQxRWNNODl1cGtHOEdxeVZuM0FQOTc4TVY4RWRYdGYzbWRoSlpKeFNhdTBtWkhiem1FTzVZRnVqZ3pZVm9KeUZHajNTMmNVaGctem1mZEtrd1BnYzV4MHpqUjN4OC05cnJBLU0tck5fcTY3WUNvOFF0UjRBZWJCN3BLYmJPalJHQVZyWEZOb2IxVWs3WVNRTm9DNkpqWXZTb0RZa3A0ZU9VVTJBaHRpeVpDZlZn0gHKAUFVX3lxTE9xcG1XWnhyRk9wNnlabTdlTDhHeW5VRDFFY004OXVwa0c4R3F5Vm4zQVA5NzhNVjhFZFh0ZjNtZGhKWkp4U2F1MG1aSGJ6bUVPNVlGdWpnellWb0p5RkdqM1MyY1VoZy16bWZkS2t3UGdjNXgwempSM3g4LTlyckEtTS1yTl9xNjdZQ284UXRSNEFlYkI3cEtiYk9qUkdBVnJYRk5vYjFVazdZU1FOb0M2SmpZdlNvRFlrcDRlT1VVMkFodGl5WkNmVmc?oc=5",
+   "published": "2026-12-01T11:55:14.000Z",
+   "source": "Content Media Solution",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "Turkey blocks flights to Iran under 'political pressure', Tehran official says",
@@ -9754,7 +9953,7 @@
   },
   {
    "title": "South Korea eyes Arctic shipping corridor to bypass Suez Canal risks and secure vital global trade routes",
-   "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNNU94ck9hTG4tSVFXNTdNNWF5MUR0am5EZ3h2NG9Vc3dySEVBcEtHUFZGWHhjay1vdHBCdzgtQmxmdEdBbXlYLTAycURYek1xeFU5YW94WVpYZ0xWMENsVHJNUnduZzVjTWhrOUV2N05DWktKSXZRUVROOXUtaGlTWGRpRHpIbUdTMzlDODR2eWgwLWl0SUhDdTRweTNieUUtZWI5SGZLZFB1WUR5LWdlVmIyd1NXZjFjY1dVbkIwMmZSNDNfTFZmR2pIdE1feGU5NFgwTXMzV21NdEpobE1CX3g5d0c3WWNxV3FaYTF6SnRsOWVpMVdV?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNTGw4MzNkVnRFM2RDeGdfNTBkWEZhaGExSlZwaVVLN09VNk9IMk5zNzVLVU5IUE5ZcHBRUnI3LXBsNDJUNmtRTHV2TWZORGZRS0RPTmZzTjFPNzlwN3BzTkdPQ2ZIa1B0YU05bU9Ra0pPSlIxaXAxSTZTT3l5MDVqdjBEQVVNS3BUZ0lTR2owNkhTTTRZZ2RFU0l4MHdUQ1B6RlAyLVZoMzNKSWdFeE1ra1FkYUl1N0EwRW9hSl91RmJkY3JxaXFQZkNjdGR3TUlPZ3FrVGFXT2JVR25wT2ZyNWxiaUYwdW1DOXdpUFhuUktDQQ?oc=5",
    "published": "2026-12-01T11:48:21.000Z",
    "source": "Business Upturn",
    "feed": "Shipping chokepoints"
@@ -9772,13 +9971,6 @@
    "published": "2026-12-01T11:47:58.000Z",
    "source": "The National",
    "feed": "The National"
-  },
-  {
-   "title": "Bhuvan Bam faces second FIR, lyricist Manoj Muntashir condemns act",
-   "link": "https://gulfnews.com/entertainment/bhuvan-bam-faces-second-fir-lyricist-manoj-muntashir-condemns-act-1.500767544",
-   "published": "2026-12-01T11:43:22.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
   },
   {
    "title": "Nvidia's Huang to face Congress after spy scandal triggered leadership crisis",
@@ -9830,27 +10022,6 @@
    "feed": "The National"
   },
   {
-   "title": "blu issues guidance on shower filter testing and certification in the UAE",
-   "link": "https://gulfnews.com/gn-focus/company-news/blu-issues-guidance-on-shower-filter-testing-and-certification-in-the-uae-1.500767538",
-   "published": "2026-12-01T11:31:58.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "UAE Eid Al Etihad: Umm Al Quwain announces 40% discount on traffic fines",
-   "link": "https://gulfnews.com/uae/umm-al-quwain/uae-eid-al-etihad-umm-al-quwain-announces-40-discount-on-traffic-fines-1.500767528",
-   "published": "2026-12-01T11:31:27.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
-   "title": "Thirty kilos of cents: Two friends build the UAE's \"Union\" out of coins",
-   "link": "https://gulfnews.com/uae/abu-dhabi/thirty-kilos-of-cents-two-friends-build-the-uaes-union-out-of-coins-1.500767495",
-   "published": "2026-12-01T11:31:18.000Z",
-   "source": "Gulf News",
-   "feed": "Gulf News"
-  },
-  {
    "title": "Africa Exports Oil, Cocoa, and Athletes. Only Two of Those Have a Plan (By Nicolas Pompigne-Mognard)",
    "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPVVZXTUJEYWlvZUhzdS1CTUN1UFA4NHhnUVg1SmxiQWpxRkdLb1JWLXh4YWJ6TlRBYnNMTmEycTExeTgxYkNYMjBpTHYyeFRpYWZXNHZYWjBQeEI2a1BlTjNDZnhpVjBQUnNBOWZNX2RNLTFJUy1ycTJhRE1PVTFfLXBYVTcyUDFsRkhWaHFnUkRreTFJSEZkREVUU1A4OXRmYllFczFzbTlkX2RYZEduV2pzR0FjTHZISUY4eElNWmFjdl9zeWw0UDdKQTI5bzllUW1sWG5rOW1YMll5MTZDZlZKZTJNQmlJMmFLSEp2aHpOWlBmdkhqNA?oc=5",
    "published": "2026-12-01T11:31:00.000Z",
@@ -9865,6 +10036,13 @@
    "feed": "Splash247"
   },
   {
+   "title": "SCA - For the second consecutive year.. Lloyd's List names Adm. Rabiee amongst the list of the 100 most influential figuers in the global maritime transport sector for 2026",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWWFPZ3RjOUFSNDI1Sm5KQ3lLTHl6MFdtblNZTWlaTzBtMFN2YVJpX04wbHJheXhmLVlOOTdYV082bnlqaEZab05QMmFXNDZfV2NuSUhoUFZDSVZwMnhFb2pSRmtXdXVkUGJBUjZ1TVNhRXNpUzVNbkpkZGxIWWNYZEsxeVM?oc=5",
+   "published": "2026-12-01T11:22:00.000Z",
+   "source": "Suez Canal Authority",
+   "feed": "Shipping chokepoints"
+  },
+  {
    "title": "Six people to face trial in Italy accused of funding Hamas under guise of humanitarian aid",
    "link": "https://www.thenationalnews.com/news/europe/2026/12/01/six-people-to-face-trial-in-italy-accused-of-funding-hamas-under-guise-of-humanitarian-aid/",
    "published": "2026-12-01T11:20:51.000Z",
@@ -9873,8 +10051,8 @@
   },
   {
    "title": "Dubai Shopping Festival unveils waterfront light show",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQREJobHc1ZktRVzBjUEVFaE04ZlQ2RF9PMWxBOVRYdURKelFyR2U1WkdCV0IzR1laQTliTkVNNXJROGtSUUhKeFR4SWhRcUQ1SUlFX2lZX01jM2p4RFRyaEs3eUV3SFJ6X0ljdG5HWl9LYmhXeGdmN2Q5WmNXdVJ3dGR2OThnb05xbmtCeFNxZFA5NDQ?oc=5",
-   "published": "2026-12-01T11:17:09.000Z",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNzliYUdJbXR5ZDVxZG4tM1c2S2o5aU0zdlhnWlhWa1h0c1ZZT2VVR3U0bUowMWp1UlpQdzNNc1RRY3YtSHpIZXFOTGw2ZUxUVjktQWl6ODVkcjVsRFlIa2RMMjc3UVd3d204UEtWczBvX211c2FfTHc1YktLcDVtY1pzYmFqT1dMRHVsUml2MkRPbGdUSXJ0Vw?oc=5",
+   "published": "2026-12-01T11:12:48.000Z",
    "source": "TradeArabia",
    "feed": "GCC deals: property launches"
   },
@@ -9884,6 +10062,13 @@
    "published": "2026-12-01T11:12:02.000Z",
    "source": "Arabian Business",
    "feed": "Arabian Business"
+  },
+  {
+   "title": "Kuwait, China review progress on 3,354-MW renewable energy projects",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPTFlkWHBkWm1YVnBudzFPaVF4X2RCRE1WN0FnS1ByajNCWXNDN2kwR1RTTVA1RU1vdDFDeE04S2tfcGF3d19OMmRpYk4ybGlGOVhOcUUxNWF2SkZMUVlGUGxIZmt2MHFNTlVRdGNCOUlpWm5fQ21NMUw2c20zR0w4VG1uMGwweEZwLTY0TXh1UEplS3l6?oc=5",
+   "published": "2026-12-01T11:04:45.000Z",
+   "source": "Times Kuwait",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "Precious Shipping continues fleet overhaul with $7.8m bulker sale",
@@ -9921,11 +10106,11 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "Germany's Knauf Cleared To Acquire Remaining Shares In Saudi’s United Mining Industries",
+   "title": "Germany's Knauf Moves To Fully Acquire Saudi’s United Mining Industries",
    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbDZDNC1hOVd4VHRqSjJkMFYwRDRzR2hHeGxVYkEyOExmYzFrTFVhOFBUS2FJUTJwR09xelFYWUUtZHZlX2FjR1hyRGtMenVYLUhHZFF5dHJXd0ZDeGNBR2tFTzFFTXBGcEdmVWRKSHJjcnA4cGpfRUJHZEJmTTE2VUZCNVMyZHJza1poaVJuQnhXLWx4aVQxQThJZlY1WE41cE51N3pVT1RYc04zMlBrQkdPTTc3dlJkZnBfVmE0LXFOT0VmLVdJdQ?oc=5",
-   "published": "2026-12-01T10:54:23.000Z",
+   "published": "2026-12-01T10:54:30.000Z",
    "source": "Forbes Middle East",
-   "feed": "GCC deals: listings"
+   "feed": "GCC deals: M&A"
   },
   {
    "title": "Abu Dhabi's ADX opens fast-track listing route for start-ups",
@@ -10019,6 +10204,13 @@
    "feed": "Zawya"
   },
   {
+   "title": "Why Did Arini’s Master Fund Losses Deepen to 32%?",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOU1kTUF0N3ZFZUZDZTB6T2tBMVlNZGw4TWhWMHJpZVk0ZEZSYUpVLUtNYkZkdU9oRXhCcWg1Z3ZaQzB0OWJfZGw1ZFJpWlhjVFNJa3pqbU1YZ2t5a3dfTU9pR0o2ZjZrOHlUOEx4ZGVWbm9pSWxtVkw0eklLbHFrYTIyemxFVEJqU2lBS1daTDNJb0U2UnFJ?oc=5",
+   "published": "2026-12-01T10:19:46.000Z",
+   "source": "Disruption Banking",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
    "title": "Israel's destruction of southern Lebanon may amount to crimes against humanity, UN finds",
    "link": "https://www.thenationalnews.com/news/mena/2026/12/01/israels-destruction-of-southern-lebanon-may-amount-to-crimes-against-humanity-un-finds/",
    "published": "2026-12-01T10:17:33.000Z",
@@ -10066,13 +10258,6 @@
    "published": "2026-12-01T09:55:48.000Z",
    "source": "Khaleej Times",
    "feed": "Khaleej Times"
-  },
-  {
-   "title": "Aureum launches AED 250mln industrial park at RAKEZ as first phase of 130,000 m² master-planned development",
-   "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQcVNfUFh2dWFUMGVLMldDYml4alZ1RDFqenZaenRpX293YXVHNDZQRGpiZFUyUmpxY2VKb1JJM0wzYWRpQ2VHUUhtQ1dLNkxsRGkwOGw3T2pvUm5VX2JVNnFRbThDX3JuaVJZXzNlXy1QYUJXZXVZc0hDU2ZWdF9UYXRuZHA3SHdfMGZqZWRaSmtSWkY4ZGQ1SlU0TDg1Z01ZSzluTVd4SmtITlc4T18yajJGN3JZMUVUU3RreGFIeGF1WVM0OVBBOGhkVldBdzBrMHJfNWk0d19CMTZkLURGRnlwR2diQWlhTjdQZ0p1NXFXeTJlU1cxOGNYYw?oc=5",
-   "published": "2026-12-01T09:55:00.000Z",
-   "source": "Zawya",
-   "feed": "Zawya"
   },
   {
    "title": "Israeli settlers torch Palestinian churches at start of Christmas season",
@@ -10131,13 +10316,6 @@
    "feed": "The National"
   },
   {
-   "title": "Wisdom Marine heads back to Tsuneishi for $84m bulker double",
-   "link": "https://splash247.com/wisdom-marine-heads-back-to-tsuneishi-for-84m-bulker-double/",
-   "published": "2026-12-01T09:35:00.000Z",
-   "source": "Splash247",
-   "feed": "Splash247"
-  },
-  {
    "title": "Stocks start December higher as dollar eases, Fed and AI in focus",
    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWHBIOVg2ZGdNVXpsRnZpVVF2Ujd6bk9lRXlfWV9yenlFVDlVNnhXbExDMTZrMER2eGs5RUd3MnZZN1Jvd0dRcUd2Y3lQTWxibUhkUzlXdWpxMHFPZFg5TEpjbGxiazRYMmJLV2Zqdy0yVHgwWVFEM01PSEppVHNsdnY2MGtuSFpKbGVMTkxBcEZsTHJMTnRkMHA4UEVON083NnFTS3VWUmVTaGFyVEdLQjJnTQ?oc=5",
    "published": "2026-12-01T09:32:00.000Z",
@@ -10164,20 +10342,6 @@
    "published": "2026-12-01T09:11:00.000Z",
    "source": "Zawya",
    "feed": "Zawya"
-  },
-  {
-   "title": "Saudi Azm signs SAR 398.1M deal to acquire Azm Fintech",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9QbGE1VmQxOFdPVFpXWHNzVFlxanlLZ0FTVzVpeXlRQm1QQVZqSVI2ZWdPYkZwTnRGQzdzVDB3WW9DazVjUmwxZHpEZHJXSEVEUjM4QnVFNU1lS3UzT19lMFY0RFFYZGxUNmc?oc=5",
-   "published": "2026-12-01T09:07:22.000Z",
-   "source": "Argaam",
-   "feed": "GCC deals: M&A"
-  },
-  {
-   "title": "Opec is not breaking up, says Saudi energy minister after reports of Iraq leaving",
-   "link": "https://www.thenationalnews.com/business/energy/2026/12/01/opec-is-not-breaking-up-says-saudi-energy-minister-after-reports-of-iraq-leaving/",
-   "published": "2026-12-01T09:07:04.000Z",
-   "source": "The National",
-   "feed": "The National"
   },
   {
    "title": "Dwayne Johnson praises Jaafar Jackson and Colman Domingo in 'Michael'",
@@ -10229,25 +10393,11 @@
    "feed": "Arabian Business"
   },
   {
-   "title": "Iraq envoy in Tehran condemns Iranian newspaper's comparison of Al Zaidi to Saddam",
-   "link": "https://www.thenationalnews.com/news/mena/2026/12/01/iraq-envoy-in-tehran-condemns-iranian-newspapers-comparison-of-al-zaidi-to-saddam/",
-   "published": "2026-12-01T08:32:20.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
    "title": "Belmond unveils major hotel, travel transformations for 2027",
    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORVV6cGV6dWFJVlk3dnJYRUdvMnc2c0VvaEZxcUl5c096dklTMnlzTWtKb0w5OHZDejZEd0ZTTkF0VndpN1FNS1hKQ3ZsM1cxR0ZSVmNQYUQtMnFYZ08yLVJVTWJHNm5udUVZVVQ1QTNpeDV4aGkwLXA3b0puMWhnVHE0UTZmaEFOT3dCZ1luVkZqdkdqMEF2VWItQXI2cWxiTTZfczd1REdiUQ?oc=5",
    "published": "2026-12-01T08:26:25.000Z",
    "source": "Travel & Tourism News Middle East",
    "feed": "GCC deals: property launches"
-  },
-  {
-   "title": "IMO kicks Net-Zero Framework decision into 2027",
-   "link": "https://splash247.com/imo-kicks-net-zero-framework-decision-into-2027/",
-   "published": "2026-12-01T08:22:15.000Z",
-   "source": "Splash247",
-   "feed": "Splash247"
   },
   {
    "title": "Bondi attack hero al-Ahmed awarded highest civilian bravery award",
@@ -10264,32 +10414,11 @@
    "feed": "GCC deals: M&A"
   },
   {
-   "title": "Guggenheim Abu Dhabi reveals its collection, from Basquiat to Hassan Sharif",
-   "link": "https://www.thenationalnews.com/arts-culture/art-design/2026/12/01/guggenheim-abu-dhabi-reveals-its-collection-from-basquiat-to-hassan-sharif/",
-   "published": "2026-12-01T08:03:18.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
-   "title": "Yang Ming sets sights on 24,000 teu club",
-   "link": "https://splash247.com/yang-ming-sets-sights-on-24000-teu-club/",
-   "published": "2026-12-01T08:00:49.000Z",
-   "source": "Splash247",
-   "feed": "Splash247"
-  },
-  {
-   "title": "Review: Netflix’s first Pakistani drama brings global intrigue to a family saga",
-   "link": "https://www.thenationalnews.com/arts-culture/film-tv/2026/12/01/jo-bachay-hain-sang-samait-lo-review-netflix-pakistan/",
-   "published": "2026-12-01T08:00:01.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
-   "title": "Abu Dhabi F1 permutations: Russell, Hamilton and Norris in battle of the Brits to finish third",
-   "link": "https://www.thenationalnews.com/sport/f1/2026/12/01/abu-dhabi-f1-permutations-russell-hamilton-and-norris-in-battle-of-the-brits-to-finish-third/",
-   "published": "2026-12-01T08:00:01.000Z",
-   "source": "The National",
-   "feed": "The National"
+   "title": "A land called home, in verse: Indian expat writes songs for National Day",
+   "link": "https://gulfnews.com/uae/a-land-called-home-in-verse-indian-expact-writes-songs-for-national-day-1.500767168",
+   "published": "2026-12-01T07:51:11.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
   },
   {
    "title": "Dubai’s new property law set to force rethink on energy and tech",
@@ -10299,25 +10428,11 @@
    "feed": "Arabian Business"
   },
   {
-   "title": "President Sheikh Mohamed waives more than Dh454 million in debt for 1,316 Emiratis",
-   "link": "https://www.thenationalnews.com/news/uae/2026/12/01/president-sheikh-mohamed-waives-more-than-dh454-million-in-debt-for-1316-emiratis/",
-   "published": "2026-12-01T07:45:13.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
-   "title": "MEFIC REIT extends Jeddah, Makkah deal deadline to Dec. 31",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE10WmhrdmF5ZHJvbDNBdktrVG9VZm5YSmwwUGNqOTRGMnExV3EtQ0o2NWlXQ2NxdEVibkhTN2g0MmtBUktMSWxRa01CYU9aZ29HV1ZoYnozZXZiczNZX3FxNGRDb082a1MxaUNqXzNoZw?oc=5",
-   "published": "2026-12-01T07:42:00.000Z",
-   "source": "Argaam",
-   "feed": "GCC deals: listings"
-  },
-  {
-   "title": "EGA restarts first Al Taweelah potline as smelter restoration reaches 75%",
-   "link": "https://www.thenationalnews.com/business/economy/2026/12/01/ega-restarts-first-al-taweelah-potline-as-smelter-restoration-reaches-75/",
-   "published": "2026-12-01T07:38:10.000Z",
-   "source": "The National",
-   "feed": "The National"
+   "title": "Electricity minister reviews progress on Kuwait-China renewable energy projects",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPcnZ0ODlLTXR0SjFlVTdnWVNfc1hWbVcwdWZITXpjNmVDOTBMWERYYTg5YzBUVUdvazJMNEtuQTNidzZTTWI4YWdYSFAxVm41NWl1YXVxbTllUGFBR2hTRnJpRHQwWTNPYnV2dVZFM1lqMnVINTFkMzNiNzRrRW1xZ2p3RlVZc1lMOV9YUW5CQWwzcGV0NEJZUW9MOVhGMGk0YWlHOUFiZFFmYkdJSU1Md3NFWUFXOXBhQks5UkJzbEtic3fSAccBQVVfeXFMUGVqUGtKZ0pqY2kweHQwX1dPM09hUms1azhQLWxSNXBhWDBscUl4RmJyS1pGNmx5RG8xZTg5Um5DU1ZZWUVPMEhldVVmdHNRWHl4cnA1Zm5mR09RSnJmdVh0Z3IxcjNXdVZxcHBzcWJVZU12TWVYOHdyQVZVc1E1VmhYZjFkZ0hEXzd2dmpMR2ZHNk5FeF9La3N1cXlWbGx5QlJsMHRZMVUtUy1TR056LW9RdFRLUFZDRE1RSUg2b3FkcXcwZXV3dw?oc=5",
+   "published": "2026-12-01T07:30:00.000Z",
+   "source": "Kuwait Times",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "New service to allow Dubai visa renewal, cancellation via WhatsApp from Dec 7",
@@ -10348,13 +10463,6 @@
    "feed": "GCC deals: property launches"
   },
   {
-   "title": "Are fireworks returning to the UAE? What to know about Eid Al Etihad and New Year",
-   "link": "https://www.thenationalnews.com/lifestyle/things-to-do/2026/12/01/fireworks-national-day-uae-new-year/",
-   "published": "2026-12-01T07:00:47.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
    "title": "Aya Samra on Love, Music and Finding Her Voice",
    "link": "https://www.arabianbusiness.com/t-magazine/culture/aya-samra-behind-ya-mami",
    "published": "2026-12-01T07:00:00.000Z",
@@ -10369,6 +10477,13 @@
    "feed": "Arabian Business"
   },
   {
+   "title": "Dubai residents can renew visas in one minute via WhatsApp",
+   "link": "https://gulfnews.com/uae/dubai/dubai-residents-can-renew-visas-in-one-minute-via-whatsapp-1.500767097",
+   "published": "2026-12-01T06:32:30.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
    "title": "Inside the changing tastes of the world’s wealthy superyacht owners",
    "link": "https://www.arabianbusiness.com/business/tourism-hospitality/inside-the-changing-tastes-of-the-worlds-wealthy-superyacht-owners",
    "published": "2026-12-01T06:30:00.000Z",
@@ -10376,18 +10491,11 @@
    "feed": "Arabian Business"
   },
   {
-   "title": "Tata Group shares surge as parent Tata Sons board pushes ahead with IPO plans",
-   "link": "https://www.thenationalnews.com/business/markets/2026/12/01/tata-group-shares-surge-as-parent-tata-sons-board-pushes-ahead-with-ipo-plans/",
-   "published": "2026-12-01T06:20:13.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
-   "title": "Abu Dhabi F1 guide: Race schedule, advice on getting around Yas Island and how to get off it",
-   "link": "https://www.thenationalnews.com/sport/f1/2026/12/01/abu-dhabi-f1-guide-race-schedule-advice-on-getting-around-yas-island-and-how-to-get-off-it/",
-   "published": "2026-12-01T06:15:49.000Z",
-   "source": "The National",
-   "feed": "The National"
+   "title": "UAE National Day 2026: Best things to do with the family this Eid Al Etihad",
+   "link": "https://gulfnews.com/lifestyle/uae-national-day-2026-best-things-to-do-this-eid-al-etihad-1.500766878",
+   "published": "2026-12-01T06:22:56.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
   },
   {
    "title": "UAE leaders congratulate President of Central African Republic on Republic Day",
@@ -10425,13 +10533,6 @@
    "feed": "WAM (Emirates News Agency)"
   },
   {
-   "title": "Nusseibeh's UN bid gains ground, Iran's currency dives and UAE reduces petrol prices",
-   "link": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/01/nusseibehs-un-bid-gains-ground-irans-currency-dives-and-uae-reduces-petrol-prices/",
-   "published": "2026-12-01T05:48:08.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
    "title": "Oil gains over $1 as Mideast disruptions counter supply glut concern",
    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPcHFVdEJwNTdYVTJxN0RjeUVwNGhqdVVXXzBLM1BoSlk3YnNiM09JVjVlcGxsU0E5Y2c0ckN5dFVrSGttNDhuOW9mYWJLQmlMZDVwM3B1YlFoMkJFbzRMR0dqODlvQTRQYzctWV9FajBZMXFqeDFXUTB2YXcxTUFfQkpNWGItSm92dHlESmxrZlFNY2RYYWFNZUxsV3JyQS0zWTRWQ0RrQWZaU0htNkE?oc=5",
    "published": "2026-12-01T05:47:28.000Z",
@@ -10444,13 +10545,6 @@
    "published": "2026-12-01T05:35:34.000Z",
    "source": "Khaleej Times",
    "feed": "Khaleej Times"
-  },
-  {
-   "title": "Rasan subsidiary secures SAMA license for digital finance brokerage",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBkVHc2U1UwRU5iRG5WS0xoLVJTREtpdjRqZFBiaWNnbHBfbHZMME9Va0ZhTnRRR1JMQmtpWU4xS0Zwb1hzdjMyM3lWVzFwZ0FQM3c0LUxkb09oV0JDeFFaaG5reG1wM3RERlpUZTQwSQ?oc=5",
-   "published": "2026-12-01T05:35:00.000Z",
-   "source": "Argaam",
-   "feed": "GCC deals: listings"
   },
   {
    "title": "UAE workers prepare for five extra days off in January 2027",
@@ -10467,6 +10561,13 @@
    "feed": "Arabian Business"
   },
   {
+   "title": "UAE truck accidents: Experts push for real-time monitoring and better driver screening",
+   "link": "https://gulfnews.com/living-in-uae/transport/uae-truck-safety-accident-prevention-measures-1.500766939",
+   "published": "2026-12-01T05:06:28.000Z",
+   "source": "Gulf News",
+   "feed": "Gulf News"
+  },
+  {
    "title": "M&S eyes bigger Middle East expansion but Dubai shoppers will decide what happens next",
    "link": "https://www.arabianbusiness.com/abnews/marks-spencer-middle-east-expansion",
    "published": "2026-12-01T05:00:06.000Z",
@@ -10479,20 +10580,6 @@
    "published": "2026-12-01T05:00:00.000Z",
    "source": "Arabian Business",
    "feed": "Arabian Business"
-  },
-  {
-   "title": "Federal Tax Authority showcases service improvement achievements at 4th meeting of the third phase of the Zero Government Bureaucracy Programme",
-   "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNaGZYWlZBbThudGp5d0hBTUhNWGRyd1BieXkydmFfVVRxbTV2RVdPaVRWM2VjQVVLa3dOekRFX2owT0p2anZxRVpwdXh2Q3lPV0hDNnhoUmZjTzJTTkRJdGlKVjYwOWptUk9zRGY2UVRTeU0zUmQ3YTk1SUplZmdjX2NHZjlhT0k3T1NPU2M0UkJIYlBtQkNDR2NNVFR3T2RJYlVrdWpPXy15UUpPdUxSMGhLSV80TV8zeGJCa2RUNGxhNGZLSTYycER0LUVmVkQ1bF9OcUgyNEg1QnZCcE9pdlVEbEc3aURwaVNucUI3Nm15Q185ekpXcVQ1NXVJUGZWaUhxMlBDTFJuR3pQbHBoWkJ1c0ppQkFUVVE?oc=5",
-   "published": "2026-12-01T05:00:00.000Z",
-   "source": "Zawya",
-   "feed": "Zawya"
-  },
-  {
-   "title": "India’s 7.9% growth wins praise from vocal critic Trump",
-   "link": "https://www.thenationalnews.com/business/economy/2026/12/01/indias-79-growth-wins-praise-from-vocal-critic-trump/",
-   "published": "2026-12-01T04:58:59.000Z",
-   "source": "The National",
-   "feed": "The National"
   },
   {
    "title": "GEMS Education steps up drive to train more than 100 Emirati teachers over next three years",
@@ -10516,41 +10603,6 @@
    "feed": "Zawya"
   },
   {
-   "title": "Dubai parade to mark Eid Al Etihad with 600 vehicles in Downtown celebration",
-   "link": "https://www.thenationalnews.com/news/uae/2026/12/01/dubai-parade-to-mark-eid-al-etihad-with-600-vehicles-in-downtown-celebration/",
-   "published": "2026-12-01T04:28:04.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
-   "title": "Premier League predictions: Newcastle add to Man United woes, relief for Chelsea and Alonso",
-   "link": "https://www.thenationalnews.com/sport/football/2026/12/01/premier-league-predictions-newcastle-add-to-man-united-woes-relief-for-chelsea-and-alonso/",
-   "published": "2026-12-01T04:24:58.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
-   "title": "Even Pedro Sanchez could not make a wealth tax popular",
-   "link": "https://www.thenationalnews.com/news/uk/2026/12/01/even-pedro-sanchez-could-not-make-a-wealth-tax-popular/",
-   "published": "2026-12-01T04:00:00.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
-   "title": "Why markets are the second pillar of Britain’s national security",
-   "link": "https://www.thenationalnews.com/opinion/comment/2026/12/01/uk-britain-terror-national-security-defence-markets-finance-economy-insurance/",
-   "published": "2026-12-01T04:00:00.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
-   "title": "Why Nazareth, crime-ridden and struggling, carries hope for Israeli-Palestinian peace",
-   "link": "https://www.thenationalnews.com/news/mena/2026/12/01/why-nazareth-crime-ridden-and-struggling-carries-hope-for-israeli-palestinian-peace/",
-   "published": "2026-12-01T04:00:00.000Z",
-   "source": "The National",
-   "feed": "The National"
-  },
-  {
    "title": "Six technology trends shaping UAE real estate",
    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMFJLcUpHcFVudG5RUUVzZUtHUS1kVTE0dEcyb0txeGdwdWJVTktlSlBrZHNRczRoTi1xU2lxMzNvemdoQ2RkRTNLQnNjMWhPUTVZSkZma0szLTBZSHVDS01ud2NBZDZLaFhjblIzOGk4ajRvTnpLWmJZdVpSdklrWkZ1VXRsYlEzUl9pYnR1VmJmcmltV2lVNFdWVDVTeTRWeFlv0gGrAUFVX3lxTE1sUjA2RUY1bTdBZmxyTWdWcUNCU2dhcjl0bmZoV0RZcWV1YmU1V01hX3lKSlRzemtUcHJtRTVReUkwWGlvY1AxSng4RkJWa3RfazZrN05RZ1k0TWh6UmhhX1cySWxLcllkMXdBd2NXOWpIY2xMWXZDalNWalNpbDlLZzhhR1NXVFpPRGhLalB6TjdnZENhYmNJcmdlVVE0b1VuZVQzWUt5V005SQ?oc=5",
    "published": "2026-12-01T04:00:00.000Z",
@@ -10563,6 +10615,13 @@
    "published": "2026-12-01T03:53:17.000Z",
    "source": "Zawya",
    "feed": "Zawya"
+  },
+  {
+   "title": "Boursa Kuwait lists Estate Capital Investment Company in the ‘Main Market’",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOENVWmZ6QWd3aDhKRVVlcDQzRGNXWktjWXpDMzhkLV9MeGozWUQ5b0VDeUF5SEJhWlhXWGIwTU9tSTM1TWFqekdUQVhvYTNQemhzaFFNaTJMZkNyY1RaTWthUno3cm5JbkZwMktzbkEyVDNvckhNYVVvNmRIUFNJSnBscmY0T014VW5reHVoU0dYck1ua0ZGSl9ocm5ncmRoQk1Mem1tT3F6U3VTUVlMaFpwN0xrR0gxVFRfREFB?oc=5",
+   "published": "2026-12-01T03:28:20.000Z",
+   "source": "Zawya",
+   "feed": "GCC deals: listings"
   },
   {
    "title": "Siemens Energy signs $1.5bln Saudi grid deal, expands Dammam factory",
@@ -10600,6 +10659,27 @@
    "feed": "GCC deals: contracts"
   },
   {
+   "title": "2026 Gotham Awards Winners: 'Clarissa,' 'Possible Love' and Adia Among Early Winners (Updating)",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JdjduZEJKVHZlS3JRXzdmX2h0OThpb05KOHU0RUR1WHY5VEtWNmNXWXkyOFJ4Wk0zd1pHMldQVjhYc3EyMmVTQXgwNmtJcHJrOTdraUppSWVGeWM1TFE?oc=5",
+   "published": "2026-12-01T01:41:49.000Z",
+   "source": "Blex Media",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "Kepler Weber stock faces partial tender offer from Mubadala-linked fund",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPelNGb1hZRHlOdUdsZHRQSkgybmRSS2pjOExicG1zRGdjWmlNRnlFU0pXeW56ZFBIMTZlMTZkQVJQREdOVFNaLUpmdDlOLU80Y1ZkbnhWT2R3Z1hwUU8xUTZReEFFd3dzQ0phZU45eGtMSGpWYkNvLWhzZW9TUnROYU5lN1d1Qy1CQUl6MFR3M1NMUkwxUVpyM3gyNjlEOGwydXVoMGgxaGd2eXRZdTRhR3RVci1fYnJJOF90NWZ1T1gxUEEtZ0pvTHl3?oc=5",
+   "published": "2026-12-01T00:52:33.000Z",
+   "source": "ad-hoc-news.de",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "KKR Takes Control of Sempra’s LNG Portfolio with $5.34B Still Due",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZE8tWWRBeWtlZlR5LTcxbW9ubkNDM0F6RlY5UlJmX2J0YXlEM1B2QlhzZE4xbTNzX1BDdGVZeHNLaU5GZXlUZkREbGttZVVOdU8wZjFHMXh6RHZZdHM3UDhkWTJPSkVLWU9xdm1aRURZbUVzckxaeThPMklYQnpMOWFtMVJ0NnpjLXc2cG1B?oc=5",
+   "published": "2026-12-01T00:26:15.000Z",
+   "source": "Hart Energy",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
    "title": "AZM 13995 | 7211 | TADAWUL | TASI",
    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdzdQYzk0UTltbXhkbDBMNEEwYTJPcEI2bUNJRWsyOURNUWFYVFF0dnV0NFhjM3ZhNWhDSEJPNGxWbEwwbFNpc1oza1ZqSEh1cjZOaGI1YkxvcnpkOEQzcFZHc0FHdVAwNWNWU1V3QWFPSm1XdWxBZU1PVWlRTmYzQ21PeGVlMnB1MXc?oc=5",
    "published": "2026-12-01T00:22:58.000Z",
@@ -10621,18 +10701,18 @@
    "feed": "Shipping chokepoints"
   },
   {
-   "title": "Jim Vincent (@jimvincentus)",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFByZkFjR3gtZmhOWUxBUW1Db1BJdFdRWl9mRWN0MGRkNUtIS3h0LUJiZXlQWERuWXIxdVpIMXJHQUVleXBmelk1cEp5el93UFc1STB2cWlMZ2dWWDJJbmlreQ?oc=5",
-   "published": "2026-11-30T22:25:44.000Z",
-   "source": "Substack",
-   "feed": "GCC deals: financing"
-  },
-  {
    "title": "Abu Dhabi wants your ideas to transform tourism and culture",
    "link": "https://www.arabianbusiness.com/business/tourism-hospitality/abu-dhabi-wants-your-ideas-to-transform-tourism-and-culture",
    "published": "2026-11-30T22:10:38.000Z",
    "source": "Arabian Business",
    "feed": "Arabian Business"
+  },
+  {
+   "title": "Mubadala Capital makes play for 45% of Brazil’s Kepler Weber",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQb05wa3E5S2lJZVFGdDI0R2ZGMVBoanpBd3NDODFEdGJRakw4R3ZpMWNWXzlKREp4NndUaW82aXJZU3ZJOEc2Y3VvRTFNQWZCRkxqLUxkRUg2Si1ZaS1zekZNSGVUYkJZeWYwRUJDeGpmRGdGcHhhWGdVblBzb1lBcC1fNXZZUE5tOGhSYnZqaVhsbjRJcUw3ZkRQX1AzVDROc3F6TVBtTGVlZXptcWVV?oc=5",
+   "published": "2026-11-30T22:00:00.000Z",
+   "source": "EnterpriseAM",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "Air Arabia to resume daily flights between Sharjah and Kabul from January 2027",
@@ -10647,6 +10727,13 @@
    "published": "2026-11-30T21:29:16.000Z",
    "source": "gCaptain",
    "feed": "gCaptain"
+  },
+  {
+   "title": "Dukhan Bank Announces Successful Issuance of USD 500 Million Senior Sukuk",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOeUcyeGRfcEtOdWxJU2pYbUVoVXJkX2hWd0VDSjVucGItRVNiUWdQNVpKLXZIQ2dKekJQQy1acy1lTzc3elRkZnRMRWNTY0VTNDJTTHptNnZTbHQzZTd5MlYwNDFQMkhYTGFqZkx2NEV3RkRtME5sNnQ5cVM4OGsyNndlc1pSUl9DTVhXSWxxSXhyMXJFU0hFTDljY3E1eTdUc1hYUlR1TFJkcWRtbGNsVGQwRWdhWWVxMHNfWnNR?oc=5",
+   "published": "2026-11-30T21:24:35.000Z",
+   "source": "Qatar news agency",
+   "feed": "GCC deals: financing"
   },
   {
    "title": "Ziina Raises $52 Million Series B Following 18-Fold Revenue Growth",
@@ -10768,6 +10855,13 @@
    "feed": "WAM (Emirates News Agency)"
   },
   {
+   "title": "Oman marks national day with RO 2.2 billion in projects",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOLUEwN2VJVF9XemlxeGV0TndsdmpnaGhBWWxiRXlBenRFaXQ2bHlSODZpVW1WNGVJekxPTDhXLUFLWVJOVmt6TjE4WDRCWnJUdWZQMTVZRVVKdlA4em41aFZfbEN1N1VuZEFFUHZoLVBGTDk0LWdvRVFfUEFHVUNJY1BnVkhXU296VTJQcDhHcDRVazhfVi1wa19jWG5FNGFST25tbDFB0gFaQVVfeXFMUFM4NU04N2F3RnJtNjZGbkdTUU9Ma0JPQ0dXUmQ0Y01UY0NWb1ppSDhZRmNXSmFRY1dZSFNiNjJVdm9NYkx3RjJsb2sxU2UyU1RSVTVMdXVGekF3?oc=5",
+   "published": "2026-11-30T17:27:31.000Z",
+   "source": "Oman Observer",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
+  },
+  {
    "title": "Emaar Launches Dubai Mall Online App for Seamless Shopping Experience",
    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNV1Vmdm05bzNMSnZmUVR1U3NIcGI5QnFkaGk0YjY0RnZFbFVoTWpaQWJNZW9FQzZKWXhGRGVMWUlyWktld2JGdmdPYVJMUVdrSWt4RmFTUTVJUl9kT0tJdnpaR2M1TTB5VUVyRm9hYm9sUTIwSUVPZ0NCWVMxU0w5dmJKWVc4VERZSE5vdFVMclNMcUV5SU5kZzJZR1JsTGc?oc=5",
    "published": "2026-11-30T17:10:51.000Z",
@@ -10794,6 +10888,13 @@
    "published": "2026-11-30T16:42:32.000Z",
    "source": "gCaptain",
    "feed": "gCaptain"
+  },
+  {
+   "title": "ADQ, ADNEC to acquire 40.5% stake in TMG's ICON",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1TOFZlWDkwQ2ZCQ2NfLVRNQ24ya2ZKemtMeU1hUnFVWUFhYkxEdVJDblFGX2w3dTlaT0pKYS1kVDk1RENhRzVSaExDeFRlQQ?oc=5",
+   "published": "2026-11-30T16:28:04.000Z",
+   "source": "آراب فاينانس",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "Oman signs RO 170.5 million deals for major road projects",
@@ -10845,13 +10946,6 @@
    "feed": "gCaptain"
   },
   {
-   "title": "A Growing, Aging Global Fleet Faces a New Era of Shipping Disruption",
-   "link": "https://gcaptain.com/a-growing-aging-global-fleet-faces-a-new-era-of-shipping-disruption/",
-   "published": "2026-11-30T15:21:07.000Z",
-   "source": "gCaptain",
-   "feed": "gCaptain"
-  },
-  {
    "title": "'We want to bring peace': F1 chief Domenicali ahead of Abu Dhabi GP",
    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOR0tvQVR6RV9pam5NLTVTd20zaDJlWTUyelpnd3lXZFE1cVJkUEFlYU5PZW5PWUczZDlyS2taYnJXSTRuNTlfT0w5RHl1bnktQTRwTUVqN2dNcHREem8tdzRtYTZPYlpzemZjakxUeWFHUEFidVhGMFdnMWxBbl9CME1PbnQ5WV9kWF9lREZYbkdXRlB3dDFDQV9qajRXcmxtWEwyRjFn0gGuAUFVX3lxTE9nT2hfeS1WaHBiQXVmOERjNmloY0ktcUZUcTBLQVV3aTRFM2Ntdm80UURjU3J2bzdJbmpvUDFKQWxlREZNUGx1Q2NBaW1sUk9xVTFoSE1Kd0lfaDNVNUZxSTNCVnB5VGhraldEZWpIRXplVWcwWjhxYmNRQ3FZOGxUUEZ0Q29ObjFfU3EwWHpsclBVakJURmRqZm5TWWxMWG53b0hzMmZVQUtLb2xZZw?oc=5",
    "published": "2026-11-30T15:10:05.000Z",
@@ -10859,25 +10953,11 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "IMO Faces Pivotal Week on Global Shipping Carbon Rules",
-   "link": "https://gcaptain.com/imo-faces-pivotal-week-on-global-shipping-carbon-rules/",
-   "published": "2026-11-30T15:02:56.000Z",
-   "source": "gCaptain",
-   "feed": "gCaptain"
-  },
-  {
-   "title": "UNCTAD Forecasts Zero Growth in Global Maritime Trade in 2026",
-   "link": "https://gcaptain.com/unctad-forecasts-zero-growth-in-global-maritime-trade-in-2026/",
-   "published": "2026-11-30T14:56:36.000Z",
-   "source": "gCaptain",
-   "feed": "gCaptain"
-  },
-  {
-   "title": "Moody's Confirms Binghatti's Ba3 Rating As Cash Rises Sevenfold To $749M",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSzROdGR0MkN4dEJReHBxV0g4aE13d3hZeWdRTE9qRmlxQ1dvcmVQMUdfd3pxZ1lFM014Vldab3pZZ1VVZ3RyV2NGanFDTVFVdkc3MG5Vdm5tN3o2ZTdMdldsU0RDUHRXcVhTdGJ0Tmd5dkxicHBweHhIc0FKRHlXRVVReDRFRnhtd3JmaVhqSS1RMF9NbXRGZ0VEN1hqVDBxUkhjZXpLWk9iV2JpWldsZ0dqNS1jZ2dUNlRZ?oc=5",
-   "published": "2026-11-30T14:52:32.000Z",
-   "source": "Forbes Middle East",
-   "feed": "GCC deals: financing"
+   "title": "Mubadala Capital invests in Kepler Weber",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBxZU5xVDJ1OGtiZlFxVHFqanFQak1zU0N0WHBMNnZrRmhJb0F5S2tiQWRFc1JPY1VET1EwbEhYR1ppTVNNRU5xZkl5R2JlZVkxTVFTSkJGRGRzSzh4Mjk5c2tlY1N5V1NCTGgxM2EtSFlRdw?oc=5",
+   "published": "2026-11-30T14:39:54.000Z",
+   "source": "Agência de Notícias Brasil-Árabe - ANBA",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "'Nobody stopped him': Murder convict casually walks out of Karnataka jail",
@@ -10885,6 +10965,13 @@
    "published": "2026-11-30T14:36:27.000Z",
    "source": "Khaleej Times",
    "feed": "Khaleej Times"
+  },
+  {
+   "title": "Łukašenka, his sons meet with Omani sultan",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9ELXlVcFBSNnAyR2IyaXJ5eW9RcHVPb2tnWjZBQ043U2JrZ0NPS1dDV1o4LW1OOXhNRDNPYXo0VlRHa1VDMEgtUEp3RHhDZw?oc=5",
+   "published": "2026-11-30T14:33:06.000Z",
+   "source": "Позірк",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "Al Ansari Exchange graduates 50 Emiratis under Mehnati programme",
@@ -10899,6 +10986,20 @@
    "published": "2026-11-30T14:11:29.000Z",
    "source": "WAM (Emirates News Agency)",
    "feed": "WAM (Emirates News Agency)"
+  },
+  {
+   "title": "Saudi Azm agrees to acquire Azm Fintech for SAR 398 million",
+   "link": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE5XYUVRRUdiWUo4RDFab3g4QlB4bXBoamFQaTk5LVFLUmNPOW5SOVNDN0NfSE0zUGluUzhzT0ttWQ?oc=5",
+   "published": "2026-11-30T14:10:29.000Z",
+   "source": "jawlah.co",
+   "feed": "GCC deals: M&A"
+  },
+  {
+   "title": "Mubadala-Linked Fund Takes 9.3% of Brazil’s Kepler Weber and Bids to Reach 45%",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSWxzallBSU1RcFFJb19KLXB2RE9felNUREVzTWl2TFRKRWhpU1ZCYkFTNVU0NktwdGxxT2RGd19yakxMUTdxc0VjTElQZWNGMHliNWdyQmVzRDhtT1pYSWM5LWRyOS14eWIxdVlKeWczS1NpZmxvd2FTMnY2YVN6dERwa2tYUk85emVTUmIzOTA0VUlSYmowMk9qUkJfYjBJT1hTRQ?oc=5",
+   "published": "2026-11-30T14:09:43.000Z",
+   "source": "أراجيك - Arageek",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "Kuwait Investment Authority acquires 80% of European XScale data centers",
@@ -10929,6 +11030,13 @@
    "feed": "WAM (Emirates News Agency)"
   },
   {
+   "title": "Igloo acquires UAE-based insurtech company Democrance",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNLXRSdC1VbjFTd0hhck1Ecl9zdnljTHNaN2NkZWxNdTk5eVYzc294YXAwUGsybTFSYmZRTmVXRXdYN0Y1Q1ZJUzNoenVxMFZhNHFJYmJVNGE5WXpMYWhmQUplcHFJdF9LXzhleTVLbDhrcGVpbGxxcVQ2NldDUnkxektabFlYRnFOOUZBYXY1NDJicXZfQmc?oc=5",
+   "published": "2026-11-30T13:47:23.000Z",
+   "source": "Atlas Magazine",
+   "feed": "GCC deals: M&A"
+  },
+  {
    "title": "Iraq's SOMO delays some Basra crude loading to December from November due to over-allocation",
    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNT0ZMWEdGV1JNOXFpbDdiX0wyVGU0NEdlOTRnd0E5TDJSNDA3dVUyaVJ5alZoT3BqUHZROXNRb3dySWlyT2xmNUY0ZFpsQmJnTF95cWhWenluRVNPaGxyaFRwR2RvbUpPc0sycm9iazNTWEx1cFE4SnFhM1NWVGtKaFphUEk2bEVMWmprMHFHQXVDTUNwUm9US0NEXzQ0REVDcEotSTFneHlkeXJrNk10SzEteFBDb3VXNnBqbFcwWXVoaUdzcllyZTUxTlVaUQ?oc=5",
    "published": "2026-11-30T13:39:00.000Z",
@@ -10936,18 +11044,25 @@
    "feed": "Zawya"
   },
   {
-   "title": "Boursa Kuwait lists Estate Capital Investment Company in the ‘Main Market’",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOSzNPZmpXMWF3YWlJSkN4a2twQnktc2FucjZIMWlSeGhaVVQ0SHhuVjNyOHNmRl9GYU82YzRFNnJ4dTBZbTJ5NExSakF6SjBvemlFdXJQTE51bUE3NWpjZ2RMeGplX2RSSTlGZDhlY0lsWDJwdkdNaWZNLUJJak1DWWhxZGNYR2Z0Yk81NXFuLW9kSEY1YnpJclg2a2FmU1dWS1czRkRtRnM5SmpVQUdFZjY0WDlKQTIzb3dPRjluWTJlN0VhUW9ERWx3?oc=5",
-   "published": "2026-11-30T13:04:16.000Z",
-   "source": "TradeArabia",
-   "feed": "GCC deals: listings"
+   "title": "Indian startup raises $75 million for rockets like SpaceX’s",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZUp5aW5sQUNaMTNBQ1Y1UGEtSlRteE12bmg1LVhVYUliRE5rcTUxUkF0WUxhZnliV0paSGRXZktsbnA4YVoycVA3QVRuNzhjVXRTVlhEUERFRU9tUmh3MElnZ3BRY3FnbmhyREoxdm5IQndMY18xUEs3VGc1Tzd3aE5qWFpYU2Zsb2VKa1llclY4YVlv?oc=5",
+   "published": "2026-11-30T13:31:42.000Z",
+   "source": "Universe Space Tech",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
-   "title": "ZIINA RAISES $52 MILLION SERIES B FROM U.S. INVESTORS AFTER 18X REVENUE GROWTH",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPMDZHeEdVQUlOaE1LZWdWMkhfU3ZFLVVvYXRnd3Bia1BoTmlNc2NqbWJOc21HYWwxREFhRHhOa2JwbEd2LTlGWHR6eXVaV1QyMlAzWGZldFNHanBRSzItVmxRcjVVNnFkT1BYWTdYclVaNkhsUloyNzQ3TUFWV2RMTlVKOVMzTEVBRlJVVWtGeF9wcmNIRGpZQ2RHZ0IwUjhlQnZkMm1lMWs0b2YwcVpRR3ppSjlJbjFkNUVTWWZYWEVObk4yd0hCOFNsQQ?oc=5",
-   "published": "2026-11-30T13:00:00.000Z",
-   "source": "PR Newswire",
-   "feed": "GCC deals: financing"
+   "title": "Mubadala launches tender offer to raise stake in Kepler Weber",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQTWtCSFNVdE1ZRFN2NUVyQ1RyeG5fWVcyaUZvenc3Q2x0RENpU3Y4a1Z3cFpBUkNyaGRlQmJxRmc4V05uWkpWS2hJai1Jdzl4Um03UTNTTzF6LWI0d2JOa3Rqc2txbTNGWEhJaEdxSVN4UE9TMS1GR0FmbTJsb1YzWjdhV01mb0tPZkRmQW5leVRLdG1zOGdLRjFjTG5KTDBuREZtbVlpOFpuLWdYT3JMZm9lVFRvM2w2ME1DOVBEaE9pQ3loWVNrdXNwTEo0d9IB3AFBVV95cUxPU2ZLdTVERWxjNXFScVZEVGVQMXVqMFNFR3BfSG1SZnBrbnRLRDZMcFpFN1lFVXBTVUJyV2NiS2h3bTVPaHVhU3pDbVlmdTRHM1VzSl9STExVSDkzSHJzeE9FVVdNWS1NUFBjV3RxdGk1ekNNampPVzcxYnFxTjZVYWV4WWFsTGNxWTRCd3pfVk5BTTF5SVAyOFF0UXpsQllIVzJvRndXSGxTSEF6Q2tNTXRPY01JaVN6bmxzQ2N3ZVU5RGRhaXJlRHZsZ25lNXNLVVBOWWYxcTVQclVD?oc=5",
+   "published": "2026-11-30T13:18:13.000Z",
+   "source": "Valor International",
+   "feed": "GCC deals: M&A"
+  },
+  {
+   "title": "Kuwait Investment Authority Expands in European Data Centers Sector with a New Acquisition Deal",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUjdfbE5BRWpJVWVGQUZJWGlITWYxa01DZkxlb182WkVSUWdiLXBlVG1fN1k2ZEhkYVRxRmRacTczUTNMSGtYeC1BTWk2Nmp4M1pYZTlCWXdFRzVtM3FLWDF4S1MtQ09iR29DU2NvNlA3R0dveE9wUmhjMmxrdHhUQllyM0I3Nkh1RlJ4LU53cG5LakZNR2dGeFVrcDZGV2F6dUhPNVNsbTM0cEU?oc=5",
+   "published": "2026-11-30T13:14:46.000Z",
+   "source": "entARABI",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "UAE's Ziina raises $52 million in Series B funding round",
@@ -10957,6 +11072,13 @@
    "feed": "GCC deals: financing"
   },
   {
+   "title": "Kuwait’s Wren House Infrastructure Management Acquires 80% Stake in Data Center Portfolio",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOR3VYU0xCVU9CaW5Vc0hNQndVRlRJN0x1ZWlRT0JDUWZGM0JCSHpTXzJHVnRyd04zZnRqYjdPSmZXdGswMXlFSEpGc2MzYldXTjNJa0Z6dEZObzcwNGNCdmg4QWRSS2NCTEJmTDBBbDVDTm5vUEZCVnpZVF9uVi1uazBJRWNSWS14bjFTaEZmd1Z2LWYxSjFkV1RMN29KcHd3RjdLU1lab29kYUVkZFFEdl92UGFfVGJGQ3Z2MHVkR3lmWEY5NThz?oc=5",
+   "published": "2026-11-30T12:56:36.000Z",
+   "source": "Sovereign Wealth Fund Institute | SWFI",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
+  },
+  {
    "title": "GDRFA Dubai launches campaign to promote tolerance and unity",
    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUzctMW14QVQ1Z0FYV3RuY014UDVyTHBNbjBkVGZhYTg3SXZqcWtLZEFGbHRGNzU2bURfczFTbFNnT2pJRGxGUW5NN1ZPTmpWeWwzY3BGcnhIaGstVGdMd0Q2cjdwdjBmSlczamR6c1B2S3l0Q21TVklpVDFDSHRUeHJjZ2pZVlZrcmxYTFZzR2JpaWZBUm8zVU52MC00dUpjdEVkM0JR0gG4AUFVX3lxTFB4OHptNWVhZ3FkWm5yQkUzaXpQc0l6OXZKQUc5OWx2TjBLWDdIY3J6UHBQeE5hZUpURWl2SzZvcTNjX0ZJU2xCdlVFOWl6TFgtRTBEaDllT0Zya2cyUTdCR2pkTEFpT1hFMGNjT1hCQVVaNS1YWFJ4VWx5WmVGMjdBVXE0QmlSMDQ3VnMza2tUcm9jbW1yY2ZscDRUZWtNdV8xNVh5dW1BNEFHREUzYzFmQnZpajh6QUU?oc=5",
    "published": "2026-11-30T12:48:52.000Z",
@@ -10964,11 +11086,25 @@
    "feed": "GCC deals: property launches"
   },
   {
-   "title": "Saudi Arabia shares higher at close of trade; Tadawul All Share up 1.13%",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUG1pSUFVN3UzY2djVGxaczhaTWlvS3ZPSjdPdWhlTng0YnBkUVFGb0h6YktqVXV6RkJqQTFrUE82azNtWmpkZ0RSeTJiM1U1Z1laaFdadXdQMzhiM0lFdjFYcUlzZ1ZuNl9uLU5SRUJyZWNTZ2c0R3RWZ0NhdktaMWp3VGxMWl80N1FBMURudE5aOWdDV3F4Z1EyYWJueTJlUm5KNDQtRE80OGxGd2hOblA3SVhDdDQ0NTJhUGxvSm1Qejg?oc=5",
-   "published": "2026-11-30T12:45:00.000Z",
-   "source": "Investing.com UK",
-   "feed": "GCC deals: listings"
+   "title": "Advent Agrees to Acquire Vermeg",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWm0wWVZQWUZObjA4azlMa3FZUkl5aEdHb1UtVW5LbHVvRlo5Skx4NzJaWkRMdlV5czRMcHNmbTYyY01PazNjNWdTei00VFdNckpCaGdLRWdRSE5HdHJwRm1DWkx5MEc1elNGSjJzQlpFcDBuRi1QWVBBR2pOWm1oWnRRbWdhUQ?oc=5",
+   "published": "2026-11-30T12:45:09.000Z",
+   "source": "Wisevoter",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "Dubai Bank Merger Revives Middle East’s Consolidation Playbook",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeHVZWDFObkhzYzVaeGlhb2Vwc29GV1NESFlaV0RRZURmQXljMEZidEZ1NTRNdVRTRExsMDg1Q09oZlZUS01QZURhTWlzakg5Z213T2VxckJXdnNKSHNWOUFneWpTa1FMY2Z5VXdxOEJKcU1HSVZKdDZCaEZIVUx3aEJ1bUVRNFBMUUtNbE12Yi1qdXB6VDB3NUtySzYzeFFoRE9LZzZBZk42cDZkUVZwQTYtc2NMM2piOTkxOEpkSEU1UQ?oc=5",
+   "published": "2026-11-30T12:41:35.000Z",
+   "source": "Bloomberg.com",
+   "feed": "GCC deals: M&A"
+  },
+  {
+   "title": "Kuwait Investment Authority Takes 80% of Equinix’s xScale Data Centre Venture in Europe",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPR0dTWGdEdm9VNi1NYlI2bFVjUUZDdkt6ZlNXNmVkVHBTdzF1dVkwSFZaRTgxX2tfMjV6NVZHdHVIaFVuNnpiXy12RHRaUTFHRmhsLThWcGM0V2FMZ2Zpby03d0hnYkUycF9FT3hfNWVmaHlQUWVjRm9VS044b2ZjdkZpcXUwUEoxRnJfUDNGZEVJOFlCOWNGT182bzhkNHJEcjhBcEktT0FobDIxU3lLel9B?oc=5",
+   "published": "2026-11-30T12:35:18.000Z",
+   "source": "أراجيك - Arageek",
+   "feed": "GCC deals: M&A"
   },
   {
    "title": "Eid Al Etihad: Dubai Police deploy extra patrols, warn of Dh2,000 fine for noisy vehicles",
@@ -11006,18 +11142,18 @@
    "feed": "Arabian Business"
   },
   {
-   "title": "Non-institutional foreign ownership ex-Aramco falls to 10.98% last week",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE01TXRGQ0JSRG1PQzlzODZzNmZmVlZQOU5pSkZjSHpqS1I1Z1pNdGF0WDMwQkV2Y2wwaXVFQ0V3UWtjZVVFc2xsTTdFV2V5YkdMb3NFaXZWRkUxcm9fS2dEME1LMnBIVEQ5OUg1aXZYWQ?oc=5",
-   "published": "2026-11-30T11:38:00.000Z",
-   "source": "Argaam",
-   "feed": "GCC deals: listings"
+   "title": "Oman LNG outlines 1,000-tonne helium project to boost global supply",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVUNBM2JOUk4zalBQZDJTYWZGZFlvV0xDbDZjZVh4bzhCcnBfZlplS2NWV3ZIcG1KQnFQRkZEWmF3R0lveGY2bDFwQ2l4UHJJUWtVbWNsTXVkLXVOQ1NMeEZaZ3NUQVJQdGdzRUtPVDQxa2VITC1TZ2xGem9RZ0xPQmVQbTJ6X3RGb2xkcTROcTB0dHVpdUxQZlB5T0xzZHMzV1dWQjNONzdSSm1ySzlVUGNTa0g?oc=5",
+   "published": "2026-11-30T11:21:22.000Z",
+   "source": "gasworld",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
-   "title": "Russia Sets New Ambitious NSR Shipping Targets Despite Stagnant Traffic and Shipbuilding Delays",
-   "link": "https://gcaptain.com/russia-sets-new-ambitious-nsr-shipping-targets-despite-stagnant-traffic-and-shipbuilding-delays/",
-   "published": "2026-11-30T11:36:49.000Z",
-   "source": "gCaptain",
-   "feed": "gCaptain"
+   "title": "Bank of Palestine Global Secures ADGM License for International Digital Banking Launch",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNi0tOXNsQ3Zld0JDUG9lMVB0WktDbXEyU0hoNkl1eTMxVExyX0g3NUs3N2NWQlVpa3hjblVCOWRSeEVDTFlMQUxhQi16VVVMQnhZaFhLVk9UZFVwaHFnZmFySEtZU1JXT3BVRHFWRjNEOWR0RTVNYlBOTHVpSHRvU21Wcjh2NGFBTG82cGh3U2w4TkxIOWhRSGd2LWpPSjI0V1h4RXVMQ1p5Rmx1V2FTb1lFNA?oc=5",
+   "published": "2026-11-30T11:14:28.000Z",
+   "source": "FF News",
+   "feed": "GCC deals: property launches"
   },
   {
    "title": "ADNOC marks 55 years of progress driving UAE energy leadership",
@@ -11055,11 +11191,18 @@
    "feed": "WAM (Emirates News Agency)"
   },
   {
-   "title": "National Guard runs safety awareness programs for students at 49 schools",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxORUx5Y1Y2V2JVbDhjVm96OFJFckN3cUx0YkMwbnBUVDZPdVlkVVVheWRrOWJIQXpoNHdJWmZOV1FKWEJqZ3VTck9ueUwxVEVmY09NUGlPMjdJTU1XRDRYZkpwUE84djdZczd6S0l1Wml2QWYzWTFQTlRMdTY4cm82TXFTb1F6aUpBVW1CUDh3U0dVZTd5VnZHelRTM0NOellmVG5MT25zNG1oNlVVdUktNlZLcFZZUzlfaXBvcUFR0gG-AUFVX3lxTE5FTHljVjZXYlVsOGNWb3o4UkVyQ3dxTHRiQzBucFRUNk91WWRVVWF5ZGs5YkhBemg0d0laZk5XUUpYQmpndVNyT255TDFURWZjT01QaU8yN0lNTVdENFhmSnBQTzh2N1lzN3pLSXVaaXZBZjNZMVBOVEx1NjhybzZNcVNvUXppSkFVbUJQOHdTR1VlN3lWdkd6VFMzQ056WWZUbkxPbnM0bWg2VVV1SS02VktwVllTOV9pcG9xQVE?oc=5",
-   "published": "2026-11-30T10:41:00.000Z",
-   "source": "Kuwait Times",
-   "feed": "GCC deals: listings"
+   "title": "Dukhan Bank Begins Process to Issue $500 Million Five-Year Dollar Sukuk",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNajdGQnR2VTJwS2dtOGVsckFWN1FvS213S19TdlNmOEJUNVRDUkcwNUxPMi0wZnhuSE5nVjRyelRsQUw0S0tEZV9EMEdtSWg5ZDhIMFRPR0RMa1Q4eFhITU9JMmEzTFdvUzlqUnphU0hoNk1yMjYyV043ZFFjMGNhSkJ0R2Q3ZldBS2hGT2FFcE0xZmxVZHRPcklyLXU3RkxaZDdaLXF5Rnpvd1U0WWdqS1FEUl9TZjZwTFE?oc=5",
+   "published": "2026-11-30T10:45:41.000Z",
+   "source": "Qatar news agency",
+   "feed": "GCC deals: financing"
+  },
+  {
+   "title": "HM the Sultan receives President of Belarus",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPMzV3NnYtYUhuVXB3VXpSX3c4YTFkNmp3dDVDQVJXTTcyQ2ZmdFljNjBDYjZRU0ZYaHplcGtvMzU1X1ZBR001YjRxQUQ3ZnVuVGdQeUN3eTcyaEJfREN0S0Yyd2JPclRRY3JxNkxNSzFIVWZqcDZUaHZDWmVVNG1FQ2V2SHJmbmdPSEE?oc=5",
+   "published": "2026-11-30T10:40:00.000Z",
+   "source": "Times of Oman",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "In Dubai, a Room Full of Stories",
@@ -11090,39 +11233,11 @@
    "feed": "GCC deals: listings"
   },
   {
-   "title": "Kuwait launches Paperless Government project to digitize state documents",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONkwxNDFnZ0tEWFQwMU9PeHFvemthcTRYUWR4YlpvTjJPT29DT0xxSkd3LUtTYTRyZGwwRThjeGo3QXNYZ0VWR2NSSkZnV1R6MnVyV2w4cFJUanpMS2dnYWk0N1h2RGhwbWRIa1M2Z0lfN2ZhRVN3Y0tDYXlhaEREU21XRmw5b09Gak1YSFN2aFg0V295NVp2b093eVJBM2xpb1A3ZXNHb3J3VUxOaTZCTlZRY25LYW1EMGFxclBR0gG-AUFVX3lxTE42TDE0MWdnS0RYVDAxT094cW96a2FxNFhRZHhiWm9OMk9Pb0NPTHFKR3ctS1NhNHJkbDBFOGN4ajdBc1hnRVZHY1JKRmdXVHoydXJXbDhwUlRqekxLZ2dhaTQ3WHZEaHBtZEhrUzZnSV83ZmFFU3djS0NheWFoRERTbVdGbDlvT0ZqTVhIU3ZoWDRXb3k1WnZvT3d5UkEzbGlvUDdlc0dvcndVTE5pNkJOVlFjbkthbUQwYXFyUFE?oc=5",
-   "published": "2026-11-30T10:29:00.000Z",
-   "source": "Kuwait Times",
-   "feed": "GCC deals: listings"
-  },
-  {
-   "title": "Dukhan Bank Announces Initial Price Thoughts For $500M 5-Year Senior Sukuk",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9pVXBXV1RtbkVwOWplVlJmaURGRFhONzFveUVpVEhUa0RlY0JtbF9YT0NxNW9XVGRtU0habkdZbjAzb1h0dG1xV0ltLWdNZG5aY3ktRVphQVlaWWZzaS1DaDRDcEMtQlJ3Ny1hd2I2N1QzLU1p?oc=5",
-   "published": "2026-11-30T10:23:47.000Z",
-   "source": "Forbes Middle East",
-   "feed": "GCC deals: financing"
-  },
-  {
-   "title": "Kuwait Embassy in Seoul receives student teams from Robotex International",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWXNpMmJrZlZ4UG1uQ3ZQbWJETVpfdGdJbWtkUF9XYWMteDRVcXI4ZGtBYjZxblNDWTFkbjU2NkRpd01UNm14VWZTNVROeTI0UW96emlCcjhsVUxDYWg2ZmVOTU1aUU91WTRETmJBUUFxM1VvRWtYcVlWdldscmZpOEVpN2pweGFKY3B0OTk0RjhxMVdYZVh1RG4yMDZSWG5LcVVrXzJxRFZta2NNb1ZjUDFQaEw0OXVGcWlBUF9KNNIBvwFBVV95cUxPWXNpMmJrZlZ4UG1uQ3ZQbWJETVpfdGdJbWtkUF9XYWMteDRVcXI4ZGtBYjZxblNDWTFkbjU2NkRpd01UNm14VWZTNVROeTI0UW96emlCcjhsVUxDYWg2ZmVOTU1aUU91WTRETmJBUUFxM1VvRWtYcVlWdldscmZpOEVpN2pweGFKY3B0OTk0RjhxMVdYZVh1RG4yMDZSWG5LcVVrXzJxRFZta2NNb1ZjUDFQaEw0OXVGcWlBUF9KNA?oc=5",
-   "published": "2026-11-30T10:20:00.000Z",
-   "source": "Kuwait Times",
-   "feed": "GCC deals: listings"
-  },
-  {
    "title": "QFC Launches Wealth Hub to Boost Qatar’s Drive to Attract Private Wealth",
    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQSGJoUEdMQmx1alBlRDQwVlQxdGhuWTc1TC0tdjYzRFNVbUppSTVpejdDSk01UWtuV2JlYzZHbENTVnVLckt4QzlnbF9WaS1wQnUwT2FOV2dVNTd1d1J3bmtmX1Rzb2lrczdjbWNnX1pvQlhIeG05TmttZmZfQTFIdjlPcEpFRGNUdlBQRVBIYkhWczM3WW9qWmJkQjNOc1RLS2V1TXpHd0hZS1VtaHlNNVJIcGJFeE94N3lERE9HU2FBSGdQNVZZNmhpbjg3UmxhdkxJNWpjcE82OEh6X1R5Nk5Za9IB4wFBVV95cUxQSGJoUEdMQmx1alBlRDQwVlQxdGhuWTc1TC0tdjYzRFNVbUppSTVpejdDSk01UWtuV2JlYzZHbENTVnVLckt4QzlnbF9WaS1wQnUwT2FOV2dVNTd1d1J3bmtmX1Rzb2lrczdjbWNnX1pvQlhIeG05TmttZmZfQTFIdjlPcEpFRGNUdlBQRVBIYkhWczM3WW9qWmJkQjNOc1RLS2V1TXpHd0hZS1VtaHlNNVJIcGJFeE94N3lERE9HU2FBSGdQNVZZNmhpbjg3UmxhdkxJNWpjcE82OEh6X1R5Nk5Zaw?oc=5",
    "published": "2026-11-30T10:19:44.000Z",
    "source": "The Manila Times",
    "feed": "GCC deals: property launches"
-  },
-  {
-   "title": "UAE Fintech Ziina Raises $52M Series B as Recurring Revenue Grows 18-Fold",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOY01aMUtITmllZklYRmxyaDF1VXAtdlY4MzRneGNkak11UDJDc0ZlRjRDazhETzB5OHdIOTlFYjE4bnpRVC04V21YYk1CWkZMcnNLWC1kdVh0TTA4RXNkeFNWZkVPdU8wR1p5UDd5SWEtWmJ2YnFQWERnOUN0Nk9zT2dpUGFDVmRSaHBBSmExanpKNGRaY0pzTVFXQ0JYbDNk?oc=5",
-   "published": "2026-11-30T10:18:39.000Z",
-   "source": "أراجيك - Arageek",
-   "feed": "GCC deals: financing"
   },
   {
    "title": "Dubai tenants can now pay rent monthly via the REST app",
@@ -11137,13 +11252,6 @@
    "published": "2026-11-30T10:14:28.000Z",
    "source": "FF News",
    "feed": "GCC deals: property launches"
-  },
-  {
-   "title": "UAE Fintech Ziina Raises $52 Million in Series B Funding",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWGcxV0t4UHdNUFgyYW9EZ2xZQ09nXzI4aUtyQ0xCWVlFYTZtTTJidVd2ZUJ1c0g4UFZpQ29GMjN5VU1uUl9mY2FvVXB6Y1A1U0xZakhwM3EtRGZXRGJBcFZVbWVyOVNwSmdoSVRMOThKSHNIMmhVSUtuMnFod1JnUG95V1YwRnY5QllCVnZqM0I?oc=5",
-   "published": "2026-11-30T10:08:16.000Z",
-   "source": "CairoScene",
-   "feed": "GCC deals: financing"
   },
   {
    "title": "Boursa Kuwait: Continuing to Develop Listing Services and Diversify Investment Products",
@@ -11192,7 +11300,7 @@
    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPYTJadWFMMzFLQ3VnSDNXOVRTQmZ4OWF2T1l6M3BMLWo1Vkd4Q0hJMzZDcFZvQVJWUzlzMGxZUkFDSmF2SjB4M0QwSXQ5bTIwWWhkZkVBSG1RcG9YOEV2VmpWbkZjZ3lRNGxPOWVLNlRnNGl5SmdKMjBVaC1sSUlGUmotUTVYbFpLWnkyZGlDX0FuR1doMW1iZ3lmQnk3cUtvZGRsQnJSOG1XU19wZ1dIR3c3X0stUHPSAcoBQVVfeXFMUDloUzlTNlAxcTdtRF9jTWEtTllDeVZTalo4a21ZRWNLWW1iQlFfX0VKcEdjVzZPcTRGOU5OaGxUQTRiaGNiTUFEUG1BTXhOdmZXYjR1bjlqYm5jY1FxNGdrSnNha0JFbDJsTkg4M2Z5MWxLbHFlNTB1b0VUOHc0ZUJpMVdPMEw3V2dfNzBBNTdobncyLUZGanEzS3ktTDlYUGlKMlptZVZWOTF6bFFTTHprUXBXTXpTOFJYcW00cHpCTjNzdVJlYVRHQQ?oc=5",
    "published": "2026-11-30T09:32:41.000Z",
    "source": "Gulf News",
-   "feed": "GCC deals: M&A"
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "UAE-Japan non-oil trade reaches $10.4 billion in 9 months",
@@ -11251,11 +11359,11 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "Trade Environment Filter: indicador de Uncle_the_shooter",
-   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBoLWpySGcwRmNOZklCRGtybzlBbXo1c3hVaWJyQ0NkMGp0TldvcGJ1SE9lN0YxVndYWEliMFlRUjE5VFB5MFJKMWtPOFhGQ3hQb1ZtS0VidUZ2RF9LVDlPYm45WHp1aHBCYmZzY2ZLMmNzZXhLN2pB?oc=5",
-   "published": "2026-11-30T08:38:09.000Z",
-   "source": "TradingView",
-   "feed": "GCC deals: listings"
+   "title": "EPC Launches SCARLET Framework to Standardise EU Digital Identity Wallet Payments",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRVE5VUJON1puTVg4c256dEdYUHkwVmxQZjBUejd3NkJRV2tEbWlHTFJob2x0LWZMbnRSNjNjeUpXRUthQU9tcDQ5RVdYTVo4d1V1MHZraXFWeWhvV2NzdkdEWVR6UTNscUZhYUlNTDR3QW9aZ0llNXV0cjlYTWFQeWFkTEdOMkhHUUdKSkhTVEpWcU4wY3VUY0VuREpnM3N3V1h4SWU3YXlYZDRuZkcyN0R6VQ?oc=5",
+   "published": "2026-11-30T08:34:27.000Z",
+   "source": "FF News",
+   "feed": "GCC deals: property launches"
   },
   {
    "title": "How the UAE is turning AI ambition into an economic blueprint",
@@ -11272,18 +11380,11 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "UAE Fintech Ziina Raises $52M In Series B Funding Round To Expand Financial Services",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOemFCVFJ5dWhtelU0Q2o4QXpScGU4WTRaZXdCU1VOdzBCZW1JWkJMOFBPQzEzc01xaHdPZ0pOalZJUFYtbnRhZkFWVE91X0g3dF9OWlh4eUxWMDVGLWJOblRxSG9yNlRwTW4ySExRY2hyRlJZSkprRzFUaElBZ21nMlNMWFBEMXlOOXNhZWNoUDlzdUpzcWRDMldpLWR4QzZhb2tPOWdraHBhQkROWlhyNlQzaUlQNDBBRjJEZ2liRW1GMFg1NlE?oc=5",
-   "published": "2026-11-30T08:18:39.000Z",
-   "source": "Forbes Middle East",
-   "feed": "GCC deals: financing"
-  },
-  {
-   "title": "UAE Fintech Startup Ziina Raises USD 52M to Expand Consumer Financial Services",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQ2RKTWxudUlaQk1QZkExcHRrWUNfZzhZVU5vM08tYjNGZXc5aFlYUVZaUkRTRXh2dzZ3REYtc0NhTTRnMWZONkU1YXV4Z2J0LWkzcGloNGcxWk9OV1J2NFBJQ2x2UmJ6MVlqTDFYcnhFYlZoTmxiVVUtODNxRlZsd2RUTmdueTNJYUlPbkw5WGFzQTBpdS1WdWo1T290Wmc?oc=5",
-   "published": "2026-11-30T08:14:05.000Z",
-   "source": "waya.media",
-   "feed": "GCC deals: financing"
+   "title": "Viktar and Mikalai Lukashenka Attended Their Father’s Meeting with the Sultan of Oman – Photo Report",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdGxZRGJQeW15NFR6WS1ib3daUm40OXlBeDRwdTZucUd4eFNteS1SU1A2MDJkRWF1WmlqcmpSTXNYUmVqQlMxMURMMThaaVd5VjJ1Yl8ya2F1Z0N3aTJ3NjVBUHZsTkxhdDJMQloxTFpaeDNpZmlfS3Mwdi1rc25fWDl4ZnRkTUg1cVpZRGppVC1BYzBZeGJwTDJYQ0V6X3V1eWJoXy1XLW80RGt6RWJLRWtBZkJtVVJrTUN3QlAtOG8ybEFM0gHEAUFVX3lxTE90bFlEYlB5bXk0VHpZLWJvd1pSbjQ5eUF4NHB1Nm5xR3h4U215LVJTUDYwMmRFYXVaaWpyalJNc1hSZWpCUzExREwxOFppV3lWMnViXzJrYXVnQ3dpMnc2NUFQdmxOTGF0MkxCWjFMWlp4M2lmaV9LczB2LWtzbl9YOXhmdGRNSDVxWllEamlULUFjMFl4YnBMMlhDRXpfdXV5YmhfLVctbzREa3pFYktFa0FmQm1VUmtNQ3dCUC04bzJsQUw?oc=5",
+   "published": "2026-11-30T08:18:42.000Z",
+   "source": "REFORM.news",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "From the mountain to the strait: the Houthis and Turkey’s Red Sea question",
@@ -11291,6 +11392,13 @@
    "published": "2026-11-30T08:08:12.000Z",
    "source": "ssbulten.com.tr",
    "feed": "Shipping chokepoints"
+  },
+  {
+   "title": "Ajman Bank, National Bank of Egypt sign $280 million real estate financing deal",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxORmRRUmk1LURDbmI4aEU5X090N05xRUhvTFBNWDVoS3A5UFNTTDlrVjh6Uy1oeHNiSzJDbktGUEhsS1J2VmhxQnJTYW9hV3JfRjJFUlUtRThwQUVfdV8zSXhMZHV2bkpJaWlENEZsdlRXYVJUamlzREpyQ092OGlJX21DTHZHU2IwZ0N1U1dOeldER1lUQjAyMlQxWXloaEJaQmRwWW8yWk9QbjdJSG90bU5pVEI4M0dNWVdYd1NQdG5tMVZ2N3fSAdgBQVVfeXFMTmJXZkFndWRnUUU5VWxPbDktdHBmai1ZamYweHMzSVdEUDg2VnpoZ3ZHMTZVRlBKSVQ5d25KZ3RZZU5Xc1JianBidTRjaDVpSk5jZXp3ZVY5ZnN0SGxzZ1VfN3BOS3BpSlZ1ejd0aFhrOVZ4V3Izc19hd2ZqOGV5T0hqQXZ5Y2FMZmlkeW1BcVVTQURBSVo2TWJBcEx0Sk9ZTDI2Y1h5c05fZV81cUJBRXlpUFp0aWlRV1VJX01DRFVLU0wtaFVqZFZ1MWV6NmpWcFF0R280N3JJ?oc=5",
+   "published": "2026-11-30T07:59:27.000Z",
+   "source": "Gulf News",
+   "feed": "GCC deals: financing"
   },
   {
    "title": "UAE National Day break: Flight searches for December 2 up 25%; fares to some cities drop",
@@ -11335,11 +11443,25 @@
    "feed": "GCC deals: financing"
   },
   {
+   "title": "Bengaluru-based space company Astrobase raises ₹700 crore",
+   "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQWFZuVHJka3JuaExCRFRDSEhSdkhKSHpfaS1GeldoWTU5WThCR1d5SHM5dk1HbDhOeGp3WUdMWHVZR2xqaUJzQTFWMTlEOTAzLXBEcWI2Z1BDMFZiWXBLSnB1SmNKaVhkMjlDaF8xMDhCdXE4YjYxaWhQS3l3aWlPc1V2X25JZnIyT2dpYWt2UFZVX0FFWmRMOFhfelFiVmZlLWdtTFdLaEd1MUQ5d28talI0OHE0YzcxSXNxVF9iZDBHTXFUV3BRT0xrUHVtazNyNFBOUzRTbmhBczcxVWZXeDZ1ZVJETks0c2VsNjR4cjZReUNUdHoyOXB3OFU1YkhyeWhj0gGDAkFVX3lxTFBYVm5UcmRrcm5oTEJEVENISFJ2SEpIel9pLUZ6V2hZNTlZOEJHV3lIczl2TUdsOE54andZR0xYdVlHbGppQnNBMVYxOUQ5MDMtcERxYjZnUEMwVmJZcEtKcHVKY0ppWGQyOUNoXzEwOEJ1cThiNjFpaFBLeXdpaU9zVXZfbklmcjJPZ2lha3ZQVlVfQUVaZEw4WF96UWJWZmUtZ21MV0toR3UxRDl3by1qUjQ4cTRjNzFJc3FUX2JkMEdNcVRXcFFPTGtQdW1rM3I0UE5TNFNuaEFzNzFVZld4NnVlUkROSzRzZWw2NHhyNlF5Q1R0ejI5cHc4VTViSHJ5aGM?oc=5",
+   "published": "2026-11-30T07:06:12.000Z",
+   "source": "The Hindu",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
    "title": "Egypt: Minister of Planning reviews economic outlook with 17 global investment funds in London",
    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNbkx6SmJFalRSeU84UEEyWG9JRVd2YVotVHVvTl92aWtETmxKWjJ3U0ltT1NkQV9WMm1HZ3Ftdy04aVY0aG5JQW1EaWFTVGc4Ny1JWU41S1RaT2RhbktrXzBRVnljMVBQTEVCUFNlRE8zc0Rfb1RpSXBMS18tcS0yWTdKVTdnOHpUZ05uQkJWYUcwaGY5b1FYSXo2bXpDZU1pekpZU3loSW1XeTEzMkFpeUpqbC1PV0xfeUlGbk81ei1vSy1CRjhta0tWeGFXZlNW?oc=5",
    "published": "2026-11-30T06:57:00.000Z",
    "source": "Zawya",
    "feed": "Zawya"
+  },
+  {
+   "title": "Oman LNG Plans Electrification to Boost Capacity to 13 Million Tons a Year",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9NeDk5ZWhlV1hsOTdyX09KUDQyV2tDRm43cVBIY2FGUm5DVWdXRFdhX2c1dzhyT1hzNFFPRWVLeDlQelhOellkZFozaENBSnVVaWNB?oc=5",
+   "published": "2026-11-30T06:50:35.000Z",
+   "source": "شبكة تواصل الإخبارية",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "Rhea Kapoor reveals how Kareena Kapoor's 'Daddy Cool' looks came together for 'King'",
@@ -11419,18 +11541,25 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "Al Tamimi & Company Advises Dubai Islamic Bank on Acquisition of Emirates Islamic Bank",
-   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQQk5NTVdwdVA3Tk1ITXdUS3g4VEhNTTJCdHlTUWJ4X0hQSV9fQVlpdkdoQWdqMFhoVFpZdGkzWmJzS054SlBSVlR1dUlEdWEtTXFMSmVNdkJtUjlnWUtkaHRnLWVDRlhaLUJ0YVZJbHJocnlXbzJNbHpXTUhMRU9uanJBYnJFX2FsZDN3OUtnaU5ONkZTaXVaaGR1VFI0SEZaSUVEdXJ2STdRTWxrbWFFQ3cxeW85Z2lqZkR2VlpkQllzTVhDZUJlbnJZWmVUVTRTaVVVR2VVNnlPZGZqWUZ0RmhyNGVuQlYyb085TNIB8gFBVV95cUxPbFNQUXJ6NGJ3dGlRY2NlaEl1bGhXTk1sTkhJMHktNkVia0Z2emNrNGFMb3Z3ekswdG9pT0RJZUFva29zSDdtclNCNm44LTNuWFBpWnl5MTJoY185VFo1Z25uTTZWaVgzTUg1UE1kOXhsUmZ6T0M4Q1QxNnBOODc2ZTZfN0JMNF9qdzQwNnVqeVFndFVvMkx0bkdfSGFkY2l1ZXFMRXBUUUhrd1pDMUJrOTdCM0hkaFVPVUYzS04tc0xqMEVQaTdQM2E0LWlSX1Y3MHpQb0p4MEIzbmxFS0xxNEFrc0pTM204N2xRYlVqMnBBQQ?oc=5",
-   "published": "2026-11-30T05:44:36.000Z",
-   "source": "ETLegalWorld",
-   "feed": "GCC deals: M&A"
-  },
-  {
    "title": "UAE fintech Ziina raises $52 million Series B at valuation above $500 million",
    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNbFViUXJoUElwNmpSWG9YVDJpTHE0dWlKSTNxSEwxZnZGWFlGMUtYN29xX0E0RWFFYzRBOU9RbmhvUExGTzk4WEh2S01DRmZhZE9vU0hDVWFHRVkwV1Y2cjhzTzg1UDR0VmhqeTQzLW0tRGtWY2Z1amRXVkowZlRIelZJVXJPYS1kN19fRHB6WUd5MThxcEdILTg3M1RUYWtJanBB?oc=5",
    "published": "2026-11-30T05:40:48.000Z",
    "source": "FWDStart",
    "feed": "GCC deals: financing"
+  },
+  {
+   "title": "Dubai gold prices rise to Dh443 per gram, but third monthly drop looms",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMFlBZm84RnF6b0dueXhTdmZNTmFCNFBOVjN4Z2k4cVVmUUtoazdpQmVtdGpDNG1uT2NBMmphNllFSGhQMlR1V0dkU3NDLTVoV1NiOS1sdl9CSVpxazFIaDhBaEZOdHhvYVNEQVphZl9rOEFfZ3o0UE9yeE8zOXR5cktyZ2FLc09uaXplYjNBMm95cTZwRGRkQ184UHpSNGFSUF9KZll4Rno1VXfSAbMBQVVfeXFMTW1wYkhjR01fTFRvSXJXTG12SjNndjZwaHgzeG1LNXItclA2TVl3dm5rUUpwZm90UEJUbzRNTUZyMGFJUHJOWTBDVVRwaEs3RXFkVXREUThpeVdlcjQ4cjg3dTRjZ1JHM3BGQmZSeWh1a05tZjB6V05kWW5McFNxZkFLcElRQllaUElZa0JzVjZiZVdzYWQ1YmhvSE04X3IwVWZhQ0dVS0M4cU5HR25tSFpncFU?oc=5",
+   "published": "2026-11-30T05:18:58.000Z",
+   "source": "Khaleej Times",
+   "feed": "Khaleej Times"
+  },
+  {
+   "title": "Saudi Arabia’s Hormuz bypass is under Houthi threat",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVOTBmcm95eTI4cEI2bl8yTW1TUDhxcFdzemgzaGllNjNYS3VHM2FIV0M5c1ItZmE0Q0FfWUFxUmFzaGZ4Vk1HeGNwZmo4di1zclg4UWhsTXB0ZjlKWl9QNzFhYjA4QjZkTE5tTHZ3?oc=5",
+   "published": "2026-11-30T05:17:25.000Z",
+   "source": "Ynetnews",
+   "feed": "Shipping chokepoints"
   },
   {
    "title": "L’AVENUE BY COSTES UNVEILS AN UNFORGETTABLE PARISIAN NEW YEAR’S EVE OVERLOOKING THE DUBAI FOUNTAINS AND BURJ KHALIFA",
@@ -11452,6 +11581,13 @@
    "published": "2026-11-30T04:33:00.000Z",
    "source": "TradingView",
    "feed": "GCC deals: listings"
+  },
+  {
+   "title": "Private capital giants fasten seatbelts for stake in $33b WestConnex",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWGxIRXVJT0VNN1I2VHA4cU9pZkRuY1IyLWVwUzJLWG5NYXFqZEJuQ2VSQ2paSWJfRGtfMWRkS05FT3Z1RmNJZTZsNDRLOXJrWGk1M1ZHOGtQSlV4cWxlTVVPb1Q4OE5CanJqUjdSSGktdDNlby1MTzN5ZXF1bUVlNjFZVnpXSWMyNndPMXVXbEhlNXpfZ2NaLThmVzZ2YTI0cVZURkc3VzZBajZDdVNZMjJpUFd5dw?oc=5",
+   "published": "2026-11-30T04:21:00.000Z",
+   "source": "AFR",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "Buying gold in UAE: Dubai jewellers explain how shoppers can avoid overpaying",
@@ -11482,6 +11618,13 @@
    "feed": "GCC deals: contracts"
   },
   {
+   "title": "Why the proposed India-West Asia-Europe trade route remains difficult to realise",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNb2JSR1VwcDJBbHRSWmNESVFMZ19PQVdhYU5NT1NsenNjcjRWcS1iT2RfR0JudUROQlBjNWc4T29CWl9HVi16NDhuaW1ESnc3RjRhZk43WXRjUVZwQVE5SnBPWDFIYUY2TWpyeDdDb0ZQYVQ2Ry1PU3p0Tm5ZTGxCVmFzY1NSMFlYdkItZzk2cklRVWo5MGhSUXpadVR0WVZpVkJSeXlDZElyT3YxX05YR1JYcWp6QdIBtgFBVV95cUxNb2JSR1VwcDJBbHRSWmNESVFMZ19PQVdhYU5NT1NsenNjcjRWcS1iT2RfR0JudUROQlBjNWc4T29CWl9HVi16NDhuaW1ESnc3RjRhZk43WXRjUVZwQVE5SnBPWDFIYUY2TWpyeDdDb0ZQYVQ2Ry1PU3p0Tm5ZTGxCVmFzY1NSMFlYdkItZzk2cklRVWo5MGhSUXpadVR0WVZpVkJSeXlDZElyT3YxX05YR1JYcWp6QQ?oc=5",
+   "published": "2026-11-29T21:30:04.000Z",
+   "source": "Daily Excelsior",
+   "feed": "Shipping chokepoints"
+  },
+  {
    "title": "Mansour bin Zayed: UAE martyrs’ legacy endures in nation’s collective memory",
    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRk1WQ3N3YXlTRjVkYzhSbGlZc1ZlNHFfN0Z3YUdnTTV6NGlvZjVqQnJocGI2RTdEcktuMWczVlVPdGQyUWJMVkhHQkJsRXJzbEtnVHZJRjgwN19QeUdSR25HbnVTUElPWFZkS25nRjVLcDl1aGg1MllZRGZ3dHV1MlJPMDZ3ZzVBb3gwUzlVYmlaYWZjMUE?oc=5",
    "published": "2026-11-29T19:49:51.000Z",
@@ -11489,18 +11632,11 @@
    "feed": "WAM (Emirates News Agency)"
   },
   {
-   "title": "Khalid bin Zayed: Commemoration Day honours sacrifices of UAE’s martyrs",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRWI3a096ZDdYRGRYanpUeHlLajBLNERJdmpuNHRjUmF0blVTdVFtMVBEd2J1b1NybzVUSXdWUE1YRldmeVMzZHd0aHE4cVVVd2dvTHZpSWtmVWRnd3lYR2g0TXllSzNuN1hNc0c4TjhTZGNJcFFlR1AxVWFmazZJU1M2Qmh2Zmc?oc=5",
-   "published": "2026-11-29T19:29:04.000Z",
-   "source": "WAM (Emirates News Agency)",
-   "feed": "WAM (Emirates News Agency)"
-  },
-  {
-   "title": "Saudi Arabia’s Hormuz bypass is under Houthi threat",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVOTBmcm95eTI4cEI2bl8yTW1TUDhxcFdzemgzaGllNjNYS3VHM2FIV0M5c1ItZmE0Q0FfWUFxUmFzaGZ4Vk1HeGNwZmo4di1zclg4UWhsTXB0ZjlKWl9QNzFhYjA4QjZkTE5tTHZ3?oc=5",
-   "published": "2026-11-29T19:17:00.000Z",
-   "source": "Ynetnews",
-   "feed": "Shipping chokepoints"
+   "title": "PIF seeks new investors for up to 25% stake in Newcastle United via share issue",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9QcFM4R3FMN3dNVU9nV1RzWkJYM0Nub3lSZzN0eHJWc3E5REt3X0x4V0lPTlUxNkpJdmFQZEN4ZkJCc0hHRXdBVm9qUGpUREk?oc=5",
+   "published": "2026-11-29T18:48:00.000Z",
+   "source": "懂球帝",
+   "feed": "GCC funds: PIF and QIA"
   },
   {
    "title": "Saudi Arabia’s PIF seeks new investors for up to 25% stake in Newcastle United",
@@ -11559,11 +11695,11 @@
    "feed": "Zawya"
   },
   {
-   "title": "Securing The Seas Together. By Muhammad Mohsin Iqbal",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1GOXY5aU9jeFFrQWVCdmZub1VKbzk1SnJrTlRkM2h2d0lSeG1aX1BPVFZXaUV0OU5jSDF0Q3Y0SFA2dGFKYzd5WFRQQzg0ZTNPWHI3SXdRVS1GZ0g3TkR6LXdsNlNFM24xU1E?oc=5",
-   "published": "2026-11-29T16:41:48.000Z",
-   "source": "Pakistan Christian Post",
-   "feed": "Shipping chokepoints"
+   "title": "HH Sayyid Theyazin receives Deputy Prime Minister of Russian Federation",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUXZ6SDZKTTNzeEFLWWhENmVhZnVEY3BobUtmNHNUN0NJYjNjVkZVQUpFc2I4aUdBX3dPRjJsYklnZEczNTl3aUtKTWFZVldZNThNdHlYOTFZZG1ocEkxOG1iTlhmMnB2NjBGd1Y2ME5valVLUWtuNldIR3E1bVF6V0Y3a2ZNckNXNDlsYXF0SmI5cFVBdzIwMnVtNlpTb2lGRl9xSnpDdnk1eS1OSHVN?oc=5",
+   "published": "2026-11-29T14:40:00.000Z",
+   "source": "Times of Oman",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "School IB business management class: Shell to sell Australian gas stake to Abu Dhabi’s XRG for $1.45bn",
@@ -11594,25 +11730,11 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "Banan board recommends buyback of 600,000 treasury shares",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1DOUZfYlJuNWZnTmM0LUZEMjNodDFUTmZrb0hBUXctN25KbnV5dzJ5dFZQWnRNS3hTS293S1dXeS00S0ZELXl5am4weFEwT2gwQ2xFWFQ4cTVsdTR0bHY1bWNRWm5nRFE2SkxTTzB4NA?oc=5",
-   "published": "2026-11-29T14:05:00.000Z",
-   "source": "Argaam",
-   "feed": "GCC deals: listings"
-  },
-  {
    "title": "Under directives of the UAE President.. Crown Prince of Abu Dhabi approves third housing benefits package of 2026, worth AED6.13 billion benefiting 3,867 citizens in Abu Dhabi",
    "link": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNcEtKeDRBajZVZkZqTnlzanotSVFNeU1tNi1VckJnTThGTnRqQ3NUbVNpS3cwaXk0Rng5XzBxUk82RGpiWC01WThUaEIweWRzaVNzWFltTUZqYnhvWWNXY0o5V0dvaGVnUXdjb1lFX2tEZEVfbHJzSGNVOXpDOTEzOHhNQXFycHNHTnNyVU5KY3RNbHlWakJGTjE3Q1ZVQTlpNzB4WUNTUlhRcV82OFY1cDFLN0xWYVV0d0dpTTc0Q1BpcWgxU3ZhVjNZZ3RLQVdGLWhFMmhnU0JPeE45OWtYQkx0T3JPMW5GU3QwOEhZS09mdW5RNGNZY2NJR3NWYnlQRFY1Nl9ZX1h4TkxqMVVFT3BzLW5iMzRDUWx1QllieHlrQ1hDZjlSbVNrQzlvd1B6RzF2Tm14N0JPUXdmWF9oYTdscXU0LVJQR2c?oc=5",
    "published": "2026-11-29T13:47:29.000Z",
    "source": "مكتب أبوظبي الإعلامي",
    "feed": "GCC deals: financing"
-  },
-  {
-   "title": "'Magan 99' wins first round of 60ft Burj Al Arab Traditional Dhow Sailing Race",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPV3c2SmxsWUpRUlNCMFBSaFIwSWI4VDRpdHdRNEJ2ZmdxRWJwRlZrSWtmdWVaSl9wT2JVS2s1amxzUmRlQzNHQ0M0QUFfNnhCQ2cwNUN6UGJ0cmtDdE1OZ0JfZXhhU3BBd2xzbkdBU1l6VXVtRUVrdjNGSlgwTDNsekxqNmU?oc=5",
-   "published": "2026-11-29T13:37:54.000Z",
-   "source": "WAM (Emirates News Agency)",
-   "feed": "WAM (Emirates News Agency)"
   },
   {
    "title": "Will 'Ramayana: Part 1' become the highest-grossing Indian film?",
@@ -11622,18 +11744,18 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "Saudi Arabia shares higher at close of trade; Tadawul All Share up 0.86%",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQYlZISThzaUJUZVZaLUdRRmNzTE5UMGs2UDlydUFvV2l5MlVnbTBQcEhiZVFTTmdDcEpfWTFVVk43enNNY2pjTzdqM1dTSmFfd0JwNGdNWkxKVHc0YVNSUFVYaU9lZEllTDZpNzR3Y29Fam1pTEJtRFl6NGFBY1ViYnQ2QUNhc0NWaUNZUEZaNHpEcjV6QVlrQ1BZWGdVZEFZSnpQT09PUks1ZkJ5cTRLaXByYlpaN09oMm9FaGYybThkalE?oc=5",
-   "published": "2026-11-29T12:45:00.000Z",
-   "source": "Investing.com UK",
-   "feed": "GCC deals: listings"
+   "title": "Oman LNG Charts Outlines of New Phase of Growth, Expansion",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQVlhuU19XN3otRVpQcnUtTV9TeTdDX1h6OEVuRi1CaTVCYkJPQl9VcWZaS0tHYXF5WDNFNGxMRlBhUDg3OXd2NUVDRGZNWF9KT0duN2RSMXFiNExJ?oc=5",
+   "published": "2026-11-29T12:57:44.000Z",
+   "source": "وكالة الأنباء العمانية (العمانية)",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
-   "title": "SASCO expects 0.14% cost impact from utility tariff hikes",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE11U1BmNWwxM0hHb01YdXg0TmhBYTFqUzM3X1ZGMHVHY0RpTnJRLUNybEh5emFWM1g4TWNRSS1lRHZPMHRibUxCdDA3TG5EY3Rnb3o5Nmd0YnJCWGFFWHM1bFpWbWlWa00xSFZ0NmFqSQ?oc=5",
-   "published": "2026-11-29T12:34:00.000Z",
-   "source": "Argaam",
-   "feed": "GCC deals: listings"
+   "title": "Abu Dhabi SailGP – Artemis win US$2 million winner-takes-all Grand Final",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaUl6SWFCNjl6VE1MRGl4UWEyYmlFb0xTRHpvakliaGlzemxlYlR5ZkM3OXpWdDg4Vks4UHlsM2ExNEJHZjJ2cmx2TVFIaUV1TThtT2J5NXNENlFLd25TS3VfZjhqVHk1VWR5bERCNS1yeExBSk1TV1lQbzBzamV4VWVqZ3NWak0wZHNTbnJKalFJejhhUG16bjFQTjhTa25GV2RwUGwzUUZhNDA?oc=5",
+   "published": "2026-11-29T12:36:53.000Z",
+   "source": "Sailweb",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "Yemen war can end 'tomorrow' if Houthis come to the table: Saudi-led coalition",
@@ -11643,11 +11765,11 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "Why the proposed India-West Asia-Europe trade route remains difficult to realise",
-   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPV2ZLbi1fZFFnTTl4bWpwZmxnU2xvNzM5YTQ4ZXBaOUc5Z2pLcG95WWowZ3pGaXVoc0ZaMGpfeFlJYV9RNXIzdjRCU0NVb3BFYjFIZXRVc1ctMDFWVTJxdXNiLVQzUllRUENENWxYMkVjZ0k1S1g3ZHZZbFI5amNTbEJYSExzVnRaWDNBOF9adW9PZEFEaVhyZVByaEt6eWFGWXpzOF8tYlNyak5PelBJSzZPa1czWTYzai1NWmxBVlYyWi1OM3ZXbFNWdTJnN3NrME9JUFdMMTE2N0h1S0pjOENHZWRqUG5na2JrY3VXUnpGZ1HSAfgBQVVfeXFMT01lYzFWcmpwdXRrS3pNNURlSk1tbGpoNmVScXlLZTVEOEwxekNONVUzTERXMFFFZlI3ZWFQWkxvUW1fM09vazlhX25NeXYwVTctbnRJaVVuVzVTcGVtb3FvRkVNNklzY05xRExSWk94V29PQUxRV21DQjhEdHh0cDQ5WU9fWDJMWkVHTUZ6M2Y1MDNKQ3F3OU80dm9pZnhfSUo0MkdZVTBiNC1fT21vOE5NSHlFWXctdEVtQkxpdmh6QUE2dUo4eElqeWcyUmNibi1TOHlkWktOU1Nwb21zeWZjUFUxWVlldmtrUldHMEdxRUhvWDg3VU8?oc=5",
-   "published": "2026-11-29T11:41:15.000Z",
-   "source": "The Economic Times",
-   "feed": "Shipping chokepoints"
+   "title": "KIB Invest participates in Kuwait Institutional Investor Summit 2026",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTXRqcW5pRHBSTmNLczJIN3hsNFVoaWxlTjl1SmlyTVpoNzdvMUZFc09RRU5WWkV0TFgxWFNKR2dxY09HeDRVU3h3Q0RXQmE1endvRzdHLWRnQ3g0MWU1MEJzVEwwLUlPcjlSbmtPWHFJY2VlYkpUVk1UNDljT0o5UDVTQjRHYjBtbEJ1UzFoWlRjZ2tpSy1Qa1VTSHItdFZMMkhYOTkwbnZhRXFMZ0s0b0pEMFl5c2hqaTkwb1Brd1lkUXhtNHBTNzhn?oc=5",
+   "published": "2026-11-29T11:57:00.000Z",
+   "source": "Zawya",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "Trella raises $22 million.. Is it preparing for a new expansion phase in regional markets?",
@@ -11664,11 +11786,18 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "Hamed bin Zayed visits Al Ain International Hunting and Equestrian Exhibition 2026",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQNXlTbHg5TmR0QnpXNjhKdjhOY1BHYXhxalNsTWZUUXFrQlIwa0dXOGJsUU5UaWxDdGwwY09aaXN3RUJ6ekNvUnp3eDAyeWppVzlMWGtJZno5VjRoOVRwd0VKdGlmUkdaTEYtbndhU09fTHExWDE3RlJLdENlWE81SFJyUFo1YXA0NERFMU0wSQ?oc=5",
-   "published": "2026-11-29T11:22:06.000Z",
-   "source": "WAM (Emirates News Agency)",
-   "feed": "WAM (Emirates News Agency)"
+   "title": "Watch: Heavy rains cause waterfalls to form in UAE mountains",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZmFXWTNZcjdxQVlOb0dxVnZpQ05iTlI1SU5wT0tYRUl0dld3aVVXZzFpNnhyWl83eUJQYVg1QkZac2VWOFpIUjBPWWJZc2J2RUJZdm5QMXhaOThkVG1pbXpfRml4WDV4Q1NkLWhubkg3MEk3a3dtQ3I4RS1QU09EaXU1Y3h3Y25mSUppRUpHcDBvTllsRFI2ZnVTZTh2OUw2Y1d6ZVBhYWItQdIBsgFBVV95cUxNOFJTcEI0RHNDNU5hUmh1ajNhbm9iRE5lblkwS2N4ZmtYWlNJdjFRWGZmZEh5bmozNER0SkdtWmZXdkhUb3h4SFlQU1BleUQ2M01KQXg3Y1ZkX1VHTU9xbFl3ZUoyWm9Jb0VndkRHamJNN3B2RjVlOFB1eGp2ZV93MVFpUXNRbFM3U1hWaDZxTVR6VWtKNEprMW45UDllSGM3WDJLdExFSEZhZllVQUplLWVB?oc=5",
+   "published": "2026-11-29T10:28:40.000Z",
+   "source": "Khaleej Times",
+   "feed": "Khaleej Times"
+  },
+  {
+   "title": "Securing The Seas Together",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBfcGhYR0pWeW16YWVpN0NNOUZ5aHZTYlFsSlpxMkx2eGFFOXZ2cHduRW5xd294OFMtVlI5N0RoQWpHT0tabnBvdDVPYUtQWE9mYXVadDBQR3kxNmJteTU3OUpldm5Rd1k?oc=5",
+   "published": "2026-11-29T10:10:26.000Z",
+   "source": "Islamabad Post",
+   "feed": "Shipping chokepoints"
   },
   {
    "title": "Burj Khalifa lights up for Diabetes Awareness Month",
@@ -11676,6 +11805,13 @@
    "published": "2026-11-29T10:05:35.000Z",
    "source": "WAM (Emirates News Agency)",
    "feed": "WAM (Emirates News Agency)"
+  },
+  {
+   "title": "George Soros and 8 Other Big Funds Sold Adobe Last Quarter, While 9 Bought. Who’s Right?",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPQW9Wc0J0by1JZE9vMVk1TEhwdkxwVndWajEzaFNMM0N0T1pBM0xVaFl0dFFfYWQxQmZEcmh5NUZ3WnRrOW90aU5BYndTRVpJXzMtdXVTQXJJSmM2UkdpLVpVOUc2V2wwM0lVU1pqNF9hYTA1YmVUSXdCaXpnR0hUdkJrZ3hid3NYYklXOWhpdlloLUhWM2V3OHFFNHI2MF9aakhEZVNDTDUtQ2JiV2Y0VEVQNWtDbGFMQ1B3ZFI5Z1liZ1RVMmh5NU5wQXhPYlNfdmREcGloQ3dpVmFuSlE5R09kZFBkQQ?oc=5",
+   "published": "2026-11-29T10:03:13.000Z",
+   "source": "TIKR.com",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "Dubai Mall launches online shopping app with free delivery across emirates",
@@ -11706,6 +11842,13 @@
    "feed": "GCC deals: property launches"
   },
   {
+   "title": "Abu Dhabi approves Dh6.13 billion housing package for 3,867 citizens",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbUczRWtvb09sQThFNUNXbllEbnRPZ3l0akNJMEdJZUV6MnpYcnA4aDk1NVQ2NnpVYzJ5MW1BUmRWNl85eDZCZFphMjY1MkxLSG4zRjdWMVZmV19SLUV5cFJ2ODNmbUozUEVyM09MUnJ5SzF4QkFFcl9mQ2lZbGN0cGZrbWwzazgxNzYtaWx2TmdqVXdpSTNuQjhvTlBEYXY3SWttOV8zdGRZZldRbDdKWU1zRXnSAccBQVVfeXFMUEVtZk1yZ2dORFZFOU8yaUx0U3FObzNULXM0cmRjOUZFMnMtbTVYbFY1ZjVTYTM2X2ZxMEFWMTJPREp1RnhNcnlzMmp3d3VOVkJrbXFwRi1xXy01QU5keTlSS0pTbC1IV2JLaXhiSEQ5VUdrdnpTSkc0TG80NVN4aHdIeWNLbUV6M3dqVWhsUFZqWkZZRFctMUx4bEdGck0yTVRCendZTG5LU0ozcEVhRjNpb0dtVWJMUEZlek9UYnNrUjR4S2JMOA?oc=5",
+   "published": "2026-11-29T09:35:17.000Z",
+   "source": "Gulf News",
+   "feed": "GCC deals: financing"
+  },
+  {
    "title": "Airstrikes on wedding venue, other sites kill at least 30 in Myanmar",
    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQckI4SU1pb3lBVnlWQUdWdExodENGbDBnR1pxdXhKb1JaQUdnQ0RoTTBaTzVkZ25MQVI0U0ZxeHRSU0RKNE5OUnZkWlR4OEMyVklKM2FIMWptWUptX2ZZN2RKeElDUzlVYVJkV29aRWQ1RXVqWldmcUFFeHljTUx2RktPdkE4bzdhQUtDMERaNG9qNTBMaWNKVXppaw?oc=5",
    "published": "2026-11-29T09:05:36.000Z",
@@ -11713,18 +11856,18 @@
    "feed": "Khaleej Times"
   },
   {
-   "title": "KIA expands global infrastructure portfolio with 80% stake in Europe’s xScale",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPenRuNUVNcFF4Z2JOUjBOX1VieGtMTmZkSWR1Nm1hQUQydFQ0MWw1and3NndJcHAwamNmaG95aU5fdW9KVThjS0pJczFVaHJudnRaMEw1RmhPbXRfS2xJV2taeWVzSXZ4YnZGSWg1SGwxV2Fsckc3MTc2bzJpRHRkMmF6WUpqZl9kZ0lUdlVBd0tuYUE0OEFPUUw3eHltM2FJT2c?oc=5",
-   "published": "2026-11-29T08:39:08.000Z",
-   "source": "Times Kuwait",
-   "feed": "GCC deals: M&A"
-  },
-  {
    "title": "UAE Government issues Federal Decree-Law regarding financial free zones | Emirates News Agency",
    "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVk93OGJKV0xocDFhWUgwQzZFdDRVMUpFRlBGaVUwOTlUcUtxZGFDWnlLTUpaTE01cHR0M2tONE1Cdnk0OTRuZGVJbENrNjBxOXBaS242LW91S3oyb3ZaQ2t1YldNajBaUWkyV0FnZzRXVWdzd19HWDdpVnFaNHN2ZHYxWGRodE1aWmRpa1V6UENpdw?oc=5",
    "published": "2026-11-29T08:23:33.000Z",
    "source": "WAM (Emirates News Agency)",
    "feed": "WAM (Emirates News Agency)"
+  },
+  {
+   "title": "PIF To Sell 25% Stake In Newcastle United To Fund Infrastructure Projects",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNVnR3V1dVcW5SeVRUdmN6Y29TeW04V0s0RE1vUHkwckFRRUMxMG00MHZVVlk3MmpRekZjOW1pR242Z3V6cFpVMTdUczdVSEVuZVRWclU1Wmt1ODhuN09zV1pBYTZ6LTV5WFJkaER0RktBVC0taERFNlphVThkZ3N0ZHQ0cnJsUzY3Nl9nbDcxQl9KOWRwQmZzbFpFcUUzaDhuY09TeTdVUFhEZ0F5b3NELU01dG1vOC1jcGd2UlZoWkRDV2ZoaklON3luVlBaZW5SQzlqNWtxVTNlcmtFNWc?oc=5",
+   "published": "2026-11-29T08:00:50.000Z",
+   "source": "roundtable.io",
+   "feed": "GCC funds: PIF and QIA"
   },
   {
    "title": "Houthi movement (Ansar Allah) | Yemen, Religion, History, Conflict with Saudi Arabia, Goals, Maps",
@@ -11748,6 +11891,13 @@
    "feed": "GCC deals: listings"
   },
   {
+   "title": "Oman, Russia Explore Economic Investment Cooperation",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQ2Q3RFpaRUE5XzNmSE95YjE5VmdsT1pWZEZLc1BwM3lvM00wZTNJV2NyTXRTb0FIWENEaVVRQkhrWmpkWHNtc1BqancyUkswdWYwMThpOE5HVUltc3RCR29Relk4d1p5UC1SXzczcHZMUG5wTUg5U0pWWmtVQ001RThyWVlBNVJ5OHk5YkVmTTFyZw?oc=5",
+   "published": "2026-11-29T08:00:00.000Z",
+   "source": "Wisevoter",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
+  },
+  {
    "title": "Shams launches new hotel brand NOVEN",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9oVjVYTG96OTdlTzRGNkxuZkpNbmlQSHEwZTViOFBCQWVNbU44dXdVOU45SDVGZGxueTJkWUpPdDFXVi1wUDZtbEM5QldVZG5VaUFsNkJlYmwxajd5dDhDUDVmdjJrdXRfei1LcGd6UQ?oc=5",
    "published": "2026-11-29T07:06:00.000Z",
@@ -11757,7 +11907,7 @@
   {
    "title": "LuLu Hypermarket launches ‘British Week’ across Qatar, celebrating UK products and culinary heritage",
    "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPeUtRTGVLZDVNalpJM3R2empNazNldFM4V29FTnJldTZZZW13QXNadm9kcmRwNTUzb3V1NUo5NktQRkJCekF4VTNGbmp3VUxXYlNvTk1pd0FfQUNqYTlPckF1cXZaaVBldkhXMXBpWXZfbE4wdUt5aHpCMy1MWGU0VU51aVNOZHBta3FlcHJUc2NKOE5TSjN1LXhkYWVkcUdFUnhkRHpIQkcwWm1BcVVKNlI4d3RRYVkzUDFvNS1CRklDTUI4ckVEVV9jRnFCSVRKSGwxQjdUbEVHQXNraWo4?oc=5",
-   "published": "2026-11-29T06:28:00.000Z",
+   "published": "2026-11-29T06:32:08.000Z",
    "source": "The Peninsula Qatar",
    "feed": "GCC deals: property launches"
   },
@@ -11790,18 +11940,32 @@
    "feed": "WAM (Emirates News Agency)"
   },
   {
+   "title": "Mubadala-Linked Fund Makes A Big Bid For Kepler Weber",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbUdwZ0J0RkpMMVFuQnA3eURJUkpCZjlHaUd1d1lCTmNMQ053NXgzeUlzV3NlZ1c1TE40TFJpeDlTTjNGS1I3RXJXVEU5Wlp0SGJyOTVxR054Wjl1MGxkWHpRc2h6NUs5bVBaNWphX2RIaXFlZkZvblZjN1BvTzhYY1NTNnZDTkdzM2c?oc=5",
+   "published": "2026-11-28T20:17:28.000Z",
+   "source": "Finimize",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "Mubadala-linked fund takes 9.3% stake in Brazil's Kepler Weber, launches partial tender offer",
+   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPZEs3N1FKQXZGMEFpVV9DSjh0Q3hvdlEyVkJLTVpDaTdFajNtS2gyNkxZd1RUNzRSTmdibGRhaFFoOGc1b2M3QUg2MWNrdERZd2U2NzNiT2ItekE0Tk04eG9FR1hxYm1pT3BQS1kydmpMLUtfYnFqSXdXeDRZZnBzbnZsemlPbThoTlFiU0xSNzBTUmQtOTFqSjFRazNleDMzb1JJMV9iZkNuM0UtRDl6dVB1bkF3amZNcEJDc2RXdFpIWV9DeG1RX0NYc0FzSS1JU0ZRVFpRQ1FoaEhtMjRkcTYxbUZvMFBFeE9kdlFKTWJLMlU?oc=5",
+   "published": "2026-11-28T20:06:43.000Z",
+   "source": "TradingView",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "Neuralink - 2026 Funding Rounds & List of Investors",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOeXcwQlhsSVZ3d2ZKX1p3RlJzM2FReFFKeWQwQ2RGaFpZREVOeHBfQ1Mtd3RFeTBrNDhQcWFwNHBlLWpkZlVrVHpyVEx0ZDN4RW5maFQ5WC1vcWFQVmdVMVlRR1YtbVRQamh5NHMyYy1nUF9JdkZFYkdqMGRWU3I0d1BtRXo2WGs4YzhHbUlMQi02cWVuVUxHWFJGRDE3dmFucHRJR0NxRVRSZ2tC?oc=5",
+   "published": "2026-11-28T19:24:58.000Z",
+   "source": "Tracxn",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
+  },
+  {
    "title": "Boursa Kuwait gathers asset managers to explore ETF issuance and listing",
    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMFctOTBhWnZaMGY4VktqMi1YQWpidTVMYmFCRXlHd3Rxc2R4bWdoT1loWTBUcVd4NXNMUS1TMExjZDltV3VZRG1vNTFzLVF5MUE4T2UzQllXeHQ5OHFRU2loVDkwZ3RINVBMZEVaYVlpdnpsam5sMG9rVW9idElQYXhPbzFGWTZmZFpKdGt6TlpWRjRQYUNIbWRYaXZWb0s1RzFaSGxDcjEzRWRzYXdRRHlIWk1DRF9QcThBQtIBwAFBVV95cUxPRzYwbUVERWhpNDh4NURzUmVWS2pHRUJzOXlpU1dGdl9qWF8zVVZ0QmFWVGl4SFNjRGFteWltZ1lwRDhIeXJuOGMzcVVWRWwtaG5JRW4zbFZZcUs3UUtJQ3BlNE4xdnlnUFRnUFJIZVJlLUhfUHI1cTJJZ01UMXFRR0JGVnVTYnVJbXVTT0FXQ1BxUzhZMGJIVEZDbnBXd3ByQVBRNjFPWjdQQmdrU3cwZ2s1U1ptQWs0b3Y4NmVUNS0?oc=5",
    "published": "2026-11-28T18:50:13.000Z",
    "source": "Kuwait Times",
    "feed": "GCC deals: listings"
-  },
-  {
-   "title": "Abdullah bin Zayed holds phone call with Kuwaiti Foreign Minister",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPS09JdUtqVF9TSHNmOFR4bmhtQ2piWDF2RUlEOUpMbFVBaXM0TzBfdnBMQnBjaF9Mem1RbXhnSHlEQTJOSkJpQTVhTURKcTZqdTNZYjlQUUpKY2hKRklZXzJvMGdESUNWNnAyTGs5UXY0clktdGo0dExuRVdqVjZMRjhKVW5QbzdON2o5MkEyWQ?oc=5",
-   "published": "2026-11-28T18:45:24.000Z",
-   "source": "WAM (Emirates News Agency)",
-   "feed": "WAM (Emirates News Agency)"
   },
   {
    "title": "Middle East Crude Premiums Surge, Asian Refiners Seeking Alternatives",
@@ -11825,60 +11989,11 @@
    "feed": "WAM (Emirates News Agency)"
   },
   {
-   "title": "UAE Lottery reveals winning numbers; 3 win Dh50,000 each",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaHZoZGdYTGx3S3lBLXVQRm9kMF9pRFd0Tm8xcl9RcFNrc0RBa1M2anl1TFNLSjlHdjcwTnAxWjkyd3JEZDFKWXA2TGplTG9xamdTQzdDemozWDBZWm9fVkhpRUtudmM2a1ZKYzNWbGkwSmt4LV9FYndla2RSLVZ0bEUyWdIBiwFBVV95cUxPMGtkVklVc01lcnREV04ycjY1dmQ2dkZXOGduUFdMX2tOWWhIalhKblo3M0ZUVFVQN2JCQnpfaU1rd2ItSkMzTDJGd25YT1hSMVBWT2hMNU9EQTJsbC01bEVaV1BFQUxESHRlZjlCcTVIeVhfZGJ5TGF4TEhNYWFHYl9BMGExNHp3NENF?oc=5",
-   "published": "2026-11-28T18:00:08.000Z",
-   "source": "Khaleej Times",
-   "feed": "Khaleej Times"
-  },
-  {
-   "title": "UAE National Day air show at Dubai's Kite Beach postponed",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOU0g2NHhXRnF3d2hIbzI0Nmh5M2xJUEE1b2VUWGtLSlkza0hoVGhkVV80amtqb0pZa2JtcXZQR1Mwd2NqOTMxSXo4TEFsbVVoZTZRVzBsMFN2bVBrMTYyd3FhaklXRFI5YTNjemhmcFBZWWRqVV9mTUoxR1BoRUVPam9JODZmQWxWdkVRU2R0czVXWUhwMHk3Y3k5bnV3eUNfeUxyUWZVSWlZZ9IBsgFBVV95cUxObVkzVWIySGV6YzVySXM3M0NwLWtDcS1oaTF0OG9wTGVTMi1OU3prb3VKOVZDVk92QlYtYWdiTkRQYy1keHlTODVnTGJyMlFvV0dYN0M3VWNrNkU3YnhwQ0tINW9UOUVXbDNDZTdxTlpyWWxUZjd2dUZZX3JvM2t1Vl9PX0w1OXBQUlNOeVZUSVhUNl9QSmN2WG1pUzJsNGxBLUNmN3BWZFpwNjhVNUdxYm13?oc=5",
-   "published": "2026-11-28T17:41:55.000Z",
-   "source": "Khaleej Times",
-   "feed": "Khaleej Times"
-  },
-  {
-   "title": "Carnegie Mellon Qatar launches AI emerging tech lab for students",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONzNJUU9lUVFST0VydXB0bm5EVGQxY2FncEgyUlJ5aWFMWVZnczJWUlZyUG9mNkFkUFVSRWc3cDNTSUEwR2lrOGVjdDcyVjU4ZFVXTXFNRTRMc0RKQktMTVc2YktuTTNmRnlRNlBnLVFoYklCY012WS1aWFJfSnFDajJPUm1EcGRNLUpvOUxPMUM0QmZmTDJURUpRWF95eGtCbm5DRVFSa1VlVUVHT2lRbkdPOWJzbW1rNkxrWE5aMjE2OVI5?oc=5",
-   "published": "2026-11-28T17:38:00.000Z",
-   "source": "Zawya",
-   "feed": "Zawya"
-  },
-  {
-   "title": "UK pensions department says it was targeted in cyber-attack",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxObGlYRURvSENLdkdOWXZiSFNRdXVGaEt3YURuS05YQkRfLVpIZ0NqMGFJdXBnMUk3V1NXNVdOSDhxWmZTeHNINHJOTkZOcWpXZmdDVy12VjlXaWJVd2w0QzdqWW9QcUF6NHNhc05UR1dUblZmckxZcHBXcGZzOEpLOWpCWjBTdDlUNWY5dzFfaW9JUVVycFh1SnFtemJvZ2l4TVdPT2VR?oc=5",
-   "published": "2026-11-28T16:41:26.000Z",
-   "source": "Khaleej Times",
-   "feed": "Khaleej Times"
-  },
-  {
-   "title": "Abu Dhabi to host FEI Endurance World Championship 2026 on 19 December",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYXZJT1dRcHZZTVMzVEJhRFlROWZQVzhxcHJ0cUs2cU00UWRqNk1NOVcxWGE1cXVfamRMQi11UXV0ZXZhazQtTXpEajBBSGd0SDU4Z0xFZXZlaVE5R3ljQWJuaDROcGlqMEpKdTQxOHRrQm1lbGV5ZEYtWEZJY21KaVVzZWtiY3dXZlZYWFFR?oc=5",
-   "published": "2026-11-28T16:02:41.000Z",
-   "source": "WAM (Emirates News Agency)",
-   "feed": "WAM (Emirates News Agency)"
-  },
-  {
-   "title": "Drug bust: Officials in African nation find 2.24 million pills after tip off from Dubai Customs",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSlM3ZFpTaF9iT2JpNm5lQ3p4b3hjYk5zclJpM1g3MnRrU1FxUFlZMElzMFNZZmM3YUpRR0x0UUJaMXM3dDVmN0xPZkItSTJYVkNuYnEwcG5MQ05GdkxBY244cVdfRmpYdmZ5UEVEV210b2V2X2x0c2lEc3EweS1vYms4UHE1cVFHZHZjQnVnZnNHWFJRZ1NmNGw3ZTFIMUJBNnA4ZlEzMnNVeWZoNnFWZnlB?oc=5",
-   "published": "2026-11-28T16:02:33.000Z",
-   "source": "Khaleej Times",
-   "feed": "Khaleej Times"
-  },
-  {
    "title": "FIFA Weighs Scrapping or Rebranding Peace Prize Awarded to Donald Trump: Report",
    "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOV3o4blZLcWpwTnROUzR3WHlkeE5aOWNycDVSbEhWS2VVN3NRdWdwRXBmYmtrc0xJcmdyVXpyRmdWT0J6WU5SV3pyOVplM0NIdjVfTDdOcWlEaFRNMjhkTEhrMF9jeDFLdUt1QlVyVFo4Smc5eGE4TzNsb1pTNWNtVXVMdDc1MFVQY0NUZzBPMV9TM2g1WFgzeFhmY29hQXhiWm9BbkE4VlhSZENMR2dEUzhlYmFHN0U5VUpvbm9XY1Y4MnhvTHBz0gHMAUFVX3lxTE5WLWpOVnVxTFNrSG5uUEMtNGI2c1RuWE16bkpCZUo4RjBtdlhSUHFvbmd2c01NZ1BHd2ZUMEZRRmFabmJMNjBXd09wVjNXQ0ExRXhQU0liSnZ1a2NvYUVxRlVKeFlfb0JfM3Yxc2lEaER3MHUzSExXRmJrNXRmLVJ2YTJrNkh3cnFoOVJMRUVlTi1PRWZCTGd0OWlzSGFkRFdEcTBrdGZHdXdBUThCY2k5eUM4QU5kOEJDUXBYdXhxa2hzY3pLZXduOHJCRw?oc=5",
    "published": "2026-11-28T16:02:33.000Z",
    "source": "Mathrubhumi English",
    "feed": "GCC deals: contracts"
-  },
-  {
-   "title": "LuLu Hypermarket Kuwait launches Super Friday promotion",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUTFNazZ3MnhxWkdsOWdWOVFRY09FN1NhUlBGeng5SWctT29CX0J3Y3J6cTBJS05VYkhmcG1mMUxmSEdwcmU5Z0VzaGlFMTZNUDVOTmFsWXA2ZDJiemxEMzZFa1E3bkxpellBMndDUGgzYnRuRndMWVNvWllmWU16aGJISk9nUmliLXY0bVR4M3N1XzRvZ3dVMjMwWnJQVzVRNXJRMTUtZGhwUdIBqgFBVV95cUxOUTFNazZ3MnhxWkdsOWdWOVFRY09FN1NhUlBGeng5SWctT29CX0J3Y3J6cTBJS05VYkhmcG1mMUxmSEdwcmU5Z0VzaGlFMTZNUDVOTmFsWXA2ZDJiemxEMzZFa1E3bkxpellBMndDUGgzYnRuRndMWVNvWllmWU16aGJISk9nUmliLXY0bVR4M3N1XzRvZ3dVMjMwWnJQVzVRNXJRMTUtZGhwUQ?oc=5",
-   "published": "2026-11-28T15:18:00.000Z",
-   "source": "Kuwait Times",
-   "feed": "GCC deals: listings"
   },
   {
    "title": "KHDA launches 'Dubai Cyclist' programme to teach cycling skills in schools",
@@ -11895,13 +12010,6 @@
    "feed": "GCC deals: property launches"
   },
   {
-   "title": "KHDA launches Dubai Cyclist Programme to develop students’ cycling skills, promote safe mobility",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQenBmVjAwLUU3ekthOTc5Z3llS1I4cy1uYXFMY0xBQUpEYWZCMVUxSDZZQklEb2R5cFR0T1k0UURrQUhIaWgya29RT0lnaHZjZUZDZDd6NzkyaVVBYl93LW4zdXRuNDQ5T1FJSmZTemVkNWFPQWN4QzlHbHdzQXV1TjZrbG9oYTRzTEsw?oc=5",
-   "published": "2026-11-28T13:25:02.000Z",
-   "source": "www.wam.ae",
-   "feed": "GCC deals: property launches"
-  },
-  {
    "title": "Dubai launches school cycling programme targeting 250,000 students by 2033",
    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQalo2Wkg5WHBFbF9PUkdDbTBjRFhMYkE1eDBwOGxJRzJ5YmUyYm4yMElsTElwRWtiekRoaUpZSmFqczBvSjRYdU14dW82T19MQXl6Sjg1LTROY1hFbHQybW1jUmRoNkJxQ1cyVnFvak1SYnUzbEFWdHBKQW1MMDJLVjNST0I1eE5zeDJUNXE1NC1id2VkUEg3dGYxN3RlRHNIQXo1RDZVbWltS05McHJUZUlpek45UFVFazhHT9IBzwFBVV95cUxNb0cyU3dsdGdlS205NVBDdXo4MVZ3U1NfQUJIVGhWcFpHN2xRb1hCRXlmbktYNGdmaENsN0NXSHhocndtZDhGZnJwSXpDbmxhdzYyR3duS3gyNEFkeGNYalhzWEJkQ19mLVBSYV9QbGhfTndWcDZjaWhZUWtEWTd0MWZiT3hhNXFuNjcxTEpiLUlrNFVtQmI0TktrdlFqUjZFT0tKZW1fQmdPYWhQRFFnaTJ4a3lFckYwcFJYTlF2RjJIWmwxUGhWSnlfZHNlYWM?oc=5",
    "published": "2026-11-28T13:10:44.000Z",
@@ -11909,11 +12017,11 @@
    "feed": "GCC deals: property launches"
   },
   {
-   "title": "Tamara Lands $400M as Africa, Mideast Raise $552.6M",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOX2FoaUJHQ0R6c28wb1JHTlg3YnA3em44ZUZWNmUzNFVfV1dhV1BZX1dZb3lOSkdCWkZjWFl0LXVhQTRhQjFGUVZ6WGpmd01vZlgzbFRSY05QTE5OWV9HUEpRdlhNeVVNbTVGYnRyVEdKRTRnVU11VDlobS11TE52NklabWJXMENmZFNVek1uWS1LbUtyM1VfYQ?oc=5",
-   "published": "2026-11-28T12:36:34.000Z",
-   "source": "shattered.io",
-   "feed": "GCC deals: financing"
+   "title": "KHDA launches Dubai Cyclist Programme to develop students’ cycling skills",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbU14MWZLQXNwNzM4dzgxVUZjSkhwYkNiZmo1VklUUnpHYjN3cGVhV1A2X0R4SkZfam81MkJPcDdFNXNfd1pKNlkwbWF3QmhDckN5SjdWalRqeGNHUmdaNWd0LVBUMjlKMUYyWUV3MkJXQWhtd3RtY2dXdm5BQW1HR0F2MGpVUEhzeHlxZEZvQ0JqSUdkLWxCX3FZZXVMTEktWmRVS3U3MFRITEZIR1HSAcgBQVVfeXFMTkhsWnhRSFp2TmNUOVdzclBBVF9fcUR0enBWWjBCM1VjYm9TNXlteTNLVWV0TndlY0VVa2U2dVVLSzhuc2g2MXB5MDNscTZoWXBHelNCcGplek9wVjJ2eTNUNmFqVzB6S3NVZEJsODEzTGRMbUI5bjJGT2c3cWlKNDk5T0lDWlRTMVc1ZjRtNExQTUwyVXRhTWFhZzg2X0YxTFRBdWdBZkRHZ3hYUTg2N2tOVzdsQXZ6d3pxSXRXZVZLd3gzYUFhd0s?oc=5",
+   "published": "2026-11-28T12:52:00.000Z",
+   "source": "Emirates 24|7",
+   "feed": "GCC deals: property launches"
   },
   {
    "title": "Decoration awarded by the Minister of Foreign Affairs of Ecuador, Gabriela Sommerfeld, to the Ambassador of the United Arab Emirates, Ibrahim Alalawi",
@@ -11921,13 +12029,6 @@
    "published": "2026-11-28T10:51:35.000Z",
    "source": "وزارة الخارجية الإماراتية",
    "feed": "GCC deals: contracts"
-  },
-  {
-   "title": "Saudi Arabia Raises Electricity, Water Tariffs January 2027",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1TMW1BS2gtakpmNGZvSmdDVmp4MW9aa2JFazNrVV9VX2JreXR5OUtfaWFoNEYxd29tNHhhS1FvbWpnNTVtMGRJUGVWOTZuNkE3aC1GM2FYOG82dDFKNWZEYi1IZkVUY3c4S19LdkhXVFNWM09uMzFldQ?oc=5",
-   "published": "2026-11-28T08:08:15.000Z",
-   "source": "https://houseofsaud.com/",
-   "feed": "GCC deals: financing"
   },
   {
    "title": "UAE aviation sector advances with major investments, network expansion",
@@ -11958,18 +12059,11 @@
    "feed": "GCC deals: listings"
   },
   {
-   "title": "UAE aviation sector expands global reach with airport upgrades and new routes",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQdFJRVmlEcFRic1hLbUxKOUtYTUYycE5MbjlnVGc0TkYxWkcxVXRFR1h3ZWwxa1VycHlmcWNCRXRpLWtVV00tTkk4OUxWdWN4Sm1QXzFnMDZGY2NuVnhXbHNtVEppMXFjSTcxcEF3T2h2cmlJVTVESmhFMTZmdHR0S2xZc1NXQkpSYkU5cUNHd2NQell0THJmQU1OVVRhS3Q5TFVuZnFpZENZNjVra2xOSEtwbTI0VFVvdUh1cHNSckhUNHJTaC1Z0gHaAUFVX3lxTFAtazBYNzBQVXhTWUk5WnRiM1U5Q1gyQXZraDF2R1FZN3dtQURMODl5WFZpamQ0azFfV2dBSDJxanNfWk4xNmhRcWVCa0pMU3BQNHBzeHBUUWN0al9QOW1obVR2aEdFSW5lWlUyVU1aSjRkZkhnVTZhZFhESmE5WUZ3a2JRQ2tFdE1SSEd4RU9VSHJBQ25nanliZ2VMOVNTR3I1aG1VZkRVM3dlM3dsaHg2WFpJVWVWWWNLbUxETkhOWWQ0Y09YQnV1MHg2REpoaXBZUU1tZWtSaHVn?oc=5",
-   "published": "2026-11-28T04:23:47.000Z",
+   "title": "'I want to be like Sanjay Leela Bhansali,' Emirati filmmaker tells stories from home",
+   "link": "https://gulfnews.com/uae/abu-dhabi/i-want-to-be-like-sanjay-leela-bhansali-emirati-filmmaker-tells-stories-from-home-1.500762833",
+   "published": "2026-11-28T03:00:00.000Z",
    "source": "Gulf News",
-   "feed": "GCC deals: contracts"
-  },
-  {
-   "title": "Dubai stocks erase war losses to rank among Gulf's best",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSnJNTTU0VzJxRXFSZlpQYkxVMmpJUGxTY0NuXzJnSDRZemJYcVRiNHluUnRUWFBDV01PS2hVc0Y1YWNjdlNaazAza1JIQWExbTNlSjdnakxBb3BPaVFhSjNNcjRvbktCUm95cVk3OU5zUmVjWXRqbUpzc2RmYlVYYlN4ZTBYMWhOeVhCY0hBZVktX1FDS0xTU2hLY0tHRnAyYnE3aGRaZ9IBugFBVV95cUxPT292Tm1Tdnc4bnRIVE9RTEtwX1E3SGE4ckpRV2dOU2oyVWY5Mi1zeUgzOElpOW1qUFkxMlc3bm0zRTBQVG9ZWTdYTkhiZVB6cFBjSUkwN1BPSDh2UjFUSjJCcmk5RUNKQ2xEZGptcjVlQmNWUERTRThuOTRQbnNWTkF6N1NKV29uQjRnQTVtbUN2U3RaLUtJb20wSldVcGV1dGhNMWZURkptOERIRlJ2c2tGNFVoenJtMEE?oc=5",
-   "published": "2026-11-28T02:06:00.000Z",
-   "source": "Gulf News",
-   "feed": "GCC deals: listings"
+   "feed": "Gulf News"
   },
   {
    "title": "Dubai airport expansion contracts hit $21.8bn as UAE aviation sector accelerates growth",
@@ -12014,11 +12108,25 @@
    "feed": "GCC deals: property launches"
   },
   {
+   "title": "Five groups assess acquisition of Raízen’s fuel distribution business",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQWFBDNWJDT1hGWk1fTTRhUUJ4X29MQTE0aTVQam84ZXkwb0lGa25GZ0cwdUZGQUxLcTYtWXpKRjl4Z3BaMjNYY3NINmZvalJiTW9ZU1hrV2JXWEdxMVdKM3NFQmVXN0didVNnRWpOMHN3RFM3UUhvS09hZ1lpQXRqYUNaZFNRR3RjSlAyaURTWmxpNmVpVFNhdGY3RDkxUkJOU2t2TllpZEE1bVFEZWROdGtCUmNCQlJmbG9MNFN5UWlJS3RTZm9xLUtrVk5zakR6cVHSAeABQVVfeXFMTU9JRlo1QzMzSkpIUmczVEZabnRlOE5sNzF0Rm5OMldZcl9xY1NHS1ZRYmhzaWhEZF9iTVljZm9RSzRuY3JBZlh4RHhWcmRMTmp0QzJlcWR6NmVtakNnN2o0aFU3RHFMMlg5WlJHNXplY0RpS0ljbU5LZlp3MHg1dzJvVnEtQWN6aXBsb2ZMRDNMWEg3VFplbGpxT0k1U1VTRUJ5UjA1VDdhbnZxU0JZOFZFczRhdjlFMVZUaG9lNnZDMXpYZkc5NDJ3aE9WcXNtV1BBSDVjb0paenMxZHZaNE8?oc=5",
+   "published": "2026-11-27T13:43:24.000Z",
+   "source": "Valor International",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
    "title": "Kuwait wealth fund-backed investment firm purchases GIC’s majority stake in xScale",
    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPelFGSVFEanJpcE5fQXpweHg2dlRnMUl0emdQblI4QnRtbEdCeDFKZEdxMTZCS1FWaHY0TEV4aXlfb0dGRTNVcG5KUUNvSUQ0UDM5YjVtczlPUnFDZ3E5SEJvVGN3eGpGa0hnamNGWGhrOHU2aTRWalEya2lKaEcwaHFrYU1IcVQ2TFV3ZGhXNEtQOEYzUWFFOGZaOExiMWg3MW9DcjZKRzZSTHdwOFRQTXV2Z0Fnd19La19vbDQ2NGdBOFU?oc=5",
    "published": "2026-11-27T12:09:30.000Z",
    "source": "Data Center Dynamics",
    "feed": "GCC deals: M&A"
+  },
+  {
+   "title": "Lukashenka Embarks On Tour Of Persian Gulf And Southeast Asian Countries",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWENLMzdaVUg4UE53ZUNLVUsyb2VOM2FrX2tPcWZsTlBjaHNiclVJRElBRG43d1JhajZzNGQwaVNIXy1LemdwVDMySnBPQVJYcW1FU3B1cTZsMXRMclJxVjJKWGswQm00cjFYWFVuMktScVZ3bWsxdDAzcUlqcUtDQjlDTGx0NlliOHRLVUJGb2UxVWJ4ZDJqb1hhTHTSAaIBQVVfeXFMTWwzcWNhWEVmbmtOS1E3VGpBQklkOWFHTC14Smlld1NJcjZ5QW1RQXROeUVRLTkxTnZDeVN0ak1LYzVJNGxaQTdJVmFoY2RERkJjQ3dUb25PLVdXT0JNQV9FUDFPNTh0bTRudjVVcUdTYVZhc2ZkMDZMZ2F0LWVFclVyRFBrNHdaX284a3hiWDF1eHF5aTBjczkxc0FJR0JEeWxB?oc=5",
+   "published": "2026-11-27T11:44:10.000Z",
+   "source": "REFORM.news",
+   "feed": "GCC funds: Kuwait, Dubai, Oman"
   },
   {
    "title": "Vision Bank opens in Abu Dhabi, targets global businesses",
@@ -12028,20 +12136,6 @@
    "feed": "GCC deals: property launches"
   },
   {
-   "title": "UAE issues first digital treasury bonds in $49m deal",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPblJBNHliaE1naUI1elo2Q1p1THZlRndFaFpkaWdZMVM5dERjNjlLZGgzR1BuOEZ1ZzZJMDFGQk9ibmdJR0wyYk0tQTBHMHI5UU01VnBqWWdFNDIxVnNjeExnT3RUcGJpTEFxMnFMU2xOUVpBVngyQVMtbWRNbk1KTjhYemVIRzVHcEt6SUMxWUtLNTBIME8w?oc=5",
-   "published": "2026-11-27T10:29:57.000Z",
-   "source": "Arab News",
-   "feed": "GCC deals: financing"
-  },
-  {
-   "title": "Oswal Agro Mills to acquire 57% stake in Dubai real estate entity",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPejJkT0N1WmpVQXlsQlprejVIaklQdlBiN0FVb3Fwa3I1VlRwVEJjVTY3SEI2RHVXMUhuVG10QVZ2YTYtRDdmbm85U3luekU5ZVZEWG9jVzVvbHlCUVZDbnVjbkxVMlBtQlNqQXlMQ21udWJPaEFBQ0JMYUtFTDRnWHJPN1NfMm9NMzcwU1N3SERUaWI5dm5nVTd1aVlkX21BV2lmX2k3ZWFpNmUxcGozTkdtXzkwZw?oc=5",
-   "published": "2026-11-27T09:02:43.000Z",
-   "source": "scanx.trade",
-   "feed": "GCC deals: M&A"
-  },
-  {
    "title": "Tamara goes shopping, Sooner wants to halve your Dubai deposit",
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNV2pnemFLbUk3YjVRNi1TUnk2WmJHMzFNeGc2TmFSWDJDR25kODhUcEo1WUs4aS1sNnpYRDZYU2NGVmlBVEM3OFN6NGoyOE5TZW90S1NhOG5fZkVYb3E0THNGdXZHLWJFUG1sTlhZTXZRVlBjbTZqNGpKbDlFZWhmdnBYNmVoOUx3ZWpIckl5b1o?oc=5",
    "published": "2026-11-27T09:02:22.000Z",
@@ -12049,18 +12143,11 @@
    "feed": "GCC deals: M&A"
   },
   {
-   "title": "Abu Dhabi Islamic Bank Raises $500M In Perpetual Sukuk, Attracts Over $1.5B In Orders",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMjA5SkdOX0RtZldwWVdPUHd6TkZLTWM5dEhWMmlpQ1pxTlFsT0Z3cHhrZDR1Y1pBUUdsLWxyVndoaURxT2l5U2ljQjhNZGRSamxBV1hqNzBJLXNha2pvYld5dkxUTFNzX1lTY1c5YmNZS1FvUFdrSUhYUzlVcURYa00wRy1iQXdNQ2VDdGFTaXFfdlpaM1Fqemx0MDUzWnBIVEZQTXlPejVXQTlwa0VaLXNJVnQ2ZlBkZ0xnMm0wQl84UQ?oc=5",
-   "published": "2026-11-27T08:55:21.000Z",
-   "source": "Forbes Middle East",
+   "title": "UAE issues first digital treasury bonds worth AED180 million",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5aTDZkV0NWMF9BTVppbjhXYzQxbVRsSzlXbWh0XzYyWVZTb0xMZW82Zk9RRnpIVWY2bGhfQ1BONFl3YU0yN2RmRXVxN0IxQjdlVXI1R0t3UzhPeXNURGc?oc=5",
+   "published": "2026-11-27T08:53:11.000Z",
+   "source": "Sharjah24",
    "feed": "GCC deals: financing"
-  },
-  {
-   "title": "Oswal Agro Mills Approves AED 57 Million Dubai Stake Proposal",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTTl1Q0dLWFRGTkZwMzJHc3JyTWtrbi1BOFlQQnhnRmJFTWFsS1NNdlktOUIwN051S0RfaE1yaTFfRDhsdVdndmN5SlRJbEZ5Nm1vem5FMmZNMjBOSF9oTENwT0NtNEdTeWx6Smk2dzFGbEo5UW9pakp1VkRYX0dJYUtkUEw3UUljUmtZTW9ZNDVsNzB2YWRCbV9wRnhmZlpwenN0dDZaYw?oc=5",
-   "published": "2026-11-27T08:37:57.000Z",
-   "source": "Multibagg AI",
-   "feed": "GCC deals: M&A"
   },
   {
    "title": "KAHRAMAA awards Semaisma-8 substation contract worth over QAR 500 million",
@@ -12084,6 +12171,34 @@
    "feed": "GCC deals: property launches"
   },
   {
+   "title": "ATL Partners Completes Arrive Logistics Recapitalization",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeHg2ZVN5TVpCcGdOZVFETFJqNXFMVjU0TGN0VVcwemV0RU1HVGFJNWlqdXZodldGUXZ1UmVSTHNxemsxaTFfc3VvZ1hkMzAyS2ZVaFVjbXZPdXhXNTMtV1UzVDNLd0ZtSmZzcEFyYmdDRkdqaE92dE9EZEE2M0lqbU5QNExlVURhZjdTWmFDbE1HVzhhWDVJVWoydUlkNEhvM3VuZVVySWlkYUdF?oc=5",
+   "published": "2026-11-27T05:18:32.000Z",
+   "source": "Wisevoter",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "Tamara acquires UAE's Pluto for corporate spend management",
+   "link": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE45NmUzWkZIUk1vajZhdEF0Y2QwRVJ4cXhXZzlHWGJiN0FsNHVuYXkwUFJsY3RocjAtTExwbjFTSQ?oc=5",
+   "published": "2026-11-26T20:16:17.000Z",
+   "source": "jawlah.co",
+   "feed": "GCC deals: M&A"
+  },
+  {
+   "title": "Anthropic Rises 17% on Debut; UAE's MGX Sitting on Roughly NT$660 Billion Paper Gain",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE43OGI0dnA4bzhJLXB6dXYzS0lMZ3U0RjJHNjlQNWRpV3BGQlNMTjN4S2xiSUF3YmZxRDNDYm9rRVhoYlNfWHdVQTBJdFdfVGtzUEE5XzN0eXhYTlRNM0RiXzU5YTlrY1pVZUVqYlZNOXBjOVp5SUE?oc=5",
+   "published": "2026-11-26T18:15:00.000Z",
+   "source": "BigGo Finance",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "Schaeffler India promoter sells 6.5 pc stake for Rs 3 549 cr",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbHhST2FSUmlZOHJ1VzlBc25fZ001N01XUlNuRjZPajBJZXVJZVpEeTh4akpQN3NJc0lGYmpwWWtseHNyc19kbnlDUmlCZTFoYktJdFg3T0xHVTItUHFTSWtsLUREV21ka2tSa3N2SldBenpJdkV2MTFWcGtreGxTbTJtQW82TldQczAxY1pockFOYU5ZWTFwU083RlRQeVVFS0xjT0ViSllmQ2V1UmRDS1AxMVRQamNuOERicmF30gHDAUFVX3lxTE0zNVZrd1Mya3NzM196UzNSZGZZZWljMWxob3FOS1gwT2E0MzRSYUZhTTJxTTNmekdfQW1lMnpSeGhfMmdZdGZ6VkFNamFSYVY0NFF4Q3BCRjhsZmFiWEtpQU9YRXNGUUFGejZkMTlya2dxNEJOam1HemR6d0pkV213Zmc1WUsxYnJwQnc4MDVLZ2MycC0wbHZmdHFjczVhY2xjSEttWXM0QVotRFNNOUNpTFVOZ2FVaEZOY0ZEdEdXczE5TQ?oc=5",
+   "published": "2026-11-26T17:58:00.000Z",
+   "source": "The Week",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
    "title": "ADIB raises $500m in perpetual sukuk to support growth strategy",
    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQOTZVMGhENUF4MUhxMHJXRjdyekZOZDBkWGFpVzFIUVhlQ2RQM04ycUw5Nm9DbldxdWRmRmQxQmYwZjFybE5hNVFCbXFHZ2N6REV0WEF5Sl9jaXlabDRKUzlZNFcyTGdoUEdVTlhfNWxuSUZNR08xbEF0R0RPX0VxU01jSEdZYVpQeHJvNzFWMTlZVzA1dlVYTjV1RDNSNzFjdVlGQnJLX3Y3MW90cHMwdVRYZl9Wdw?oc=5",
    "published": "2026-11-26T17:53:39.000Z",
@@ -12098,11 +12213,11 @@
    "feed": "GCC deals: contracts"
   },
   {
-   "title": "ADIB raises $500 million in US dollar-denominated tier-one perpetual sukuk; demand exceeds initial offer by over three times",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPQTZFM3EzQ1ZSaHBhWWF3ZTZFT1ZPcWtGa3g2VmVYcUpuNnNVVll0a2djYnRaVG1SRlVPamx1ckMyeGo4S1NPT2dzOU45anUxSzBOQXhLX0NvcTdTWXZKRXpyTldBa0JiSUJCU1RBQXN2RWxlblYzSkpzRC1kMkFoX1oxTDFFSE0?oc=5",
-   "published": "2026-11-26T15:35:24.000Z",
-   "source": "www.wam.ae",
-   "feed": "GCC deals: financing"
+   "title": "PIF Hires JPMorgan to Sell Up to 25% of Newcastle United",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5KanRIYS02MWV3U09ILTQ1U0R4NzNwaVF1eHNiOXVKa2h4cWdPZHJ3cUxWVWc2eU1oWTN6RF9YS2dZZUhrTWN4VENVbHJZUU5EUGxaMGxRTGRrVFpMVC1Yc0QzYkpsWEJYQWc?oc=5",
+   "published": "2026-11-26T15:55:08.000Z",
+   "source": "https://houseofsaud.com/",
+   "feed": "GCC funds: PIF and QIA"
   },
   {
    "title": "Sheikh Mohammed reviews Dh1.2 billion Hatta plan, opens Dh1.4 billion power plant",
@@ -12112,11 +12227,25 @@
    "feed": "GCC deals: property launches"
   },
   {
+   "title": "ADIB raises $500m in AT1 sukuk as investor demand tops $1.5 billion",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZWc0ek5YV0tvUm5qM1h0QzVZek82c0l4dGI1ZHVNbHRfWC10cWJ6dzE0SXZNSDN1XzlWSS1tLURsUlpOYVVLSGxTSEdFdWQ5NzQyTlRzY3NSNUhwV0hzRkVUakl5TzhwRjB6Q1dveGxhTG1UcFdycGtVWFI1eUs4SlZLSzA4cmtvcE9JbHZXME1LY2FSR2t6ZkpQeE9mblVrNnJwTNIBrAFBVV95cUxQWXNzRnBENXBoZjhFV3ZEQXY0clFwRmJaSmtLSWJ1OGR4cGRkNDN3SW5yOTM2WFYwc2dqNlhvY1ZQcDVVYkU4NDE2UzFIY0pHbDNHQUpvX29BU0VvYTJpdi12bElHa3hrek8xMXJPeVpHaEJNUFlXVVdKSzRacDBCWWoxMXFMOXMtQ0VUT1I3Nk1ZeDNydmV4ZVREZkFZSThrNkc4cWVieFpNY1Uy?oc=5",
+   "published": "2026-11-26T14:35:23.000Z",
+   "source": "Khaleej Times",
+   "feed": "GCC deals: financing"
+  },
+  {
    "title": "REEF 995: AED400M Dubai Land Project with Outdoor-Cooled Sunken Balconies - News and Statistics",
    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSzFzeEdycngxU2ZTM3NzOF9sOWs5TExGODJLSk93TkxZZUFwOHBvVThMLU9jZXhMd2tySTBuRGFBRVd0U19LRG1rLVNDeGdZVFZlb3ByY2x4TU4xRnE0SFpXdGJWcnZ2VkJhS1NvQTRuY1c0ZHJkSGZJRTN0U2FTREJxb1pEMEdiOVhuRkNFeFQ0eGc5ZFBCZ0xQVG43UUhWQkVuZU5zTktNMFB6Y2lpSllqM3llOG1SLXVJ?oc=5",
    "published": "2026-11-26T13:32:28.000Z",
    "source": "IndexBox",
    "feed": "GCC deals: property launches"
+  },
+  {
+   "title": "Igloo acquires Dubai InsurTech Democrance, entering EMEA market",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxON0RlR3dqZWcxUXFEU1ZiYlBxbXl2UDBTUEp5eWVrNEY2VXRURWJ4N1ZOdFhsVzYxVzRnYnlSRklaWS1QcnBzN0t6bVJjd0dIa0w1Sy1yRkU2UkRMd3BUVURfN1VUWVJKSldiS0hKa0NEY1pMa1o1cE9Eajl1VTZfalJteGg3d1lEZUVWUHo1TDVHc0dMYXBZ?oc=5",
+   "published": "2026-11-26T13:05:21.000Z",
+   "source": "Reinsurance News",
+   "feed": "GCC deals: M&A"
   },
   {
    "title": "Bangladesh’s Chittagong Port Authority, DP World sign 15-year concession for New Mooring Container Terminal",
@@ -12126,11 +12255,18 @@
    "feed": "GCC deals: contracts"
   },
   {
-   "title": "ADARx Pharmaceuticals: An IPO That Is Mispricing 6-Month Durability (NASDAQ:ADRX)",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeWo5WE9KdGRGeEFOMEhBbkFDNnhBQzBhY0Zpd1loQ09FR0RScFlmNlR0ckRCMjJzSXFBeERmMHpzLUY3TXFpQXY1TmJRRU1wdFhOaXFodGlvdE1DbDhrbGxWV1dfUGozUGVxZ1BRMktjUHFiYkRBLUw0Ymt1M3BmZHVleVJzSVYtNU9SNjU0RXJFTDB1RnNkcWMzQm9RMXlmV1lLc3FVZw?oc=5",
-   "published": "2026-11-26T12:15:49.000Z",
-   "source": "Seeking Alpha",
-   "feed": "GCC deals: listings"
+   "title": "Dubai Islamic Bank (DIB) to acquire Emirates Islamic in $8.5 bn deal",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBKNkRoYk9FUDcxMVpjTHgxb3RySXpOaHJZVDItbVNMQnFtSWpBRUMyRzYzMXJVdTJyVHJFemUxTExFaml5X3dyaXE1bm5NX0JmdHBPNkdUUWVqRThqTDIwMXo5TjhXTkFtOE5XNjZuXzFhTHhCdzZNZTIyYUVndw?oc=5",
+   "published": "2026-11-26T12:09:03.000Z",
+   "source": "Beinsure",
+   "feed": "GCC deals: M&A"
+  },
+  {
+   "title": "Blue collar in focus: HIG’s industrial and infrastructure maintenance group Coriant makes add-on; Mutares sells part of crane manufacturer F.lli Ferrari",
+   "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxQbTh2N0twM3U3WVI0azJuNDc5dUJnWFBEZ1Y2YzV2ckx4MThoLVlXa1N3OVV5cVJZUDZueklYcVFnMGJ3ekpTOE1vLVVIWTFJSk1qUVFBU3d3X1NSV2FQTlhJVmU5SkZkYzc2QjhVVWxPZ0NoejhSZmdjbnVndk1GMGFNSTdtckhmQmppSlVsUWtiVlhjanJuNU12cXZkM0RJNF9lVDVOM1JxbzB2eDBkNDNRNEdheldISk5XS0txRFNiNVhjZVRFbjdudlRkSGVneXR0UmpVM0NkeHo0YUNHa0lvVU94Y18wV2VBb2xOTHR4YlU0cGxCOEg2eF9Tb2EyeExuN1lMSFNfSHNuaEpNZERMcVJMSmZZZHcwQmJ3?oc=5",
+   "published": "2026-11-26T12:07:55.000Z",
+   "source": "PEI Private Equity",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "Iman Developers unveils Element by Iman, bringing sculpted contemporary living to Dubai Science Park",
@@ -12140,18 +12276,25 @@
    "feed": "GCC deals: property launches"
   },
   {
-   "title": "Tadawul Announces Suspension of \"MIS\" Shares Pending Disclosure of a Material Event",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84Y1VkMnV4T1VzY0Iya2tpdkJpUGZfUUE4aUY4WjExT19wSG9lYU5WWDhGdWc0d3o2Nk5WWkZoY2Vvbjl0ZmpZT2RzOHdZd3U3TzhhdWVsOU1QZUpfU3JsWUliR3FuRGhsLURBNw?oc=5",
-   "published": "2026-11-26T11:30:29.000Z",
-   "source": "صحيفة مال",
-   "feed": "GCC deals: listings"
-  },
-  {
    "title": "Tadawul halts trading on MIS shares ahead of material event",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBtQWpfd0xDN213emlHTzU4Z0dFc0hreUJqcmItRnZxaTdyRjBqLXlMc0wxVXM5SnBVQWFiODdMU2hac055WWlnbnpZWXZDQUczbDg4TXB3N0VVazFWdzlXb1luME5URmpDNXc?oc=5",
    "published": "2026-11-26T11:09:00.000Z",
    "source": "Argaam",
    "feed": "GCC deals: listings"
+  },
+  {
+   "title": "PIF “To Sell a 25% Stake” in Newcastle United",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9DS0lVVXExMG4xWEpyTXo4N0ZaaG9ZcVVReEhoV3IxYmY1c1N2c3JpTVlrVmhQbWJpRWthR0RCMTJlN2xMQ0VaQ3NNNGlULThtRGFFeFdSQk1HTTB6WXhpRUdiOERuWHc1TGRhaThzV280NVMy?oc=5",
+   "published": "2026-11-26T10:38:27.000Z",
+   "source": "Vital Football",
+   "feed": "GCC funds: PIF and QIA"
+  },
+  {
+   "title": "Saudi Public Investment Fund seeks sale of 25% stake in Newcastle United",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNcVQxZDEzWWVlQTNtS0dIRU5veHdnbGIzUjIyTmIwb3JQWUE4WTlkMmdyOHQzNmVYUkYzR2swOFZFZFRad3hMTng1MFlHd1dWQmNMdmppM3JaZXdUaEJKNkd1WVZoT1JvaFpIeFhqMTZ3YVBCN0xSeFNId1kwZUZodXRNS3VuTFBrbXg0dUx0SFNnZVZXVkJ1WnBwek9PT0F2cnFNLUtpemV5enBzNFQ3ekxOUEhhangyY3c?oc=5",
+   "published": "2026-11-26T10:34:00.000Z",
+   "source": "Inside World Football",
+   "feed": "GCC funds: PIF and QIA"
   },
   {
    "title": "UAE Business: Massive $15.4bn contracts awarded for Al Maktoum International Airport",
@@ -12182,18 +12325,18 @@
    "feed": "GCC deals: property launches"
   },
   {
+   "title": "Dubai Islamic Bank acquires Emirates Islamic to make second-largest Islamic banking group",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM0JMTFNsdVg2cThSM0lYb3gybmVwbk1zcTJsSkh0Y1dxeERDR0tUSHlnLVFObnRqQ00wTmdRSUtTV1F6MnRTNUlYR0EySjB5dTNtNFdnbDR6WjhwOWltd2Jvak5fUHhKZTNnQXJrN0c1MkV2UGFPTlNlbjZEekZ0WThGY0RQSEc1bmVOUzMtN3JWbWRSVUx1eGhoMThoLUpJem54b1lkQnFMWHM3TFdDbWtvbDdaRWZ5MF9nM243S2hISUNteF9HQVM4TQ?oc=5",
+   "published": "2026-11-26T09:04:35.000Z",
+   "source": "Arab News",
+   "feed": "GCC deals: M&A"
+  },
+  {
    "title": "REEF Luxury Developments unveils ‘REEF 995’ at Dubai Land Residence Complex, featuring patented outdoor-cooled balconies and a longevity hub",
    "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQc09CemRBUDZYVGtFeTlvOWJkRFBrWE9ZV01ScEpnMnNkeFh5eFZheEw1YTJ3dWwwblpmM0otVGhESGtncUZLUldTVUJGOURiUTVFbVVLX1F2THNfcW9haHVsWHYxZFQwWDB0cEgyb1BhME4zZGtwTTRxSVMwb1R1S3FrZG5VTHpTdjAwanh4eVozdHlLUGlRWmJESmNGdkZtUFhwQjlhT3V3VG4yQjE4OUpnZ0owZlFyMXdMcmYxS1daWGRxcjJiNzgxbHVZOEoxM2xPd0dkVWVqMkJMb2lKcWFVMmdwcFNPc3dpbDFpZkQ4TThITGFlUjViMGxDRUd2LVNYRzh4eVdGQXlkSWNBd3BiTnA5OXNzY2FhODBqcUlLZ2VNN0E?oc=5",
    "published": "2026-11-26T08:26:00.000Z",
    "source": "Zawya",
    "feed": "GCC deals: property launches"
-  },
-  {
-   "title": "DIB-Emirates Islamic merger: Will it reduce financing rates, impact jobs?",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeGFjSEFMRXN0UjM0R0pvWk0xSGRON0hsNThQaFFNbFBNMmxJeF9ReEhTRlhnVXJpekhLS2hkNVI4NzlUTjA4YkI4TkVCNXdwa3BMQ2trakFkeW50VVMxZF9pZzlVcUJWYjVIX0g5MGNmUUZIakJPcWhzdzhLc2kya1BaY0NPM25jWkNGbVlCV1hxY0d3VUM5WDh5MWdzQ1RjSWZ6Nmx2cEZySnpFZlVXbi1heU5yU0w5?oc=5",
-   "published": "2026-11-26T08:06:13.000Z",
-   "source": "Khaleej Times",
-   "feed": "GCC deals: M&A"
   },
   {
    "title": "Travel & Tourism News Middle East",
@@ -12203,13 +12346,6 @@
    "feed": "GCC deals: property launches"
   },
   {
-   "title": "Dubai Holding Acquires Jumeirah Mallorca Resort in Spain",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9DUkhiaDNuelBZOURweXRMNDRGU2FwZUZNZ2FRTmdUMVFJaVpfeG5FUlIyZXM5Qk9KLXZLTjY5NFE3SURfbUFKLUJKUUJnSEtVN1pWRWV1WkdnSkI1NXlEbnNjOTZJMHlaS2RwaTAzQnNxV1FCcWRzZw?oc=5",
-   "published": "2026-11-26T07:09:23.000Z",
-   "source": "وزارة الخارجية الإماراتية",
-   "feed": "GCC deals: M&A"
-  },
-  {
    "title": "Saudi wealth fund seeks to sell minority stake in Newcastle United",
    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc2NBMnkzbmVObjZSZ1g3RU1lUEVaUzMtQmdFYk12eUNaYUhlYkNmRWE5bHNFOHBmWEVLOWdhRkFIazVpSWZ0MjhfaEZ3RUtuSzZJY0NZMUNZTl81eUtMVGtoc0FPVlk5TkRndjBqT2Jybm11TDVjY2sxZnlHanhSZTJlXy14ejYyekhEVHVQRXBSeHVzbkhSanZBN0ZYU0sz?oc=5",
    "published": "2026-11-26T06:41:04.000Z",
@@ -12217,11 +12353,18 @@
    "feed": "GCC deals: M&A"
   },
   {
-   "title": "Abu Dhabi Islamic Bank prices $500m AT1 sukuk at 7%",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWHY2US1YVHpIYllnVlQzenhiRk4zc1QwVU4yRExBN1VHSmI0bWtqZDlyNVlTYlFHWTFFai1Ya3EyaGZSNk56aGtpdzl5MW9UMkRpR1BGS29fcmlUN3JhSURtbVdfWFB3RzBCUVVsNWJydm1DUUJReWdXVzhqSkpRYkdkcDFLRnYyb2c?oc=5",
-   "published": "2026-11-26T06:36:11.000Z",
-   "source": "Funds Global MENA",
-   "feed": "GCC deals: financing"
+   "title": "Dubai Bank Merger to Create $159 Billion Islamic Lending Giant",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOeUI5VzdIVXFUMzlGSlkxQjFUWVdPNUd2RWQzSTJkMVVxWWxnSXQ1ZllTV0ZQbURzSmJ1MDBiRWVtNXMzdHlkV2VWMEUySnFUQkNyWmZFN09qdjJrRUhjenpyR0JxOU1PWktWb19aaF9DZVN5NF91STFfRU04b1RoVDFnT0VCamNWLTFpNk1fVzA2S0cwZGpOYXRhMC1HZ0daTzRJb29hZzljMWxxUmprSDhn?oc=5",
+   "published": "2026-11-26T06:10:00.000Z",
+   "source": "Bloomberg.com",
+   "feed": "GCC deals: M&A"
+  },
+  {
+   "title": "Fintech Acquisition Saudi Arabia: A Buyer's Budget, Timeline and Integration Plan",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSmZmUl9NRm9VOTdyeUstbVVpV2ZSbXBnRTYwNFFKLWxuMFE3Z21tTXA1eGhheml2dEZXRGIwWnZhTVhHMGFfS1NQX3ctdDREQnVMYkJKdDlVVkt5NkhjdkF4ZmZuYjBoQ3VLLUppeS13QmxScFZpREFsbUFQZUFkUndHMUR2TGF1Wlg2bHU1aFRya3ZqU0xSUGUtdnpNdmx5SkQw?oc=5",
+   "published": "2026-11-26T04:38:03.000Z",
+   "source": "Global Advisory Experts",
+   "feed": "GCC deals: M&A"
   },
   {
    "title": "Saipem Awarded Two Offshore Contracts by Aramco in Saudi Arabia",
@@ -12231,18 +12374,46 @@
    "feed": "GCC deals: contracts"
   },
   {
-   "title": "IMF Reaches Agreement to Unlock USD 2.3 Billion for Egypt",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQamtfb01hbUQxNEgxLUxmZG9SakpYU1Q5Q2gtWmNabG1UWXNpcnktdDJfV3ByaEppVm5VV05LbW1ORzVrWmQzaUpiR2NIcW1oeWh6Q2Y3VktTdU9UWlV5ZkNRSHE0c2J5VG5XT1V0QVB2WTg2WWc5andDYlhHZUFwdHdEMlZrRXBMMDBvNnl3?oc=5",
-   "published": "2026-11-25T23:03:14.000Z",
-   "source": "CairoScene",
-   "feed": "GCC deals: financing"
+   "title": "Miley Cyrus to Accept Posthumous CNN Heroes Legacy Award for Godmother Dolly Parton",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZlRBVHh0cXdjd0Iycll6Q0ViY1lIWEhXSEVZTDlfaVFTSzZ6N1dJWGpwWkN4Yk80WEhaVnE4dE5LRG9LX2kxQ0tsX1VXVjJKa3NkalUxdWNuczJ0MFVmTXZ3dWFlQ05ldTB5SzI0aWdoSmkxbGNjU29jSzVBWXU2eDMtN185eVhvMElUVlFpNzJvdE96SXlvcW9VcHpkYy1vQ29VM2p5NkNYNm9fTjMwc2V5UmFSaEo1WXVv?oc=5",
+   "published": "2026-11-26T01:38:21.000Z",
+   "source": "That Grape Juice",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "Newcastle United owners seek new investment as PIF considers selling 25% stake",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOFl3STBxOXZsNnpIeHBnTWE0aUlrT3pFQ3hIWm44RldZYkstY0hvS2tZQXFFbGtHZzhRUlFhVk9DNEYtTHpiQkNlVHlqUjNFblNCenY0MzFpbVhIUjB3azZQaEt0THJ4TjRpMHpleWZLckQ0eDNYdmthc1MzRlBpOGRlSERHZDEyd3Exak9nWnl1RFZmTTlwYlg4ZFVYTG4wNnNvZV9sMA?oc=5",
+   "published": "2026-11-26T00:00:00.000Z",
+   "source": "Yahoo Sports",
+   "feed": "GCC funds: PIF and QIA"
+  },
+  {
+   "title": "Why PIF decision to sell a stake in Newcastle United is actually a good thing",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQMGE5QTVJd1V4OHFfbFp0T2VGdHczall3NDFfM3AtYmxlRV9ldDdaZWF0eXNJMHdpQTJHWmFoUTAzWmlDdERjTVE1SkN2d0JKeVZSb0NnUlJwSnZfNVZXYVBlbTJIdzNnMWxycUsxNFlxZmhza0oyX0o0cEZWOXpaY1RMdUNNVE5NUDQ5T3lJa01yRkNYQ3ZfS2xYeXZmZjJVak5MQV9CNG5FcWhfZkF2NEZsWC1yZ0Ro?oc=5",
+   "published": "2026-11-25T23:39:19.000Z",
+   "source": "Newcastle Toons",
+   "feed": "GCC funds: PIF and QIA"
+  },
+  {
+   "title": "Slate Grocery REIT unitholders back $2.3bn sale",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaFlsUXJWTVBBOEo4Zlp3ZXdCSFJxcExldEUyYTZfSHZuYkljRkZnZnhRQjdobkpFYmdKN1V5X2ZlZVdYa29lNEMxV2lEcUJmczZpQTFva19vWEtaMk55SF9FaVdJeWZHTVFLa0xhZVZHWXgtREh3T1M3Z1VvZ25GZ244NXc4VFJJRmltRDNqdlp2d1QtYTBj?oc=5",
+   "published": "2026-11-25T23:25:27.000Z",
+   "source": "Alternatives Watch",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "Saudi PIF seeking to sell 25% stake in Newcastle United, FT reports",
    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNFFTaU5nLVFZcGw2RENWMFlDZ0pzY1czZzNBYk1ZR054SzZvVFZScG9lZUVOVDVFR1BRMDZKMkE1WklQVmNpd2pQYUROZ3dYUTBzX21KeFFZWDVTcS1BSnViRHNUY3g0aEhhU2gtbmdlb2xLS2FhSlVPQS00LXNrSlN4UEttZU9JTUVRSlVCRFRQTFktZm13NFVuaVpVNWt2TVlNVzAxOEpiWGQxMVkybjNvYWdYWGJUS29tT3hYaHc5RVZf?oc=5",
    "published": "2026-11-25T21:37:00.000Z",
    "source": "Free Malaysia Today",
-   "feed": "GCC deals: M&A"
+   "feed": "GCC funds: PIF and QIA"
+  },
+  {
+   "title": "UAE raises clean energy target to 35% by 2031: Minister of Energy",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPX2xQdU5icVFaMGxfb1JhdG9iLTF6b044ZndVWDlOTEs1TEdwMnNBYktiOXRtWEpuQS1EdjBnNzhobTlyRDRwVFhNSUJnVUtyeUZZMXhfU2tsTWZwcXBxRXF0WGVmUHVrM2twVzgtamFWUXM4Tk4xQ05GT2JfbmhwbzctengzMWN3VWhBVG0zTTNyMFQwVUxUUi1zUk5SRWhzMVY0VjBPRl9wNFFadkZ5RNIBwwFBVV95cUxQOTNmd0dxd1p3N2dSN1NSbVNlR0lZMURwN3VXVmhhVGhMY3oyNEplTjhNMllkRW1UdEtiV1JRcnNHMlBscXdZVTVIRldwWDFuNVYwdlhSYUVJeWR5R0piQVg1X3NGd0lqYjZ3QWs2R2dyWGxhNkIzS01wSHh3ZGVaenRzc3ZraWVoV21kUmVESE9LMk9QR0IxQ2lZZ1JEcy1OblkyX1RQa0s3ek9XY21BbkpuYkNxdUd2WG9lQzhDWGtRdzQ?oc=5",
+   "published": "2026-11-25T19:56:58.000Z",
+   "source": "Gulf News",
+   "feed": "GCC deals: financing"
   },
   {
    "title": "Dubai Student Aria Pareek Earns Commendation in 2026 John Locke Institute Global Essay Prize, Adding to a Year of International Academic Recognition",
@@ -12252,11 +12423,11 @@
    "feed": "GCC deals: contracts"
   },
   {
-   "title": "Qatar's Ahlibank raises $500M in five-year bond",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQUc2YVRFcUstU1B6d3NhVzR6TE1xYTFqYXBGSm5VRGdiT0lnaXoxb3VaLXB1S0ZuTTNCWnN0Q29MVEhGRGljZjVmSzkzbDc5ME5HY25Zb3VCeDVXenVmYXB6QWdCcGhXTWxsODIwajJ5b1FQUG5aWFlnMjJhWFpYUkZsRUpEV0k?oc=5",
-   "published": "2026-11-25T18:31:17.000Z",
-   "source": "Dealroom",
-   "feed": "GCC deals: financing"
+   "title": "Dubai's DIB to buy peer Emirates Islamic, creating Islamic lender with nearly $160 billion in assets",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxON2FoY0RXWVRZUlBKUXEzdVVQN3o0UGFueWdJODNkSHpLNGNYdnk4Ym5Bb1Q3SDR3Q2xTajJXcXZzSmFIT24yT0I2dkZRaWk4d0ZMb3k3UVVNdkNOTWRtRktJdFFnZXZmRDhuN1g4T0h0YjBmQ1ZzVjJLN1J6Zk5Jc1JrUlUwVzByeTNCN1NhRUxyUlBDNmtpcWU3d3ZXOVZlUkNXQnJJYmF0RTlRdVhLdmw1Q2pfZTFaTDZHNVdIOFlHWEF6QnMtZkdn?oc=5",
+   "published": "2026-11-25T18:34:23.000Z",
+   "source": "Reuters",
+   "feed": "GCC deals: M&A"
   },
   {
    "title": "Saudi PIF look to sell 25% stake in Newcastle",
@@ -12280,18 +12451,18 @@
    "feed": "GCC deals: financing"
   },
   {
-   "title": "Sharjah unveils 19 digital projects at GITEX Global 2026 in Dubai",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41ekFkRTlhVGctbnFBaUtlRWFGQ2QySHBJOUltR2xGeFQ4bExlU3FXbExMRkx1eWZqSXRRMzlBTkthUmtCZmViUkdhVHpyVnM3MFl3eUNxTGhBLWc?oc=5",
-   "published": "2026-11-25T16:02:06.000Z",
-   "source": "Sharjah24",
-   "feed": "GCC deals: property launches"
+   "title": "PIF's plan to sell minority stake explained - what it means for Newcastle United",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdUJlcmRKZnlrU0x1N1ItRzQ0MENnRzl4anN2UkIwZzdLcS1rSU5pdkJXdk9SUldpamNWbzZPTUQwbHZqVTFPRkR0eWc0V284c2hreE5YcDVkTFotVTlZTE1wc0p0TnJMVXZHV1dBWkZyUl9pU1dBUjhnMUhCTkM2NGdEX0lsdno2S1VPNkVWZEFWc0swd1JhTU9R?oc=5",
+   "published": "2026-11-25T16:05:39.000Z",
+   "source": "The Northern Echo",
+   "feed": "GCC funds: PIF and QIA"
   },
   {
    "title": "Newcastle owners ready to sell 25 per cent stake five years after Saudi takeover",
    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPeDBwVXppSDhDd2VSQ3pjMFRESUJ1LVg5eXNfa2g5NEJIMlR5Q044clp6bHRiRzZkS0VtSmJ0eXBiR1NVNk1TWmJSV2JfdEZPbTUwVGZ3cnhrczJFOTZPeVZPZGZJZ29LT3M2am1aek5WSzdBbzlXT0dkSzJfRkZoYlJWNGNjSmdWYzJPVGVZdU9WQ0tC?oc=5",
    "published": "2026-11-25T15:50:00.000Z",
    "source": "The Independent",
-   "feed": "GCC deals: M&A"
+   "feed": "GCC funds: PIF and QIA"
   },
   {
    "title": "Saudi PIF looking to sell minority stake in Newcastle: report",
@@ -12301,25 +12472,39 @@
    "feed": "GCC deals: M&A"
   },
   {
-   "title": "Saudi owners not considering Newcastle sale while exploring minority stake deals",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQNlNzeG9RSGpsX3FTemI3WWZILVlxY2I1T1dJZmxESzdGYXRseW1vOS1FT0QzRFVGNlVfeENxUXkyUkQ3RGVtSmYyWTRHa1JEVkJOWDRfTm5Xd0FLQTNubDlNYkxzRm5TejRmNnFMekxuMklOVHlDRHBzdWl6M1puU3FBRVlKaGpBUEJnZ2dVUFZqdC1Qb2hPLTMtcDZMejlRbXlUWTB1V0hLUUFZd0t4VEdCeXdNWFp5WXZ1MGk5ci1EWkJY?oc=5",
-   "published": "2026-11-25T15:34:41.000Z",
-   "source": "ITVX",
+   "title": "Saudi Arabia’s PIF looking to sell 25% of Newcastle through share issue",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ1c5UHY0cEJGWUg0cFRKSExtX3RRMXpyRkN5VmhwNk54RDFqUUMwODM4eUFmbnJjT3ZoWjFqcE9BbTgyTklnUXp4X1lQQXdCUmw4dTZpSnJtSUJUWGZxamhxUllvWEZBVlZtUnBjMUR0MWhpeG5pNm5PRmU3akdDTmpTUjF1MklxR18tZkc4Z2E?oc=5",
+   "published": "2026-11-25T15:36:00.000Z",
+   "source": "The Guardian",
    "feed": "GCC deals: M&A"
   },
   {
-   "title": "Newcastle's begin process of selling 25 per cent stake to fund £1.3bn stadium",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPc1hHY1lSMHBkTHFxM1lmbzdXazc5SUJnQWxTSFpKbUxyZVp5OWQySFdiWnRjenJpaVJKZUNNVVYyMDdieXFGaTNPcnk5MGhqMEMxeU5id2hRcVBrUGdoT1BIaGZLOWdRRDNOZm54OVltMGY2NlF3SHROY3NKTk5oTzduZDM3a29tTUo4bW1pdw?oc=5",
+   "title": "Saudi Arabia’s PIF seeks to sell 25% stake in Newcastle United",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSUtZV1lrVzRjMTNwc21YcDk3Z0s2ZjF0a2V5T0RLYUdyTXlkZ2JVeDgtLUo0VXhucmZRaW9xQS0xbl9NeEw4Tk1ieVlmNXNVT3pJcmxTeTlKcmpRTzdaMThfWmg1RFhJek8xaDNWLUZiNGVlbjVJc0tBbEZxcVQwUU1HdXo?oc=5",
+   "published": "2026-11-25T15:32:47.000Z",
+   "source": "Financial Times",
+   "feed": "GCC funds: PIF and QIA"
+  },
+  {
+   "title": "Newcastle’s Saudi owners pursue selling significant part of club",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQLTJGZkY1cnYwTzVqUV9yY05EQm80Sk1TTi1EMGNMM24xcE5mZDlUdnUxZ2hSV1JuZWNEd2R6akN2Q1ppcll2cmxFdkVPR1RNaExnRE5jRDFQSzJMUHZVaTJTVmJCTy0zaFZQV0NxRGF0Mlgzd1pLNk94WWRqRmdOTUViRUdLM1AtTm1SZ0lfejgtMFR3SU1vdGRBRHQzS0xPNmJ5Y2pVems2ZEVUNFdieUx5eDlMcVczanc?oc=5",
    "published": "2026-11-25T15:31:00.000Z",
-   "source": "The Sun",
+   "source": "The Independent",
+   "feed": "GCC funds: PIF and QIA"
+  },
+  {
+   "title": "Saudi Arabia Take-Two Stake: 11M Shares, $3B",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbm9PeVd2cmtpWjNrRk9nanM5UFRob0h5djhhVnV0MDJDVjdWcjk4NFh0Ym1rNU9HWDUzNGhIVEdnUGV0Y2FOT2FROHR0NWQ0akQ1ZV85SGR4bFlrLXVPN3RmbjJyMnlGTktNb0RLQjZSczFOQnRLamo0cUxqSEJub1Z6bjNDRFEwa29URFZCdDBzdUh5SnVJ?oc=5",
+   "published": "2026-11-25T15:19:12.000Z",
+   "source": "shattered.io",
    "feed": "GCC deals: M&A"
   },
   {
-   "title": "Dubai Islamic Bank to buy Emirates Islamic in all-share deal",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSXZ5Rk9jN3FEMVp6bEMxMDBnalNrSjFQVHpvQXNOazRWX1c2eDd1X0hFQzRRcUR5TVNPVUVsSEQ5MzBzUGhCVXgzUUhDUkNHakVld2h4TGd4Vnkxc0trOFBUaW1VWHVSbWdaaExob01KRHhNVS1SR0J0bjJ4OC13Q1Z2LWJBRW9ocHdRUmdES0RoWXlUaTBpT25aNzBNcnpvb2htSnpfcjdKWmlLVl9R0gHCAUFVX3lxTFBuYzNUd3RqbGlSRmFwaDZfWUtnVWhtUmFsN1N5MnNUYlFoajlrckxFUFhJNU9WVzlSRHBSSzlKM1lQOG1kbHMwOUl1b2VFX1p6WURLdVI0SEI3ald5X1FuYXBMMVRpSWZ2bTl5cWhDdWE1N09CekFqSUJQUTBnaXZOeC10LW1QNm1reEVaek9HYnFlSXJUV0ZsbzBteWdyaHg4ZmtINFYxRk4ycDVmV0pFT0V2SEJWSnVadE5oT2JlSXJn?oc=5",
-   "published": "2026-11-25T15:07:48.000Z",
-   "source": "Gulf News",
-   "feed": "GCC deals: M&A"
+   "title": "Newcastle owner PIF looking to sell up to 25 per cent of club through new shares - The Athletic",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNRWNicXBnQUZDVmdMSjdPdE1xMzI4MEJyMFRkbFZET3I4X2k2WExlVEZ2ZkpseTRTbG44bjd3c01IODY1OHJOdnh1d09YWllrdzIyUTlGR3hJY0stMHFUSHloc0Mxb0ZMRXVzNVBkSzNmVUVBUXB4YTBDWUlwYl84ZjEtWHBSQURkN3NCaVN3aUVwbDQ?oc=5",
+   "published": "2026-11-25T15:08:50.000Z",
+   "source": "The New York Times",
+   "feed": "GCC funds: PIF and QIA"
   },
   {
    "title": "Newcastle owners not considering full sale, only minority deals - reports",
@@ -12329,18 +12514,18 @@
    "feed": "GCC deals: M&A"
   },
   {
-   "title": "Qatar's QIIB raises $500M sukuk at nearly three times oversubscribed",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSDc3dmE0VDJTRHpYMlFTaTJnTGxZc3FGaEFGTE1xNXhsMTRrRFJvSnNiN3NOMHpFa0psc3VJbGFZZEE1b1JBYkRsNXNSNHZmVmdIdGhZYlVhN1BtaE54aE1HamdTemJ2Rk50THQ1UEk1OVJITFRLY2ZyckRwQ1ctSG9sVy1CRXJCakhxOHlvbVFRSExrMmRhQkRWNC1kWXd4T09F?oc=5",
-   "published": "2026-11-25T13:44:05.000Z",
-   "source": "Dealroom",
-   "feed": "GCC deals: financing"
+   "title": "Newcastle put 25% of club up for sale as PIF appoint advisors - what it means",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcFVfb2IwWEVRc2U1b2VEODJFTnQyVWRoWmdlLVpJNVFQTjViMkRIVWVjN3JvUkhwcEl2MjdoMWVUWHB4S0NSNTRoS3kya0o2ajlCZ0ZGeGdPWllJRkt1a09obFI0S25jY3NyYzdZcHZtRGl6NnRGSjE4bzNCMmN2SmRYN012QUExamNTaHR5YTcxZXJiWDJnRW9QekNueFNvX1BSXw?oc=5",
+   "published": "2026-11-25T13:57:17.000Z",
+   "source": "Chronicle Live",
+   "feed": "GCC funds: PIF and QIA"
   },
   {
-   "title": "Bullwaves launches MMA Promotion in Dubai with 24 international fighters set to compete at BWP 1",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeDlXaDRhQ3FsQlFycTNfSWVXMmJIQlZGQ2RqcnNPNFBWWlNneXVHNEY3aUxMWGlzYjVQU2xlOFVVMDYwVTVEb2JSOEQyNlVWSkFfbGZfX0FNMnpkaWRiUmhuSnM5OGdWOVNqWHAtcVRqTnhtbFFMbWZWVVQ5TU4xWUZwS3RVU0JX?oc=5",
-   "published": "2026-11-25T13:11:47.000Z",
-   "source": "www.wam.ae",
-   "feed": "GCC deals: property launches"
+   "title": "The Daily Circuit: MBS eyes G20’s Miami summit + PIF tower hit again",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPc1RqMWd1bmoxay1qVWF2bFN0X1Jfb1p2U1g2MmNuVzRsclkwRHMxZHM5eWk0NzdvT045SzBUQy12SENadE1JX2hFeXF6QzJfdWhhQWJaT3RlNVNKRnNwQXViYTd0NGdmT0doaTk0QmN6eVoyTFlLZjNmanpKY2tJRFBCWGQ5RllkbVBTd3huRmJpczVDOW5yS3dHUW0xdw?oc=5",
+   "published": "2026-11-25T12:14:29.000Z",
+   "source": "circuit.news",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
    "title": "Philippine real estate leader William Thomas F. Mirasol awarded CEO of the Year at the Asian Business Leader of the Year Awards in Dubai",
@@ -12364,39 +12549,46 @@
    "feed": "GCC deals: contracts"
   },
   {
-   "title": "UAE’s Sooner Raises USD 20M Seed to Help Homebuyers Cut Down Payments in Half",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOb3Ffem02WmFCYjQyWTFmOGR6UjdGN0NXZDJqM0FuU2UwUy1GOUJnTEhIdWNJdWg5WUotX2J3Zkw2ZVVPWklidU1KMXJqQ0ttS052X0ppT25TWFA1TVBmV3I4Q3N2UHM3a1VqZHhlemtFN1p3OFFscGVucGNMUFNacmM2YlpqMjNpZ3hCUi1iQlV4MGJrNTBBZGVUSW8?oc=5",
-   "published": "2026-11-25T10:45:22.000Z",
-   "source": "waya.media",
-   "feed": "GCC deals: financing"
+   "title": "Pension Funds Eye £340m Fizzy Living Deal as UK Rental Housing Investment Gathers Pace",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcmtwRU9ZX243Si1zR3pCTTUzcklWeDZNRWpSV05ZNmtfaXJlUUczaTNVaVBlVHE2dGZhRGp1TWdLUE0xRUR1dlcxUnJQeVFBcmhwMl9yLVJxazNrSTZoeUtSS3hpdDhkQWY2eURGaGF1bW1neVBYZkNZUGRUOWx3ZWJwX1l5VlRUcE9ucTg0WmpKU19qRE51R2RRUUlFcWNIbXl5dnpKaFJNdENTaWxrYWIyMVFzMTNQS2c?oc=5",
+   "published": "2026-11-25T09:38:14.000Z",
+   "source": "BDC Magazine",
+   "feed": "GCC funds: Abu Dhabi"
   },
   {
-   "title": "Sooner raises $20 million to help Dubai buyers finance home deposits",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbjFUYTI2LVNqU3VpOEJUS3prVS1uY3hzSTZub196Y0NxLWdabTZ5dm8zTzZmS1dXMU9Ia2JVbjlvcEVnM2ZSb2k2U21ZMk5hRW1OUUxoSGJFSGVTMFlWWXloeTdCcU9kTHAwM2lMVXRuWF9MRVVQVVNVcnpJUnVubFhHNWlfX2VIS1hVQm5KY1ZRRURDNG40NQ?oc=5",
-   "published": "2026-11-25T07:43:16.000Z",
+   "title": "Former BCT Governor Marouane El Abassi joins Bank ABC Board of Directors",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPbGhkMFVlakRDcmFCTFcwNUdxUjFYeEM5cFdnVWFqV2NjWGd0YzJuQTBOQkpYdTRlU2xFZzJRTWN6NDFhQzNMb2pUbUxkcjlXc0dIWmpnZ3RyY2cyZHE1X2h5SzBZZDd2ejVxN0tCc3Y4dDNSQmZQUTFsbE85VmczZVoyWFl3LVJLWUZJUFB0NzlpbHBlbHA5dURqbTBZWUc3SjhMbWRB?oc=5",
+   "published": "2026-11-25T08:13:24.000Z",
+   "source": "African Manager",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "Walter controls 36% of Guggenheim's parent",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxObTB5Z0o0S091V1BMakVtTXdCMnc2T19TLTBRZDZyX2RaTWxsblhkdXozdlo0S1poNWhWS0lNcTFBSy1tbFlJSGl4NDdnVTAxRVRveThWb2xNZzdTZnpkM1J3c0NDTnVYb3h2Q1hjTVlGbVBCbWNJR1ozTW9uTEExNkFncWRodGZsWHRWVkJteVVkUQ?oc=5",
+   "published": "2026-11-25T06:42:12.000Z",
+   "source": "The Esk",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "DIB and Emirates Islamic in preliminary merger talks – report",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxONTlmd1ByUDQteDVBVWtleG9veFo0V1Z0XzZuWXNlX0ZNUGNNdVA5MGt2ZFdsQWQ5dC1maFZ0TGFPS3ZQY0N5M2htRElsTDRXdlp1czFMQjBVY2NOWFBpcVZ2NV9xQ19UVHF2UTBVQ3JUMmNxTnowbWdjWk5pdm1GMWZqU0EzSjVfUGRUSXdaNEhabUtHVmJ0eQ?oc=5",
+   "published": "2026-11-25T06:03:03.000Z",
+   "source": "Retail Banker International",
+   "feed": "GCC deals: M&A"
+  },
+  {
+   "title": "How an ex-McKinsey partner reverse engineered a $500bn wealth manager",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPS05PVkhzR3BUN0pZRjRmTC13bWIyRnlqQmpxSDhYa016cG50Ty1tS0pFX3N2VWxLQTRRZjk2R2d4b3dma05EbjRpcktkRXUzNUI0Umx5TTZ3eklsWE5QQnZENE5OdWc4bzZHVjJhb0dPamMyejRLbWpPQ2oxU010b3pneEw?oc=5",
+   "published": "2026-11-25T05:08:17.000Z",
+   "source": "Financial Times",
+   "feed": "GCC funds: Abu Dhabi"
+  },
+  {
+   "title": "SCOOP: Saudi fintech Tamara acquires expense platform Pluto in push into merchant finance",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcnM2TWN2d2FCT2lpNUdaLWd5SVh4SVktNXNKeUplR3h5QW1FSzRlT1dDRzN2cW1VVUR5SV9fbUx4MGFQdE9LMGphYldLR29LOU91Mzhhc1loNF9fU3RsdWd0Nlc4aVQ3SWdZbDVpM0dRaGYzZmIxMkVXNS1Bc2xaU0VPMDBzVmk5ckJhUnFtSEUtSkRzUWtNejQ5LW1sdWI3T3FyLTVQVmVKTHVx?oc=5",
+   "published": "2026-11-25T03:45:59.000Z",
    "source": "FWDStart",
-   "feed": "GCC deals: financing"
-  },
-  {
-   "title": "Orascom Construction Completes Combination With OCI Global, Issues 97.2M Shares",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSjBFNEZpQ0diYnVHeXpEaW1EeHZOalZEUXFuY041U3B4azNCMEs5TzNuSFJnNnRDMUtrMnQwUWczUS1PT1V4c3VJdkRPQ3JfaERXNFNIZ29rZHdYOHlubUF4WnN5SXQtN0loR2lYekhZaE95UGhsU2JKZTlGSVpGeVdXdzc4NHJjd0tPamFiQ0g0VlpVbGluU3lrc0RuQVljbmV5UGFnMnhlN0w4SV9raFY1aFhQY1BYVWdzcHlZdU5QQQ?oc=5",
-   "published": "2026-11-25T07:32:13.000Z",
-   "source": "Forbes Middle East",
-   "feed": "GCC deals: listings"
-  },
-  {
-   "title": "SoftBank stock is crashing as Anthropic IPO signals a major warning for OpenAI",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZktvZ3Y1cGZmdUxrcUZialdlT1c5bV9OZ2YzMF91Rk1lOWJzRlh3cG1zU3pUaWlFTmpKMGxwcmttX1dldnJaai1haE5CcDl3ZDM3T0ZqazVsT0x4azFMaGxNeTMtaVNPWTlDX0hMeG9JU1ZqbllWME5uYjM3OEFackpoSkVnZ2N4bFVCNjFUTDYwNEVMU3FoSDNVaWZ0UnNUSXBSb1QyQ2F2VEhJZ0FfeFNUQmoyZXYz?oc=5",
-   "published": "2026-11-25T07:15:53.000Z",
-   "source": "Invezz",
-   "feed": "GCC deals: listings"
-  },
-  {
-   "title": "UAE's Sooner raises $20 million to expand home financing solutions",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWWpDWGpCbmdRbkVmcklDbHlUYk53TFlXX0VLM1o3UlBaUWhuZTNaV1J1aWs2NU1NVWJKQUh5RnhuT1ktT0NncDE5Rm1HSkdlNXlIZngtTjNDSDVJeVN0SWo2WnE0WEUyMGtTUjRCMDFhODFFVmstVXJQbkk4VjhBVmY5eFhUQ0dIdWJxdTFZV1BtWVFR?oc=5",
-   "published": "2026-11-25T06:03:36.000Z",
-   "source": "Wamda",
-   "feed": "GCC deals: financing"
+   "feed": "GCC deals: M&A"
   },
   {
    "title": "Kevin Vallejos denies cheating at UFC Qatar, slams Aljamain Sterling – ‘Doesn’t know how to lose’",
@@ -12411,42 +12603,35 @@
    "published": "2026-11-24T21:03:53.000Z",
    "source": "وكالة الأنباء العمانية (العمانية)",
    "feed": "GCC deals: contracts"
-  },
-  {
-   "title": "Berjaya Food to cede control of Kenny Rogers Roasters in Malaysia to JV led by 2 UAE firms, retains 5% stake",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE90OENzRUMzN252bFd5Q1dYczlfeDZBQmNZVDZ4WERjYnRDaTlnOFN0bVdxWVZJbXBwRlZoeUFOeEFKaHJPSHg2SGxVd2phOTE5?oc=5",
-   "published": "2026-11-24T15:04:46.000Z",
-   "source": "The Edge Malaysia",
-   "feed": "GCC deals: M&A"
   }
  ],
  "sources": [
   {
-   "name": "S&P 500 (Yahoo Finance)",
+   "name": "VIX (US equity volatility) (Yahoo Finance)",
+   "kind": "Market data, delayed",
+   "ok": true,
+   "count": 130
+  },
+  {
+   "name": "US 10-year yield (Yahoo Finance)",
    "kind": "Market data, delayed",
    "ok": true,
    "count": 128
   },
   {
-   "name": "EUR / USD (Yahoo Finance)",
+   "name": "Salik (Yahoo Finance)",
    "kind": "Market data, delayed",
    "ok": true,
-   "count": 132
+   "count": 105
   },
   {
-   "name": "Copper (Yahoo Finance)",
+   "name": "Brent crude (Yahoo Finance)",
    "kind": "Market data, delayed",
    "ok": true,
    "count": 128
   },
   {
-   "name": "STOXX Europe 600 (Yahoo Finance)",
-   "kind": "Market data, delayed",
-   "ok": true,
-   "count": 132
-  },
-  {
-   "name": "MSCI UAE (iShares ETF) (Yahoo Finance)",
+   "name": "US dollar index (AED is pegged to USD) (Yahoo Finance)",
    "kind": "Market data, delayed",
    "ok": true,
    "count": 128
@@ -12458,10 +12643,10 @@
    "count": 128
   },
   {
-   "name": "Emirates NBD (Yahoo Finance)",
+   "name": "S&P 500 (Yahoo Finance)",
    "kind": "Market data, delayed",
    "ok": true,
-   "count": 105
+   "count": 128
   },
   {
    "name": "DEWA (Yahoo Finance)",
@@ -12470,43 +12655,7 @@
    "count": 105
   },
   {
-   "name": "Dry-bulk freight (Breakwave ETF) (Yahoo Finance)",
-   "kind": "Market data, delayed",
-   "ok": true,
-   "count": 128
-  },
-  {
-   "name": "Brent crude (Yahoo Finance)",
-   "kind": "Market data, delayed",
-   "ok": true,
-   "count": 128
-  },
-  {
-   "name": "Emaar Properties (Yahoo Finance)",
-   "kind": "Market data, delayed",
-   "ok": true,
-   "count": 105
-  },
-  {
-   "name": "VIX (US equity volatility) (Yahoo Finance)",
-   "kind": "Market data, delayed",
-   "ok": true,
-   "count": 130
-  },
-  {
-   "name": "MSCI Emerging Markets (ETF) (Yahoo Finance)",
-   "kind": "Market data, delayed",
-   "ok": true,
-   "count": 128
-  },
-  {
-   "name": "Nikkei 225 (Yahoo Finance)",
-   "kind": "Market data, delayed",
-   "ok": true,
-   "count": 124
-  },
-  {
-   "name": "US 10-year yield (Yahoo Finance)",
+   "name": "Copper (Yahoo Finance)",
    "kind": "Market data, delayed",
    "ok": true,
    "count": 128
@@ -12518,16 +12667,58 @@
    "count": 105
   },
   {
-   "name": "Salik (Yahoo Finance)",
+   "name": "DFM General Index (Yahoo Finance)",
+   "kind": "Market data, delayed",
+   "ok": true,
+   "count": 42
+  },
+  {
+   "name": "Dry-bulk freight (Breakwave ETF) (Yahoo Finance)",
+   "kind": "Market data, delayed",
+   "ok": true,
+   "count": 128
+  },
+  {
+   "name": "MSCI UAE (iShares ETF) (Yahoo Finance)",
+   "kind": "Market data, delayed",
+   "ok": true,
+   "count": 128
+  },
+  {
+   "name": "Emirates NBD (Yahoo Finance)",
    "kind": "Market data, delayed",
    "ok": true,
    "count": 105
   },
   {
-   "name": "US dollar index (AED is pegged to USD) (Yahoo Finance)",
+   "name": "STOXX Europe 600 (Yahoo Finance)",
+   "kind": "Market data, delayed",
+   "ok": true,
+   "count": 132
+  },
+  {
+   "name": "Emaar Properties (Yahoo Finance)",
+   "kind": "Market data, delayed",
+   "ok": true,
+   "count": 105
+  },
+  {
+   "name": "MSCI Emerging Markets (ETF) (Yahoo Finance)",
    "kind": "Market data, delayed",
    "ok": true,
    "count": 128
+  },
+  {
+   "name": "Nikkei 225 (Yahoo Finance)",
+   "kind": "Market data, delayed",
+   "ok": true,
+   "count": 123
+  },
+  {
+   "name": "EUR / USD (Yahoo Finance)",
+   "kind": "Market data, delayed",
+   "ok": true,
+   "count": 132
   },
   {
    "name": "Tadawul All Share (Saudi) (Yahoo Finance)",
@@ -12536,16 +12727,10 @@
    "count": 19
   },
   {
-   "name": "DFM General Index (Yahoo Finance)",
-   "kind": "Market data, delayed",
-   "ok": true,
-   "count": 42
-  },
-  {
    "name": "Gulf News",
    "kind": "Local newspaper",
    "ok": true,
-   "count": 40
+   "count": 26
   },
   {
    "name": "The National",
@@ -12593,7 +12778,7 @@
    "name": "Shipping chokepoints",
    "kind": "Maritime (via Google News)",
    "ok": true,
-   "count": 15
+   "count": 17
   },
   {
    "name": "GCC deals: M&A",
@@ -12605,19 +12790,37 @@
    "name": "GCC deals: listings",
    "kind": "Deal flow (via Google News)",
    "ok": true,
-   "count": 38
+   "count": 21
   },
   {
    "name": "GCC deals: financing",
    "kind": "Deal flow (via Google News)",
    "ok": true,
-   "count": 40
+   "count": 28
   },
   {
    "name": "GCC deals: contracts",
    "kind": "Deal flow (via Google News)",
    "ok": true,
    "count": 27
+  },
+  {
+   "name": "GCC funds: PIF and QIA",
+   "kind": "Fund moves (via Google News)",
+   "ok": true,
+   "count": 25
+  },
+  {
+   "name": "GCC funds: Abu Dhabi",
+   "kind": "Fund moves (via Google News)",
+   "ok": true,
+   "count": 37
+  },
+  {
+   "name": "GCC funds: Kuwait, Dubai, Oman",
+   "kind": "Fund moves (via Google News)",
+   "ok": true,
+   "count": 23
   },
   {
    "name": "GCC deals: property launches",

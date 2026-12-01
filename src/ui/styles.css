@@ -2334,3 +2334,43 @@ button.overview-cell:hover { background: var(--panel-2); }
 .irr-sens li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .irr-sens li b { text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
 .irr-sens p { margin: 8px 0 0; }
+
+/* Quant Lab: GCC fund moves */
+.fund-moves { display: grid; gap: 14px; }
+.fund-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; }
+.fund-head h4 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+.fund-head p { margin: 4px 0 0; max-width: 720px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.fund-head .fund-total { margin: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+.fund-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, .34fr); gap: 16px; align-items: start; }
+.fund-main, .fund-side { padding: 18px 20px; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); min-width: 0; }
+.fund-side { position: sticky; top: 76px; }
+.fund-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.fund-list { margin: 0; padding: 0; list-style: none; }
+.fund-list > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fund-list > li:last-child { border-bottom: 0; }
+.fund-line { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: baseline; gap: 10px; font-size: 14px; }
+.fund-line a { color: var(--text); text-decoration: none; }
+.fund-line a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.fund-badge { padding: 2px 7px; border-radius: 6px; background: var(--panel-2); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; }
+.fund-act { font-size: 12px; font-weight: 600; color: var(--muted); }
+.fund-act.amber, .fund-meta .amber { color: var(--amber); }
+.fund-size { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fund-size.muted { font-weight: 400; font-size: 12px; }
+.fund-meta { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.fund-side h5 { margin: 0 0 6px; font-size: 14px; }
+.fund-side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.fund-side button { display: grid; grid-template-columns: minmax(0, 1fr) 26px 92px; align-items: baseline; gap: 8px; width: 100%; padding: 8px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 13px; text-align: start; cursor: pointer; }
+.fund-side button:disabled { cursor: default; color: var(--muted); }
+.fund-side button:not(:disabled):hover, .fund-side button.on { background: var(--panel-2); }
+.fund-side button small { display: block; font-size: 11px; color: var(--muted); }
+.fund-count { text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fund-split { text-align: end; font-size: 12px; }
+.fund-rules { margin: 0; padding: 14px 20px; border-top: 0; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.fund-rules dd { font-size: 12px; line-height: 1.5; color: var(--muted); }
+.fund-list .deal-impact { margin: 6px 0 0; padding: 0; }
+@media (max-width: 900px) {
+  .fund-body { grid-template-columns: 1fr; }
+  .fund-side { position: static; }
+  .fund-line { grid-template-columns: auto minmax(0, 1fr); }
+  .fund-line a, .fund-size { grid-column: 1 / -1; }
+}
