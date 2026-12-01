@@ -89,6 +89,10 @@ export function ReleaseCalendar() {
         <h4>{selected.title}</h4>
         <p>{selected.note}</p>
         <footer><span>Owner</span><b>{selected.owner}</b></footer>
+        <ol className="calendar-agenda" aria-label={`${month.label} agenda`}>
+          {month.events.map((event) => <li key={event.day}><button type="button" className={event.day === selected.day ? 'on' : ''} aria-pressed={event.day === selected.day} onClick={() => setSelectedDay(event.day)}>
+            <time>{month.label.split(' ')[0].slice(0, 3)} {event.day}</time><span>{event.title}</span><small>{event.status}</small></button></li>)}
+        </ol>
       </article>
     </div>
   </section>;
@@ -118,19 +122,15 @@ export function ScenarioDeck({ latest, selectedId, onSelect }) {
 }
 
 export function BeforeAfterCard({ latest, scenarioId }) {
-  const [open, setOpen] = useState(false);
   const scenario = MARKET_CASES.find((item) => item.id === scenarioId) ?? MARKET_CASES[0];
   const values = caseValues(scenario, latest);
   const delta = values.value / latest.valueAedBn - 1;
 
-  return <section className={`comparison-book ${open ? 'open' : ''}`}>
-    <button type="button" className="comparison-cover" onClick={() => setOpen(true)} aria-expanded={open}>
-      <span>Open comparison</span><b>{scenario.title}</b><small>Published market versus the selected working case</small>
-    </button>
+  return <section className="comparison-book open" aria-label={`Published ${latest.year} market versus the ${scenario.title.toLowerCase()}`}>
     <div className="comparison-spread">
       <article><span>Published market</span><h3>{latest.year}</h3><b>{bn(latest.valueAedBn)}</b><p>{n0(latest.transactions)} transactions<br />{n0(latest.investors)} investors</p></article>
       <article style={{ '--case-tone': scenario.tone }}><span>Working case</span><h3>{scenario.title}</h3><b>{bn(values.value)}</b><p>{delta === 0 ? 'No adjustment to published value' : `${delta > 0 ? '+' : '−'}${Math.abs(delta * 100).toFixed(0)}% value adjustment`}<br />{scenario.posture}</p></article>
-      <button type="button" className="comparison-close" onClick={() => setOpen(false)}>Close comparison</button>
+      <p className="comparison-model"><b>How the working case is built:</b> {bn(latest.valueAedBn)} × {scenario.factor.toFixed(2)} = {bn(values.value)} value; {n0(latest.transactions)} × {scenario.volume.toFixed(2)} = {n0(Math.round(values.transactions))} transactions; {n0(latest.investors)} × {scenario.investors.toFixed(2)} = {n0(Math.round(values.investors))} investors. Factors are illustrative assumptions, applied to the {latest.year} published figures.</p>
     </div>
   </section>;
 }
