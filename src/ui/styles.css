@@ -1700,3 +1700,37 @@ html, body { overflow-x: clip; }
 @media (max-width: 700px) {
   .committee-workspace, .committee-scope { padding-inline: 12px; }
 }
+
+/* Shared-case committee reviews */
+.case-review-members { margin-top: 14px; }
+.case-review-members summary { cursor: pointer; font-size: 13px; font-weight: 650; }
+.review-member-list, .review-discussion ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.review-member-list li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+.review-member-list span, .review-discussion li p, .review-decision dd { overflow-wrap: anywhere; }
+.case-review { padding: 16px 20px; border-bottom: 1px solid var(--line); scroll-margin-top: 130px; }
+.case-review h4 { margin: 0 0 6px; font-size: 13px; }
+.case-review .committee-heading h3 { overflow-wrap: anywhere; }
+.case-review .committee-heading .pill { margin-top: 4px; }
+.review-form, .review-discussion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin-top: 12px; }
+.review-form label { display: grid; gap: 4px; min-width: 0; font-size: 11px; font-weight: 600; color: var(--muted); }
+.review-form textarea { width: 100%; min-height: 72px; resize: vertical; border: 1px solid var(--line-2); border-radius: 7px; padding: 7px 10px; background: var(--panel); color: var(--text); font: inherit; font-size: 12px; }
+.review-form textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.review-wide { grid-column: 1 / -1; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.review-actions p { flex-basis: 100%; }
+.review-discussion > div { min-width: 0; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; }
+.review-discussion ul { max-height: 310px; overflow: auto; }
+.review-discussion li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 12px; }
+.review-discussion li :is(.pill, small) { margin-inline-start: 8px; }
+.review-discussion li small { color: var(--muted); }
+.review-discussion li p, .review-decision dd { white-space: pre-wrap; }
+.review-decision-form { padding-top: 12px; border-top: 1px solid var(--line); }
+.review-decision { margin-top: 10px; padding: 12px; border-inline-start: 3px solid var(--gold); background: var(--panel-2); }
+.review-decision dl { display: grid; gap: 3px; margin: 8px 0 0; font-size: 12px; }
+.review-decision dt { font-weight: 650; }
+.review-decision dd { margin: 0 0 4px; }
+@media (max-width: 700px) {
+  .case-review { padding-inline: 12px; }
+  .review-form, .review-discussion { grid-template-columns: minmax(0, 1fr); }
+  .review-member-list .case-library-actions { max-width: 100%; }
+}

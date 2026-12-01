@@ -5,6 +5,8 @@ import { loadPortfolioCases, observePortfolioCases, removePortfolioCase, savePor
 import { caseCommitteeReport, caseComparisonJson, caseComparisonRows, casePercent } from '../caseReport.js';
 import { Pill, Segmented } from './Dots.jsx';
 import { CommitteeWorkspace, useCommitteeWorkspace } from './CommitteeWorkspace.jsx';
+import { CaseReview } from './CaseReview.jsx';
+import { REVIEW_PHASES } from '../caseReview.js';
 
 const EMPTY_CASES = [];
 
@@ -41,24 +43,33 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
   const [allocation, setAllocation] = useState('preferred');
   const [message, setMessage] = useState(null);
   const [pendingDelete, setPendingDelete] = useState(null);
+  const [caseId, setCaseId] = useState(null);
   useEffect(() => observePortfolioCases(setLocalCases), []);
 
   const connected = !!workspace.data;
   const editor = workspace.data?.role === 'editor';
   const writable = !shared || editor;
+  const reviewAccess = workspace.data?.role === 'member' ? 'Committee member' : editor ? 'Chair' : 'View-only';
+  const reviews = shared ? workspace.data?.reviews ?? {} : {};
+  const decisions = Object.fromEntries(Object.entries(reviews).filter(([, entry]) => entry.decision).map(([id, entry]) => [id, entry.decision]));
   const cases = shared ? workspace.data?.cases ?? EMPTY_CASES : localCases;
+  const reviewItem = shared && cases.find((item) => item.id === caseId);
+  useEffect(() => {
+    if (reviewItem) document.getElementById('pl-case-review')?.scrollIntoView({ block: 'start' });
+  }, [reviewItem?.id]);
   const selected = useMemo(() => cases.filter(({ id }) => !excluded.includes(id)), [cases, excluded]);
   const comparison = useMemo(() => comparePortfolioCases(selected, baseline, allocation), [selected, baseline, allocation]);
   const showShared = (next) => {
     setShared(next);
     setPendingDelete(null);
+    setCaseId(null);
     setMessage(null);
   };
   const report = (type) => {
     const exportedAt = new Date().toISOString();
     const filename = `portfolio-committee-${exportedAt.slice(0, 10)}`;
-    if (type === 'html') download(`${filename}.html`, 'text/html;charset=utf-8', caseCommitteeReport(comparison, exportedAt));
-    else download(`${filename}.json`, 'application/json', JSON.stringify(caseComparisonJson(comparison, exportedAt), null, 2) + '\n');
+    if (type === 'html') download(`${filename}.html`, 'text/html;charset=utf-8', caseCommitteeReport(comparison, exportedAt, decisions));
+    else download(`${filename}.json`, 'application/json', JSON.stringify(caseComparisonJson(comparison, exportedAt, decisions), null, 2) + '\n');
   };
   const save = async (event) => {
     event.preventDefault();
@@ -122,7 +133,7 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
     {(workspace.session || shared) && <div className="committee-scope">
       <Segmented value={shared ? 'shared' : 'local'} onChange={(value) => showShared(value === 'shared')}
         options={[['local', 'This browser'], ['shared', 'Shared cases']]} label="Case library" />
-      {shared && connected && <span>{editor ? 'Editor' : 'View-only'} · Syncs across devices</span>}
+      {shared && connected && <span>{reviewAccess} · Syncs across devices</span>}
     </div>}
     <div className="case-capture">
       <div>
@@ -152,14 +163,17 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
                 const checked = event.target.checked;
                 setExcluded((current) => checked ? current.filter((id) => id !== item.id) : [...current, item.id]);
               }} />
-            <span><strong>{item.name}</strong><small>Saved {item.savedAt.slice(0, 10)} · Model v{item.modelVersion}</small></span>
+            <span><strong>{item.name}</strong><small>Saved {item.savedAt.slice(0, 10)} · Model v{item.modelVersion}
+              {reviews[item.id] && ` · ${REVIEW_PHASES[reviews[item.id].phase]}`}</small></span>
           </label>
           <div className="case-library-actions">
             {comparison.baselineId === item.id && <Pill>Baseline</Pill>}
             <button type="button" className="ghost sm" disabled={!canLoad} aria-label={`Load ${item.name} into the Lab`} onClick={() => load(item)}>Load into Lab</button>
             {!shared && editor && (workspace.data.cases.some(({ id }) => id === item.id) ? <Pill>Published</Pill>
               : <button type="button" className="ghost sm" disabled={busy} aria-label={`Publish ${item.name}`} onClick={() => publish(item)}>Publish</button>)}
-            {writable && (pendingDelete === item.id ? <>
+            {shared && (editor || reviews[item.id]) && <button type="button" className="ghost sm"
+              aria-expanded={caseId === item.id} aria-label={`Review ${item.name}`} onClick={() => setCaseId((current) => current === item.id ? null : item.id)}>Review</button>}
+            {writable && !reviews[item.id] && (pendingDelete === item.id ? <>
               <button type="button" className="ghost sm neg" disabled={busy} onClick={() => remove(item)}>Confirm delete</button>
               <button type="button" className="ghost sm" onClick={() => setPendingDelete(null)}>Cancel</button>
             </> : <button type="button" className="ghost sm" aria-label={`Delete ${item.name}`} onClick={() => setPendingDelete(item.id)}>Delete</button>)}
@@ -167,6 +181,9 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
         </li>)}</ul>
       </>}
     </div>
+
+    {reviewItem && connected && <CaseReview key={`${workspace.session.workspace}:${reviewItem.id}`}
+      item={reviewItem} workspace={workspace} close={() => setCaseId(null)} />}
 
     {selected.length ? <div className="case-comparison">
       <header className="case-comparison-head"><div><h3>Case comparison</h3><p>One-year allocation stress uses the GCC proposal saved with each case.</p></div>
@@ -180,7 +197,7 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
           </select></label>
         </div>
       </header>
-      <ComparisonTable label="Value, cash and allocation comparison" comparison={comparison} rows={caseComparisonRows(comparison)} withContext />
+      <ComparisonTable label="Value, cash and allocation comparison" comparison={comparison} rows={caseComparisonRows(comparison, decisions)} withContext />
       <details className="case-scenarios">
         <summary>Scenario returns</summary>
         {comparison.sharedScenarios

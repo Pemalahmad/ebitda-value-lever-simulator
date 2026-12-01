@@ -1,6 +1,7 @@
 import {
   ALLOCATION_LABELS, GCC_MARKETS, PORTFOLIO_COMPARISON_SCHEMA, STRESS_FACTORS, fmt,
 } from '../engine/index.js';
+import { REVIEW_POSITIONS } from './caseReview.js';
 
 const decimal = new Intl.NumberFormat('en', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 const aed = new Intl.NumberFormat('en', { style: 'currency', currency: 'AED', maximumFractionDigits: 0 });
@@ -8,7 +9,7 @@ export const casePercent = (value) => decimal.format(value) + '%';
 const points = (value) => (value > 0 ? '+' : '') + decimal.format(value) + ' pp';
 const signed = (amount) => fmt.money(amount, { sign: true });
 
-export function caseComparisonRows({ baselineId, columns }) {
+export function caseComparisonRows({ baselineId, columns }, decisions = {}) {
   const row = (label, value) => ({ label, values: columns.map(value) });
   return [
     row('Portfolio value (AED)', ({ item }) => fmt.money(item.portfolio.total)),
@@ -26,15 +27,18 @@ export function caseComparisonRows({ baselineId, columns }) {
     row('Liquidity', ({ option }) => casePercent(option.liquidity)),
     row('Country concentration', ({ option }) => casePercent(option.concentration)),
     row('Risk limits', ({ option }) => option.eligible ? 'Within limits' : option.breaches.join(' · ')),
+    ...(columns.some(({ item }) => Object.hasOwn(decisions, item.id))
+      ? [row('Final committee decision', ({ item }) => REVIEW_POSITIONS[decisions[item.id]?.position] ?? 'Pending')] : []),
   ];
 }
 
-export function caseComparisonJson(comparison, exportedAt) {
+export function caseComparisonJson(comparison, exportedAt, decisions = {}) {
   const { baselineId, allocation, columns, sharedScenarios } = comparison;
   return {
     schema: PORTFOLIO_COMPARISON_SCHEMA, kind: 'committee-comparison', exportedAt, baselineId, allocation, sharedScenarios,
     cases: columns.map(({ item, option, evDelta, cashDelta }) => ({
       ...item, displayedAllocation: option.id, deltaToBaselineAedMillions: { value: evDelta, cash: cashDelta },
+      ...(Object.hasOwn(decisions, item.id) ? { committeeDecision: decisions[item.id] } : {}),
     })),
   };
 }
@@ -46,9 +50,9 @@ function table(headers, rows) {
     ${rows.map(([label, ...cells]) => `<tr><th scope="row">${escape(label)}</th>${cells.map((cell) => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
-export function caseCommitteeReport(comparison, exportedAt) {
+export function caseCommitteeReport(comparison, exportedAt, decisions = {}) {
   const { columns, baselineId, allocation, sharedScenarios } = comparison;
-  const rows = caseComparisonRows(comparison);
+  const rows = caseComparisonRows(comparison, decisions);
   const baseline = columns.find(({ item }) => item.id === baselineId);
   const allocationLabel = ALLOCATION_LABELS[allocation] ?? 'Each case’s model preference';
   const summaries = [];
@@ -64,12 +68,17 @@ export function caseCommitteeReport(comparison, exportedAt) {
   const details = columns.map(({ item, option, scenarios }) => {
     const input = item.assumptions.investment;
     const limits = input.limits;
+    const decision = Object.hasOwn(decisions, item.id) ? decisions[item.id] : null;
     return `<section><h2>${escape(item.name)}</h2>
       <p>${escape(input.name)} · ${escape(GCC_MARKETS[input.country])} · ${escape(aed.format(input.portfolioValue))}<br>
       Assumptions dated ${escape(input.asOf)} · ${escape(input.basis)}<br>Saved ${escape(item.savedAt)} · Model v${escape(item.modelVersion)}</p>
       <p>Allocation ${escape(ALLOCATION_LABELS[option.id])} · ${escape(option.allocation)}%. Tail probability ${escape(input.tailMass)}%. Probability shift budget ${escape(input.probabilityShift)} pp.</p>
       <p>Limits · Liquidity floor ${escape(casePercent(limits.minLiquidity))}. Country cap ${escape(casePercent(limits.maxCountry))}.
       Shortfall cap ${escape(casePercent(limits.maxTailLoss))}. Worst loss cap ${escape(casePercent(limits.maxStressLoss))}.</p>
+      ${decision ? `<h3>Final committee decision · ${escape(REVIEW_POSITIONS[decision.position])}</h3>
+        <p>Recorded by ${escape(decision.chairName)} · ${escape(decision.recordedAt)}<br>Rationale · ${escape(decision.rationale)}
+        ${decision.conditions ? `<br>Conditions · ${escape(decision.conditions)}` : ''}
+        ${decision.followUpDate ? `<br>Follow-up date · ${escape(decision.followUpDate)}` : ''}</p>` : ''}
       ${table(['Scenario', 'Weight', ...STRESS_FACTORS.map(({ label, unit }) => `${label} (${unit})`), 'Return'],
         scenarios.map((scenario) => [scenario.label, casePercent(scenario.weight), ...STRESS_FACTORS.map(({ id }) => scenario[id]), casePercent(scenario.returnPct)]))}</section>`;
   });
