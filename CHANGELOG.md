@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.25.1 (2026-12-01): Chart switching fix
+
+- Switching the Charts market or tool quickly could throw a page error: React detaches element refs on unmount before its effect cleanups cancel a pending animation frame, so a frame could run against a removed chart. Every canvas frame and the crosshair now stop if their elements are gone. The Quant Lab smoke test switches market 15 times in a row to catch it (it failed 2 of 3 runs before the fix and passes after).
+
 ## 1.25.0 (2026-12-01): Live data and deal flow
 
 - **Near-live refresh:** prices and headlines now refresh every 15 minutes during GCC trading hours (05:00–12:59 UTC, Sunday to Friday) and every 6 hours otherwise. Each refresh publishes `live/pulse.json`; an open Live Market page re-reads it every minute and when the tab comes back into view, updates every figure, and flashes the prices that moved (green up, red down). Quotes stay delayed and every figure keeps its "as of" time; nothing is simulated.
