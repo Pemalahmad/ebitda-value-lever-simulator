@@ -149,8 +149,7 @@ if (!process.argv.includes('--portfolio')) {
     const lightMode = page.getByRole('button', { name: 'Switch to light mode' });
     if (await lightMode.isVisible()) await lightMode.click();
     await page.getByRole('option', { name: /Growth/ }).click();
-    await page.getByRole('button', { name: /Open comparison Growth/ }).click();
-    await page.waitForTimeout(850);
+    await page.waitForTimeout(300);
   } });
   await shot('screenshot-import-lab', { selector: '.import-lab', action: async (page) => {
     const lightMode = page.getByRole('button', { name: 'Switch to light mode' });

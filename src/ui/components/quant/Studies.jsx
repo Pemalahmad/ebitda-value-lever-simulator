@@ -43,13 +43,10 @@ function Study({ title, figure, sentence, figures, controls, note, children }) {
         <p className="study-answer"><strong>{figure}</strong><span>{sentence}</span></p>
       </header>
       <dl className="quant-readout study-figures">{figures.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+      <section className="study-controls" aria-label="Experiment controls">{controls}</section>
       {children}
       {note && <p className="study-note">{note}</p>}
     </div>
-    <aside className="quant-settings" aria-label="Experiment controls">
-      <h4>Assumptions</h4>
-      <div className="quant-fields">{controls}</div>
-    </aside>
   </div>;
 }
 
