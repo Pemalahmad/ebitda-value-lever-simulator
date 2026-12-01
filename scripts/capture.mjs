@@ -105,6 +105,11 @@ await shot('screenshot-review-notifications', { hash: '#tab=cases', selector: '.
   await sampleReview(page);
   await page.locator('.committee-inbox summary').click();
 } });
+await shot('screenshot-quant-lab', { hash: '#tab=quant', selector: '.quant-lab', height: 1040 });
+await shot('screenshot-quant-research', { hash: '#tab=quant', selector: '.quant-lab', height: 1250, colorScheme: 'dark', action: async (page) => {
+  await page.getByRole('button', { name: 'Strategy research', exact: true }).click();
+  await page.getByRole('button', { name: 'Backtest Methodology', exact: true }).click();
+} });
 await shot('screenshot-mobile', { width: 390, height: 844, hash: '#s=hospitality&occupancy=79&labourPOR=152' });
 if (!process.argv.includes('--portfolio')) {
   await shot('screenshot-market', { height: 1400 });
@@ -214,6 +219,14 @@ if (process.argv.includes('--gif')) {
   await frame(9);
   await page.locator('.committee-inbox summary').click();
   await frame(7);
+  await page.goto(url + '?capture=quant#tab=quant');
+  await page.getByRole('img', { name: 'Monte Carlo percentile fan', exact: true }).waitFor();
+  await frame(8);
+  await page.getByRole('button', { name: 'Efficient Frontier', exact: true }).click();
+  await frame(8);
+  await page.getByRole('button', { name: 'Strategy research', exact: true }).click();
+  await page.getByRole('button', { name: 'Backtest Methodology', exact: true }).click();
+  await frame(8);
   await page.getByRole('tab', { name: 'Market Entry' }).click();
   await page.waitForTimeout(300);
   await frame(8);

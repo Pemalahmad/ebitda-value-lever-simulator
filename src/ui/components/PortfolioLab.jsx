@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { fmt } from '../../engine/index.js';
 import { Card, KpiStrip, Segmented } from './Dots.jsx';
 import { AllocationRisk } from './AllocationRisk.jsx';
 import { PortfolioCases } from './PortfolioCases.jsx';
 
+const QuantLab = lazy(() => import('./QuantLab.jsx'));
+
 const { money } = fmt;
 const signed = (value) => money(value, { sign: true });
 const tone = (value) => value > 0 ? 'pos' : value < 0 ? 'neg' : '';
-const VIEWS = [['impact', 'Live impact'], ['risk', 'Allocation risk'], ['stress', 'Stress matrix'], ['cases', 'Saved cases']];
+const VIEWS = [['impact', 'Live impact'], ['risk', 'Allocation risk'], ['stress', 'Stress matrix'], ['cases', 'Saved cases'], ['quant', 'Quant Lab']];
 const VALUE_VIEWS = [['plays', 'EV & cash by play'], ['bridge', 'Value bridge']];
 
 const axisNumber = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
@@ -125,7 +127,7 @@ export function PortfolioLab({ view, setView, portfolio, onToggle, review, refer
     <Card className="impact-board">
       <div className="lab-toolbar">
         <Segmented value={view} onChange={setView} options={VIEWS} label="Portfolio Lab views" />
-        <span className="lab-label">{valuation ? 'Illustrative operating models · AED' : view === 'cases' ? 'Valuation and allocation' : 'GCC allocation · one-year model'}</span>
+        {view !== 'quant' && <span className="lab-label">{valuation ? 'Illustrative operating models · AED' : view === 'cases' ? 'Valuation and allocation' : 'GCC allocation · one-year model'}</span>}
       </div>
       {valuation ? <>
         <div className="lab-value-summary">
@@ -152,7 +154,8 @@ export function PortfolioLab({ view, setView, portfolio, onToggle, review, refer
           </div>
           <PlayDetail row={detail} onToggle={onToggle} />
         </div>
-      </> : view === 'cases' ? <PortfolioCases draft={caseDraft} portfolio={portfolio} review={review}
+      </> : view === 'quant' ? <Suspense fallback={<p className="quant-empty" role="status">Loading Quant Lab…</p>}><QuantLab /></Suspense>
+        : view === 'cases' ? <PortfolioCases draft={caseDraft} portfolio={portfolio} review={review}
         canLoad={canLoadCase} onLoad={onLoadCase} invitation={caseInvitation} clearInvitation={clearInvitation} /> : <AllocationRisk view={view} result={review.result} error={review.error}
         allocation={allocation} setAllocation={setAllocation} scenario={scenario} setScenario={setScenario}
         measure={stressMeasure} setMeasure={setStressMeasure} />}

@@ -61,6 +61,12 @@ The app has five tabs that share one layout: a page header, numbered sections an
 4. In the **new company case**, start from a template and tune revenue, opex, capex, working capital and
    valuation. Read funding need, breakeven, IRR and the year-1 cash waterfall, then the checks tab.
 
+## Quant Lab
+
+Open **Portfolio Lab → Quant Lab**. Use **Explorers** to change one assumption at a time and inspect the chart and readout. A seed reproduces the same experiment.
+
+Use **Strategy research** to choose among the 17 topics. Tune the rule, position limit, costs and time split. The dashed vertical line marks the holdout boundary. **Data Quality** accepts price CSV files and shows why an invalid dataset was rejected. [Quant Lab methods and CSV format](quant-lab.md)
+
 ## Checks and sharing
 
 - Open **Checks** to see every logic check and the missing data that would improve the model.

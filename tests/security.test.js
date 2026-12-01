@@ -91,7 +91,7 @@ test('the build carries a strict Content-Security-Policy', () => {
 
 test('no inline event handlers or javascript: URLs in the UI source', () => {
   const dir = new URL('../src/ui/components/', import.meta.url);
-  for (const f of readdirSync(dir)) {
+  for (const f of readdirSync(dir, { recursive: true }).filter((name) => /\.jsx?$/.test(name))) {
     const src = readFileSync(new URL(f, dir), 'utf8');
     assert.doesNotMatch(src, /href=["']javascript:/i, f);
     assert.doesNotMatch(src, /\beval\(|new Function\(/, f);
