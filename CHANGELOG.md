@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18.1 (2026-12-01): Theme follows the system
+
+- With no explicit choice the app now follows the operating-system light/dark setting, including when it changes while the app is open. Choosing the opposite theme stores an override; choosing the system's theme again clears it.
+- Root color-scheme is now `light dark` with a `color-scheme` meta tag, so pages render in the right scheme before the app script runs (Chrome modern-web-guidance: dark-mode-toggle).
 ## 1.18.0 (2026-12-01): GCC equity Market Replay
 
 - Backtest 18 archived Saudi Exchange stocks and compare buy-and-hold, momentum, mean reversion and an optional two-stock spread on common trading dates.
