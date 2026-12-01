@@ -11,10 +11,38 @@ Open **Portfolio Lab → Quant Lab**. Market Replay starts with historical equit
 
 To refresh the bundled files locally, run `npm run gcc-history`. `catalog.json` records each listing's market, venue, first and last session and row count.
 
+## Charts
+
+Charts is the first Explorers tool. It draws daily, weekly or monthly candles for any bundled GCC listing (prices adjusted for dividends, splits and bonus shares) on a dark chart panel, with volume under the candles. Scroll or pinch to zoom, drag to pan, use the arrow keys and + / − with the chart focused, and double-click to reset to the latest 120 bars. Every overlay uses only bars up to the one it is drawn on, so nothing on the chart looks ahead.
+
+| Overlay | Definition |
+| --- | --- |
+| Volume profile | Volume of the visible bars spread evenly across each bar's high–low range in 48 price bins. POC is the busiest bin's midpoint; the value area is the 70% of volume around it. |
+| Liquidity hunter | Pools of two or more swing highs (buy-side) or lows (sell-side) within a quarter of ATR(14). A pool is swept when a bar trades through it and closes back inside, and broken when a bar closes beyond it. The three untouched pools nearest price on each side are drawn. |
+| Level reader | Swing highs and lows, the volume-profile POC and value-area edges, the prior week and month high and low, and round numbers, scored by touches, recency and type. The four strongest above and at or below the last close are listed. |
+| RSI 14 | Wilder's relative strength index in its own resizable pane with 30 / 50 / 70 guides. |
+| SMC signals | Swings use a strict two-bar fractal, confirmed two bars later. A close beyond the last swing in the trend's direction is a break of structure (BOS); against it, a change of character (CHoCH). The order block is the last opposite candle before the break; fair-value gaps are three-bar gaps. Boxes end where price returns to them. |
+| Confluence target zones | Levels from the level reader within half an ATR of each other merge into one zone; zones with two or more level types are shaded. |
+| SMC targets | For the latest setup, the next untouched liquidity pool, open fair-value gap, order block and confluence zone in the trade's direction, nearest first. |
+| HTF sweep + CISD | A weekly bar trades beyond the last weekly swing and closes back inside. Within 10 daily sessions, a daily close beyond the open of the run into the sweep confirms the change in state of delivery. Daily charts only. |
+
+### Setup backtests
+
+Three fixed-rule setups run on daily bars after fees and slippage (8 and 5 bps per turnover by default), one position per setup, all equity per trade:
+
+- **HTF sweep + CISD:** enter at the next open after confirmation; stop beyond the sweep extreme.
+- **BOS + order-block retest:** after a BOS, enter when price first trades back into its order block; stop beyond the block.
+- **Liquidity sweep reversal:** after a pool is swept and the bar closes back inside, enter at the next open; stop beyond the sweep wick.
+
+The target is the first SMC target at least 1R away, otherwise 2R. A stop that gaps fills at the open; the stop wins when stop and target fall inside the same bar; trades still open after 30 sessions exit at the close; stops tighter than a quarter of ATR are skipped. The table shows trades, win rate, average R, average trade return, compounded net return, maximum drawdown and profit factor for the holdout (the last 35% of sessions by default) or all trades. Select a setup to draw its trades on the chart.
+
+The history fetch drops bad source prints: a close more than 40% from the last good close that returns within 20% of it inside five sessions.
+
 ## Explorers
 
 | Tool | What to vary | How to read it |
 | --- | --- | --- |
+| Charts | Market, listing, timeframe, overlays, fees, slippage and holdout share | See [Charts](#charts) above. |
 | Monte Carlo | Annual drift, volatility, horizon and path count | Follow the 5th, 25th, 50th, 75th and 95th percentiles or inspect terminal outcomes. The model evolves an index starting at 100 with independent monthly lognormal shocks. |
 | Efficient Frontier | Three asset return assumptions, common correlation, maximum weight and risk-free rate | Enumerates all feasible long-only weights in 1% steps. Risk is the square root of (w^{T}\Sigma w), and expected return is (w^{T}\mu). Select a point to see its allocation. |
 | Central Limit Theorem | Source distribution and observations per mean | Compares the histogram of (\sqrt{n}\bar{x}) to the standard normal. Every source is centered at zero with unit population variance, and draws are independent. |
