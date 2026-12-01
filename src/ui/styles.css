@@ -15,8 +15,11 @@
   --grid: rgba(17, 24, 32, 0.018);
   --radius: 16px;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  color-scheme: light;
+  /* Follow the system until the app sets data-theme (works without JS). */
+  color-scheme: light dark;
 }
+
+:root[data-theme='light'] { color-scheme: light; }
 
 :root[data-theme='dark'] {
   --bg: #0e141d;
