@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.27.1 (2026-12-01): Charts follow the light and dark theme
+
+- Quant Lab Charts, the studies (Monte Carlo, CLT, overfitting, frontier, distribution, regression) and the explorer charts used a dark chart palette in both themes. They now have a light set (white panel, near-black text, green and red candles, amber signals) and keep the dark night-desk set in dark mode. Switching theme repaints the canvas chart at once, without a reload.
+- The theme test now checks both sets: light background in light mode, dark in dark, text at WCAG AA (4.5:1) and candles and signals at 3:1 on their own background.
+
 ## 1.27.0 (2026-12-01): No empty space on Value Plan, Portfolio Lab and Market Entry
 
 Cards that share a row with a taller neighbour no longer leave a blank block; the space now carries content or the chart.
