@@ -89,10 +89,10 @@ export function fairValueGaps(bars) {
 // confirmation) form buy-side (highs) or sell-side (lows) liquidity at their extreme.
 // Swept = a later bar trades beyond the pool and closes back inside on that bar.
 // Broken = a later close beyond the pool without a sweep (the pool stops being tracked).
-function settle(pool, bars) {
+function settle(pool, bars, until = bars.length) {
   pool.swept = null;
   pool.broken = null;
-  for (let k = pool.known + 1; k < bars.length; k += 1) {
+  for (let k = pool.known + 1; k < until; k += 1) {
     const b = bars[k];
     if (pool.side === 'buy' ? b.high > pool.price && b.close < pool.price : b.low < pool.price && b.close > pool.price) { pool.swept = k; return; }
     if (pool.side === 'buy' ? b.close > pool.price : b.close < pool.price) { pool.broken = k; return; }
@@ -107,19 +107,22 @@ export function liquidityPools(bars, pivots, atrSeries, tol = .25) {
     const width = (atrSeries[pivot.known] ?? atrSeries[pivot.index] ?? 0) * tol;
     if (!(width > 0)) { loose[pivot.kind].push(pivot); continue; }
     const side = pivot.kind === 'high' ? 'buy' : 'sell';
-    const untouched = (pool) => (pool.swept ?? Infinity) > pivot.index && (pool.broken ?? Infinity) > pivot.index;
-    const open = pools.find((pool) => pool.side === side && untouched(pool) && Math.abs(pool.price - pivot.price) <= width);
+    // A pool is fixed once known. A pivot that joins a pool still untouched when the pivot is
+    // confirmed retires it at that bar and starts a wider pool, so the past never changes.
+    const live = (pool) => pool.superseded == null && (pool.swept ?? Infinity) > pivot.known && (pool.broken ?? Infinity) > pivot.known;
+    const open = pools.find((pool) => pool.side === side && live(pool) && Math.abs(pool.price - pivot.price) <= width);
     if (open) {
-      open.members.push(pivot.index);
-      open.price = side === 'buy' ? Math.max(open.price, pivot.price) : Math.min(open.price, pivot.price);
-      open.known = pivot.known;
-      settle(open, bars);
+      open.superseded = pivot.known;
+      settle(open, bars, pivot.known + 1);
+      pools.push({ side, price: side === 'buy' ? Math.max(open.price, pivot.price) : Math.min(open.price, pivot.price),
+        members: [...open.members, pivot.index], known: pivot.known, swept: null, broken: null, superseded: null });
+      settle(pools.at(-1), bars);
       continue;
     }
     const partner = [...loose[pivot.kind]].reverse().find((other) => Math.abs(other.price - pivot.price) <= width);
     if (partner) {
       pools.push({ side, price: side === 'buy' ? Math.max(partner.price, pivot.price) : Math.min(partner.price, pivot.price),
-        members: [partner.index, pivot.index], known: pivot.known, swept: null, broken: null });
+        members: [partner.index, pivot.index], known: pivot.known, swept: null, broken: null, superseded: null });
       settle(pools.at(-1), bars);
       loose[pivot.kind] = loose[pivot.kind].filter((other) => other !== partner);
     } else {

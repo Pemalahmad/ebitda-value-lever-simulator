@@ -9,8 +9,9 @@ const MIN_BARS = 60;
 // Enter at the open of entryIndex (or at `entry` when given), then walk forward. A stop hit fills at
 // the worse of the stop and the bar's open (gaps). Stop wins when
 // stop and target fall inside the same bar; after TIME_STOP bars the trade exits at that close.
-// Returns null when the data ends before an exit.
-export function simulateTrade(bars, { side, entryIndex, stop, target, entry = bars[entryIndex]?.open }, { costBps = 8, slippageBps = 5 } = {}) {
+// An entry inside the bar (entryBarTarget = false) can be stopped on that bar but not reach target,
+// since the bar's high or low may have printed before the fill. Returns null when the data ends first.
+export function simulateTrade(bars, { side, entryIndex, stop, target, entry = bars[entryIndex]?.open, entryBarTarget = true }, { costBps = 8, slippageBps = 5 } = {}) {
   if (entry == null) return null;
   const long = side === 'long';
   const risk = long ? entry - stop : stop - entry;
@@ -21,7 +22,7 @@ export function simulateTrade(bars, { side, entryIndex, stop, target, entry = ba
     let exit = null;
     let reason = null;
     if (long ? b.low <= stop : b.high >= stop) { exit = long ? Math.min(stop, b.open) : Math.max(stop, b.open); reason = 'stop'; }
-    else if (long ? b.high >= target : b.low <= target) { exit = target; reason = 'target'; }
+    else if ((k > entryIndex || entryBarTarget) && (long ? b.high >= target : b.low <= target)) { exit = target; reason = 'target'; }
     else if (k - entryIndex >= TIME_STOP) { exit = b.close; reason = 'time'; }
     if (exit == null) continue;
     const pnl = (long ? exit - entry : entry - exit) - c * (entry + exit);
@@ -67,7 +68,8 @@ function signals(bars, ctx, htf) {
     const k = block.mitigated;
     const edge = long ? block.top : block.bottom;
     const entry = long ? Math.min(bars[k].open, edge) : Math.max(bars[k].open, edge);
-    out.obRetest.push({ k, side: long ? 'long' : 'short', stop: long ? block.bottom : block.top, entryIndex: k, entry });
+    // Levels and targets come from the bar before the fill: the fill bar's own range is not known yet.
+    out.obRetest.push({ k: k - 1, side: long ? 'long' : 'short', stop: long ? block.bottom : block.top, entryIndex: k, entry, inBar: true });
   }
   for (const p of ctx.pools.filter((x) => x.swept != null)) {
     const k = p.swept;
@@ -97,7 +99,7 @@ export function runSetups(bars, { costBps = 8, slippageBps = 5, split = .65, htf
       const first = smcTargets({ side: s.side, entry, i: s.k }, { ...ctx, zones })[0];
       const dir = s.side === 'long' ? 1 : -1;
       const target = first && Math.abs(first.price - entry) >= risk ? first.price : entry + dir * 2 * risk;
-      const trade = simulateTrade(bars, { side: s.side, entryIndex: s.entryIndex, entry, stop: s.stop, target }, { costBps, slippageBps });
+      const trade = simulateTrade(bars, { side: s.side, entryIndex: s.entryIndex, entry, stop: s.stop, target, entryBarTarget: !s.inBar }, { costBps, slippageBps });
       if (!trade) continue;
       trades.push(trade);
       freeFrom = trade.exitIndex + 1;

@@ -95,7 +95,9 @@ try {
   await button('Explorers').click();
   // Charts opens first on Emaar daily bars with every overlay family and the setup backtests.
   const charts = quant.locator('.quant-charts');
-  const candles = charts.getByRole('img', { name: /^EMAAR daily candles on Dubai Financial Market/ });
+  const candles = charts.getByRole('group', { name: /^EMAAR daily candles on Dubai Financial Market/ });
+  // Screen readers reach the level and liquidity summary inside the chart.
+  assert.ok(await candles.getByRole('listitem').count() > 0, 'chart summary is exposed');
   await candles.waitFor();
   assert.equal(await charts.locator('.quant-charts-backtest tbody tr').count(), 3);
   assert.ok(await charts.locator('.quant-levels li').count() > 0, 'level reader lists levels');
@@ -114,7 +116,7 @@ try {
   await charts.getByRole('slider', { name: 'Fees per turnover' }).press('End');
   assert.notDeepEqual(await charts.locator('.quant-charts-backtest td').allInnerTexts(), pinned);
   await charts.getByRole('button', { name: '1W', exact: true }).click();
-  await charts.getByRole('img', { name: /^EMAAR weekly candles/ }).waitFor();
+  await charts.getByRole('group', { name: /^EMAAR weekly candles/ }).waitFor();
   await charts.getByRole('button', { name: '1D', exact: true }).click();
   // Main-thread cost of 20 wheel zooms and a full-width drag pan on 4,000+ daily bars.
   const busy = await page.evaluate(async () => {
@@ -129,12 +131,14 @@ try {
     for (let x = box.right - 80; x > box.left; x -= 40) el.dispatchEvent(new PointerEvent('pointermove', opts(x)));
     el.dispatchEvent(new PointerEvent('pointerup', opts(box.left)));
     await frame();
-    return performance.now() - t0;
+    return { ms: performance.now() - t0, span: Number(el.dataset.span), bars: el.dataset.bars };
   });
-  assert.ok(busy < 1000, `zoom + pan took ${Math.round(busy)} ms`);
+  assert.ok(busy.ms < 1000, `zoom + pan took ${Math.round(busy.ms)} ms`);
+  // Each of the 20 quick wheel steps counts (120 bars × 1.12^20 ≈ 1,160 bars), not just the first.
+  assert.ok(busy.span > 1000, `20 wheel zooms reached ${busy.span} bars`);
   for (const [country, currency] of [['SA', 'SAR'], ['QA', 'QAR'], ['KW', 'KWD'], ['BH', 'BHD'], ['AE', 'AED']]) {
     await charts.getByLabel('Market', { exact: true }).selectOption(country);
-    await charts.getByRole('img', { name: new RegExp(` ${currency} on `) }).waitFor();
+    await charts.getByRole('group', { name: new RegExp(` ${currency} on `) }).waitFor();
   }
   await page.setViewportSize({ width: 320, height: 850 });
   await candles.waitFor();

@@ -53,6 +53,11 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
   const [width, setWidth] = useState(0);
   const [hover, setHover] = useState(null);
   const drag = useRef(null);
+  // Latest view, updated as soon as an input event moves it, so rapid wheel or key events
+  // chain from each other instead of from the last render.
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const move = (next) => { viewRef.current = next; onView(next); };
   const pinch = useRef(new Map());
   const showRsi = Boolean(overlays.rsi);
   const share = showRsi ? rsiShare : 0;
@@ -283,7 +288,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
     const rect = wrap.current.getBoundingClientRect();
     const g = layout(width, height, share);
     const anchor = Math.min(1, Math.max(0, (event.clientX - rect.left) / g.plotW));
-    onView(zoomView(view, bars.length, event.deltaY > 0 ? 1.12 : 1 / 1.12, anchor));
+    move(zoomView(viewRef.current, bars.length, event.deltaY > 0 ? 1.12 : 1 / 1.12, anchor));
   };
   useEffect(() => {
     const el = wrap.current;
@@ -304,7 +309,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
       const after = [...pinch.current.values()];
       const d0 = Math.abs(before[0] - before[1]) || 1;
       const d1 = Math.abs(after[0] - after[1]) || 1;
-      onView(zoomView(view, bars.length, d0 / d1, .5));
+      move(zoomView(viewRef.current, bars.length, d0 / d1, .5));
       return;
     }
     if (!drag.current) return;
@@ -314,6 +319,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
   };
   const onPointerUp = (event) => { pinch.current.delete(event.pointerId); drag.current = null; };
   const onKeyDown = (event) => {
+    const view = viewRef.current;
     const span = view.end - view.start;
     const actions = {
       ArrowLeft: () => panView(view, bars.length, -span * .1), ArrowRight: () => panView(view, bars.length, span * .1),
@@ -322,7 +328,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
     };
     if (!actions[event.key]) return;
     event.preventDefault();
-    onView(actions[event.key]());
+    move(actions[event.key]());
   };
   const onSplitter = (event) => {
     event.preventDefault();
@@ -339,7 +345,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
   const change = hb && prev ? hb.close / prev.close - 1 : 0;
   const g = width ? layout(width, height, share) : null;
 
-  return <div className="chart-canvas" ref={wrap} style={{ height }} tabIndex={0} role="img" aria-label={label} data-span={Math.round(view.end - view.start)}
+  return <div className="chart-canvas" ref={wrap} style={{ height }} tabIndex={0} role="group" aria-roledescription="interactive chart" aria-label={label} data-span={Math.round(view.end - view.start)}
     onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
     onPointerLeave={() => setHover(null)} onDoubleClick={() => onView(initialView(bars.length))} onKeyDown={onKeyDown}>
     <canvas ref={base} aria-hidden="true" />

@@ -68,3 +68,28 @@ test('setups skip stops tighter than a quarter of ATR, so costs cannot dwarf the
     for (const t of family.trades) assert.ok(Math.abs(t.entry - t.stop) >= .25 * a[t.entryIndex - 1] - 1e-9, `${family.family} at ${t.entryIndex}`);
   }
 });
+
+test('setup trades already closed never change when later bars arrive', async () => {
+  const { decodeGccBars } = await import('../src/engine/gccMarket.js');
+  const { readFileSync } = await import('node:fs');
+  for (const id of ['ae-EMAAR', 'ae-DU', 'ae-ARMX']) {
+    const all = decodeGccBars(JSON.parse(readFileSync(`public/market-history/${id}.json`, 'utf8')),
+      JSON.parse(readFileSync('public/market-history/catalog.json', 'utf8')).instruments.find((x) => x.id === id));
+    const full = runSetups(all);
+    for (const cut of [Math.floor(all.length / 2), Math.floor(all.length * .8)]) {
+      const prefix = runSetups(all.slice(0, cut));
+      for (const fam of full) {
+        const firstOpen = fam.trades.find((t) => t.exitIndex >= cut)?.entryIndex ?? Infinity;
+        const settled = (list) => list.filter((t) => t.entryIndex < firstOpen && t.exitIndex < cut);
+        assert.deepEqual(settled(prefix.find((f) => f.family === fam.family).trades), settled(fam.trades), `${id} ${fam.family} cut ${cut}`);
+      }
+    }
+  }
+});
+
+test('an entry inside a bar can only be stopped on that bar, never reach target', () => {
+  const bars = [bar(0, 10, 10.2, 9.8, 10), bar(1, 10, 11, 9.9, 10.1), bar(2, 10.1, 10.3, 9.95, 10.2), bar(3, 10.2, 10.9, 10.1, 10.8)];
+  const trade = simulateTrade(bars, { side: 'long', entryIndex: 1, entry: 10, stop: 9.5, target: 10.8, entryBarTarget: false }, costs);
+  assert.deepEqual([trade.reason, trade.exitIndex], ['target', 3]);
+  assert.deepEqual([simulateTrade(bars, { side: 'long', entryIndex: 1, entry: 10, stop: 9.5, target: 10.8 }, costs).exitIndex], [1], 'open entries may reach target on the entry bar');
+});

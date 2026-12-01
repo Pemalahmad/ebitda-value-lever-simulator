@@ -116,7 +116,7 @@ export function smcTargets({ side, entry, i }, ctx) {
   const beyond = (price) => (long ? price > entry : price < entry);
   const nearest = (items) => items.sort((x, y) => Math.abs(x.price - entry) - Math.abs(y.price - entry))[0];
   const out = [];
-  const pool = nearest((ctx.pools ?? []).filter((p) => p.side === (long ? 'buy' : 'sell') && p.known <= i && liveAt(i, p.swept, p.broken) && beyond(p.price))
+  const pool = nearest((ctx.pools ?? []).filter((p) => p.side === (long ? 'buy' : 'sell') && p.known <= i && liveAt(i, p.swept, p.broken, p.superseded) && beyond(p.price))
     .map((p) => ({ price: p.price, kind: 'liquidity' })));
   if (pool) out.push(pool);
   const imbalance = nearest([
