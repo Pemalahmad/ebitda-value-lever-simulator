@@ -65,6 +65,7 @@ function Lever({ l, value, cost, onChange }) {
           onChange={(e) => onChange(Number(e.target.value))}
           onDoubleClick={() => onChange(l.base)}
           aria-describedby={`lv-${l.id}-meta`}
+          aria-valuetext={fmt.unitValue(value, l.unit, dp)}
         />
         <span className="base-tick" style={{ left: `calc(${basePos}% + ${(0.5 - basePos / 100) * 16}px)` }} title={`Baseline ${fmt.unitValue(l.base, l.unit, dp)}`} />
       </div>
