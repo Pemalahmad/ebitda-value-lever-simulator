@@ -2250,3 +2250,36 @@ button.overview-cell:hover { background: var(--panel-2); }
 }
 .deal-sectors { position: sticky; top: 84px; }
 @media (max-width: 900px) { .deal-sectors { position: static; } }
+
+/* Market marks: modelled sector values moved with listed peers */
+.marks-card { padding: 18px 20px; }
+.marks-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
+.marks-total { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.marks-total b { font-size: 18px; font-weight: 600; margin: 0 4px; }
+.marks-table td, .marks-table th { white-space: nowrap; }
+.marks-table td.num, .marks-table th.num { text-align: end; font-variant-numeric: tabular-nums; }
+.marks-proxy { white-space: normal !important; }
+.marks-proxy > span { display: inline-block; margin-inline-end: 10px; font-size: 12.5px; color: var(--muted); }
+.marks-bar { position: relative; width: 22%; min-width: 90px; }
+.marks-bar.mixed::before { content: ''; position: absolute; inset-block: 30%; inset-inline-start: 50%; width: 1px; background: var(--line); }
+.marks-fill { position: absolute; inset-block: 38%; left: var(--x); width: var(--w); border-radius: 2px; background: var(--muted); transition: width .2s ease-out, left .2s ease-out; }
+.marks-fill.pos { background: var(--pos); }
+.marks-fill.neg { background: var(--neg); }
+
+/* Since your last visit */
+.visit-card { margin: 0 0 18px; padding: 14px 18px; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); font-size: 13.5px; }
+.visit-card > p { margin: 0; }
+.visit-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.visit-head p { margin: 0; }
+.visit-grid { display: grid; grid-template-columns: minmax(150px, .6fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px 24px; }
+.visit-grid > div > span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.visit-stat b { display: block; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.visit-stat small { color: var(--muted); font-size: 12px; }
+.visit-list ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.visit-list li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.visit-list li b { font-variant-numeric: tabular-nums; margin-inline-start: 4px; }
+.visit-list p { margin: 0; }
+@media (max-width: 760px) {
+  .visit-grid { grid-template-columns: 1fr; }
+  .marks-bar { display: none; }
+}

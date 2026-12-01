@@ -36,6 +36,27 @@ with a journal that holds each decision to account. **It is a reading aid, not i
 is the fallback. Each build also publishes the snapshot as `live/pulse.json`. An open Live Market page re-reads it once a
 minute (a 304 when unchanged) and when the tab comes back into view, swaps in newer data and flashes the prices that moved.
 
+## Portfolio, marked to market
+
+`src/engine/marks.js` moves each modelled sector with listed peers: **marked EV = modelled EV × (1 + average peer move over the
+period)**, for 1 day, 1 week, 1 month or 3 months.
+
+| Sector | Peer | Why |
+|---|---|---|
+| Real estate & land | Emaar Development | Listed pure-play Dubai developer |
+| Hospitality | Emaar Properties | Owns Address, Vida and other Dubai hotels |
+| Leisure & entertainment | Emaar Properties | Runs Dubai Mall attractions and venues |
+| Retail & asset management | Emaar Properties | Absorbed Emaar Malls, the Dubai Mall owner |
+| Community management | MSCI UAE fund | No listed peer, so the broad UAE market |
+| Integrated urban services | DEWA and Salik (average) | The listed utility and toll operators |
+
+Peers move one-for-one: no leverage, beta or private-market discount. A sector whose peers have no price for the period is
+held at its modelled value and counted as unpriced. It is a mark, not a valuation.
+
+**Since your last visit** stores the last prices and deal links in the browser (`localStorage`, key `vls.visit.v1`). On the
+next visit it lists new deals, price moves largest first, and the portfolio change: each sector's average peer move between
+the two visits applied to its modelled value. The comparison point is held for the browser session; **Mark as seen** resets it.
+
 ## Deal flow
 
 `src/engine/deals.js` reads deals out of the headlines with plain keyword rules you can audit:

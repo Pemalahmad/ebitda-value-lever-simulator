@@ -28,6 +28,11 @@ try {
   const filtered = await flow.locator('.deal-list > li').count();
   assert.ok(filtered > 0 && filtered <= all, 'a kind filter narrows the list');
   await kinds.first().click();
+  // Portfolio marks and the since-last-visit strip render; the daily mark is read before the new prices arrive.
+  await page.locator('.visit-card').waitFor();
+  await page.locator('.marks-card').getByRole('button', { name: '1 day' }).click();
+  const total = () => page.locator('.marks-total').innerText();
+  const before = await total();
 
   payload = { ...original, generatedAt: new Date(Date.parse(original.generatedAt) + 15 * 60_000).toISOString(),
     markets: original.markets.map((m) => (m.id === 'emaar' ? { ...m, series: [...m.series.slice(0, -1), [m.series.at(-1)[0], moved]] } : m)) };
@@ -35,11 +40,15 @@ try {
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   const row = page.locator('tr', { has: page.locator('td:first-child', { hasText: /^Emaar Properties$/ }) });
   await row.locator('td.tick-up').waitFor({ timeout: 10_000 });
+  await page.waitForFunction((was) => document.querySelector('.marks-total')?.innerText !== was, before, { timeout: 10_000 });
+  const hosp = await page.locator('.marks-table tr', { hasText: 'Hospitality' }).innerText();
+  assert.notEqual(await total(), before, 'the marked portfolio moves with the new Emaar price');
+  assert.match(hosp, /Emaar Properties/, 'hospitality is marked to Emaar Properties');
   assert.match(await row.innerText(), new RegExp(moved.toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace('.', '\\.')));
   await page.setViewportSize({ width: 320, height: 850 });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Live Market fits 320px');
   assert.deepEqual(errors, []);
-  console.log(`Verified ${all} deals with kind filters, and a newer live/pulse.json picked up without a reload (Emaar ${moved}, flashed up), and the 320px fit.`);
+  console.log(`Verified ${all} deals with kind filters, and a newer live/pulse.json picked up without a reload (Emaar ${moved}, flashed up, portfolio mark moved), and the 320px fit.`);
 } finally {
   await browser.close();
 }
