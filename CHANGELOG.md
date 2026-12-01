@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.27.0 (2026-12-01): No empty space on Value Plan, Portfolio Lab and Market Entry
+
+Cards that share a row with a taller neighbour no longer leave a blank block; the space now carries content or the chart.
+
+- **Value Plan:** the five-year value path grows to the height of its row; the sensitivity rows spread down the card instead of stopping half way.
+- **Portfolio Lab:** with no intercompany flows entered, the card previews the typical set: the four flows, the revenue bridge, and the sum (AED 10.35bn − AED 240m = AED 10.11bn). The new company Assumptions card ends with **What moves the IRR**: revenue, gross margin, cost per head, fit-out and exit multiple each moved −10% and +10%, widest swing first.
+- **Market Entry:** each set-up step ends with where it sits (step, documents ticked, time back to back so far) and the next three steps, clickable; the step list is tighter. The corporate tax card has a calculator with the sum written out (9% × (profit − AED 375,000)). The regulator table lists what each regulator covers, with the selected zone highlighted.
+- New engine functions `corporateTax` and `newcoIrrSensitivity`, with tests.
+
 ## 1.26.0 (2026-12-01): Portfolio marked to market, and what changed since your last visit
 
 - **Portfolio, marked to market:** each of the six modelled businesses now moves with listed Dubai companies in the same line of business: real estate with Emaar Development; hospitality, leisure and retail with Emaar Properties (its hotels, Dubai Mall attractions and the former Emaar Malls); urban services with the average of DEWA and Salik; community management with the MSCI UAE fund, as there is no listed peer. Pick 1 day, 1 week, 1 month or 3 months. The rule, a worked example, a check that the sector changes add up, and the limits are shown under the table. It is a new Live Market section and a new **Marked to market** measure in Portfolio Lab; a click on a sector opens its value plan.

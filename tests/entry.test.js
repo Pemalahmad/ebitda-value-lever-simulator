@@ -64,3 +64,11 @@ test('timeline: steps never start before their predecessors, regulation lengthen
   }
   assert.ok(schedule('dxbfz', { use: 0 }).total < schedule('dxbfz', { use: 1 }).total);
 });
+
+test('UAE corporate tax: 0% up to AED 375,000 of taxable profit, 9% above, nothing on a loss', async () => {
+  const { corporateTax } = await import('../src/engine/entryGuide.js');
+  assert.equal(corporateTax(375_000), 0);
+  assert.equal(corporateTax(1_000_000), 56_250);
+  assert.equal(corporateTax(-200_000), 0);
+  assert.equal(corporateTax(0), 0);
+});
