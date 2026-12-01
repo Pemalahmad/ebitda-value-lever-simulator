@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ListingPicker } from './ListingPicker.jsx';
+import { FileDrop } from './FileDrop.jsx';
 import { GCC_EQUITY_VENUES, compareGccStrategies, decodeGccArchive, parseGccPriceCsv, tradingDate } from '../../../engine/gccMarket.js';
 import { SIGNALS } from '../../../engine/quantResearch.js';
 import { Card, Segmented } from '../Dots.jsx';
@@ -63,10 +65,7 @@ function CsvFile({ label, adjusted, onLoad }) {
   const [status, setStatus] = useState(null);
   const selectedFile = useRef(null);
   useEffect(() => () => { selectedFile.current = null; }, []);
-  const upload = async ({ target }) => {
-    const file = target.files?.[0];
-    if (!file) return;
-    target.value = '';
+  const upload = async (file) => {
     selectedFile.current = file;
     setStatus(null);
     onLoad(null);
@@ -84,8 +83,7 @@ function CsvFile({ label, adjusted, onLoad }) {
     }
   };
   return <div className="replay-upload">
-    <label className="quant-control"><span>{label}</span>
-      <input type="file" accept=".csv,text/csv" onChange={upload} /></label>
+    <FileDrop label={label} onFile={upload} />
     {status && <small role={status.error ? 'alert' : 'status'}>{status.message}</small>}
     {status && !status.error && <button className="ghost" type="button" onClick={() => {
       selectedFile.current = null;
@@ -151,6 +149,13 @@ export function MarketReplay() {
     setCountry(value);
     if (first) setSymbol(first.id);
     setPair('');
+    resetRange();
+  };
+  // The spread partner stays in the same market, so picking a listing elsewhere clears it.
+  const chooseListing = (instrument) => {
+    if (instrument.country !== country) { setCountry(instrument.country); setPair(''); }
+    setSymbol(instrument.id);
+    if (instrument.id === pair) setPair('');
     resetRange();
   };
   const available = model?.comparison ?? [];
@@ -236,11 +241,7 @@ export function MarketReplay() {
         <h4>Backtest setup</h4>
         {bundled ? <div className="replay-fields">
           <Select label="Market" value={country} options={MARKETS} onChange={chooseCountry} />
-          <Select label="Listing" value={symbol} options={instruments ?? [[symbol, symbol]]} onChange={(value) => {
-            setSymbol(value);
-            if (value === pair) setPair('');
-            resetRange();
-          }} />
+          <ListingPicker instruments={archive.catalog?.instruments} value={symbol} country={country} onChange={chooseListing} />
           <Select label="Second listing for spread" value={pair}
             options={[[ '', 'None' ], ...(instruments ?? []).filter(([ticker]) => ticker !== symbol)]} onChange={setPair} />
         </div> : <div className="replay-fields">

@@ -6,10 +6,7 @@ import {
 } from '../../../engine/index.js';
 import { Experiment, Legend, QuantChart, Select, Slider, decimal, pct } from './QuantChart.jsx';
 
-export const EXPLORERS = [
-  ['charts', 'Charts'], ['monte', 'Monte Carlo'], ['frontier', 'Efficient Frontier'], ['clt', 'Central Limit Theorem'],
-  ['overfit', 'Overfitting Visualizer'], ['distribution', 'Distribution Explorer'], ['regression', 'Regression Playground'],
-];
+export { EXPLORERS } from '../../routes.js';
 const DEFAULTS = {
   charts: { country: 'AE', id: 'ae-EMAAR', timeframe: 'D', costBps: 8, slippageBps: 5, split: .65,
     layers: { profile: true, liquidity: true, levels: false, rsi: true, smc: true, zones: true, targets: true, cisd: true, trades: false } },
