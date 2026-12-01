@@ -11,6 +11,7 @@ import { Icon } from './components/Icons.jsx';
 import { ChecksButton, ChecksDrawer, useChecks } from './components/ChecksDrawer.jsx';
 import { Sparks } from './components/Effects.jsx';
 import { readHash, writeHash, loadTrackers, saveTrackers } from './state.js';
+import { THEME_KEY, resolveTheme, overrideToStore } from './theme.js';
 
 const TABS = [
   { id: 'pulse', label: 'Live Market', compact: 'Markets' },
@@ -23,18 +24,10 @@ const TABS = [
 const LEGACY = { simulator: 'vp-value', scorecard: 'vp-scorecard', case: 'vp-case', memo: 'vp-memo', tracker: 'vp-tracker' };
 const LAB_LINKS = { investment: 'pl-investment', risk: 'pl-impact', stress: 'pl-impact', cases: 'pl-impact', quant: 'pl-impact' };
 const WIDE = ['pulse', 'market', 'entry', 'portfolio'];
-const THEME_KEY = 'market-tracker-theme';
-
-function initialTheme() {
-  if (typeof window === 'undefined') return 'light';
-  try {
-    const saved = window.localStorage.getItem(THEME_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    // Storage can be unavailable in locked-down browser contexts.
-  }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+function readOverride() {
+  try { return window.localStorage.getItem(THEME_KEY); } catch { return null; } // Storage can be unavailable in locked-down contexts.
 }
+const systemQuery = () => (typeof window === 'undefined' ? null : window.matchMedia?.('(prefers-color-scheme: dark)'));
 
 export default function App() {
   const initial = useMemo(readHash, []);
@@ -51,7 +44,14 @@ export default function App() {
   const [labView, setLabView] = useState(['risk', 'stress', 'cases', 'quant'].includes(initial.tab) ? initial.tab : 'impact');
   const [intercompany, setIntercompany] = useState([]);
   const [checksOpen, setChecksOpen] = useState(false);
-  const [theme, setTheme] = useState(initialTheme);
+  const [themeOverride, setThemeOverride] = useState(readOverride);
+  const [systemDark, setSystemDark] = useState(() => Boolean(systemQuery()?.matches));
+  const theme = resolveTheme(themeOverride, systemDark);
+  const toggleTheme = () => {
+    const next = overrideToStore(theme === 'dark' ? 'light' : 'dark', systemDark);
+    setThemeOverride(next);
+    try { if (next) window.localStorage.setItem(THEME_KEY, next); else window.localStorage.removeItem(THEME_KEY); } catch { /* Keep the in-session preference. */ }
+  };
   const [trackers, setTrackers] = useState(loadTrackers);
 
   const sector = getSector(sectorId);
@@ -71,10 +71,14 @@ export default function App() {
     }
   }, [initial.tab]);
   const go = (id) => { setInvestmentLink(false); setTab(id); window.scrollTo({ top: 0 }); };
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try { window.localStorage.setItem(THEME_KEY, theme); } catch { /* Keep the in-session preference. */ }
-  }, [theme]);
+    const query = systemQuery();
+    if (!query) return undefined;
+    const follow = (event) => setSystemDark(event.matches);
+    query.addEventListener('change', follow);
+    return () => query.removeEventListener('change', follow);
+  }, []);
 
   useEffect(() => saveTrackers(trackers), [trackers]);
   const setPlan = (plan) => setTrackers((t) => ({ ...t, [plan.sectorId]: plan }));
@@ -162,7 +166,7 @@ export default function App() {
         </nav>
         <div className="player">
           <ChecksButton result={checks} onOpen={() => setChecksOpen(true)} />
-          <button className="ghost sm icon-btn" onClick={() => setTheme((value) => value === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+          <button className="ghost sm icon-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
           </button>
           <button className="ghost sm share-btn" onClick={share} aria-label={shared ? 'Link copied' : 'Share'} title="Copy a link to this view"><Icon name="link" size={14} /><span>{shared ? 'Copied' : 'Share'}</span></button>
