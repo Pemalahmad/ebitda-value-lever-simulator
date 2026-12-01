@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.21.1 (2026-12-01): Chart polish
+
+- Scrolling the page over a chart no longer zooms it: click the chart first, then scroll to zoom. Trackpad pinch always zooms, and on touch screens a vertical swipe scrolls the page.
+- The RSI pane divider is keyboard-accessible: focus it and use the arrow keys, Page Up/Down, Home and End; screen readers announce its size.
+- Charts redraw sharply when the window moves to a screen with a different pixel density; hovering no longer reallocates the canvas on every move; switching timeframe no longer flashes an empty frame.
+- Backtests: when price gaps straight through a resting order-block entry, the trade is now counted as filled at the open and stopped at once (costs lost) instead of being skipped.
+- Price history: a bad first print is dropped, and a high or low more than 40% outside the candle body is cut back to the body. Missing adjusted closes now use the neighbouring adjustment across the bundled files.
+- Repository: `node_modules` is ignored even as a symlink (1.21.0 had committed one by mistake).
+
 ## 1.21.0 (2026-12-01): Search everywhere
 
 - **⌘K / Ctrl+K** (or **/**) opens a command palette from any tab: type to jump to a tab, Portfolio Lab view, Quant Lab workspace, explorer, research topic, or any of the 40 GCC listings, which opens straight on its chart. A Search button in the header does the same.

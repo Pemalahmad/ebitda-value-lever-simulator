@@ -99,3 +99,13 @@ test('fetch drops a multi-day bad stretch that returns to the prior price', asyn
     ['2017-09-03', .0005, .0005, .0005, .0005, 0], ['2017-09-04', .47, .48, .46, .471, 1]];
   assert.deepEqual(dropSpikes(rows).map((r) => r[0]), ['2017-08-29', '2017-08-30', '2017-09-04']);
 });
+
+test('fetch drops a bad first print and tames a bad intraday high or low', async () => {
+  const { dropSpikes } = await import('../scripts/fetch-gcc-history.mjs');
+  const rows = [['2010-01-03', 100, 100, 100, 100, 1], ['2010-01-04', 10, 10.2, 9.9, 10, 1], ['2010-01-05', 10, 10.3, 9.8, 10.1, 1],
+    ['2010-01-06', 10.1, 55, 9.9, 10.2, 1], ['2010-01-07', 10.2, 10.4, 0.1, 10.3, 1]];
+  const out = dropSpikes(rows);
+  assert.deepEqual(out.map((r) => r[0]), ['2010-01-04', '2010-01-05', '2010-01-06', '2010-01-07']);
+  assert.deepEqual(out[2].slice(1, 5), [10.1, 10.2, 9.9, 10.2], 'a high 5x the body is cut to the body');
+  assert.deepEqual(out[3].slice(1, 5), [10.2, 10.4, 10.2, 10.3], 'a low near zero is cut to the body');
+});

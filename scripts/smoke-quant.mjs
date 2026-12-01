@@ -105,7 +105,13 @@ try {
   await rsiBox.uncheck();
   assert.equal(await charts.getByRole('separator', { name: 'Resize RSI pane' }).count(), 0);
   await rsiBox.check();
-  await charts.getByRole('separator', { name: 'Resize RSI pane' }).waitFor();
+  const splitter = charts.getByRole('separator', { name: 'Resize RSI pane' });
+  await splitter.waitFor();
+  // The RSI pane resizes from the keyboard too.
+  const share = Number(await splitter.getAttribute('aria-valuenow'));
+  await splitter.focus();
+  await splitter.press('ArrowUp');
+  assert.ok(Number(await splitter.getAttribute('aria-valuenow')) > share, 'ArrowUp grows the RSI pane');
   const span = async () => Number(await candles.getAttribute('data-span'));
   const spanBefore = await span();
   await candles.focus();
@@ -118,9 +124,21 @@ try {
   await charts.getByRole('button', { name: '1W', exact: true }).click();
   await charts.getByRole('group', { name: /^EMAAR weekly candles/ }).waitFor();
   await charts.getByRole('button', { name: '1D', exact: true }).click();
+  // A plain wheel over an unfocused chart scrolls the page instead of zooming.
+  const idle = await page.evaluate(() => {
+    const el = document.querySelector('.chart-canvas');
+    el.blur();
+    const box = el.getBoundingClientRect();
+    const before = el.dataset.span;
+    const event = new WheelEvent('wheel', { deltaY: 100, clientX: box.left + 50, clientY: box.top + 50, bubbles: true, cancelable: true });
+    el.dispatchEvent(event);
+    return { same: el.dataset.span === before, scrolled: !event.defaultPrevented };
+  });
+  assert.deepEqual(idle, { same: true, scrolled: true });
   // Main-thread cost of 20 wheel zooms and a full-width drag pan on 4,000+ daily bars.
   const busy = await page.evaluate(async () => {
     const el = document.querySelector('.chart-canvas');
+    el.focus();
     const box = el.getBoundingClientRect();
     const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     const t0 = performance.now();
