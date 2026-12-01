@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { initialView, zoomView, panView, priceScale, niceTicks, timeTicks } from '../src/ui/components/quant/charts/viewport.js';
+
+const DAY = 86_400_000;
+const bars = Array.from({ length: 1000 }, (_, i) => ({ time: Date.UTC(2023, 0, 2) + i * DAY, open: 10, high: 10 + (i % 50) / 10, low: 9 - (i % 30) / 10, close: 10, volume: 1 }));
+
+test('the first view shows the latest 120 bars, or all of a short history', () => {
+  assert.deepEqual(initialView(1000), { start: 880, end: 1000 });
+  assert.deepEqual(initialView(40), { start: 0, end: 40 });
+});
+
+test('zoom clamps between 20 bars and the full history', () => {
+  const tight = zoomView({ start: 880, end: 1000 }, 1000, .01, .5);
+  assert.ok(Math.abs(tight.end - tight.start - 20) < 1e-9);
+  const wide = zoomView({ start: 880, end: 1000 }, 1000, 100, .5);
+  assert.deepEqual(wide, { start: 0, end: 1000 });
+});
+
+test('zoom keeps the bar under the cursor in place', () => {
+  const before = { start: 500, end: 700 };
+  const anchor = .25;
+  const after = zoomView(before, 1000, .5, anchor);
+  const barBefore = before.start + (before.end - before.start) * anchor;
+  const barAfter = after.start + (after.end - after.start) * anchor;
+  assert.ok(Math.abs(barBefore - barAfter) <= 1);
+});
+
+test('pan clamps at both ends and keeps the span', () => {
+  assert.deepEqual(panView({ start: 10, end: 110 }, 1000, -50), { start: 0, end: 100 });
+  assert.deepEqual(panView({ start: 880, end: 980 }, 1000, 50), { start: 900, end: 1000 });
+});
+
+test('price scale reads only the visible bars, with padding', () => {
+  const view = { start: 0, end: 5 };
+  const { min, max } = priceScale(bars, view, 0);
+  assert.equal(max, Math.max(...bars.slice(0, 5).map((b) => b.high)));
+  assert.equal(min, Math.min(...bars.slice(0, 5).map((b) => b.low)));
+});
+
+test('nice ticks are ascending round steps inside the range', () => {
+  const ticks = niceTicks(10.5, 14.3);
+  assert.ok(ticks.length >= 3 && ticks.length <= 10);
+  assert.ok(ticks.every((t, i) => t >= 10.5 && t <= 14.3 && (i === 0 || t > ticks[i - 1])));
+  assert.deepEqual(niceTicks(10.5, 14.3), [10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14]);
+});
+
+test('time ticks fall inside the view and are spaced for the width', () => {
+  const ticks = timeTicks(bars, { start: 0, end: 1000 }, 800);
+  assert.ok(ticks.length >= 2 && ticks.length <= 12);
+  assert.ok(ticks.every(({ index, label }) => index >= 0 && index < 1000 && typeof label === 'string' && label));
+});
