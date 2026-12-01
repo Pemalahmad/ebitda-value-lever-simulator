@@ -97,3 +97,12 @@ export function newcoChecks(p, rows) {
   add(rows.every((r) => Math.abs(r.ebitda - r.tax - r.capex - r.dWc - r.fcf) < 1e-6), 'Cash flow adds up each year', 'EBITDA − tax − capex − change in working capital = free cash flow.');
   return out;
 }
+
+// IRR with each named input moved down and up by `shock` (10% by default), widest swing first.
+export function newcoIrrSensitivity(input, keys, shock = 0.1) {
+  const base = newcoPlan(input).irr;
+  return keys.map((id) => {
+    const at = (k) => newcoPlan({ ...input, [id]: input[id] * k }).irr;
+    return { id, label: NEWCO_FIELDS.find((f) => f.id === id)?.label ?? id, base, low: at(1 - shock), high: at(1 + shock) };
+  }).sort((a, b) => Math.abs(b.high - b.low) - Math.abs(a.high - a.low));
+}

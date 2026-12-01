@@ -75,14 +75,14 @@ function ValueAtStake({ sector, levers, e, onNudge }) {
   return (
     <Section id="vp-value" n={1} title="Value at stake" sub="What the current lever settings are worth, and how fast they arrive. Pick a measure to redraw the path.">
       <div className="split-main">
-        <Card className="chart-card">
+        <Card className="chart-card fill-card">
           <KpiStrip active={metric} onSelect={setMetric} items={[
             { id: 'ebitda', label: 'Run-rate EBITDA', money: c.scn.ebitda, delta: pct(c.dEbitdaPct, { sign: true }), tone: toneOf(c.dEbitda) },
             { id: 'ev', label: 'Enterprise value', money: c.scn.ev, delta: signed(c.dEv), tone: toneOf(c.dEv) },
             { id: 'value', label: 'Value created', money: c.valueCreated, sign: true, delta: pct(e.valueCreatedPct, { sign: true }), tone: toneOf(c.valueCreated) },
             { id: 'cash', label: 'Cumulative cash, after tax', value: signed(bc.flows.reduce((a, x) => a + x, 0)), sub: `payback ${months(bc.paybackMonths)}` },
           ]} />
-          <DotLine series={series} baseline={p.base} format={(v) => money(v)} label="Five-year value path" />
+          <DotLine fill series={series} baseline={p.base} format={(v) => money(v)} label="Five-year value path" />
           <p className="w-foot">Dashed line: baseline. Benefits ramp linearly to run rate; EV follows the EBITDA ramp at {sector.valuation.method === 'capRate' ? `a ${(sector.valuation.capRate * 100).toFixed(2)}% cap rate` : `${evMultiple(sector)}x EBITDA`}.</p>
         </Card>
         <div className="split-side">
@@ -186,9 +186,9 @@ function Sensitivity({ sector, levers }) {
   return (
     <Section id="vp-sens" n={4} title="Assumption sensitivity summary" sub="How far EBITDA moves when each assumption moves, from the current selection. Change the shock size; click a driver for its detail." actions={<Segmented value={shock} onChange={setShock} label="Shock" options={[[0.05, '±5%'], [0.1, '±10%'], [0.2, '±20%']]} />}>
       <div className="split-main">
-        <Card>
+        <Card className="fill-card">
           <CardHead title={`EBITDA swing for ±${Math.round(shock * 100)}% on each assumption`} sub={`Around ${money(a.ebitda)} current EBITDA; widest first`} right={<span className="legend"><Dot tone="neg" /> downside <Dot tone="pos" /> upside</span>} />
-          <div className="tornado2">{a.rows.map((r) => {
+          <div className="tornado2 fill">{a.rows.map((r) => {
             const lo = Math.min(r.low, r.high), hi = Math.max(r.low, r.high);
             return (
               <button type="button" key={r.id} className={`t2-row ${sel.id === r.id ? 'on' : ''}`} onClick={() => setPick(r.id)}>

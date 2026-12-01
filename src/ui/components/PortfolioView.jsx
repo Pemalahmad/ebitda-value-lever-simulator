@@ -94,6 +94,22 @@ const TYPICAL = [
   { from: 'urbanServices', to: 'retail', amount: 35, treatment: 'opex', margin: 0 },
 ];
 
+// With no flows entered, show what the typical set would do instead of an empty box.
+function TypicalPreview({ ents, onLoad }) {
+  const preview = consolidate(ents, TYPICAL);
+  const name = (id) => ents.find((x) => x.id === id)?.name ?? id;
+  const removed = preview.revenueBridge.start - preview.revenueBridge.end;
+  return <div className="ic-preview">
+    <p className="muted sm">No flows entered yet. Preview of the typical set: facilities and community services sold to the developer, construction sold to hospitality. <button type="button" className="link-btn" onClick={onLoad}>Load these to edit</button></p>
+    <div className="table-wrap"><table className="data ic-table">
+      <thead><tr><th>Seller</th><th>Buyer</th><th className="r">Amount</th><th>Buyer treats it as</th><th className="r">Seller margin</th></tr></thead>
+      <tbody>{TYPICAL.map((f) => <tr key={`${f.from}-${f.to}`}><td>{name(f.from)}</td><td>{name(f.to)}</td><td className="r">{money(f.amount)}</td><td>{f.treatment === 'capex' ? 'Capitalised asset' : 'Operating cost'}</td><td className="r">{f.treatment === 'capex' ? `${f.margin}%` : 'n/a'}</td></tr>)}</tbody>
+    </table></div>
+    <Waterfall bridge={preview.revenueBridge} startLabel="Sum of revenues" endLabel="Consolidated revenue" format={(v) => money(v)} height={240} />
+    <p className="w-foot">Loading these would remove {money(removed)} of double-counted group revenue: {money(preview.revenueBridge.start)} − {money(removed)} = {money(preview.revenueBridge.end)}.</p>
+  </div>;
+}
+
 function Eliminations({ bySector, flows, setFlows }) {
   const ents = SECTORS.map((s) => { const c = compare(s, bySector[s.id] ?? {}); return { id: s.id, name: s.name, revenue: c.scn.revenue, ebitda: c.scn.ebitda }; });
   const r = consolidate(ents, flows);
@@ -105,7 +121,7 @@ function Eliminations({ bySector, flows, setFlows }) {
           <button type="button" className="ghost sm" onClick={() => setFlows([...flows, { from: 'urbanServices', to: 'realEstate', amount: 10, treatment: 'opex', margin: 0 }])}>Add flow</button>
           {!flows.length && <button type="button" className="ghost sm" onClick={() => setFlows(TYPICAL)}>Load typical flows</button>}
         </div>} />
-        {flows.length === 0 ? <p className="empty-card">No intercompany flows yet. Load the typical set (facilities and community services sold to the developer, construction sold to hospitality) or add your own.</p> : (
+        {flows.length === 0 ? <TypicalPreview ents={ents} onLoad={() => setFlows(TYPICAL)} /> : (
           <div className="table-wrap"><table className="data ic-table">
             <thead><tr><th>Seller</th><th>Buyer</th><th className="r">Amount</th><th>Buyer treats it as</th><th className="r">Seller margin</th><th /></tr></thead>
             <tbody>{flows.map((f, i) => (
