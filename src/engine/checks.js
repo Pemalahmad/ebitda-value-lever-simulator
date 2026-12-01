@@ -9,6 +9,7 @@ import { reconciles, lineBridge, rolling12 } from './variance.js';
 import { trackerChecks } from './tracker.js';
 import { evaluateInvestment, investmentStressDrivers } from './investment.js';
 import { portfolioSotp } from './portfolioCases.js';
+import { strategyBacktest } from './quantResearch.js';
 
 const close = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
 
@@ -52,6 +53,13 @@ export function logicChecks({ bySector = {}, plays = {}, official, pulse, tracke
       total + result.lines.reduce((value, line) => value + line.value, 0), 0))
     && close(portfolio.cash, PLAYS.reduce((total, play) => total + (plays[play.id]?.on ? runPlay(play, plays[play.id].params).cash : 0), 0)),
     'Reconciled scenario value and net cash to the figures used in the saved case comparison.');
+
+  const quantTrial = strategyBacktest(Array.from({ length: 12 }, (_, index) => ({ close: 100 + index })),
+    { signal: 'market', lookback: 3, costBps: 5, slippageBps: 3 });
+  add('Quant lab', 'Backtest signal timing and transaction costs reconcile',
+    quantTrial.trades.every((trade) => trade.signalBar < trade.fillBar && trade.fillBar < trade.bar
+      && close(trade.grossReturn - trade.netReturn, trade.cost)),
+    'Checked that signals precede the assumed fill and the cost deduction reconciles on every bar.');
 
   // 100-day value-creation tracker: one block of checks per saved plan.
   for (const plan of Object.values(trackers)) {

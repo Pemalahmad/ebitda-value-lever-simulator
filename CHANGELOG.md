@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.17.0 (2026-12-01): Quant Lab and strategy research
+
+- Add six interactive tools for Monte Carlo, the efficient frontier, the central limit theorem, overfitting, distributions, and regression.
+- Add 17 research dashboards for strategy design, validation, data quality, execution, position management, and risk.
+- Compare gross and net backtest results with explicit timing, costs, and a chronological holdout. Import a price CSV locally and inspect its data quality before using it.
+
 ## 1.16.2 (2026-12-01): Link previews
 
 - Add Open Graph and Twitter card tags with a 1200x630 preview image, so links shared on LinkedIn, X and Slack show the app instead of a blank card.

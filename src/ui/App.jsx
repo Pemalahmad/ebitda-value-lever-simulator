@@ -21,7 +21,7 @@ const TABS = [
 ];
 // Old links (#tab=simulator, scorecard, case, memo) open the matching section of the Value Plan.
 const LEGACY = { simulator: 'vp-value', scorecard: 'vp-scorecard', case: 'vp-case', memo: 'vp-memo', tracker: 'vp-tracker' };
-const LAB_LINKS = { investment: 'pl-investment', risk: 'pl-impact', stress: 'pl-impact', cases: 'pl-impact' };
+const LAB_LINKS = { investment: 'pl-investment', risk: 'pl-impact', stress: 'pl-impact', cases: 'pl-impact', quant: 'pl-impact' };
 const WIDE = ['pulse', 'market', 'entry', 'portfolio'];
 const THEME_KEY = 'market-tracker-theme';
 
@@ -48,7 +48,7 @@ export default function App() {
   const [portfolioReference, setPortfolioReference] = useState(null);
   const [investment, setInvestment] = useState(initialInvestmentReview);
   const [investmentLink, setInvestmentLink] = useState(initial.tab === 'investment');
-  const [labView, setLabView] = useState(['risk', 'stress', 'cases'].includes(initial.tab) ? initial.tab : 'impact');
+  const [labView, setLabView] = useState(['risk', 'stress', 'cases', 'quant'].includes(initial.tab) ? initial.tab : 'impact');
   const [intercompany, setIntercompany] = useState([]);
   const [checksOpen, setChecksOpen] = useState(false);
   const [theme, setTheme] = useState(initialTheme);

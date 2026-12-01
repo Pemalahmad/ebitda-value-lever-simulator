@@ -1,0 +1,119 @@
+import React, { useEffect, useId, useRef, useState } from 'react';
+
+const number = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+export const decimal = (value) => Number.isFinite(value) ? number.format(value) : '—';
+export const pct = (value) => Number.isFinite(value) ? `${decimal(value * 100)}%` : '—';
+const NONE = [];
+
+export function Slider({ label, value, min, max, step = 1, onChange, format = decimal }) {
+  return <label className="quant-control"><span>{label}<output>{format(value)}</output></span>
+    <input aria-label={label} type="range" min={min} max={max} step={step} value={value}
+      onChange={(event) => onChange(event.target.valueAsNumber)} /></label>;
+}
+
+export function Select({ label, value, onChange, options }) {
+  return <label className="quant-control"><span>{label}</span><select aria-label={label} value={value}
+    onChange={(event) => onChange(event.target.value)}>{options.map(([id, title]) =>
+      <option key={id} value={id}>{title}</option>)}</select></label>;
+}
+
+export function Readout({ values }) {
+  return <dl className="quant-readout">{values.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>;
+}
+
+export function Legend({ items }) {
+  return <ul className="quant-key" aria-label="Chart legend">{items.map(([name, ink]) =>
+    <li key={name}><i data-ink={ink} />{name}</li>)}</ul>;
+}
+
+export function QuantChart({ label, lines = NONE, points = NONE, bands = NONE, bars = NONE,
+  vertical, horizontal, diagonal = false, xLabel, yLabel, xFormat = decimal, yFormat = decimal, includeZero = false, height = 300 }) {
+  const ref = useRef(null);
+  const clip = useId();
+  const [width, setWidth] = useState(700);
+  const [hover, setHover] = useState(null);
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(220, Math.round(entry.contentRect.width))));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  const coordinates = [...lines.flatMap(({ data }) => data), ...points.flatMap(({ data }) => data),
+    ...bands.flatMap(({ low, high }) => [...low, ...high]), ...bars.flatMap(({ data }) => data.flatMap(({ x, y, width: span }) =>
+      [{ x, y }, { x: x + span, y: 0 }]))].filter(({ x, y }) => Number.isFinite(x) && Number.isFinite(y));
+  const loX = coordinates.length ? Math.min(...coordinates.map(({ x }) => x)) : 0;
+  const hiX = coordinates.length ? Math.max(...coordinates.map(({ x }) => x)) : 1;
+  const verticalValues = coordinates.map(({ y }) => y);
+  if (includeZero) verticalValues.push(0);
+  const low = verticalValues.length ? Math.min(...verticalValues) : 0;
+  const high = verticalValues.length ? Math.max(...verticalValues) : 1;
+  const pad = Math.max((high - low) * .07, high === low ? Math.abs(high) * .05 || .1 : 1e-9);
+  const loY = low - pad, hiY = high + pad;
+  const left = width < 430 ? 48 : 61;
+  const right = width - 18, top = 22, bottom = height - 32;
+  const x = (value) => left + (value - loX) / (hiX - loX || 1) * (right - left);
+  const y = (value) => bottom - (value - loY) / (hiY - loY || 1) * (bottom - top);
+  const polyline = (data) => data.filter((point) => Number.isFinite(point.x) && Number.isFinite(point.y))
+    .map((point) => `${x(point.x)},${y(point.y)}`).join(' ');
+  const ticks = width < 430 ? [0, 1 / 3, 2 / 3, 1] : [0, .25, .5, .75, 1];
+  const primary = lines.find((series) => series.inspect)?.data;
+  const inspect = (event) => {
+    if (!primary) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - box.left) / box.width * width;
+    if (px < left || px > right) { setHover(null); return; }
+    const nearX = loX + (px - left) / (right - left) * (hiX - loX);
+    const nearest = primary.reduce((best, point) => Math.abs(point.x - nearX) < Math.abs(best.x - nearX) ? point : best);
+    setHover(nearest);
+  };
+  const visibleHover = hover && primary ? primary.find((point) => point.x === hover.x) : null;
+  return <div ref={ref} className="quant-plot">
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} onPointerMove={inspect} onPointerLeave={() => setHover(null)}>
+      <defs><clipPath id={clip}><rect x={left} y={top} width={right - left} height={bottom - top} /></clipPath></defs>
+      <rect className="quant-plot-surface" x={left} y={top} width={right - left} height={bottom - top} />
+      {ticks.map((tick) => {
+        const xv = loX + tick * (hiX - loX), yv = loY + tick * (hiY - loY);
+        return <g key={tick}>
+          <line className="quant-gridline" x1={left} x2={right} y1={y(yv)} y2={y(yv)} />
+          <line className="quant-gridline" x1={x(xv)} x2={x(xv)} y1={top} y2={bottom} />
+          <text className="quant-axis" x={left - 6} y={y(yv) + 4} textAnchor="end">{yFormat(yv)}</text>
+          <text className="quant-axis" x={x(xv)} y={bottom + 13} textAnchor="middle">{xFormat(xv)}</text>
+        </g>;
+      })}
+      <text className="quant-axis" x={left} y={13}>{yLabel}</text>
+      <text className="quant-axis" x={right} y={height - 3} textAnchor="end">{xLabel}</text>
+      <g clipPath={`url(#${clip})`}>
+        {diagonal && <line className="quant-guide" x1={x(loX)} x2={x(hiX)} y1={y(loX)} y2={y(hiX)} />}
+        {horizontal != null && <line className="quant-guide" x1={left} x2={right} y1={y(horizontal)} y2={y(horizontal)} />}
+        {vertical != null && <line className="quant-guide" x1={x(vertical)} x2={x(vertical)} y1={top} y2={bottom} />}
+        {bands.map(({ low: lower, high: upper, ink }, index) =>
+          <polygon key={index} className="quant-band" data-ink={ink} points={polyline([...lower, ...[...upper].reverse()])} />)}
+        {bars.map(({ data, ink }, index) => <g key={index} data-ink={ink}>{data.map((point, bar) =>
+          <rect key={bar} className="quant-bar" x={x(point.x) + 1} y={Math.min(y(0), y(point.y))}
+            width={Math.max(1, x(point.x + point.width) - x(point.x) - 2)} height={Math.abs(y(point.y) - y(0))} />)}</g>)}
+        {lines.map(({ data, ink, thin }, index) =>
+          <polyline key={index} className={thin ? 'quant-line thin' : 'quant-line'} data-ink={ink} points={polyline(data)} />)}
+        {points.map(({ data, ink, dim, radius = 3 }, index) => <g key={index} data-ink={ink}>{data
+          .filter((point) => Number.isFinite(point.x) && Number.isFinite(point.y)).map((point, i) =>
+          <circle key={i} className={dim ? 'quant-point dim' : 'quant-point'} cx={x(point.x)} cy={y(point.y)} r={radius} />)}</g>)}
+        {visibleHover && <line className="quant-guide" x1={x(visibleHover.x)} x2={x(visibleHover.x)} y1={top} y2={bottom} />}
+      </g>
+      {visibleHover && <text className="quant-hover" x={left + 8} y={top + 17}>{xFormat(visibleHover.x)} · {yFormat(visibleHover.y)}</text>}
+    </svg>
+  </div>;
+}
+
+
+export function Experiment({ title, description, controls, readout, children, note }) {
+  return <div className="quant-experiment">
+    <div className="quant-visual">
+      <header><h3>{title}</h3><p>{description}</p></header>
+      {children}
+      {note && <p className="quant-note">{note}</p>}
+    </div>
+    <aside className="quant-settings" aria-label="Experiment controls">
+      <h4>Assumptions</h4>
+      <div className="quant-fields">{controls}</div>
+      {readout && <Readout values={readout} />}
+    </aside>
+  </div>;
+}
