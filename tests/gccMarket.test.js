@@ -85,3 +85,17 @@ test('spread backtests intersect real trading sessions and handle a short or dis
   assert.deepEqual(compareGccStrategies(closes, second.slice(0, 59), window).comparison, []);
   assert.deepEqual(compareGccStrategies(closes, null, { ...window, end: '2024-01-01' }).bars, []);
 });
+
+test('fetch drops isolated one-day price spikes that snap straight back', async () => {
+  const { dropSpikes } = await import('../scripts/fetch-gcc-history.mjs');
+  const rows = [['2010-12-29', 4.2, 4.3, 4.1, 4.2, 1], ['2010-12-30', 4.2, 4.2, 4.1, 4.15, 1], ['2011-01-02', 41.5, 41.5, 41.5, 41.5, 0],
+    ['2011-01-03', 4.16, 4.2, 4.1, 4.18, 1], ['2011-01-04', 4.18, 6.1, 4.1, 6.0, 1], ['2011-01-05', 6.0, 6.2, 5.9, 6.1, 1]];
+  assert.deepEqual(dropSpikes(rows).map((r) => r[0]), ['2010-12-29', '2010-12-30', '2011-01-03', '2011-01-04', '2011-01-05']);
+});
+
+test('fetch drops a multi-day bad stretch that returns to the prior price', async () => {
+  const { dropSpikes } = await import('../scripts/fetch-gcc-history.mjs');
+  const rows = [['2017-08-29', .4768, .4768, .472, .475, 1], ['2017-08-30', .475, .475, .4726, .4726, 1], ['2017-08-31', .0005, .0005, .0005, .0005, 0],
+    ['2017-09-03', .0005, .0005, .0005, .0005, 0], ['2017-09-04', .47, .48, .46, .471, 1]];
+  assert.deepEqual(dropSpikes(rows).map((r) => r[0]), ['2017-08-29', '2017-08-30', '2017-09-04']);
+});
