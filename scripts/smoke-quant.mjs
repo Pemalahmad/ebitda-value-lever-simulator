@@ -288,8 +288,21 @@ try {
     }), `Quant Lab fits ${width}px`);
     await button('Strategy research').click();
   }
+  // GCC fund moves: every fund is listed, moves render, and a fund filter narrows the list.
+  await page.setViewportSize({ width: 1440, height: 920 });
+  await button('GCC fund moves').click();
+  const funds = quant.locator('.fund-moves');
+  await funds.waitFor();
+  assert.equal(await funds.locator('.fund-side li').count(), 8, 'all eight GCC funds listed');
+  const moves = await funds.locator('.fund-list > li').count();
+  assert.ok(moves > 0, 'fund moves listed');
+  const busiest = funds.locator('.fund-side button:not([disabled])').first();
+  await busiest.click();
+  const narrowed = await funds.locator('.fund-list > li').count();
+  assert.ok(narrowed > 0 && narrowed <= moves, 'a fund filter narrows the list');
+  await busiest.click();
   assert.deepEqual(errors, [], `page errors: ${JSON.stringify(errors)}`);
-  console.log('Verified historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, Charts overlays, zoom, timeframes, five markets and setup backtests, the listing picker, the ⌘K palette, CSV drag and drop, all seven explorers and 17 research topics, and 320–1440px navigation.');
+  console.log('Verified GCC fund moves (8 funds, filter), historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, Charts overlays, zoom, timeframes, five markets and setup backtests, the listing picker, the ⌘K palette, CSV drag and drop, all seven explorers and 17 research topics, and 320–1440px navigation.');
 } finally {
   await browser.close();
 }

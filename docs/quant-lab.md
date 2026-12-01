@@ -54,6 +54,26 @@ The allocation grid gives an approximate mean–variance frontier for the three 
 
 The distributions use a unit-scale reference for comparison. Ordinary least squares minimizes squared training residuals. [NIST Normal Distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm) · [OpenStax Central Limit Theorem](https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means) · [NIST Linear Least Squares](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm)
 
+## GCC fund moves
+
+Open **Quant Lab → GCC fund moves** for what the region's sovereign and state funds are doing: PIF, ADIA, Mubadala, ADQ,
+QIA, KIA, the Investment Corporation of Dubai and the Oman Investment Authority. `src/engine/funds.js` reads them from the
+headlines with plain rules:
+
+- **Fund:** named in the headline, including informal names ("Saudi wealth fund", "Kuwait wealth fund"). A development fund
+  or a government bond is not a fund move; the car maker Kia is not the Kuwait fund.
+- **Direction:** Sell (sells, exits, sale of, new investors for), Raise (bonds, sukuk, loans), Buy (acquires, stake in,
+  invests, backs), Partner (joint venture, partnership), Launch (sets up, new platform). Checked in that order.
+- **One story:** reports of the same fund within 7 days merge when most words match, the stated AED size matches within 3%,
+  or (same direction) they share a distinctive name such as Newcastle or xScale. Each move shows how many reports it has.
+- **Status:** "Reported, not confirmed" if any report says seeks, plans, in talks, looking to or "report".
+- **Where:** abroad if a foreign country or city is named, GCC if a GCC place is named outside the fund's own name,
+  otherwise "not stated".
+- **Size:** only where a headline states one, in AED at pegged rates; "biggest first" ranks stated sizes, then the number
+  of reports. Nothing is estimated.
+- **History:** three Google News searches cover the funds; fund headlines are kept for 90 days from 1 December 2026, so the
+  record grows with every refresh. Each move also shows the portfolio sectors and Dubai listings it touches.
+
 ## Research and backtesting
 
 - **Signals and timing.** A modeled return from bar (t-1) to (t) uses a signal calculated through (t-2), with a fill assumed at (t-1). The intraday model flattens across UTC day boundaries and charges exit turnover. The pair model uses a rolling z-score of the log price ratio and splits gross exposure evenly across opposing legs.
