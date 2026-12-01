@@ -69,6 +69,26 @@ export function toRows(result, divisor = 1) {
   return [...byDay.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
 }
 
+// Bad prints in the source: a jump of more than 40% from the last good close that comes back
+// within 20% of it inside 5 sessions (e.g. Qatar banks at 10x for a day, Mabanee at 0.0005 KWD
+// for several days). Those rows are dropped; a move that holds is kept.
+export function dropSpikes(rows, { jump = .4, back = .2, span = 5 } = {}) {
+  const out = [];
+  let i = 0;
+  while (i < rows.length) {
+    const prev = out.at(-1)?.[4];
+    const move = prev ? rows[i][4] / prev - 1 : 0;
+    if (Math.abs(move) > jump) {
+      let j = i + 1;
+      while (j < rows.length && j <= i + span && Math.abs(rows[j][4] / prev - 1) >= back) j += 1;
+      if (j < rows.length && j <= i + span) { i = j; continue; }
+    }
+    out.push(rows[i]);
+    i += 1;
+  }
+  return out;
+}
+
 async function chart(symbol) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}`
     + `?period1=${SINCE}&period2=${Math.floor(Date.now() / 1000)}&interval=1d`;
@@ -96,7 +116,7 @@ async function main() {
       const id = `${country.toLowerCase()}-${symbol}`;
       let rows;
       try {
-        rows = toRows(await chart(symbol + market.suffix), market.divisor);
+        rows = dropSpikes(toRows(await chart(symbol + market.suffix), market.divisor));
         if (rows.length < MIN_ROWS) throw new Error(`only ${rows.length} sessions`);
         await writeFile(`${OUT}${id}.json`, JSON.stringify(rows));
       } catch (error) {
