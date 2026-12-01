@@ -1,6 +1,6 @@
 // Capex and opex calculator for a new company you might invest in.
 import React, { useMemo, useState } from 'react';
-import { fmt, newcoPlan, NEWCO_PRESETS, NEWCO_FIELDS } from '../../engine/index.js';
+import { fmt, newcoPlan, newcoIrrSensitivity, NEWCO_PRESETS, NEWCO_FIELDS } from '../../engine/index.js';
 import { Card, CardHead, KpiStrip, Waterfall, DotColumns, FolderTabs, Segmented, Status, Pill } from './Dots.jsx';
 
 // The value as people read it, shown beside the slider and announced by screen readers.
@@ -8,6 +8,7 @@ const fieldText = (f, v) => (f.unit === 'AED m' ? `AED ${v}m` : `${v}${f.unit.st
 
 const { money } = fmt;
 const signed = (x) => money(x, { sign: true });
+const irrText = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(1)}%` : 'n/a');
 const GROUPS = ['Revenue', 'Opex', 'Capex', 'Working capital', 'Valuation'];
 
 export function NewcoCalc() {
@@ -16,6 +17,7 @@ export function NewcoCalc() {
   const [group, setGroup] = useState('Revenue');
   const [table, setTable] = useState('pl');
   const plan = useMemo(() => newcoPlan(inp), [inp]);
+  const sens = useMemo(() => newcoIrrSensitivity(inp, ['revenue', 'grossMargin', 'costPerHead', 'fitout', 'exitMultiple']), [inp]);
   const pick = (id) => { setPreset(id); setInp(NEWCO_PRESETS[id]); };
   const set = (id, v) => setInp((x) => ({ ...x, [id]: v }));
   const y1 = plan.rows[0], y5 = plan.rows.at(-1);
@@ -37,7 +39,7 @@ export function NewcoCalc() {
             <div><span className="w-eyebrow">Year 1: EBITDA to free cash flow</span><Waterfall bridge={plan.bridge} startLabel="EBITDA" endLabel="Free cash flow" format={(v) => money(v)} height={250} zoom={false} /></div>
           </div>
         </Card>
-        <Card>
+        <Card className="fill-card">
           <CardHead title="Assumptions" sub="Tune any input; everything recalculates" />
           <FolderTabs value={group} onChange={setGroup} tabs={GROUPS.map((g) => ({ id: g, label: g }))} />
           <div className="newco-inputs">{NEWCO_FIELDS.filter((f) => f.group === group).map((f) => (
@@ -45,6 +47,11 @@ export function NewcoCalc() {
               <input type="range" min={f.min} max={f.max} step={f.step} value={inp[f.id]} aria-valuetext={fieldText(f, inp[f.id])} onChange={(e) => set(f.id, Number(e.target.value))} /></label>
           ))}</div>
           <p className="w-foot">{plan.checks.filter((c) => c.ok).length} of {plan.checks.length} plausibility checks pass. See the Checks tab below.</p>
+          <div className="irr-sens">
+            <span className="w-eyebrow">What moves the IRR: each input −10% / +10%</span>
+            <ul>{sens.map((r) => <li key={r.id}><span>{r.label}</span><b className={r.low < r.base ? 'neg' : 'pos'}>{irrText(r.low)}</b><b className={r.high > r.base ? 'pos' : 'neg'}>{irrText(r.high)}</b></li>)}</ul>
+            <p className="muted sm">Base IRR {irrText(plan.irr)}; widest swing first. The rest of the inputs stay as set.</p>
+          </div>
         </Card>
       </div>
       <FolderTabs value={table} onChange={setTable} tabs={[{ id: 'pl', label: 'P&L and opex' }, { id: 'cash', label: 'Capex and cash' }, { id: 'mix', label: 'Year-1 opex mix' }, { id: 'checks', label: 'Checks', count: plan.checks.filter((c) => !c.ok).length }]} />

@@ -1,7 +1,7 @@
 // The practical UAE set-up guide: where to set up, every step with its platform, cost, time and
 // bottleneck, a timeline, the memorandum of association, VAT and corporate tax, and the bottlenecks.
 import React, { useMemo, useState } from 'react';
-import { ROUTES, LOCATIONS, BUSINESS_TYPES, STEPS, schedule, MOA, TAX, BOTTLENECKS, GUIDE_AS_OF } from '../../engine/entryGuide.js';
+import { ROUTES, LOCATIONS, BUSINESS_TYPES, STEPS, schedule, MOA, TAX, BOTTLENECKS, GUIDE_AS_OF, CT_THRESHOLD, corporateTax } from '../../engine/entryGuide.js';
 import { VASP_STAGES } from '../../engine/entry.js';
 import { Section, Card, CardHead, FolderTabs, Segmented, Status } from './Dots.jsx';
 import { SpotCard } from './Effects.jsx';
@@ -84,6 +84,16 @@ export function RouteProcedure({ n, route, setRoute, regulated, setRegulated, is
               {active > 0 ? <button type="button" className="ghost sm" onClick={() => setActive((i) => i - 1)}>← Back</button> : <span />}
               {active < steps.length - 1 && <button type="button" className="sop-complete" onClick={() => setActive((i) => i + 1)}>Next step →</button>}
             </div>
+            <footer className="sop-next">
+              <div className="sop-where">
+                <span className="w-eyebrow">Where this step sits</span>
+                <p>Step {active + 1} of {steps.length} · {steps.filter(cleared).length} with every document ticked · {active ? `steps 1–${active + 1} back to back` : "this step alone"}: <b>{range(steps.slice(0, active + 1).reduce(([a, b], s) => [a + s.by[route].weeks[0], b + s.by[route].weeks[1]], [0, 0]))}</b>. The timeline below runs steps in parallel where they can.</p>
+              </div>
+              {active < steps.length - 1 && <div>
+                <span className="w-eyebrow">Up next</span>
+                <ol start={active + 2}>{steps.slice(active + 1, active + 4).map((s, i) => <li key={s.id}><button type="button" className="link-btn" onClick={() => setActive(active + 1 + i)}>{s.title}</button><small>{s.by[route].platform.name} · {range(s.by[route].weeks)} · {s.by[route].cost}</small></li>)}</ol>
+              </div>}
+            </footer>
           </article>
         </div>
       </section>
@@ -131,13 +141,25 @@ export function MoaGuide({ n }) {
   );
 }
 
+const aedFull = (v) => `AED ${Math.round(v).toLocaleString('en-US')}`;
+// Corporate tax on a profit you type, with the sum written out.
+function CtCalc() {
+  const [profit, setProfit] = useState(1_000_000);
+  const tax = corporateTax(profit);
+  return <div className="ct-calc">
+    <label><span>Taxable profit (AED)</span><input type="number" min="0" step="50000" value={profit} onChange={(e) => setProfit(Math.max(0, Number(e.target.value) || 0))} /></label>
+    <p className="mono-sum">{profit <= CT_THRESHOLD ? <>{aedFull(profit)} is within the {aedFull(CT_THRESHOLD)} band at 0% = <b>AED 0</b></> : <>9% × ({aedFull(profit)} − {aedFull(CT_THRESHOLD)}) = <b>{aedFull(tax)}</b> · effective rate {(tax / profit * 100).toFixed(1)}%</>}</p>
+  </div>;
+}
+
 export function TaxGuide({ n }) {
   const [view, setView] = useState('vatform');
   return (
     <Section id="me-tax" n={n} title="VAT and corporate tax" sub="Both are filed on EmaraTax, the Federal Tax Authority portal. Corporate tax registration is for every company; VAT starts at the turnover threshold.">
       <div className="grid-2">
         <Card><CardHead title="Corporate tax" sub="Register within three months of incorporation" right={<a className="ghost sm" href="https://eservices.tax.gov.ae/" target="_blank" rel="noreferrer">EmaraTax ↗</a>} />
-          <ul className="watch">{TAX.ct.rules.map(([k, v]) => <li key={k}><span className="w-k">{k}<small>{v}</small></span><span /><span /></li>)}</ul></Card>
+          <ul className="watch">{TAX.ct.rules.map(([k, v]) => <li key={k}><span className="w-k">{k}<small>{v}</small></span><span /><span /></li>)}</ul>
+          <CtCalc /></Card>
         <Card><CardHead title="VAT rules" sub="Thresholds, deadlines and penalties" />
           <ul className="watch">{TAX.vat.rules.map(([k, v]) => <li key={k}><span className="w-k">{k}<small>{v}</small></span><span /><span /></li>)}</ul></Card>
       </div>

@@ -82,3 +82,16 @@ test('DLD aggregate exposes the tracker views (bedrooms, bands, trend, records)'
   assert.ok(agg.topDeals[0].a >= agg.topDeals[9].a);
   assert.ok(Number.isFinite(agg.registration.offPlanPremium));
 });
+
+test('new company IRR sensitivity: each driver ±10%, ordered by swing, with the base IRR unchanged', async () => {
+  const { newcoPlan, newcoIrrSensitivity, NEWCO_PRESETS } = await import('../src/engine/newco.js');
+  const base = NEWCO_PRESETS.logistics;
+  const rows = newcoIrrSensitivity(base, ['revenue', 'grossMargin', 'exitMultiple'], 0.1);
+  assert.equal(rows.length, 3);
+  const swing = (r) => Math.abs(r.high - r.low);
+  assert.ok(swing(rows[0]) >= swing(rows[1]) && swing(rows[1]) >= swing(rows[2]), 'widest swing first');
+  const rev = rows.find((r) => r.id === 'revenue');
+  assert.equal(rev.base, newcoPlan(base).irr);
+  assert.equal(rev.high, newcoPlan({ ...base, revenue: base.revenue * 1.1 }).irr);
+  assert.ok(rev.high > rev.low, 'more revenue, higher IRR');
+});

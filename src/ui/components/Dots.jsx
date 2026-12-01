@@ -99,19 +99,21 @@ export function KpiStrip({ items, active, onSelect }) {
 /* ---------- Dot charts ---------- */
 
 // Dot-matrix line chart with a hover guide and tooltip.
-export function DotLine({ series, baseline, format = (v) => v, height = 230, label = 'Trend', xLabels = 4 }) {
+// `fill`: grow to the height its card is given (the card must be a flex column), never below `height`.
+export function DotLine({ series, baseline, format = (v) => v, height = 230, label = 'Trend', xLabels = 4, fill = false }) {
   const [hover, setHover] = useState(null);
   const ref = useRef(null);
   const box = useRef(null);
   const [W, setW] = useState(640);
+  const [boxH, setBoxH] = useState(height);
   // Draw at the real pixel width so axis text and dots stay the same size in any card.
   useEffect(() => {
     if (!box.current || typeof ResizeObserver === 'undefined') return undefined;
-    const ro = new ResizeObserver(([entry]) => setW(Math.max(260, Math.round(entry.contentRect.width))));
+    const ro = new ResizeObserver(([entry]) => { setW(Math.max(260, Math.round(entry.contentRect.width))); setBoxH(Math.round(entry.contentRect.height)); });
     ro.observe(box.current);
     return () => ro.disconnect();
   }, []);
-  const H = height, padL = 52, padR = 12, padT = 12, padB = 24;
+  const H = fill ? Math.max(height, boxH) : height, padL = 52, padR = 12, padT = 12, padB = 24;
   const geo = useMemo(() => {
     const vals = series.map((p) => p.value).concat(baseline != null ? [baseline] : []);
     let min = Math.min(...vals), max = Math.max(...vals);
@@ -141,7 +143,7 @@ export function DotLine({ series, baseline, format = (v) => v, height = 230, lab
   const step = Math.max(1, Math.ceil(series.length / Math.max(2, Math.min(xLabels + Math.floor(W / 260), 8))));
   const hv = hover != null ? series[hover] : null;
   return (
-    <div className="dotline" ref={box} onMouseLeave={() => setHover(null)}>
+    <div className={`dotline ${fill ? 'fill' : ''}`} ref={box} style={fill ? { minHeight: height } : undefined} onMouseLeave={() => setHover(null)}>
       <svg ref={ref} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} onMouseMove={move}>
         {geo.ticks.map((t) => <g key={t}><line x1={padL} x2={W - padR} y1={geo.y(t)} y2={geo.y(t)} className="dl-grid" /><text x={padL - 8} y={geo.y(t) + 3} textAnchor="end" className="dl-axis">{format(t)}</text></g>)}
         {geo.pts.map(([x, y], i) => i % Math.max(1, Math.round(series.length / 40)) === 0 && Array.from({ length: Math.floor((H - padB - y) / 9) }, (_, k) => <circle key={`${i}-${k}`} cx={x} cy={y + 9 * (k + 1)} r="1.1" className="dl-fill" />))}

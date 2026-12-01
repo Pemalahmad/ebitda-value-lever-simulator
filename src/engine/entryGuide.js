@@ -227,6 +227,10 @@ export const MOA = {
   pitfalls: ['Arabic and English versions that say different things (the Arabic prevails)', 'Objects wider or narrower than the licence', 'No deadlock or exit clause between 50/50 partners', 'Capital promised but never paid in, which banks and auditors check'],
 };
 
+// Federal corporate tax: 0% on taxable profit up to AED 375,000 and 9% on the part above it.
+export const CT_THRESHOLD = 375_000;
+export const corporateTax = (profit) => Math.max(0, profit - CT_THRESHOLD) * 0.09;
+
 export const TAX = {
   ct: {
     rules: [

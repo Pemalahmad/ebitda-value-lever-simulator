@@ -120,6 +120,7 @@ export function EntryView() {
           <tbody>{JURISDICTIONS.map((j, i) => <tr key={j.id} className={j.id === zone ? 'on' : ''}><td><span>{i + 1}</span>{SHORT_ZONE[j.id]}</td><td>{j.vaRegulator}</td></tr>)}
             <tr><td><span>+</span>Payments, stablecoins</td><td>CBUAE</td></tr></tbody>
         </table></div>
+        <dl className="zone-notes">{JURISDICTIONS.map((j) => <div key={j.id} className={j.id === zone ? 'on' : ''}><dt>{SHORT_ZONE[j.id]} · {j.vaRegulator}</dt><dd>{j.note}</dd></div>)}</dl>
       </article>
     </section>
     </Section>
