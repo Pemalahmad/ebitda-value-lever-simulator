@@ -1,6 +1,9 @@
 # Changelog
 
-## 1.14.2 (2026-12-01): Worked case study
+## 1.16.2 (2026-12-01): Link previews
+
+- Add Open Graph and Twitter card tags with a 1200x630 preview image, so links shared on LinkedIn, X and Slack show the app instead of a blank card.
+## 1.16.1 (2026-12-01): Worked case study
 
 - Add docs/case-study.md: the hospitality model end to end, comparing Peak season push, Margin discipline and Softer market on EBITDA, value created, NPV, IRR, payback and scorecard trade-offs, with a staged recommendation. Every figure is reproducible with bin/value-memo.js.
 
