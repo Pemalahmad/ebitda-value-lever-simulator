@@ -93,6 +93,8 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
   useEffect(() => {
     if (!width || !bars.length) return undefined;
     const frame = requestAnimationFrame(() => {
+      // React detaches refs on unmount before passive cleanups cancel this frame; skip if gone.
+      if (!wrap.current || !base.current) return;
       const t = tokens(wrap.current);
       const g = geometry();
       const ctx = setup(base.current, width, height, ratio);
@@ -219,6 +221,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
   useEffect(() => {
     if (!width || !bars.length) return undefined;
     const frame = requestAnimationFrame(() => {
+      if (!wrap.current || !marks.current) return;
       const t = tokens(wrap.current);
       const g = geometry();
       const ctx = setup(marks.current, width, height, ratio);
@@ -267,7 +270,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
 
   // Crosshair layer.
   useEffect(() => {
-    if (!width) return;
+    if (!width || !wrap.current || !cross.current) return;
     const t = tokens(wrap.current);
     const ctx = setup(cross.current, width, height, ratio);
     if (!hover) return;

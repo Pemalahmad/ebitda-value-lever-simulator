@@ -154,6 +154,10 @@ try {
   assert.ok(busy.ms < 1000, `zoom + pan took ${Math.round(busy.ms)} ms`);
   // Each of the 20 quick wheel steps counts (120 bars × 1.12^20 ≈ 1,160 bars), not just the first.
   assert.ok(busy.span > 1000, `20 wheel zooms reached ${busy.span} bars`);
+  // Rapid market switching unmounts the chart mid-draw; it must never touch a detached element.
+  for (let k = 0; k < 15; k += 1) await charts.getByLabel('Market', { exact: true }).selectOption(['SA', 'QA', 'KW', 'BH', 'AE'][k % 5]);
+  await page.waitForTimeout(400);
+  assert.deepEqual(errors, [], `page errors after rapid switching: ${JSON.stringify(errors)}`);
   for (const [country, currency] of [['SA', 'SAR'], ['QA', 'QAR'], ['KW', 'KWD'], ['BH', 'BHD'], ['AE', 'AED']]) {
     await charts.getByLabel('Market', { exact: true }).selectOption(country);
     await charts.getByRole('group', { name: new RegExp(` ${currency} on `) }).waitFor();
