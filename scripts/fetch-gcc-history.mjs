@@ -76,10 +76,14 @@ export function toRows(result, divisor = 1) {
 
 // Bad prints in the source: a jump of more than 40% from the last good close that comes back
 // within 20% of it inside 5 sessions (e.g. Qatar banks at 10x for a day, Mabanee at 0.0005 KWD
-// for several days). Those rows are dropped; a move that holds is kept.
+// for several days). Those rows are dropped; a move that holds is kept. Wild highs and lows are
+// cut back to the candle body.
 export function dropSpikes(rows, { jump = .4, back = .2, span = 5 } = {}) {
   const out = [];
   let i = 0;
+  // Leading bad prints have no earlier close to compare with: drop a first row that is more
+  // than 40% away from the next one when the next two agree with each other.
+  while (i + 2 < rows.length && Math.abs(rows[i][4] / rows[i + 1][4] - 1) > jump && Math.abs(rows[i + 2][4] / rows[i + 1][4] - 1) < back) i += 1;
   while (i < rows.length) {
     const prev = out.at(-1)?.[4];
     const move = prev ? rows[i][4] / prev - 1 : 0;
@@ -88,10 +92,20 @@ export function dropSpikes(rows, { jump = .4, back = .2, span = 5 } = {}) {
       while (j < rows.length && j <= i + span && Math.abs(rows[j][4] / prev - 1) >= back) j += 1;
       if (j < rows.length && j <= i + span) { i = j; continue; }
     }
-    out.push(rows[i]);
+    out.push(tameWicks(rows[i], jump));
     i += 1;
   }
   return out;
+}
+
+// A high more than 40% above the candle body, or a low more than 40% below it, is a bad tick
+// (daily GCC price limits are 10-15%): cut it back to the body so it cannot stretch the chart.
+function tameWicks(row, jump) {
+  const [day, open, high, low, close, volume] = row;
+  const top = Math.max(open, close);
+  const bottom = Math.min(open, close);
+  if (high <= top * (1 + jump) && low >= bottom * (1 - jump)) return row;
+  return [day, open, high > top * (1 + jump) ? top : high, low < bottom * (1 - jump) ? bottom : low, close, volume];
 }
 
 async function chart(symbol) {

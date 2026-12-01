@@ -93,3 +93,11 @@ test('an entry inside a bar can only be stopped on that bar, never reach target'
   assert.deepEqual([trade.reason, trade.exitIndex], ['target', 3]);
   assert.deepEqual([simulateTrade(bars, { side: 'long', entryIndex: 1, entry: 10, stop: 9.5, target: 10.8 }, costs).exitIndex], [1], 'open entries may reach target on the entry bar');
 });
+
+test('a resting entry the market gaps through fills at the open and is stopped at once', () => {
+  // Long limit at 10 with stop 9.5; the bar opens at 9.2, beyond the stop.
+  const bars = [bar(0, 10.4, 10.5, 10.1, 10.3), bar(1, 9.2, 9.4, 9.0, 9.3)];
+  const trade = simulateTrade(bars, { side: 'long', entryIndex: 1, entry: 9.2, stop: 9.5, target: 11, riskBasis: .5, entryBarTarget: false }, costs);
+  assert.deepEqual([trade.reason, trade.exitIndex, trade.entry, trade.exit], ['stop', 1, 9.2, 9.2]);
+  assert.ok(trade.r < 0 && trade.r > -.1, 'only costs are lost, measured against the planned risk');
+});

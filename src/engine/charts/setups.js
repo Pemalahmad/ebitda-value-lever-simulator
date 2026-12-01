@@ -11,12 +11,18 @@ const MIN_BARS = 60;
 // stop and target fall inside the same bar; after TIME_STOP bars the trade exits at that close.
 // An entry inside the bar (entryBarTarget = false) can be stopped on that bar but not reach target,
 // since the bar's high or low may have printed before the fill. Returns null when the data ends first.
-export function simulateTrade(bars, { side, entryIndex, stop, target, entry = bars[entryIndex]?.open, entryBarTarget = true }, { costBps = 8, slippageBps = 5 } = {}) {
+export function simulateTrade(bars, { side, entryIndex, stop, target, entry = bars[entryIndex]?.open, entryBarTarget = true, riskBasis }, { costBps = 8, slippageBps = 5 } = {}) {
   if (entry == null) return null;
   const long = side === 'long';
   const risk = long ? entry - stop : stop - entry;
-  if (!(risk > 0)) return null;
   const c = (costBps + slippageBps) / 1e4;
+  // A resting order the market gaps through fills at the open, already beyond the stop, and is
+  // stopped at once; R is measured against the planned risk (`riskBasis`).
+  if (!(risk > 0) && riskBasis > 0) {
+    const pnl = -c * 2 * entry;
+    return { side, entryIndex, entry, stop, target, exitIndex: entryIndex, exit: entry, reason: 'stop', r: pnl / riskBasis, ret: pnl / entry };
+  }
+  if (!(risk > 0)) return null;
   for (let k = entryIndex; k < bars.length; k += 1) {
     const b = bars[k];
     let exit = null;
@@ -69,7 +75,7 @@ function signals(bars, ctx, htf) {
     const edge = long ? block.top : block.bottom;
     const entry = long ? Math.min(bars[k].open, edge) : Math.max(bars[k].open, edge);
     // Levels and targets come from the bar before the fill: the fill bar's own range is not known yet.
-    out.obRetest.push({ k: k - 1, side: long ? 'long' : 'short', stop: long ? block.bottom : block.top, entryIndex: k, entry, inBar: true });
+    out.obRetest.push({ k: k - 1, side: long ? 'long' : 'short', stop: long ? block.bottom : block.top, entryIndex: k, entry, inBar: true, riskBasis: block.top - block.bottom });
   }
   for (const p of ctx.pools.filter((x) => x.swept != null)) {
     const k = p.swept;
@@ -92,14 +98,15 @@ export function runSetups(bars, { costBps = 8, slippageBps = 5, split = .65, htf
     for (const s of all[family]) {
       if (s.entryIndex < freeFrom || s.entryIndex >= bars.length) continue;
       const entry = s.entry ?? bars[s.entryIndex].open;
-      const risk = Math.abs(entry - s.stop);
+      const gapped = s.riskBasis > 0 && (s.side === 'long' ? entry <= s.stop : entry >= s.stop);
+      const risk = gapped ? s.riskBasis : Math.abs(entry - s.stop);
       const floor = .25 * (ctx.atr[s.entryIndex - 1] ?? 0);
       if (!(risk > 0) || risk < floor) continue;
       const zones = confluenceZones(levelsAt(bars, s.k, ctx), ctx.atr[s.k] ?? risk);
       const first = smcTargets({ side: s.side, entry, i: s.k }, { ...ctx, zones })[0];
       const dir = s.side === 'long' ? 1 : -1;
       const target = first && Math.abs(first.price - entry) >= risk ? first.price : entry + dir * 2 * risk;
-      const trade = simulateTrade(bars, { side: s.side, entryIndex: s.entryIndex, entry, stop: s.stop, target, entryBarTarget: !s.inBar }, { costBps, slippageBps });
+      const trade = simulateTrade(bars, { side: s.side, entryIndex: s.entryIndex, entry, stop: s.stop, target, entryBarTarget: !s.inBar, riskBasis: s.riskBasis }, { costBps, slippageBps });
       if (!trade) continue;
       trades.push(trade);
       freeFrom = trade.exitIndex + 1;

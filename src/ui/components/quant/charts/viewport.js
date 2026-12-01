@@ -74,3 +74,24 @@ export function timeTicks(bars, view, width) {
   }
   return out;
 }
+
+// `color` with opacity `a`, from the forms a CSS token can hold (#rgb, #rrggbb, rgb(), rgba()).
+// Unknown values fall back to a mid grey so a mark is never silently dropped.
+export function alpha(color, a) {
+  const c = String(color).trim();
+  let rgb = null;
+  let base = 1;
+  const hex = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (hex) {
+    const h = hex[1].length === 3 ? hex[1].split('').map((x) => x + x).join('') : hex[1];
+    rgb = [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16));
+  } else {
+    const fn = c.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i);
+    if (fn) {
+      rgb = fn.slice(1, 4).map(Number);
+      if (fn[4]) base = fn[4].endsWith('%') ? parseFloat(fn[4]) / 100 : Number(fn[4]);
+    }
+  }
+  const [r, g, b] = rgb ?? [128, 128, 128];
+  return `rgba(${r}, ${g}, ${b}, ${Number((base * a).toFixed(4))})`;
+}
