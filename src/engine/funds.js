@@ -29,6 +29,17 @@ const ACTIONS = [
 ];
 export const fundAction = (title) => ACTIONS.find(([, re]) => re.test(title))?.[0] ?? null;
 
+// Capitalised words in any position, minus places, fund names and everyday headline words, so a story that
+// starts with its subject ("Newcastle owners PIF...") still carries that name. Only used within one fund and direction.
+const GENERIC = new Set(['to', 'in', 'of', 'the', 'for', 'and', 'on', 'with', 'at', 'by', 'as', 'from', 'its', 'up', 'sell', 'sells', 'selling', 'sale',
+  'stake', 'stakes', 'buy', 'buys', 'acquire', 'acquires', 'acquisition', 'invest', 'invests', 'investor', 'investors', 'fund', 'funds', 'deal', 'deals',
+  'share', 'shares', 'new', 'report', 'reports', 'says', 'said', 'plan', 'plans', 'process', 'part', 'unit', 'firm', 'firms', 'company', 'venture',
+  'data', 'centre', 'centres', 'center', 'centers', 'infrastructure', 'project', 'projects', 'bond', 'bonds', 'green', 'proceeds', 'full', 'majority',
+  'minority', 'remaining', 'launches', 'owner', 'owners', 'start', 'takes', 'per', 'cent', 'percent', 'billion', 'million', 'group', 'holding', 'expands']);
+const capNames = (title) => new Set(String(title).replace(/['’]s\b/g, '').split(/[^A-Za-z0-9]+/)
+  .filter((t) => t.length > 3 && /^[A-Z]/.test(t) && !GENERIC.has(t.toLowerCase()) && !COMMON_PLACES.test(t)).map((t) => t.toLowerCase()));
+const COMMON_PLACES = /^(saudi|arabia|uae|dubai|abu|dhabi|qatar|doha|kuwait|bahrain|oman|riyadh|jeddah|gulf|emirates|united|arab|mubadala|adia|kuwaiti|qatari|emirati|athletic|reuters|bloomberg|times)$/i;
+
 const TALK = /\b(seeks?|seeking|looking to|considers?|considering|weighs?|weighing|in talks|plans? to|eyes|eyeing|explor\w*|reports?|reported|sources say|said to)\b/i;
 const ABROAD = /\b(us|u\.s\.|usa|america\w*|uk|britain|british|england|europe\w*|germany|german|france|french|italy|italian|spain|spanish|brazil\w*|india\w*|china|chinese|japan\w*|korea\w*|africa\w*|egypt\w*|turkey|turkish|pakistan\w*|indonesia\w*|singapore|australia\w*|canada|canadian|mexico|latin america|asia\w*|london|paris|new york|newcastle|manchester|silicon valley)\b/i;
 
@@ -42,7 +53,7 @@ export function fundMoves(news, { now = Date.now(), windowDays = 90 } = {}) {
     const fund = fundOf(item.title);
     const action = fund && fundAction(item.title);
     if (!action) continue;
-    const w = words(item.title), names = keyNames(item.title), amount = parseAmountAedBn(item.title);
+    const w = words(item.title), names = new Set([...keyNames(item.title), ...capNames(item.title)]), amount = parseAmountAedBn(item.title);
     const abroad = ABROAD.test(item.title);
     // Where the target is: a foreign place named → Abroad; a GCC place named (other than in the fund's own name) → GCC.
     const home = GCC.test(item.title.replace(fund.re, ''));
