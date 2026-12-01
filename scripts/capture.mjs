@@ -105,8 +105,18 @@ await shot('screenshot-review-notifications', { hash: '#tab=cases', selector: '.
   await sampleReview(page);
   await page.locator('.committee-inbox summary').click();
 } });
-await shot('screenshot-quant-lab', { hash: '#tab=quant', selector: '.quant-lab', height: 1040 });
+await shot('screenshot-quant-market', { hash: '#tab=quant', selector: '.quant-lab', height: 1170, colorScheme: 'dark', action: async (page) => {
+  await page.addStyleTag({ content: '.top{position:static!important}' });
+  await page.getByRole('img', { name: 'Net strategy equity · holdout', exact: true }).waitFor();
+  await page.getByLabel('Second listing for spread').selectOption('2010');
+  await page.getByRole('row', { name: /^Market-neutral spread/ }).waitFor();
+} });
+await shot('screenshot-quant-lab', { hash: '#tab=quant', selector: '.quant-lab', height: 1040, action: async (page) => {
+  await page.addStyleTag({ content: '.top{position:static!important}' });
+  await page.getByRole('button', { name: 'Explorers', exact: true }).click();
+} });
 await shot('screenshot-quant-research', { hash: '#tab=quant', selector: '.quant-lab', height: 1250, colorScheme: 'dark', action: async (page) => {
+  await page.addStyleTag({ content: '.top{position:static!important}' });
   await page.getByRole('button', { name: 'Strategy research', exact: true }).click();
   await page.getByRole('button', { name: 'Backtest Methodology', exact: true }).click();
 } });
@@ -220,6 +230,11 @@ if (process.argv.includes('--gif')) {
   await page.locator('.committee-inbox summary').click();
   await frame(7);
   await page.goto(url + '?capture=quant#tab=quant');
+  await page.getByRole('img', { name: 'Net strategy equity · holdout', exact: true }).waitFor();
+  await page.getByLabel('Second listing for spread').selectOption('2010');
+  await page.getByRole('row', { name: /^Market-neutral spread/ }).waitFor();
+  await frame(10);
+  await page.getByRole('button', { name: 'Explorers', exact: true }).click();
   await page.getByRole('img', { name: 'Monte Carlo percentile fan', exact: true }).waitFor();
   await frame(8);
   await page.getByRole('button', { name: 'Efficient Frontier', exact: true }).click();
