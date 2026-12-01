@@ -4,7 +4,10 @@ import { SIGNALS } from '../../../engine/quantResearch.js';
 import { Card, Segmented } from '../Dots.jsx';
 import { QuantChart, Select, Slider, decimal, pct } from './QuantChart.jsx';
 
-const SOURCES = [['archive', 'Saudi archive'], ['csv', 'Import GCC data']];
+const SOURCES = [['archive', 'GCC market history'], ['csv', 'Import a CSV']];
+// Markets bundled in public/market-history (refreshed by scripts/fetch-gcc-history.mjs), UAE first.
+const MARKETS = [['AE', 'United Arab Emirates'], ['SA', 'Saudi Arabia'], ['QA', 'Qatar'], ['KW', 'Kuwait'], ['BH', 'Bahrain']];
+const ARCHIVE_ID = /^[a-z]{2}-[A-Z0-9]{1,12}$/;
 const PERIODS = [['holdout', 'Holdout'], ['full', 'Full window']];
 const VIEWS = [['equity', 'Net equity'], ['drawdowns', 'Drawdown'], ['close', 'Closing price']];
 const VENUES = Object.entries(GCC_EQUITY_VENUES).map(([id, { name }]) => [id, name]);
@@ -39,10 +42,10 @@ function useArchive(symbol, pair, attempt) {
     if (!catalog) return;
     const controller = new AbortController();
     const instruments = [symbol, pair].filter(Boolean).map((ticker) =>
-      catalog.instruments.find((instrument) => instrument.symbol === ticker));
+      catalog.instruments.find((instrument) => instrument.id === ticker));
     const fetchBars = async (instrument) => {
-      if (!instrument || !/^\d{4}$/.test(instrument.symbol)) throw new Error('Unknown archive symbol.');
-      const rows = await historyJson(`sa-${instrument.symbol}.json`, controller.signal);
+      if (!instrument || !ARCHIVE_ID.test(instrument.id)) throw new Error('Unknown archive listing.');
+      const rows = await historyJson(`${instrument.id}.json`, controller.signal);
       return { ...instrument, bars: decodeGccArchive(rows, instrument) };
     };
     Promise.all(instruments.map(fetchBars)).then(([primary, secondary]) => {
@@ -107,7 +110,8 @@ function Metrics({ comparison, period, visible }) {
 
 export function MarketReplay() {
   const [source, setSource] = useState('archive');
-  const [symbol, setSymbol] = useState('1120');
+  const [country, setCountry] = useState('AE');
+  const [symbol, setSymbol] = useState('ae-EMAAR');
   const [pair, setPair] = useState('');
   const [attempt, setAttempt] = useState(0);
   const archive = useArchive(symbol, pair, attempt);
@@ -126,7 +130,7 @@ export function MarketReplay() {
   const [split, setSplit] = useState(.65);
 
   const bundled = source === 'archive';
-  const market = GCC_EQUITY_VENUES[bundled ? 'XSAU' : venue];
+  const market = GCC_EQUITY_VENUES[bundled ? archive.primary?.venue ?? 'XDFM' : venue];
   const primary = bundled ? archive.primary : csvPrimary;
   const secondary = bundled ? archive.secondary : csvSecondary;
   const hasIdenticalPair = !bundled && primary && secondary && primary.bars.length === secondary.bars.length
@@ -139,7 +143,16 @@ export function MarketReplay() {
   const model = useMemo(() => primary && compareGccStrategies(primary.bars, comparisonListing?.bars, {
     start, end, lookback, costBps, slippageBps, split,
   }), [primary, comparisonListing, start, end, lookback, costBps, slippageBps, split]);
-  const instruments = archive.catalog?.instruments.map(({ symbol: ticker, name }) => [ticker, `${ticker} · ${name}`]);
+  const instruments = archive.catalog?.instruments.filter((item) => item.country === country)
+    .map(({ id, symbol: ticker, name }) => [id, `${ticker} · ${name}`]);
+  const latestSession = archive.catalog?.instruments.reduce((last, item) => (item.last > last ? item.last : last), '');
+  const chooseCountry = (value) => {
+    const first = archive.catalog?.instruments.find((item) => item.country === value);
+    setCountry(value);
+    if (first) setSymbol(first.id);
+    setPair('');
+    resetRange();
+  };
   const available = model?.comparison ?? [];
   const enabled = available.filter(({ signal }) => !hidden.includes(signal));
   const shown = enabled.length ? enabled : available;
@@ -166,7 +179,7 @@ export function MarketReplay() {
   return <section className="market-replay" aria-label="GCC market replay">
     <div className="replay-source">
       <Segmented label="Market data source" options={SOURCES} value={source} onChange={(value) => { setSource(value); resetRange(); }} />
-      <span><i aria-hidden="true" />{bundled ? 'Archived daily closes' : 'Local daily price files'}</span>
+      <span>{bundled ? `Daily closes${latestSession ? `, updated ${dayLabel.format(Date.parse(latestSession))}` : ''}` : 'Your daily price files'}</span>
     </div>
     <div className="replay-grid">
       <Card className="replay-chart">
@@ -206,7 +219,7 @@ export function MarketReplay() {
             </div>
           </>
             : <div className="replay-placeholder" role={bundled && archive.error ? 'alert' : 'status'}>
-              {bundled && archive.loading ? 'Loading Saudi Exchange history…'
+              {bundled && archive.loading ? 'Loading market history…'
                 : bundled && archive.error ? archive.error
                   : primary ? 'Choose a window with at least 60 matching sessions and sufficient history for the selected lookback.'
                     : 'Import a daily price CSV to start a backtest.'}
@@ -222,7 +235,8 @@ export function MarketReplay() {
       <Card className="replay-controls">
         <h4>Backtest setup</h4>
         {bundled ? <div className="replay-fields">
-          <Select label="Saudi listing" value={symbol} options={instruments ?? [[symbol, symbol]]} onChange={(value) => {
+          <Select label="Market" value={country} options={MARKETS} onChange={chooseCountry} />
+          <Select label="Listing" value={symbol} options={instruments ?? [[symbol, symbol]]} onChange={(value) => {
             setSymbol(value);
             if (value === pair) setPair('');
             resetRange();
@@ -261,10 +275,10 @@ export function MarketReplay() {
       </Card>}
       <Card className="replay-source-notes">
         <h4>Data & methodology</h4>
-        {bundled ? <p>{archive.catalog?.instruments.length ?? 18} Saudi Exchange listings. <a href={archive.catalog?.source ??
-          'https://www.kaggle.com/datasets/salwaalzahrani/saudi-stock-exchange-tadawul'}>Tadawul historical dataset, v5</a>, published as CC0.
-          {primary && <> {primary.first} through {primary.last}.</>} Corporate-action adjustment is unspecified.
-          {primary?.excluded > 0 && <> {primary.excluded} invalid source observations excluded.</>}</p>
+        {bundled ? <p>{archive.catalog?.instruments.length ?? 40} listings in the UAE (Dubai Financial Market), Saudi Arabia, Qatar, Kuwait and Bahrain.
+          Daily closes from <a href={archive.catalog?.source ?? 'https://finance.yahoo.com/'}>Yahoo Finance</a>, refreshed every six hours
+          {latestSession && <>; latest session {dayLabel.format(Date.parse(latestSession))}</>}. Prices are not adjusted for dividends or splits.
+          {primary && <> {primary.symbol}: {primary.first} through {primary.last}.</>} For Muscat (Oman) or Abu Dhabi listings, import a CSV.</p>
           : <p><a href={market.source}>{market.name} data</a>. Save your export as a CSV with Date (YYYY-MM-DD) and {adjusted ? 'Adjusted Close' : 'Close'}.
             Use one file per ticker and the local trading currency. Volume is optional.</p>}
         {model && <p>{model.summary.largestGap} calendar days in the largest interval.

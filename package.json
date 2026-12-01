@@ -1,6 +1,6 @@
 {
   "name": "ebitda-value-lever-simulator",
-  "version": "1.18.2",
+  "version": "1.19.0",
   "description": "Dubai real-estate market tracker with official-data signals, deal-level momentum and illustrative value-scenario tools.",
   "type": "module",
   "license": "MIT",
@@ -21,7 +21,8 @@
     "pulse": "node scripts/fetch-pulse.mjs",
     "ship-check": "node scripts/ship-check.mjs",
     "lint:skills": "node scripts/lint-skills.mjs",
-    "papercut": "node scripts/log-papercut.mjs"
+    "papercut": "node scripts/log-papercut.mjs",
+    "gcc-history": "node scripts/fetch-gcc-history.mjs"
   },
   "dependencies": {
     "motion": "^14.14.0",

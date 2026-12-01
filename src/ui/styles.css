@@ -1460,7 +1460,6 @@ html, body { overflow-x: clip; }
 .lab-toolbar { padding: 10px 20px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
 .impact-board .seg { min-width: 0; flex-wrap: wrap; gap: 2px; }
 .impact-board .seg button { padding: 7px 12px; min-height: 36px; font-size: 12px; white-space: normal; }
-.impact-board .seg button.on { box-shadow: inset 0 -2px var(--gold); }
 .lab-label { font: 500 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .055em; color: var(--muted); }
 .lab-value-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(228px, .37fr); border-bottom: 1px solid var(--line); }
 .impact-board .kpi-strip { gap: 0; grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr)); margin: 0; border: 0; border-radius: 0; }
@@ -1758,10 +1757,10 @@ html, body { overflow-x: clip; }
 .quant-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 17px 20px; border-bottom: 1px solid var(--line); }
 .quant-heading h3 { font-size: clamp(20px, 2.7vw, 32px); font-weight: 680; }
 .quant-heading p, .quant-visual header p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
-.quant-explorer-nav { display: flex; flex-wrap: wrap; gap: 0 14px; border-bottom: 1px solid var(--line); padding: 0 20px; }
-.quant-explorer-nav button { border: 0; border-bottom: 2px solid transparent; padding: 10px 0; background: none; font-size: 12px; text-align: left; color: var(--muted); }
-.quant-explorer-nav button[aria-pressed="true"] { border-bottom-color: var(--gold); color: var(--text); font-weight: 650; }
-.quant-explorer-nav button:hover, .quant-topic-nav button:hover { color: var(--gold); }
+.quant-explorer-nav { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); padding: 10px 20px; }
+.quant-explorer-nav button { border: 0; border-radius: 99px; padding: 5px 12px; background: none; font-size: 12px; text-align: left; color: var(--muted); }
+.quant-explorer-nav button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.quant-explorer-nav button:not([aria-pressed="true"]):hover, .quant-topic-nav button:hover { color: var(--text); }
 .quant-experiment { display: grid; grid-template-columns: minmax(0, 1fr) minmax(235px, .34fr); }
 .quant-visual { padding: 17px 20px 20px; }
 .quant-visual header h3 { font-size: 19px; }
@@ -1785,7 +1784,7 @@ html, body { overflow-x: clip; }
 .quant-empty { padding: 12px 20px; }
 .quant-plot { margin-top: 16px; width: 100%; min-width: 0; }
 .quant-plot svg { display: block; width: 100%; height: auto; }
-.quant-plot-surface { fill: var(--panel-2); stroke: var(--line-2); stroke-width: 1; }
+.quant-plot-surface { fill: none; stroke: none; }
 .quant-gridline { stroke: var(--line); stroke-width: 1; }
 .quant-axis { fill: var(--muted); font: 10.5px var(--mono); }
 .quant-guide { stroke: var(--touch); stroke-width: 1; stroke-dasharray: 4 4; opacity: .72; }
@@ -1812,7 +1811,7 @@ html, body { overflow-x: clip; }
 .quant-topic-nav > div + div { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
 .quant-topic-nav h4 { padding-inline: 7px; color: var(--muted); font-size: 11px; }
 .quant-topic-nav button { display: block; text-align: start; width: 100%; padding: 6px 7px; border: 0; border-radius: 4px; background: transparent; font-size: 12px; }
-.quant-topic-nav button[aria-pressed="true"] { background: var(--panel-2); box-shadow: inset 2px 0 var(--gold); font-weight: 650; }
+.quant-topic-nav button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); font-weight: 600; }
 .quant-topic-select { display: none; }
 .quant-table-wrap { overflow-x: auto; margin-top: 12px; }
 .quant-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
@@ -1838,11 +1837,9 @@ html, body { overflow-x: clip; }
 
 .quant-lab .quant-heading {
   padding-block: 20px;
-  background: linear-gradient(110deg, color-mix(in srgb, var(--gold) 9%, var(--panel)), var(--panel) 62%);
 }
-.quant-lab .seg { border-radius: 8px; }
-.quant-lab .seg button { border-radius: 5px; min-height: 30px; }
-.quant-lab .seg button.on { background: color-mix(in srgb, var(--gold) 13%, var(--panel)); color: var(--text); box-shadow: inset 0 -2px var(--gold); }
+.quant-lab .seg button { min-height: 30px; }
+.quant-lab .seg button.on { box-shadow: none; }
 .quant-workspaces { min-width: 0; max-width: 100%; }
 .quant-workspaces .seg {
   position: relative;
@@ -1852,25 +1849,9 @@ html, body { overflow-x: clip; }
   isolation: isolate;
   width: 100%;
 }
-.quant-workspaces .seg::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 3px auto 3px 3px;
-  width: calc((100% - 6px) / 3);
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--gold) 13%, var(--panel));
-  box-shadow: inset 0 -2px var(--gold);
-  transform: translateX(var(--workspace-offset, 0%));
-  transition: transform .22s cubic-bezier(.2, .8, .2, 1);
-}
-.quant-workspaces[data-selected="explore"] { --workspace-offset: 100%; }
-.quant-workspaces[data-selected="research"] { --workspace-offset: 200%; }
-.quant-workspaces .seg button.on { background: transparent; box-shadow: none; }
 .market-replay { padding: 12px clamp(10px, 1.6vw, 22px) 20px; background: var(--bg); }
 .replay-source { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin-block-end: 12px; }
-.replay-source > span { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font: 11px var(--mono); }
-.replay-source > span i { width: 7px; height: 7px; background: var(--gold); rotate: 45deg; }
+.replay-source > span { color: var(--muted); font-size: 12px; }
 .replay-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(224px, .35fr);
@@ -1878,7 +1859,7 @@ html, body { overflow-x: clip; }
   gap: 12px;
   align-items: start;
 }
-.market-replay .w-card { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); overflow: hidden; }
+.market-replay .w-card { margin: 0; min-width: 0; border: 0; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
 .market-replay :is(h4, p, dl) { margin: 0; }
 .market-replay h4 { color: var(--text); }
 .replay-chart { grid-area: chart; }
@@ -1890,26 +1871,23 @@ html, body { overflow-x: clip; }
   justify-content: space-between;
   align-items: start;
   gap: 12px;
-  padding: 15px 16px;
-  border-block-start: 2px solid var(--gold);
-  background: linear-gradient(100deg, color-mix(in srgb, var(--gold) 10%, var(--panel)), var(--panel) 70%);
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--line);
 }
-.replay-instrument h4 { font: 650 clamp(24px, 4vw, 46px)/1.12 var(--mono); letter-spacing: -.055em; overflow-wrap: anywhere; }
-.replay-venue, .replay-close > span, .replay-close time { color: var(--muted); font: 11px/1.4 var(--mono); }
+.replay-instrument h4 { font-weight: 400; font-size: clamp(24px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.replay-venue, .replay-close > span, .replay-close time { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .replay-venue span { padding-inline: 2px; }
 .replay-instrument p { margin-block-start: 4px; color: var(--muted); font-size: 12px; }
 .replay-close { display: grid; justify-items: end; text-align: end; gap: 3px; min-width: max-content; }
-.replay-close strong { font: 650 clamp(15px, 2.6vw, 25px)/1.1 var(--mono); }
+.replay-close strong { font-weight: 400; font-size: clamp(18px, 2.6vw, 28px); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .replay-close strong small { font-size: 11px; color: var(--muted); }
 .replay-terminal {
-  border-block: 1px solid var(--line);
   padding: 10px 12px;
-  background: radial-gradient(ellipse at 60% 12%, color-mix(in srgb, var(--gold) 10%, var(--panel)), transparent 76%), var(--panel-2);
 }
 .replay-toolbar { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 7px; }
 .replay-terminal .quant-plot { margin-block-start: 7px; }
-.replay-terminal .quant-plot-surface { fill: color-mix(in srgb, var(--panel) 75%, transparent); stroke: var(--line-2); }
-.replay-terminal .quant-gridline { stroke: color-mix(in srgb, var(--gold) 16%, var(--line)); stroke-dasharray: 1 4; }
+.replay-terminal .quant-plot-surface { fill: none; stroke: none; }
+.replay-terminal .quant-gridline { stroke: var(--line); }
 .replay-terminal .quant-line { vector-effect: non-scaling-stroke; }
 .replay-terminal .quant-line[data-ink="muted"] { stroke-dasharray: 3 3; }
 .replay-terminal .quant-line[data-ink="pos"] { stroke-dasharray: 8 3; }
