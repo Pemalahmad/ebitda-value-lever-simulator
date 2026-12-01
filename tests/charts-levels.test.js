@@ -52,3 +52,16 @@ test('SMC targets for a long sit above entry, liquidity first, then gaps or bloc
     [{ price: 11, kind: 'liquidity' }, { price: 10.8, kind: 'fvg' }, { price: 13, kind: 'zone' }]);
   assert.ok(smcTargets({ side: 'short', entry: 10, i: 5 }, ctx).every((t) => t.price < 10));
 });
+
+test('level reader keeps levels on both sides of price after a breakout', () => {
+  const breakout = [...wave.slice(0, 200), ...Array.from({ length: 20 }, (_, k) => {
+    const mid = 30 + k * .3;
+    return { time: wave[199].time + (k + 1) * DAY, open: mid - .2, high: mid + .6, low: mid - .6, close: mid + .2, volume: 1500 };
+  })];
+  const i = breakout.length - 1;
+  const levels = levelsAt(breakout, i, chartContext(breakout));
+  const close = breakout[i].close;
+  assert.ok(levels.some((l) => l.price > close), 'at least one level above');
+  assert.ok(levels.some((l) => l.price < close), 'at least one level below');
+  assert.ok(levels.filter((l) => l.price > close).length <= 4 && levels.filter((l) => l.price <= close).length <= 4);
+});

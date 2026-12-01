@@ -58,7 +58,7 @@ const previousBar = (series, time) => {
 };
 
 // Level reader: candidate levels known at bar i, scored by touches, recency, timeframe weight
-// and the share of trailing-120-bar volume traded at the level. Top 8.
+// and the share of trailing-120-bar volume traded at the level. Top 4 above and top 4 below the close.
 export function levelsAt(bars, i, ctx) {
   const window = bars.slice(Math.max(0, i - 119), i + 1);
   const profile = volumeProfile(window);
@@ -86,7 +86,10 @@ export function levelsAt(bars, i, ctx) {
     const share = total && bin ? bin.volume / total : 0;
     return { price: round3(price), type, score: round3((touches * .25 + base) * weight + share * 5) };
   });
-  return scored.sort((x, y) => y.score - x.score || x.price - y.price).slice(0, 8);
+  const close = bars[i].close;
+  const best = (list) => list.sort((x, y) => y.score - x.score || x.price - y.price).slice(0, 4);
+  return [...best(scored.filter((l) => l.price > close)), ...best(scored.filter((l) => l.price <= close))]
+    .sort((x, y) => y.score - x.score || x.price - y.price);
 }
 
 // Cluster levels within half an ATR; a zone needs two different level types.
