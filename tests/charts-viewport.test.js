@@ -59,3 +59,14 @@ test('study axes use round steps that cover the data', async () => {
   const flat = niceScale(100, 100);
   assert.ok(flat.min < 100 && flat.max > 100, 'a flat series still gets a range');
 });
+
+test('date axes tick on calendar boundaries inside the range', async () => {
+  const { timeScaleTicks } = await import('../src/ui/components/quant/niceScale.js');
+  const day = (s) => Date.parse(`${s}T00:00:00Z`);
+  const years = timeScaleTicks(day('2010-02-22'), day('2026-12-01'), 5).map((t) => new Date(t).toISOString().slice(0, 10));
+  assert.ok(years.length >= 4 && years.length <= 9);
+  assert.ok(years.every((d) => d.endsWith('-01-01')), 'multi-year ranges tick on 1 January');
+  const months = timeScaleTicks(day('2026-03-14'), day('2026-11-20'), 5).map((t) => new Date(t).toISOString().slice(0, 10));
+  assert.ok(months.every((d) => d.endsWith('-01')) && months[0] >= '2026-03-14' && months.at(-1) <= '2026-11-20');
+  assert.ok(months.length >= 3 && months.length <= 9);
+});
