@@ -24,3 +24,4 @@ export { DATASETS, SIGNALS, syntheticBars, priceDataQuality, parsePriceSeries, p
 export { GCC_EQUITY_VENUES, compareGccStrategies, decodeGccArchive, decodeGccBars, parseGccPriceCsv, tradingDate } from './gccMarket.js';
 export * from './charts/index.js';
 export { parseAmountAedBn, dealKind, dealSectors, dealListings, detectDeals, dealExposure } from './deals.js';
+export { MARK_PROXIES, MARK_PERIODS, marketMarks, visitSnapshot, sinceLastVisit } from './marks.js';
