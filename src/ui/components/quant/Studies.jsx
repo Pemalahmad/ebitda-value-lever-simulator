@@ -1,7 +1,8 @@
 // Monte Carlo, Central Limit Theorem and Overfitting as purpose-built studies: the answer first as a
 // large figure, then one chart drawn for that question (round scales, direct labels, no legend).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { DISTRIBUTIONS, histogram, monteCarlo, normalDensity, overfitExperiment, sampleDistribution, skewness } from '../../../engine/index.js';
+import { DISTRIBUTIONS, FRONTIER_ASSETS, efficientFrontier, histogram, linearRegression, monteCarlo, normalDensity, overfitExperiment,
+  regressionExperiment, sampleDistribution, skewness } from '../../../engine/index.js';
 import { Select, Slider, decimal, pct } from './QuantChart.jsx';
 import { niceScale } from './niceScale.js';
 
@@ -143,7 +144,7 @@ export function MonteCarloStudy({ settings: s, update }) {
 
 /* ---------------------------------------------------------------- Central Limit Theorem */
 
-function Histogram({ label, values, height, width, curve, strong }) {
+function Histogram({ label, values, height, width, curve, strong, tails }) {
   const top = 14, bottom = height - 24, left = 34, right = width - 10;
   const bins = histogram(values, -4, 4, 32);
   const yScale = niceScale(0, Math.max(curve ? .42 : 0, ...bins.map((b) => b.y)), height > 200 ? 4 : 2);
@@ -154,8 +155,10 @@ function Histogram({ label, values, height, width, curve, strong }) {
     {yScale.ticks.map((t) => <g key={t}><line className="study-grid" x1={left} x2={right} y1={y(t)} y2={y(t)} />
       <text className="study-tick" x={left - 6} y={y(t) + 4} textAnchor="end">{t}</text></g>)}
     {[-4, -2, 0, 2, 4].map((t) => <text key={t} className="study-tick" x={x(t)} y={bottom + 16} textAnchor="middle">{t > 0 ? `+${t}` : t}</text>)}
-    {bins.map((b, k) => <rect key={k} className={strong ? 'study-bar' : 'study-bar faint'} x={x(b.x) + .5} y={y(b.y)}
+    {bins.map((b, k) => <rect key={k} className={`${strong ? 'study-bar' : 'study-bar faint'}${tails && (b.x + b.width <= -2 || b.x >= 2) ? ' tail' : ''}`} x={x(b.x) + .5} y={y(b.y)}
       width={Math.max(1, x(b.x + b.width) - x(b.x) - 1.5)} height={Math.max(0, bottom - y(b.y))} />)}
+    {tails && [-2, 2].map((t) => <g key={t}><line className="study-baseline" x1={x(t)} x2={x(t)} y1={top} y2={bottom} />
+      <text className="study-tick" x={x(t) + (t < 0 ? -6 : 6)} y={top + 10} textAnchor={t < 0 ? 'end' : 'start'}>{t < 0 ? '−2σ' : '+2σ'}</text></g>)}
     {curve && <><polyline className="study-median" points={normal} />
       <text className="study-end strong" x={x(1.15)} y={y(normalDensity(1.15)) - 8}>Normal curve</text></>}
   </svg>;
@@ -248,6 +251,164 @@ export function OverfitStudy({ settings: s, update }) {
         <circle className="study-dot strong" cx={right} cy={y(winner.y)} r={4.5} />
         <text className="study-end strong" x={left - 12} y={y(winner.x) + 4} textAnchor="end">{two(winner.x)}</text>
         <text className="study-end strong" x={right + 10} y={y(winner.y) + 4}>Best {two(winner.y)}</text>
+      </svg>
+    </div>
+  </Study>;
+}
+
+/* ---------------------------------------------------------------- Efficient Frontier */
+
+export function FrontierStudy({ settings: s, update }) {
+  const { returns, cap, correlation, hurdle } = s;
+  const result = useMemo(() => efficientFrontier({
+    assets: FRONTIER_ASSETS.map((asset, index) => ({ ...asset, expected: returns[index] / 100 })),
+    cap: cap / 100, correlation: correlation / 100, hurdle: hurdle / 100,
+  }), [returns, cap, correlation, hurdle]);
+  const target = result.edge[Math.round((result.edge.length - 1) * s.rank / 100)];
+  const [ref, width] = useWidth();
+  const height = 360, top = 20, bottom = height - 30, left = 46, right = width - 16;
+  const cloud = result.cloud.filter((_, i) => i % Math.max(1, Math.ceil(result.cloud.length / 900)) === 0);
+  const all = [...result.cloud, { x: 0, y: hurdle / 100 }];
+  const xs = niceScale(0, Math.max(...all.map((p) => p.x)), 5);
+  const ys = niceScale(Math.min(...all.map((p) => p.y)), Math.max(...all.map((p) => p.y)), 5);
+  const x = (v) => left + (v - xs.min) / (xs.max - xs.min) * (right - left);
+  const y = (v) => bottom - (v - ys.min) / (ys.max - ys.min) * (bottom - top);
+  const best = result.bestSharpe;
+  const rf = hurdle / 100;
+  // The capital market line stops where it leaves the chart.
+  const cmlEnd = best && best.sharpe > 0 ? Math.min(xs.max, (ys.max - rf) / best.sharpe) : 0;
+  const mix = target.weights.map((w, i) => [FRONTIER_ASSETS[i].name, w]);
+  const ink = ['equities', 'bonds', 'real'];
+  const pctLabel = (v) => `${decimal(v * 100)}%`;
+  const oneDp = (v) => `${(v * 100).toFixed(1)}%`;
+  const near = best && Math.hypot(x(best.x) - x(target.x), y(best.y) - y(target.y)) < 60;
+  const label = (p, text, cls, dy = -10) => <g><circle className={`study-dot ${cls}`} cx={x(p.x)} cy={y(p.y)} r={cls === 'strong' ? 5 : 4} />
+    <text className={`study-end ${cls}`} x={x(p.x) + (x(p.x) > right - 150 ? -10 : 10)} y={y(p.y) + dy} textAnchor={x(p.x) > right - 150 ? 'end' : 'start'}>{text}</text></g>;
+  return <Study title="Efficient Frontier"
+    figure={<>{oneDp(target.y)}<span className="study-arrow"> at </span>{oneDp(target.x)}</>}
+    sentence={`expected return at that much annual volatility for the mix you picked on the frontier: ${mix.map(([n, w]) => `${Math.round(w * 100)}% ${n.toLowerCase()}`).join(', ')}. Its Sharpe is ${two(target.sharpe)}${best ? `; the best on the frontier is ${two(best.sharpe)}` : ''}.`}
+    figures={[['Selected return / volatility', `${pct(target.y)} / ${pct(target.x)}`], ['Selected Sharpe', decimal(target.sharpe)],
+      ...mix.map(([n, w]) => [n, pct(w)])]}
+    controls={<>
+      {FRONTIER_ASSETS.map((asset, index) => <Slider key={asset.name} label={`${asset.name} expected return`} value={s.returns[index]}
+        min={-10} max={24} step={.5} format={percent} onChange={(v) => update('returns', s.returns.map((value, j) => (j === index ? v : value)))} />)}
+      <Slider label="Common correlation" value={s.correlation} min={-45} max={95} step={5} onChange={(v) => update('correlation', v)} format={(v) => decimal(v / 100)} />
+      <Slider label="Maximum asset weight" value={s.cap} min={35} max={100} step={5} onChange={(v) => update('cap', v)} format={percent} />
+      <Slider label="Risk-free rate" value={s.hurdle} min={0} max={10} step={.25} onChange={(v) => update('hurdle', v)} format={percent} />
+      <Slider label="Frontier position" value={s.rank} min={0} max={100} onChange={(v) => update('rank', v)} format={percent} />
+    </>}
+    note={`Every long-only mix in 1% steps (${whole(result.cloud.length)} tested). Assumed volatilities: equities 22%, bonds 7.5%, real assets 15%. The dashed line runs from the risk-free rate through the best-Sharpe mix.`}>
+    <div className="study-figure column" ref={ref}>
+      <svg className="study-plot" viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label="Feasible portfolios and efficient frontier">
+        {ys.ticks.map((t) => <g key={t}><line className="study-grid" x1={left} x2={right} y1={y(t)} y2={y(t)} />
+          <text className="study-tick" x={left - 8} y={y(t) + 4} textAnchor="end">{pctLabel(t)}</text></g>)}
+        {xs.ticks.map((t) => <text key={t} className="study-tick" x={x(t)} y={bottom + 18} textAnchor="middle">{pctLabel(t)}</text>)}
+        <text className="study-column" x={left} y={top - 6}>Expected return</text>
+        <text className="study-column" x={right} y={bottom - 8} textAnchor="end">Volatility →</text>
+        {cloud.map((p, i) => <circle key={i} className="study-cloud" cx={x(p.x)} cy={y(p.y)} r={1.6} />)}
+        {best && <line className="study-average" x1={x(0)} y1={y(rf)} x2={x(cmlEnd)} y2={y(rf + best.sharpe * cmlEnd)} />}
+        <polyline className="study-frontier" points={result.edge.map((p) => `${x(p.x)},${y(p.y)}`).join(' ')} />
+        {label(result.minRisk, `Least risk ${pctLabel(result.minRisk.x)}`, '', 16)}
+        {best && label(best, `Best Sharpe ${two(best.sharpe)}`, '', near && target.y >= best.y ? 18 : -10)}
+        {label(target, `Your mix ${oneDp(target.y)}`, 'strong', near && target.y < best.y ? 18 : -10)}
+      </svg>
+      <div className="study-mix" role="img" aria-label={`Selected mix: ${mix.map(([n, w]) => `${n} ${Math.round(w * 100)}%`).join(', ')}`}>
+        {mix.map(([n, w], i) => w > 0 && <span key={n} className={`study-mix-part ${ink[i]}`} style={{ flexGrow: w }}>
+          <b>{Math.round(w * 100)}%</b> {n}</span>)}
+      </div>
+    </div>
+  </Study>;
+}
+
+/* ---------------------------------------------------------------- Distribution Explorer */
+
+export function DistributionStudy({ settings: s, update }) {
+  const result = useMemo(() => sampleDistribution({ family: s.family, sampleSize: 1, seed: s.seed }), [s.family, s.seed]);
+  const [ref, width] = useWidth();
+  const name = DISTRIBUTIONS[s.family];
+  const skew = skewness(result.values);
+  // Compare both tail thresholds with the normal curve (4.55% beyond ±2σ, 0.27% beyond ±3σ).
+  const far = result.values.filter((v) => Math.abs(v) > 3).length / result.values.length;
+  const times = (share, normal) => (share / normal > 1.15 ? `${decimal(share / normal)}× the normal ${pct(normal)}` : share / normal < .85 ? `under the normal ${pct(normal)}` : `close to the normal ${pct(normal)}`);
+  const skewed = s.family === 'exponential';
+  return <Study title="Distribution Explorer"
+    figure={pct(far)}
+    sentence={`of ${name.toLowerCase()} draws land beyond three standard deviations, ${times(far, .0027)}. Beyond two it is ${pct(result.tailShare)}, ${times(result.tailShare, .0455)}.${skewed ? ` Skew ${two(skew)}: the long tail is on the right.` : ''} Every source is scaled to mean 0 and deviation 1, so only the shape differs.`}
+    figures={[['Sample mean', decimal(result.mean)], ['Sample deviation', decimal(result.deviation)],
+      ['5th–95th percentile', range(result.p05, result.p95)], ['Outside ±2 σ', pct(result.tailShare)], ['Outside ±3 σ', pct(far)]]}
+    controls={<>
+      <Select label="Source distribution" value={s.family} onChange={(v) => update('family', v)} options={Object.entries(DISTRIBUTIONS)} />
+      {resample(s, update)}
+    </>}
+    note={`${result.values.length.toLocaleString('en')} seeded draws; the chart shows −4 to +4 and the figures use every draw. Seed ${s.seed}.`}>
+    <div className="study-figure" ref={ref}>
+      <div className="study-panel">
+        <p className="study-caption">{name}, standardized · draws beyond ±2σ in red</p>
+        <Histogram label="Distribution histogram" values={result.values} width={width} height={300} curve strong tails />
+      </div>
+    </div>
+  </Study>;
+}
+
+/* ---------------------------------------------------------------- Regression Playground */
+
+export function RegressionStudy({ settings: s, update }) {
+  const { slope, noise, outlier, seed, train } = s;
+  const data = useMemo(() => regressionExperiment({ slope, noise, outlier, seed }), [slope, noise, outlier, seed]);
+  const fit = useMemo(() => linearRegression(data, train / 100), [data, train]);
+  const [ref, width] = useWidth();
+  const residual = s.chart === 'residual';
+  const height = 340, top = 20, bottom = height - 30, left = 46, right = width - 110;
+  const points = residual ? fit.residuals.map((p) => ({ x: p.x, y: p.y })) : data;
+  const xs = residual ? niceScale(0, points.length, 6) : niceScale(Math.min(...data.map((p) => p.x)), Math.max(...data.map((p) => p.x)), 6);
+  const ys = niceScale(Math.min(...points.map((p) => p.y), residual ? 0 : Infinity), Math.max(...points.map((p) => p.y), residual ? 0 : -Infinity), 5);
+  const x = (v) => left + (v - xs.min) / (xs.max - xs.min) * (right - left);
+  const y = (v) => bottom - (v - ys.min) / (ys.max - ys.min) * (bottom - top);
+  const nTrain = fit.training.length;
+  const line = (a, b) => [xs.min, xs.max].map((v) => ({ x: v, y: a + b * v }));
+  const fitted = line(fit.intercept, fit.slope);
+  const truth = line(.2, slope);
+  const out = outlier && 22 < nTrain ? (residual ? fit.residuals[22] : data[22]) : null;
+  const end = (pts) => pts[1];
+  return <Study title="Regression Playground"
+    figure={two(fit.slope)}
+    sentence={`fitted slope from the first ${train}% of observations, against a true slope of ${two(slope)}${outlier ? ', with one training outlier pulling on it' : ''}. On the held-out ${100 - train}%, a typical prediction misses by ${two(fit.testRmse)}.`}
+    figures={[['Fitted slope', decimal(fit.slope)], ['Intercept', decimal(fit.intercept)], ['Training R²', decimal(fit.r2)], ['Holdout RMSE', decimal(fit.testRmse)]]}
+    controls={<>
+      <Slider label="True slope" value={s.slope} min={-2} max={2} step={.05} onChange={(v) => update('slope', v)} />
+      <Slider label="Noise deviation" value={s.noise} min={.05} max={2} step={.05} onChange={(v) => update('noise', v)} />
+      <Slider label="Training share" value={s.train} min={50} max={85} step={5} onChange={(v) => update('train', v)} format={percent} />
+      <label className="quant-check"><input type="checkbox" checked={s.outlier} onChange={(event) => update('outlier', event.target.checked)} /> Add a training outlier</label>
+      <Select label="Chart view" value={s.chart} onChange={(v) => update('chart', v)} options={[['fit', 'Fit and observations'], ['residual', 'Residuals']]} />
+      {resample(s, update)}
+    </>}
+    note={`Ordinary least squares on the training block; the line stays fixed when the holdout is scored. True intercept 0.2. Seed ${seed}.`}>
+    <div className="study-figure" ref={ref}>
+      <svg className="study-plot" viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img"
+        aria-label={residual ? 'Regression residuals by observation' : 'Regression fit with training and holdout points'}>
+        {ys.ticks.map((t) => <g key={t}><line className="study-grid" x1={left} x2={right} y1={y(t)} y2={y(t)} />
+          <text className="study-tick" x={left - 8} y={y(t) + 4} textAnchor="end">{signed(t)}</text></g>)}
+        {xs.ticks.map((t) => <text key={t} className="study-tick" x={x(t)} y={bottom + 18} textAnchor="middle">{signed(t)}</text>)}
+        <text className="study-column" x={left} y={top - 6}>{residual ? 'Miss (actual − fitted)' : 'y'}</text>
+        <text className="study-column" x={right} y={bottom - 8} textAnchor="end">{residual ? 'Observation →' : 'x →'}</text>
+        {residual ? <>
+          <line className="study-baseline" x1={left} x2={right} y1={y(0)} y2={y(0)} />
+          <line className="study-baseline" x1={x(nTrain + .5)} x2={x(nTrain + .5)} y1={top} y2={bottom} />
+          <text className="study-tick" x={x(nTrain + .5) - 6} y={top + 10} textAnchor="end">Training</text>
+          <text className="study-tick" x={x(nTrain + .5) + 6} y={top + 10}>Holdout</text>
+          {fit.residuals.map((p, i) => <circle key={i} className={i < nTrain ? 'study-cloud big' : 'study-dot strong'} cx={x(p.x)} cy={y(p.y)} r={i < nTrain ? 2.4 : 3} />)}
+        </> : <>
+          {fit.training.map((p, i) => <circle key={`t${i}`} className="study-cloud big" cx={x(p.x)} cy={y(p.y)} r={2.6} />)}
+          {fit.holdout.map((p, i) => <circle key={`h${i}`} className="study-dot strong" cx={x(p.x)} cy={y(p.y)} r={3} />)}
+          <polyline className="study-average" points={truth.map((p) => `${x(p.x)},${y(p.y)}`).join(' ')} />
+          <polyline className="study-frontier" points={fitted.map((p) => `${x(p.x)},${y(p.y)}`).join(' ')} />
+          {spread([{ key: 'fit', text: `Fitted ${two(fit.slope)}`, y: y(end(fitted).y), cls: 'value' }, { key: 'true', text: `True ${two(slope)}`, y: y(end(truth).y), cls: '' }], 15, top, bottom)
+            .map((l) => <text key={l.key} className={`study-end ${l.cls}`} x={right + 8} y={l.y + 4}>{l.text}</text>)}
+          <text className="study-end" x={right + 8} y={top + 10}>● Training</text>
+          <text className="study-end strong" x={right + 8} y={top + 26}>● Holdout</text>
+        </>}
+        {out && <g><circle className="study-ring" cx={x(out.x)} cy={y(out.y)} r={8} />
+          <text className="study-end value" x={x(out.x) + 12} y={y(out.y) + 4}>Outlier</text></g>}
       </svg>
     </div>
   </Study>;

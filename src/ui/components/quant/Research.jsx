@@ -55,7 +55,7 @@ function Execution({ description }) {
   return <Experiment title="Execution Algorithms" description={description}
     controls={<><Slider label="Order size (units)" value={quantity} min={5000} max={200000} step={5000} onChange={setQuantity} />
       <Slider label="Impact coefficient (bps)" value={impact} min={0} max={80} onChange={setImpact} />
-      <button className="ghost quant-seed" type="button" onClick={() => setSeed(seed + 1)}>Resample · seed {seed}</button></>}
+      <button className="ghost quant-seed" type="button" onClick={() => setSeed(seed + 1)}>Draw a new sample</button></>}
     readout={result.plans.map((plan) => [`${plan.name} shortfall`, `${decimal(plan.shortfallBps)} bps`])}
     note="The buy-order toy model assumes all scheduled quantities fill. Shortfall is volume-weighted fill price versus arrival price, using square-root participation impact.">
     <QuantChart label="Immediate, TWAP and VWAP execution quantities" xLabel="Execution interval" yLabel="Units filled"
@@ -109,7 +109,7 @@ function Strategy({ topic, description, settings: s, change, uploaded, upload, o
     <Slider label="Slippage (bps)" value={s.slippage} min={0} max={60} onChange={(v) => change('slippage', v)} />
     <Slider label="Training share" value={s.split} min={50} max={85} step={5} format={percent} onChange={(v) => change('split', v)} />
     {topic === 'ratios' && <Slider label="Annual risk-free rate" value={s.riskFree} min={0} max={10} step={.25} format={percent} onChange={(v) => change('riskFree', v)} />}
-    {s.dataset !== 'csv' && <button className="ghost quant-seed" type="button" onClick={() => change('seed', s.seed + 1)}>Resample · seed {s.seed}</button>}
+    {s.dataset !== 'csv' && <button className="ghost quant-seed" type="button" onClick={() => change('seed', s.seed + 1)}>Draw a new sample</button>}
     {topic === 'overfitting' && <button className="ghost" type="button" onClick={openOverfit}>Open Overfitting Visualizer</button>}
   </>;
   if (topic === 'quality') {
