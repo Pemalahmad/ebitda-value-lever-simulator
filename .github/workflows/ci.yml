@@ -36,6 +36,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: npm run pulse
+      - name: Refresh GCC market history for Quant Lab (keeps the last good file for any listing that fails)
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: npm run gcc-history
       - run: npm test
       - name: Lint agent skills
         run: npm run lint:skills

@@ -23,31 +23,35 @@ try {
   const strategyTable = replay.getByRole('region', { name: 'Strategy comparison' });
   const equity = chart('Net strategy equity · holdout');
   await equity.waitFor();
-  assert.match(await replay.locator('.replay-close').innerText(), /52\.6\s+SAR/);
-  assert.match(await replay.locator('.replay-tape').innerText(), /2,577/);
-  const sourceResponse = await page.request.get(new URL('market-history/sa-1120.json', base).href);
+  // The UAE (Emaar on the Dubai Financial Market) opens by default with live-refreshed history.
+  await replay.getByRole('heading', { name: 'EMAAR', exact: true }).waitFor();
+  const sourceResponse = await page.request.get(new URL('market-history/ae-EMAAR.json', base).href);
   assert.equal(sourceResponse.status(), 200);
   const sourceRows = await sourceResponse.json();
-  assert.deepEqual(sourceRows.at(-1), ['2020-04-23', 52.6, 5644248]);
+  const [lastDay, lastClose] = sourceRows.at(-1);
+  const fmt = new Intl.NumberFormat('en', { maximumFractionDigits: 4 }).format;
+  const dayText = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(Date.parse(lastDay));
+  assert.match(await replay.locator('.replay-close').innerText(), new RegExp(`${fmt(lastClose).replace('.', '\\.')}\\s+AED`));
+  assert.match(await replay.locator('.replay-tape').innerText(), new RegExp(new Intl.NumberFormat('en').format(sourceRows.length)));
   const holdoutStart = 22 + Math.floor((sourceRows.length - 22) * .65) - 1;
   const expected = new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format(
-    (52.6 / sourceRows[holdoutStart][1] - 1) * 100);
+    (lastClose / sourceRows[holdoutStart][1] - 1) * 100);
   assert.equal(await strategyTable.getByRole('row', { name: /^Buy and hold/ }).getByRole('cell').first().innerText(), `${expected}%`);
   assert.equal(await strategyTable.locator('tbody tr').count(), 3);
   const cursor = replay.getByRole('slider', { name: /^Inspect session/ });
   await cursor.press('Home');
-  assert.notEqual(await cursor.getAttribute('aria-valuetext'), '23 Apr 2020');
+  assert.notEqual(await cursor.getAttribute('aria-valuetext'), dayText);
   const marketTrace = replay.getByRole('button', { name: /^Buy and hold/ });
   assert.match(await marketTrace.innerText(), /100/);
   await marketTrace.click();
   assert.equal(await strategyTable.locator('tbody tr').count(), 2);
   await marketTrace.click();
   await cursor.press('End');
-  assert.equal(await cursor.getAttribute('aria-valuetext'), '23 Apr 2020');
+  assert.equal(await cursor.getAttribute('aria-valuetext'), dayText);
 
-  await replay.getByLabel('Second listing for spread').selectOption('2222');
+  await replay.getByLabel('Second listing for spread').selectOption('ae-EMIRATESNBD');
   await strategyTable.getByRole('row', { name: /^Market-neutral spread/ }).waitFor();
-  assert.match(await replay.locator('.replay-tape').innerText(), /97/);
+  assert.match(await replay.locator('.replay-tape').innerText(), /Aligned sessions/);
   await replay.getByRole('button', { name: 'Full window' }).click();
   await chart('Net strategy equity · full window').waitFor();
   const trend = strategyTable.getByRole('row', { name: /^Long \/ flat momentum/ }).getByRole('cell').first();
@@ -58,11 +62,12 @@ try {
   await chart('Strategy drawdown · full window').waitFor();
   await replay.getByRole('button', { name: 'Closing price' }).click();
   await chart('Historical closing prices').waitFor();
-  await replay.getByLabel('Saudi listing').selectOption('2222');
-  await replay.getByRole('heading', { name: '2222', exact: true }).waitFor();
-  assert.match(await replay.locator('.replay-close').innerText(), /30\s+SAR/);
+  for (const [country, currency] of [['SA', 'SAR'], ['QA', 'QAR'], ['KW', 'KWD'], ['BH', 'BHD'], ['AE', 'AED']]) {
+    await replay.getByLabel('Market', { exact: true }).selectOption(country);
+    await replay.locator('.replay-close').getByText(currency).waitFor();
+  }
   await replay.getByRole('button', { name: 'Net equity' }).click();
-  await replay.getByLabel('From', { exact: true }).fill('2020-04-01');
+  await replay.getByLabel('From', { exact: true }).fill(new Date(Date.parse(lastDay) - 30 * 86_400_000).toISOString().slice(0, 10));
   await replay.getByRole('status').getByText(/at least 60 matching sessions/).waitFor();
   await replay.getByRole('button', { name: 'Reset dates' }).click();
   await chart('Net strategy equity · full window').waitFor();
@@ -73,7 +78,7 @@ try {
     return document.documentElement.scrollWidth <= innerWidth && lab.scrollWidth <= lab.clientWidth + 1;
   }), 'Market Replay fits a 320px viewport');
   await page.setViewportSize({ width: 1440, height: 920 });
-  await replay.getByRole('button', { name: 'Import GCC data' }).click();
+  await replay.getByRole('button', { name: 'Import a CSV' }).click();
   assert.equal(await replay.getByLabel('GCC exchange').locator('option').count(), 7);
   await replay.getByLabel('GCC exchange').selectOption('XSAU');
   const tradingRows = sourceRows.slice(-180).reverse().map((row) => row.join(','));
@@ -82,7 +87,7 @@ try {
   });
   await replay.getByLabel('Primary daily price CSV').setInputFiles(venueCsv(tradingRows));
   await chart('Net strategy equity · full window').waitFor();
-  assert.match(await replay.locator('.replay-close').innerText(), /52\.6\s+SAR/);
+  assert.match(await replay.locator('.replay-close').innerText(), new RegExp(`${fmt(lastClose).replace('.', '\\.')}\\s+SAR`));
   await replay.getByLabel('Primary daily price CSV').setInputFiles(venueCsv([tradingRows[0], ...tradingRows]));
   await replay.getByRole('alert').getByText(/duplicate dates/).waitFor();
   assert.equal(await strategyTable.count(), 0);

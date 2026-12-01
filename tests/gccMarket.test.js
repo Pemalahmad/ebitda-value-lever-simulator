@@ -11,18 +11,27 @@ const window = { start: tradingDate(dates[0]), end: tradingDate(dates.at(-1)), l
 const csvRows = closes.map(({ time, close }) => `${tradingDate(time)},${close},${close / 2},15000`);
 const csv = (rows) => ['Trading Date,Closing Price,Adj Close,Volume Traded', ...rows].join('\n');
 
-test('all bundled listings match their manifest and retain independent historical reference closes', () => {
-  const { instruments, version } = read('catalog.json');
-  assert.equal(version, 5);
-  assert.equal(instruments.length, 18);
+test('bundled GCC history covers the UAE and four more markets, decodes cleanly and is recent', () => {
+  const { instruments, version, updated } = read('catalog.json');
+  assert.equal(version, 6);
+  assert.deepEqual([...new Set(instruments.map(({ country }) => country))].sort(), ['AE', 'BH', 'KW', 'QA', 'SA']);
+  assert.ok(instruments.some(({ id }) => id === 'ae-EMAAR'), 'UAE default listing is bundled');
   for (const instrument of instruments) {
-    const bars = decodeGccArchive(read(`sa-${instrument.symbol}.json`), instrument);
+    assert.match(instrument.id, /^[a-z]{2}-[A-Z0-9]{1,12}$/);
+    assert.ok(GCC_EQUITY_VENUES[instrument.venue], `${instrument.id} has a known venue`);
+    const bars = decodeGccArchive(read(`${instrument.id}.json`), instrument);
     assert.equal(bars.length, instrument.count);
-    assert.equal(tradingDate(bars.at(-1).time), '2020-04-23');
+    assert.ok(Date.parse(updated) - bars.at(-1).time < 21 * 86_400_000, `${instrument.id} reaches the catalog date`);
   }
-  assert.deepEqual(read('sa-2222.json').at(-1), ['2020-04-23', 30, 4681528]);
-  assert.deepEqual(read('sa-1120.json').at(-1), ['2020-04-23', 52.6, 5644248]);
   assert.throws(() => decodeGccArchive([], instruments[0]), /catalog/);
+});
+
+test('GCC history fetch keeps one row per session, skips gaps and converts Kuwaiti fils to dinars', async () => {
+  const { toRows } = await import('../scripts/fetch-gcc-history.mjs');
+  const t = (d) => Date.parse(`${d}T09:00:00Z`) / 1000;
+  const rows = toRows({ timestamp: [t('2026-11-30'), t('2026-11-27'), t('2026-11-27'), t('2026-12-01')],
+    indicators: { quote: [{ close: [885, null, 880, 0], volume: [10, 5, 6, 7] }] } }, 1000);
+  assert.deepEqual(rows, [['2026-11-27', 0.88, 6], ['2026-11-30', 0.885, 10]]);
 });
 
 test('GCC daily price imports use the selected column, validate dates and sort newest-first CSVs', () => {
