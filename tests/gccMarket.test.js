@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { compareGccStrategies, decodeGccArchive, GCC_EQUITY_VENUES, parseGccPriceCsv, tradingDate } from '../src/engine/index.js';
+import { compareGccStrategies, decodeGccArchive, decodeGccBars, GCC_EQUITY_VENUES, parseGccPriceCsv, tradingDate } from '../src/engine/index.js';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../public/market-history/${file}`, import.meta.url)));
 const dates = Array.from({ length: 150 }, (_, index) => Date.UTC(2025, 0, index + 1))
@@ -13,7 +13,7 @@ const csv = (rows) => ['Trading Date,Closing Price,Adj Close,Volume Traded', ...
 
 test('bundled GCC history covers the UAE and four more markets, decodes cleanly and is recent', () => {
   const { instruments, version, updated } = read('catalog.json');
-  assert.equal(version, 6);
+  assert.equal(version, 7);
   assert.deepEqual([...new Set(instruments.map(({ country }) => country))].sort(), ['AE', 'BH', 'KW', 'QA', 'SA']);
   assert.ok(instruments.some(({ id }) => id === 'ae-EMAAR'), 'UAE default listing is bundled');
   for (const instrument of instruments) {
@@ -26,12 +26,22 @@ test('bundled GCC history covers the UAE and four more markets, decodes cleanly 
   assert.throws(() => decodeGccArchive([], instruments[0]), /catalog/);
 });
 
-test('GCC history fetch keeps one row per session, skips gaps and converts Kuwaiti fils to dinars', async () => {
+test('fetch rows are adjusted OHLCV, valid, deduped and fils-converted', async () => {
   const { toRows } = await import('../scripts/fetch-gcc-history.mjs');
   const t = (d) => Date.parse(`${d}T09:00:00Z`) / 1000;
-  const rows = toRows({ timestamp: [t('2026-11-30'), t('2026-11-27'), t('2026-11-27'), t('2026-12-01')],
-    indicators: { quote: [{ close: [885, null, 880, 0], volume: [10, 5, 6, 7] }] } }, 1000);
-  assert.deepEqual(rows, [['2026-11-27', 0.88, 6], ['2026-11-30', 0.885, 10]]);
+  const rows = toRows({ timestamp: [t('2026-11-27'), t('2026-11-30'), t('2026-12-01')],
+    indicators: { quote: [{ open: [900, 880, 10], high: [910, 890, 9], low: [870, 870, 8], close: [880, 885, 9], volume: [6, 10, 7] }],
+      adjclose: [{ adjclose: [440, null, 9] }] } }, 1000);
+  assert.deepEqual(rows, [['2026-11-27', 0.45, 0.455, 0.435, 0.44, 6], ['2026-11-30', 0.88, 0.89, 0.87, 0.885, 10]]);
+});
+
+test('every bundled listing decodes to valid OHLC bars', () => {
+  const { instruments } = read('catalog.json');
+  for (const i of instruments) {
+    const bars = decodeGccBars(read(`${i.id}.json`), i);
+    assert.equal(bars.length, i.count);
+    for (const b of bars) assert.ok(b.low <= Math.min(b.open, b.close) && Math.max(b.open, b.close) <= b.high && b.low > 0, i.id);
+  }
 });
 
 test('GCC daily price imports use the selected column, validate dates and sort newest-first CSVs', () => {

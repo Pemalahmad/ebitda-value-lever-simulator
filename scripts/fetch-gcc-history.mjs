@@ -49,15 +49,22 @@ const day = (seconds) => new Date(seconds * 1000).toISOString().slice(0, 10);
 const round = (value) => Math.round(value * 10_000) / 10_000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Adjusted OHLCV rows: each bar's prices are scaled by Yahoo's adjclose/close for that day
+// (dividends, splits and bonus shares), then by `divisor`. Days with a missing adjclose keep
+// factor 1. Rows that are not internally consistent OHLC are dropped.
 export function toRows(result, divisor = 1) {
   const times = result?.timestamp ?? [];
   const quote = result?.indicators?.quote?.[0] ?? {};
+  const adj = result?.indicators?.adjclose?.[0]?.adjclose ?? [];
   const byDay = new Map();
   times.forEach((time, i) => {
-    const close = quote.close?.[i];
-    if (!Number.isFinite(close) || close <= 0) return;
+    const raw = [quote.open?.[i], quote.high?.[i], quote.low?.[i], quote.close?.[i]];
+    if (!raw.every((v) => Number.isFinite(v) && v > 0)) return;
+    const factor = Number.isFinite(adj[i]) && adj[i] > 0 ? adj[i] / raw[3] : 1;
+    const [open, high, low, close] = raw.map((v) => round(v * factor / divisor));
+    if (!(low <= Math.min(open, close) && Math.max(open, close) <= high)) return;
     const volume = quote.volume?.[i];
-    byDay.set(day(time), [day(time), round(close / divisor), Number.isFinite(volume) && volume >= 0 ? volume : null]);
+    byDay.set(day(time), [day(time), open, high, low, close, Number.isFinite(volume) && volume >= 0 ? volume : null]);
   });
   return [...byDay.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
 }
@@ -108,9 +115,9 @@ async function main() {
   const catalog = {
     source: 'https://finance.yahoo.com/',
     provider: 'Yahoo Finance daily chart history',
-    version: 6,
+    version: 7,
     updated: new Date().toISOString().slice(0, 10),
-    adjustment: 'Unadjusted closing prices',
+    adjustment: 'Adjusted for dividends, splits and bonus shares',
     instruments,
   };
   await writeFile(`${OUT}catalog.json`, `${JSON.stringify(catalog, null, 1)}\n`);
