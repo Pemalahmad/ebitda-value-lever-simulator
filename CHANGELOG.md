@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.28.0 (2026-12-01): GCC fund moves in the Quant Lab
+
+- **GCC fund moves:** a new Quant Lab workspace for PIF, ADIA, Mubadala, ADQ, QIA, KIA, the Investment Corporation of Dubai and the Oman Investment Authority. Each move shows the fund, the direction (buy, sell, raise, partner, launch), whether it is announced or only reported, where the target is, the size in AED where the headline states one, the number of reports, and the portfolio sectors and Dubai listings it touches. Sort biggest or latest first; filter by direction or by fund. A side panel counts each fund's moves, buys, sells and stated sizes. The rules are written out under the list.
+- **Sources:** three Google News searches for the funds (37 sources in all). Fund headlines are kept for 90 days, so the history grows with each refresh.
+- **Deal flow:** the same story told in different words now merges when the headlines share a distinctive name (the Newcastle United stake sale was three entries, now one with its report count). Ports and airports now map to the urban-services sector.
+- New engine module `funds.js` (`fundMoves`, `fundSummary`, `fundOf`, `fundAction`) with tests; the Quant Lab smoke test opens the new workspace and checks the fund filter.
+
 ## 1.27.1 (2026-12-01): Charts follow the light and dark theme
 
 - Quant Lab Charts, the studies (Monte Carlo, CLT, overfitting, frontier, distribution, regression) and the explorer charts used a dark chart palette in both themes. They now have a light set (white panel, near-black text, green and red candles, amber signals) and keep the dark night-desk set in dark mode. Switching theme repaints the canvas chart at once, without a reload.

@@ -3,7 +3,7 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-229%20passing-1b9a59)
+![Tests](https://img.shields.io/badge/tests-235%20passing-1b9a59)
 ![Checks](https://img.shields.io/badge/workbook%20checks-90-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
@@ -46,7 +46,7 @@ A **Checks** button in the top bar runs 90 consistency checks across all five ta
 
 ### Live Market
 
-Refreshed every 15 minutes during GCC trading hours (every six hours otherwise) from 34 sources: delayed prices, local and maritime news, and GCC deal searches. An open page picks up each refresh within a minute and flashes the prices that moved.
+Refreshed every 15 minutes during GCC trading hours (every six hours otherwise) from 37 sources: delayed prices, local and maritime news, and GCC deal searches. An open page picks up each refresh within a minute and flashes the prices that moved.
 
 - **Since your last visit:** new deals, the biggest market moves and the change in the marked portfolio since you last opened the page (kept only in your browser).
 - **Portfolio, marked to market:** the six modelled businesses moved with their listed Dubai peers (Emaar Development, Emaar Properties, DEWA, Salik, MSCI UAE) over 1 day to 3 months, with the rule and a worked example shown.
@@ -121,7 +121,7 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 - **Stress matrix.** Compare up to 20 one-year scenarios in absolute return or against Hold. Select a cell to see the scenario P/L and the contribution of each factor.
 - **Saved cases.** Compare named snapshots in this browser or publish selected cases to a committee workspace. View-only links open the same value, cash and stress comparison on another device. Export the committee report or the underlying assumptions and results as JSON.
 - **Shared case reviews.** Set a voting deadline in Dubai time and send members a reminder through their workspace inbox. The chair opens sealed votes for discussion and records the final decision. Comparison exports include the final decisions for the selected cases.
-- **Quant Lab.** Backtest 40 listings across the UAE (Dubai Financial Market), Saudi Arabia, Qatar, Kuwait and Bahrain on daily closes since 2010, refreshed every six hours, or import a CSV for Oman or Abu Dhabi listings. Compare buy-and-hold, momentum, mean reversion and a two-stock spread on matching sessions. Press ⌘K (Ctrl+K) anywhere to jump to any tab, tool, research topic or listing chart. A Charts view draws candles with volume profile, liquidity pools, key levels, RSI, smart-money structure, confluence target zones and HTF sweep + CISD setups, and backtests three setups after costs. Seven explorer tools and 17 strategy research topics cover portfolio risk, validation, execution and more. [Quant Lab methods and CSV format](docs/quant-lab.md)
+- **Quant Lab.** Backtest 40 listings across the UAE (Dubai Financial Market), Saudi Arabia, Qatar, Kuwait and Bahrain on daily closes since 2010, refreshed every six hours, or import a CSV for Oman or Abu Dhabi listings. Compare buy-and-hold, momentum, mean reversion and a two-stock spread on matching sessions. Press ⌘K (Ctrl+K) anywhere to jump to any tab, tool, research topic or listing chart. A Charts view draws candles with volume profile, liquidity pools, key levels, RSI, smart-money structure, confluence target zones and HTF sweep + CISD setups, and backtests three setups after costs. **GCC fund moves** lists what PIF, ADIA, Mubadala, ADQ, QIA, KIA, ICD and the Oman Investment Authority are buying, selling and raising, read from the headlines with the stated size in AED. Seven explorer tools and 17 strategy research topics cover portfolio risk, validation, execution and more. [Quant Lab methods and CSV format](docs/quant-lab.md)
 - **Portfolio value:** each dot is 1% of portfolio EV. Hover a business to isolate it, click to open its value plan. Switch to the value bridge, the operating value or the plays.
 - **Consolidation:** an intercompany elimination helper with balance checks.
 - **Portfolio plays:** seven transparent corporate-finance plays (REIT carve-out, subsidiary IPO, land-bank JV, asset-light hospitality, platform consolidation, bolt-on M&A, master-planned launch).
@@ -244,7 +244,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 229 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 235 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API |
 | `npm run pulse` | Refreshes the Live Market snapshot |
@@ -314,7 +314,7 @@ data/pulse/              live market snapshot written by CI
 scripts/                 market refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   229 tests, including security and tooling
+tests/                   235 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 

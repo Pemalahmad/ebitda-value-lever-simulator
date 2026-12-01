@@ -39,7 +39,7 @@ export function PortfolioView({ live, investment, setInvestment, bySector, plays
         <button key={id} type="button" onClick={() => document.getElementById(id)?.scrollIntoView({ block: 'start' })}>{label}</button>)}</nav>
     </header>
 
-    <PortfolioLab view={labView} setView={setLabView} portfolio={portfolio} onToggle={toggle}
+    <PortfolioLab pulse={live?.pulse} view={labView} setView={setLabView} portfolio={portfolio} onToggle={toggle}
       review={review} reference={reference} setReference={setReference} caseDraft={{ bySector, plays, investment: investment.input }}
       canLoadCase={investment.ballots.length === 0} onLoadCase={onLoadCase} caseInvitation={caseInvitation} clearInvitation={clearInvitation} />
 

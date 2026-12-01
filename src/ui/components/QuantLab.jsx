@@ -5,16 +5,17 @@ import { EXPLORERS, Explorers } from './quant/Explorers.jsx';
 import { Research } from './quant/Research.jsx';
 import { Select } from './quant/QuantChart.jsx';
 import { MarketReplay } from './quant/MarketReplay.jsx';
+import { FundMoves } from './quant/FundMoves.jsx';
 
 import { QUANT_WORKSPACES as WORKSPACES } from '../routes.js';
 
-export default function QuantLab() {
+export default function QuantLab({ pulse }) {
   const [workspace, setWorkspace] = useState('replay');
   const [tool, setTool] = useState('charts');
   useEffect(() => onNavigation(['workspace', 'tool'], ({ workspace: w, tool: t }) => { if (w) setWorkspace(w); if (t) setTool(t); }), []);
   return <div className="quant-lab">
     <header className="quant-heading">
-      <div><h3>Quant Lab</h3><p>Backtest GCC equities and explore portfolio risk.</p></div>
+      <div><h3>Quant Lab</h3><p>Backtest GCC equities, explore portfolio risk and follow the region's funds.</p></div>
       <div className="quant-workspaces" data-selected={workspace}>
         <Segmented value={workspace} onChange={setWorkspace} options={WORKSPACES} label="Quant Lab workspace" />
       </div>
@@ -29,5 +30,6 @@ export default function QuantLab() {
     <div hidden={workspace !== 'research'}>
       <Research openOverfit={() => { setTool('overfit'); setWorkspace('explore'); }} />
     </div>
+    {workspace === 'funds' && <FundMoves pulse={pulse} />}
   </div>;
 }
