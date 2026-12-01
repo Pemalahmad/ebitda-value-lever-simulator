@@ -2,7 +2,7 @@
 // Three stacked canvases: `base` (grid, profile, zones, candles), `marks` (signals, labels)
 // and `cross` (crosshair). Colours come from the --chart-* tokens on the wrapper.
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { initialView, zoomView, panView, priceScale, niceTicks, timeTicks, visibleRange } from './viewport.js';
+import { initialView, zoomView, panView, priceScale, niceTicks, timeTicks, visibleRange, alpha } from './viewport.js';
 
 const AXIS = 64;
 const TIME_AXIS = 22;
@@ -18,12 +18,16 @@ function tokens(el) {
     up: v('--chart-up'), down: v('--chart-down'), signal: v('--chart-signal'), font: getComputedStyle(document.body).fontFamily };
 }
 
-function setup(canvas, width, height) {
-  const ratio = window.devicePixelRatio || 1;
-  canvas.width = Math.round(width * ratio);
-  canvas.height = Math.round(height * ratio);
-  canvas.style.width = `${width}px`;
-  canvas.style.height = `${height}px`;
+// Resizes the backing store only when the size or pixel ratio changed; otherwise just clears.
+function setup(canvas, width, height, ratio) {
+  const w = Math.round(width * ratio);
+  const h = Math.round(height * ratio);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+  }
   const ctx = canvas.getContext('2d');
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, width, height);
@@ -31,11 +35,6 @@ function setup(canvas, width, height) {
 }
 
 const tone = (t, name) => (name === 'up' ? t.up : name === 'down' ? t.down : name === 'signal' ? t.signal : t.muted);
-const alpha = (hex, a) => {
-  const h = hex.replace('#', '');
-  const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
-};
 
 export function layout(width, height, rsiShare) {
   const plotW = Math.max(10, width - AXIS);
@@ -51,6 +50,17 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
   const marks = useRef(null);
   const cross = useRef(null);
   const [width, setWidth] = useState(0);
+  const [ratio, setRatio] = useState(() => (typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1));
+  // Redraw sharp when the window moves to a screen with a different pixel ratio, or on browser zoom.
+  useEffect(() => {
+    const query = window.matchMedia?.(`(resolution: ${ratio}dppx)`);
+    if (!query) return undefined;
+    const change = () => setRatio(window.devicePixelRatio || 1);
+    query.addEventListener('change', change);
+    return () => query.removeEventListener('change', change);
+  }, [ratio]);
+  const splitDrag = useRef(null);
+  useEffect(() => () => splitDrag.current?.(), []);
   const [hover, setHover] = useState(null);
   const drag = useRef(null);
   // Latest view, updated as soon as an input event moves it, so rapid wheel or key events
@@ -85,7 +95,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
     const frame = requestAnimationFrame(() => {
       const t = tokens(wrap.current);
       const g = geometry();
-      const ctx = setup(base.current, width, height);
+      const ctx = setup(base.current, width, height, ratio);
       ctx.fillStyle = t.bg;
       ctx.fillRect(0, 0, width, height);
       ctx.font = `10.5px ${t.font}`;
@@ -203,7 +213,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [bars, overlays, view, width, height, share]);
+  }, [bars, overlays, view, width, height, share, ratio]);
 
   // Signal layer: lines and labelled marks.
   useEffect(() => {
@@ -211,7 +221,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
     const frame = requestAnimationFrame(() => {
       const t = tokens(wrap.current);
       const g = geometry();
-      const ctx = setup(marks.current, width, height);
+      const ctx = setup(marks.current, width, height, ratio);
       ctx.save();
       ctx.beginPath(); ctx.rect(0, g.priceTop, g.plotW, g.priceH); ctx.clip();
       ctx.font = `10.5px ${t.font}`;
@@ -253,13 +263,13 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
       ctx.restore();
     });
     return () => cancelAnimationFrame(frame);
-  }, [bars, overlays, view, width, height, share]);
+  }, [bars, overlays, view, width, height, share, ratio]);
 
   // Crosshair layer.
   useEffect(() => {
     if (!width) return;
     const t = tokens(wrap.current);
-    const ctx = setup(cross.current, width, height);
+    const ctx = setup(cross.current, width, height, ratio);
     if (!hover) return;
     const g = geometry();
     ctx.strokeStyle = alpha(t.text, .35);
@@ -276,14 +286,17 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
       ctx.textBaseline = 'middle';
       ctx.fillText(num.format(Number(price.toPrecision(5))), g.plotW + 7, hover.y);
     }
-  }, [hover, width, height, view, bars, share]);
+  }, [hover, width, height, view, bars, share, ratio]);
 
   const indexAt = (clientX) => {
     const rect = wrap.current.getBoundingClientRect();
     const g = layout(width, height, share);
     return Math.max(0, Math.min(bars.length - 1, Math.floor(view.start + (clientX - rect.left) / g.plotW * (view.end - view.start))));
   };
+  // A plain wheel zooms only once the chart has focus (click it first); otherwise the page scrolls.
+  // Trackpad pinch arrives as a ctrl-wheel and always zooms.
   const onWheel = (event) => {
+    if (!(event.ctrlKey || event.metaKey) && document.activeElement !== wrap.current) return;
     event.preventDefault();
     const rect = wrap.current.getBoundingClientRect();
     const g = layout(width, height, share);
@@ -330,14 +343,31 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
     event.preventDefault();
     move(actions[event.key]());
   };
+  const clampShare = (v) => Math.min(.45, Math.max(.12, v));
   const onSplitter = (event) => {
     event.preventDefault();
     event.stopPropagation();
+    splitDrag.current?.();
     const rect = wrap.current.getBoundingClientRect();
-    const move = (e) => onRsiShare?.(Math.min(.45, Math.max(.12, (rect.bottom - TIME_AXIS - e.clientY) / (rect.height - TIME_AXIS))));
-    const stop = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', stop); };
-    addEventListener('pointermove', move);
+    const follow = (e) => onRsiShare?.(clampShare((rect.bottom - TIME_AXIS - e.clientY) / (rect.height - TIME_AXIS)));
+    const stop = () => {
+      removeEventListener('pointermove', follow);
+      removeEventListener('pointerup', stop);
+      removeEventListener('pointercancel', stop);
+      splitDrag.current = null;
+    };
+    addEventListener('pointermove', follow);
     addEventListener('pointerup', stop);
+    addEventListener('pointercancel', stop);
+    splitDrag.current = stop;
+  };
+  const onSplitterKey = (event) => {
+    const steps = { ArrowUp: .02, ArrowDown: -.02, PageUp: .08, PageDown: -.08 };
+    const next = event.key === 'Home' ? .12 : event.key === 'End' ? .45 : steps[event.key] != null ? clampShare(rsiShare + steps[event.key]) : null;
+    if (next == null) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onRsiShare?.(next);
   };
 
   const hb = hover ? bars[hover.index] : bars.at(-1);
@@ -359,7 +389,8 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
       {hb.volume != null && <span>Vol <b>{vol.format(hb.volume)}</b></span>}
     </div>}
     {showRsi && g && <div className="chart-splitter" style={{ top: g.rsiTop - 8, width: g.plotW }} onPointerDown={onSplitter}
-      role="separator" aria-orientation="horizontal" aria-label="Resize RSI pane" />}
+      onKeyDown={onSplitterKey} tabIndex={0} role="separator" aria-orientation="horizontal" aria-label="Resize RSI pane"
+      aria-valuemin={12} aria-valuemax={45} aria-valuenow={Math.round(rsiShare * 100)} aria-valuetext={`RSI pane ${Math.round(rsiShare * 100)}% of the chart`} />}
     {overlays.summary?.length > 0 && <ul className="visually-hidden">{overlays.summary.map((s) => <li key={s}>{s}</li>)}</ul>}
   </div>;
 }

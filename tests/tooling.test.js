@@ -123,3 +123,11 @@ test('papercuts: the summary groups by area, busiest first, newest first', () =>
   ].join('\n'));
   assert.equal(summarise([]), 'papercuts: none logged');
 });
+
+test('dependencies and build output are never tracked, even as symlinks', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const tracked = execFileSync('git', ['ls-files', '--', 'node_modules', 'dist'], { encoding: 'utf8' }).trim();
+  assert.equal(tracked, '');
+  const ignore = (await import('node:fs')).readFileSync('.gitignore', 'utf8').split('\n').map((l) => l.trim());
+  assert.ok(ignore.includes('node_modules'), '.gitignore lists node_modules without a trailing slash, so links are ignored too');
+});

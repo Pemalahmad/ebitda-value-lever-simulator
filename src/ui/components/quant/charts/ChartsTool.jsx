@@ -59,11 +59,14 @@ export function ChartsTool({ settings: s, update }) {
   const listing = useListing(s.id);
   const daily = listing.bars;
   const bars = useMemo(() => (!daily ? null : s.timeframe === 'D' ? daily : resample(daily, s.timeframe)), [daily, s.timeframe]);
-  const [view, setView] = useState(null);
+  // The view belongs to one bar series: a new listing or timeframe starts from its own latest
+  // 120 bars in the same render, never from the previous series' range.
+  const [viewState, setViewState] = useState({ bars: null, view: null });
+  const view = !bars ? null : viewState.bars === bars ? viewState.view : initialView(bars.length);
+  const setView = (next) => setViewState({ bars, view: next });
   const [rsiShare, setRsiShare] = useState(.22);
   const [period, setPeriod] = useState('holdout');
   const [family, setFamily] = useState('cisd');
-  useEffect(() => { if (bars) setView(initialView(bars.length)); }, [bars]);
 
   const ctx = useMemo(() => (bars ? chartContext(bars) : null), [bars]);
   const rsi = useMemo(() => (bars ? rsiSeries(bars) : null), [bars]);
@@ -162,7 +165,7 @@ export function ChartsTool({ settings: s, update }) {
       {bars && view ? <ChartCanvas bars={bars} overlays={overlays} view={view} onView={setView} height={500} label={label}
         rsiShare={rsiShare} onRsiShare={setRsiShare} />
         : <div className="quant-charts-placeholder" role={listing.error ? 'alert' : 'status'}>{listing.error ?? 'Loading market history…'}</div>}
-      <p className="quant-charts-hint">Scroll or pinch to zoom, drag to pan, arrow keys and + / − on the chart, double-click to reset.
+      <p className="quant-charts-hint">Click the chart, then scroll to zoom (or pinch), drag to pan, use the arrow keys and + / −; double-click to reset.
         {s.timeframe !== 'D' && ' HTF sweep + CISD and backtest trades confirm on daily bars; switch to 1D to see them.'}
         {bars && !enough && ' Not enough history on this timeframe for RSI, levels and zones.'}</p>
     </section>

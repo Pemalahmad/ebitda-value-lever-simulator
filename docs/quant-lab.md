@@ -13,7 +13,7 @@ To refresh the bundled files locally, run `npm run gcc-history`. `catalog.json` 
 
 ## Charts
 
-Charts is the first Explorers tool. It draws daily, weekly or monthly candles for any bundled GCC listing (prices adjusted for dividends, splits and bonus shares) on a dark chart panel, with volume under the candles. Scroll or pinch to zoom, drag to pan, use the arrow keys and + / − with the chart focused, and double-click to reset to the latest 120 bars. Every overlay uses only bars up to the one it is drawn on, so nothing on the chart looks ahead.
+Charts is the first Explorers tool. It draws daily, weekly or monthly candles for any bundled GCC listing (prices adjusted for dividends, splits and bonus shares) on a dark chart panel, with volume under the candles. Click the chart, then scroll to zoom (pinch always zooms), drag to pan, use the arrow keys and + / − with the chart focused, resize the RSI pane by dragging or with the arrow keys on its divider, and double-click to reset to the latest 120 bars. Every overlay uses only bars up to the one it is drawn on, so nothing on the chart looks ahead.
 
 | Overlay | Definition |
 | --- | --- |
