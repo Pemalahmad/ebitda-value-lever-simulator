@@ -3,6 +3,9 @@ import React, { useMemo, useState } from 'react';
 import { fmt, newcoPlan, NEWCO_PRESETS, NEWCO_FIELDS } from '../../engine/index.js';
 import { Card, CardHead, KpiStrip, Waterfall, DotColumns, FolderTabs, Segmented, Status, Pill } from './Dots.jsx';
 
+// The value as people read it, shown beside the slider and announced by screen readers.
+const fieldText = (f, v) => (f.unit === 'AED m' ? `AED ${v}m` : `${v}${f.unit.startsWith('%') ? '%' : f.unit === 'x' ? 'x' : ` ${f.unit}`}`);
+
 const { money } = fmt;
 const signed = (x) => money(x, { sign: true });
 const GROUPS = ['Revenue', 'Opex', 'Capex', 'Working capital', 'Valuation'];
@@ -38,8 +41,8 @@ export function NewcoCalc() {
           <CardHead title="Assumptions" sub="Tune any input; everything recalculates" />
           <FolderTabs value={group} onChange={setGroup} tabs={GROUPS.map((g) => ({ id: g, label: g }))} />
           <div className="newco-inputs">{NEWCO_FIELDS.filter((f) => f.group === group).map((f) => (
-            <label key={f.id} className="pp"><span className="pp-top"><span>{f.label}</span><b className="mono">{f.unit === 'AED m' ? `AED ${inp[f.id]}m` : `${inp[f.id]}${f.unit.startsWith('%') ? '%' : f.unit === 'x' ? 'x' : ` ${f.unit}`}`}</b></span>
-              <input type="range" min={f.min} max={f.max} step={f.step} value={inp[f.id]} onChange={(e) => set(f.id, Number(e.target.value))} /></label>
+            <label key={f.id} className="pp"><span className="pp-top"><span>{f.label}</span><b className="mono">{fieldText(f, inp[f.id])}</b></span>
+              <input type="range" min={f.min} max={f.max} step={f.step} value={inp[f.id]} aria-valuetext={fieldText(f, inp[f.id])} onChange={(e) => set(f.id, Number(e.target.value))} /></label>
           ))}</div>
           <p className="w-foot">{plan.checks.filter((c) => c.ok).length} of {plan.checks.length} plausibility checks pass. See the Checks tab below.</p>
         </Card>

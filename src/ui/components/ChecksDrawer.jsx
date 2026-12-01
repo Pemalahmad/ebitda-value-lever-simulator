@@ -1,5 +1,5 @@
 // Workbook checks: the logic checker and the missing-data finder for every tab, in one drawer.
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { logicChecks, dataGaps } from '../../engine/index.js';
 import { FolderTabs, Dot, Status } from './Dots.jsx';
 import OFFICIAL from '../../../data/market/dld-official.json';
@@ -27,18 +27,22 @@ export function ChecksButton({ result, onOpen }) {
 
 export function ChecksDrawer({ open, onClose, result }) {
   const [view, setView] = useState('issues');
+  const dialog = useRef(null);
+  // Native modal <dialog>: the browser traps focus, makes the page behind inert,
+  // closes on Escape and draws the backdrop in the top layer.
   useEffect(() => {
-    if (!open) return undefined;
-    const key = (e) => e.key === 'Escape' && onClose();
-    addEventListener('keydown', key);
-    return () => removeEventListener('keydown', key);
-  }, [open, onClose]);
+    const el = dialog.current;
+    if (!open || !el) return undefined;
+    const opener = document.activeElement;
+    if (!el.open) el.showModal();
+    return () => { if (el.open) el.close(); opener?.focus?.(); };
+  }, [open]);
   if (!open) return null;
   const list = view === 'all' ? result.checks : result.checks.filter((c) => c.status !== 'pass');
   const areas = [...new Set(list.map((c) => c.area))];
   return (
-    <div className="drawer-wrap" onClick={onClose}>
-      <aside className="drawer" role="dialog" aria-label="Workbook checks" onClick={(e) => e.stopPropagation()}>
+    <dialog ref={dialog} className="drawer-dialog" aria-label="Workbook checks" onClose={onClose} onClick={(e) => e.target === dialog.current && onClose()}>
+      <aside className="drawer">
         <header>
           <div><span className="w-eyebrow">Workbook consistency</span><h3>Checks across every tab</h3>
             <p>{result.checks.length} logic checks: <b className="pos">{result.checks.length - result.fails - result.warns} pass</b>, <b className="amber-t">{result.warns} to watch</b>, <b className="neg">{result.fails} failing</b>. {result.gaps.length} data gaps.</p></div>
@@ -57,6 +61,6 @@ export function ChecksDrawer({ open, onClose, result }) {
           ))}
         </div>
       </aside>
-    </div>
+    </dialog>
   );
 }
