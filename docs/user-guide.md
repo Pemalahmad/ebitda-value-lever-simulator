@@ -101,9 +101,16 @@ Cases saved under **This browser** stay on that device. **Load into Lab** restor
 ## Run a committee review on a shared case
 
 1. Open the workspace with its private editor link to act as chair. Under **Committee members**, create a voting link for each named member. Send each link privately to the named member. The same link works across the workspace’s case reviews. You can revoke or replace it while retaining their existing submissions.
-2. In **Shared cases**, choose **Review** on a case and **Start private voting**. Members open the case review, choose a vote and submit a comment. They can update their own submission while voting stays open. The chair sees the submission count.
+2. In **Shared cases**, choose **Review** on a case, set the **Voting deadline** in Dubai time and select a reminder lead time, then **Start private voting**. Members open the case review, choose a vote and submit a comment. They can update their own submission while voting stays open. The chair sees the submission count.
 3. Choose **Open discussion** and confirm. Voting closes and the chair and members can read the named votes, see their original comments and post discussion comments.
 4. Record the final outcome and rationale, with conditions and a follow-up date where applicable. The decision and case are retained in the workspace. View-only links can see the final decision, and comparison HTML and JSON exports include it.
+
+### Voting reminders and notifications
+
+- Members who still need to vote receive a reminder in **Notifications** before the deadline. Choose 15 minutes, 1 hour, 24 hours or 48 hours in the review.
+- The chair’s inbox shows when all active named members have voted and when an outstanding deadline passes. Voting closes at the deadline. The chair can extend the deadline while votes are sealed, or open discussion to reveal the submissions.
+- Active members receive an inbox notification when the final decision is recorded. **Open review** marks a notice read and opens the case.
+- The inbox is tied to your workspace link. The scheduler queues notices while the Lab is closed, and they appear the next time you open the workspace.
 
 ## GCC investment review
 

@@ -1,6 +1,8 @@
 // Run against a built site with Playwright installed, or set PLAYWRIGHT_PATH.
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
+import { setTimeout as delay } from 'node:timers/promises';
+import { dubaiDeadlineInput } from '../src/ui/caseReview.js';
 import { CASE_BACKEND_KEY, CASE_BACKEND_ORIGIN } from '../src/config/caseBackend.js';
 
 const target = new URL(process.argv[2]);
@@ -29,6 +31,11 @@ const button = (page, name) => page.getByRole('button', { name, exact: true });
 const review = (page) => page.getByRole('region', { name: 'Case committee review' });
 const reviewButton = (page, name) => review(page).getByRole('button', { name, exact: true });
 const linkParams = (url) => new URLSearchParams(new URL(url).hash.slice(1));
+const inbox = (page) => page.getByRole('region', { name: 'Committee notifications' });
+const openInbox = async (page) => {
+  const section = inbox(page).locator('details');
+  if (!(await section.evaluate((node) => node.open))) await section.locator('summary').click();
+};
 const seen = async (page, text) => review(page).getByText(text, { exact: true }).waitFor();
 const rpc = async (kind, session, action, value = null) => {
   const response = await fetch(`${CASE_BACKEND_ORIGIN}/rest/v1/rpc/portfolio_case_${kind}`, {
@@ -59,6 +66,9 @@ try {
   await chair.getByLabel('Case name', { exact: true }).fill(caseName);
   await button(chair, 'Save shared case').click();
   await button(chair, `Review ${caseName}`).click();
+  const planned = new Date(Date.now() + 3 * 60 * 60 * 1000);
+  await review(chair).getByLabel('Voting deadline (Dubai time)', { exact: true }).fill(dubaiDeadlineInput(planned));
+  await review(chair).getByLabel('Reminder for members without a vote', { exact: true }).selectOption('15');
   await reviewButton(chair, 'Start private voting').click();
   await seen(chair, 'Collecting private votes');
 
@@ -103,6 +113,19 @@ try {
   assert.equal(sealed.submitted, 2);
   assert.equal(sealed.votes, undefined);
   assert.equal(sealed.ownVote, undefined);
+  assert.ok(sealed.deadlineAt && !sealed.votingExpired);
+  assert.equal(sealed.reminderMinutes, 15);
+  assert.deepEqual(list.notifications.map(({ kind }) => kind), ['all_voted']);
+  assert.equal(list.unreadNotifications, 1);
+  const allVoted = list.notifications[0];
+  assert.equal(allVoted.submitted, 2);
+  await ok('review', firstAccess, 'read_notice', { id: allVoted.id });
+  assert.equal((await ok('workspace', editorAccess, 'list', null)).unreadNotifications, 1);
+  await button(chair, 'Refresh shared cases').click();
+  await openInbox(chair);
+  await inbox(chair).getByText('Everyone has voted', { exact: true }).waitFor();
+  await button(chair, 'Mark all read').click();
+  await inbox(chair).getByText('1 unread', { exact: true }).waitFor({ state: 'detached' });
   const first = await ok('review', firstAccess, 'read', { caseId });
   assert.equal(first.ownVote.comment, privateFirst);
   assert.ok(!JSON.stringify(first).includes(privateSecond));
@@ -152,6 +175,18 @@ try {
   const final = await ok('review', firstAccess, 'read', { caseId });
   assert.equal(final.decision.followUpDate, '2026-12-15');
   assert.equal(final.votes.length, 2);
+  for (const session of [firstAccess, otherAccess]) {
+    const memberList = await ok('workspace', session, 'list', null);
+    assert.deepEqual(memberList.notifications.map(({ kind }) => kind), ['decision_recorded']);
+    assert.ok(!JSON.stringify(memberList.notifications).includes(privateFirst));
+  }
+  assert.equal((await ok('workspace', viewerAccess, 'list', null)).notifications, undefined);
+  await button(member, 'Refresh shared cases').click();
+  await openInbox(member);
+  await inbox(member).getByText('Final decision recorded', { exact: true }).waitFor();
+  await inbox(member).getByRole('button', { name: 'Open review', exact: true }).click();
+  await seen(member, 'Final decision · Approve with conditions');
+  await inbox(member).getByText('1 unread', { exact: true }).waitFor({ state: 'detached' });
   const repeat = await rpc('review', editorAccess, 'decide', { caseId, position: 'decline' });
   assert.ok(repeat.status >= 400);
   assert.equal((await rpc('workspace', editorAccess, 'remove', caseId)).body.message, 'A case with a committee review cannot be deleted.');
@@ -181,9 +216,57 @@ try {
   assert.notEqual(replacement.get('access'), firstAccess.get('access'));
   const restored = await ok('review', replacement, 'read', { caseId });
   assert.equal(restored.votes.find((vote) => vote.name === 'Member A').comment, privateFirst);
+  // Test scheduled delivery with member browsers closed and without running the worker manually.
+  const reminderCase = { ...list.cases[0], id: crypto.randomUUID(), name: 'Committee scheduled reminder smoke case' };
+  const overdueCase = { ...list.cases[0], id: crypto.randomUUID(), name: 'Committee deadline expiry smoke case' };
+  for (const item of [reminderCase, overdueCase]) await ok('workspace', editorAccess, 'publish', item);
+  const cutoff = Date.now() + 22_000;
+  await ok('review', editorAccess, 'start', { caseId: reminderCase.id,
+    deadlineAt: new Date(cutoff + 15 * 60_000).toISOString(), reminderMinutes: 15 });
+  await ok('review', editorAccess, 'start', { caseId: overdueCase.id,
+    deadlineAt: new Date(cutoff).toISOString(), reminderMinutes: 15 });
+  await ok('review', replacement, 'vote', { caseId: reminderCase.id, position: 'approve', comment: 'Already submitted for reminder test.' });
+  await ok('review', replacement, 'vote', { caseId: overdueCase.id, position: 'hold', comment: 'Sealed at deadline.' });
+  assert.ok(!(await ok('workspace', otherAccess, 'list', null)).notifications.some(({ caseId: id }) => id === reminderCase.id));
+  const returnUrl = new URL(member.url());
+  await Promise.all(pages.map((page) => page.goto('about:blank')));
+
+  let deadlineNotice, reminderNotice;
+  const until = Date.now() + 120_000;
+  while (Date.now() < until) {
+    const [chairList, memberList] = await Promise.all([
+      ok('workspace', editorAccess, 'list', null), ok('workspace', otherAccess, 'list', null),
+    ]);
+    deadlineNotice = chairList.notifications.find(({ kind, caseId: id }) => kind === 'deadline_passed' && id === overdueCase.id);
+    reminderNotice = memberList.notifications.find(({ kind, caseId: id }) => kind === 'vote_reminder' && id === reminderCase.id);
+    if (deadlineNotice && reminderNotice) break;
+    await delay(2500);
+  }
+  assert.ok(deadlineNotice && reminderNotice, 'Scheduled worker delivered the deadline and reminder');
+  assert.equal(deadlineNotice.submitted, 1);
+  assert.equal(deadlineNotice.eligible, 2);
+  assert.ok(Date.parse(reminderNotice.createdAt) >= cutoff);
+  assert.ok(!(await ok('workspace', replacement, 'list', null)).notifications.some(({ caseId: id }) => id === reminderCase.id));
+  assert.equal((await rpc('review', otherAccess, 'vote', { caseId: overdueCase.id, position: 'hold', comment: 'Too late' })).body.message,
+    'The voting deadline has passed.');
+  const overdue = await ok('review', editorAccess, 'read', { caseId: overdueCase.id });
+  assert.equal(overdue.phase, 'collecting');
+  assert.equal(overdue.votingExpired, true);
+  assert.equal(overdue.votes, undefined);
+
+  await chair.goto(returnUrl.href);
+  await openInbox(chair);
+  await inbox(chair).getByText('Voting deadline passed', { exact: true }).waitFor();
+  await other.goto(otherLink);
+  await openInbox(other);
+  const reminderRow = inbox(other).getByRole('listitem').filter({ hasText: reminderCase.name });
+  await reminderRow.getByText('Voting reminder', { exact: true }).waitFor();
+  await reminderRow.getByRole('button', { name: 'Open review', exact: true }).click();
+  await seen(other, `Committee review · ${reminderCase.name}`);
   assert.deepEqual(errors, []);
   console.log('Verified two sealed votes and comments, including privacy from the chair and other members before discussion.');
   console.log('Verified chair-only reveal and decision, locked voting and final record, viewer-safe exports, reload and link revocation.');
+  console.log('Verified chair all-voted alert, scoped read receipts, durable final-decision alerts and offline scheduled reminders and cutoffs.');
 } finally {
   await browser.close();
 }

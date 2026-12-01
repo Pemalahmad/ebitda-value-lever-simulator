@@ -3,7 +3,7 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-128%20passing-1b9a59)
+![Tests](https://img.shields.io/badge/tests-130%20passing-1b9a59)
 ![Checks](https://img.shields.io/badge/workbook%20checks-89-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
@@ -116,7 +116,7 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 - **Allocation risk.** Plot Hold, Pilot and Full by expected return and stressed expected shortfall. Select an allocation to inspect headroom against the four risk limits.
 - **Stress matrix.** Compare up to 20 one-year scenarios in absolute return or against Hold. Select a cell to see the scenario P/L and the contribution of each factor.
 - **Saved cases.** Compare named snapshots in this browser or publish selected cases to a committee workspace. View-only links open the same value, cash and stress comparison on another device. Export the committee report or the underlying assumptions and results as JSON.
-- **Shared case reviews.** The chair gives members individual voting links, opens sealed votes for discussion, and records the final decision. Comparison exports include the final decisions for the selected cases.
+- **Shared case reviews.** Set a voting deadline in Dubai time and send members a reminder through their workspace inbox. The chair opens sealed votes for discussion and records the final decision. Comparison exports include the final decisions for the selected cases.
 - **Portfolio value:** each dot is 1% of portfolio EV. Hover a business to isolate it, click to open its value plan. Switch to the value bridge, the operating value or the plays.
 - **Consolidation:** an intercompany elimination helper with balance checks.
 - **Portfolio plays:** seven transparent corporate-finance plays (REIT carve-out, subsidiary IPO, land-bank JV, asset-light hospitality, platform consolidation, bolt-on M&A, master-planned launch).
@@ -134,6 +134,8 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 ![Saved cases with operating value, cash and stress results side by side](docs/screenshot-saved-cases.png)
 
 ![Shared case committee review and final decision](docs/screenshot-case-review.png)
+
+![Chair inbox showing completed voting and a passed deadline](docs/screenshot-review-notifications.png)
 
 ## Analysis toolkit
 
@@ -229,7 +231,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 128 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 130 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API |
 | `npm run pulse` | Refreshes the Live Market snapshot |
@@ -299,7 +301,7 @@ data/pulse/              live market snapshot written by CI
 scripts/                 market refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   128 tests, including security and tooling
+tests/                   130 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 

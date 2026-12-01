@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { REVIEW_PHASES, REVIEW_POSITIONS } from '../caseReview.js';
+import { REVIEW_PHASES, REVIEW_POSITIONS, VOTING_REMINDERS, dubaiDeadlineInput, votingDeadlineIso, votingDeadlineLabel } from '../caseReview.js';
 import { caseReviewRequest } from '../sharedCaseClient.js';
 import { Pill } from './Dots.jsx';
 
@@ -11,6 +11,29 @@ function Position({ label, value, setValue }) {
     <option value="">Choose a position</option>
     {Object.entries(REVIEW_POSITIONS).map(([id, title]) => <option key={id} value={id}>{title}</option>)}
   </select></label>;
+}
+
+function VotingSchedule({ review, busy, starting, submit, close }) {
+  const suggestion = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  const [date, setDate] = useState(() => dubaiDeadlineInput(review.deadlineAt ?? suggestion));
+  const [minutes, setMinutes] = useState(review.reminderMinutes ?? 1440);
+  const deadlineAt = votingDeadlineIso(date);
+  return <form className="review-form" onSubmit={async (event) => {
+    event.preventDefault();
+    if (await submit(starting ? 'start' : 'set_deadline', { deadlineAt, reminderMinutes: Number(minutes) },
+      starting ? 'Private voting started.' : 'Voting deadline updated.')) close();
+  }}>
+    <label>Voting deadline (Dubai time)<input type="datetime-local" required value={date} onChange={(event) => setDate(event.target.value)} /></label>
+    <label>Reminder for members without a vote<select aria-label="Reminder for members without a vote" value={minutes}
+      onChange={(event) => setMinutes(event.target.value)}>
+      {VOTING_REMINDERS.map(([lead, title]) => <option key={lead} value={lead}>{title}</option>)}
+    </select></label>
+    <p className="review-wide">Voting closes at the deadline. Submissions stay sealed until the chair opens discussion.</p>
+    <div className="review-actions review-wide">
+      <button className="btn primary" type="submit" disabled={busy || !deadlineAt}>{starting ? 'Start private voting' : 'Save deadline'}</button>
+      {!starting && <button className="ghost" type="button" onClick={close}>Cancel</button>}
+    </div>
+  </form>;
 }
 
 function MemberVote({ ownVote, busy, submit }) {
@@ -97,6 +120,7 @@ export function CaseReview({ item, workspace, close }) {
   const [message, setMessage] = useState(null);
   const [error, setError] = useState('');
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [changeSchedule, setChangeSchedule] = useState(false);
   const refresh = () => setRevision((current) => current + 1);
 
   useEffect(() => {
@@ -137,10 +161,11 @@ export function CaseReview({ item, workspace, close }) {
   const phase = review?.phase;
   const collecting = phase === 'collecting';
   const discussion = phase === 'discussion';
+  const expired = collecting && review.votingExpired;
 
   return <section id="pl-case-review" className="case-review" aria-label="Case committee review">
     <header className="committee-heading">
-      <div><h3>Committee review · {item.name}</h3>{phase && <Pill>{REVIEW_PHASES[phase]}</Pill>}</div>
+      <div><h3>Committee review · {item.name}</h3>{phase && <Pill>{expired ? 'Voting deadline passed' : REVIEW_PHASES[phase]}</Pill>}</div>
       <div className="case-library-actions">
         <button type="button" className="ghost sm" onClick={refresh}>Refresh review</button>
         <button type="button" className="ghost sm" onClick={close}>Close review</button>
@@ -149,12 +174,18 @@ export function CaseReview({ item, workspace, close }) {
     {error && <p className="neg" role="alert">{error}</p>}
     {!review && !error && <p>Loading review…</p>}
     {phase === 'not_started' && (chair
-      ? <div className="review-actions"><button className="btn primary" type="button" disabled={busy}
-        onClick={() => submit('start', {}, 'Private voting started.')}>Start private voting</button></div>
+      ? <VotingSchedule review={review} busy={busy} starting submit={submit} close={() => setChangeSchedule(false)} />
       : <p>The chair has not started the review for this case.</p>)}
+    {review?.deadlineAt && <p className="review-deadline"><strong>Voting deadline</strong> · {votingDeadlineLabel(review.deadlineAt)}</p>}
     {collecting && <>
-      <p>{review.submitted} {review.submitted === 1 ? 'vote' : 'votes'} submitted. Votes and their comments stay sealed until the chair opens discussion.</p>
-      {role === 'member' && <MemberVote ownVote={review.ownVote} busy={busy} submit={submit} />}
+      <p>{review.submitted} {review.submitted === 1 ? 'vote' : 'votes'} submitted
+        {review.eligible > 0 && ` · ${review.eligibleSubmitted} of ${review.eligible} active members`}. Votes stay sealed until discussion opens.</p>
+      {expired && <p>Voting is closed. The chair can open discussion or set a new deadline.</p>}
+      {role === 'member' && !expired && <MemberVote ownVote={review.ownVote} busy={busy} submit={submit} />}
+      {chair && (changeSchedule
+        ? <VotingSchedule review={review} busy={busy} submit={submit} close={() => setChangeSchedule(false)} />
+        : <button className="ghost sm review-schedule-button" type="button" onClick={() => setChangeSchedule(true)}>
+          {review.deadlineAt ? 'Change voting deadline' : 'Set voting deadline'}</button>)}
       {chair && <div className="review-actions">
         {confirmOpen ? <>
           <p>Opening discussion reveals named votes and comments to the committee and closes voting.</p>

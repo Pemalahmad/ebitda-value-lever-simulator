@@ -1734,3 +1734,17 @@ html, body { overflow-x: clip; }
   .review-form, .review-discussion { grid-template-columns: minmax(0, 1fr); }
   .review-member-list .case-library-actions { max-width: 100%; }
 }
+
+/* Committee notifications and deadline controls */
+.committee-inbox { padding: 10px 20px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.committee-inbox summary { cursor: pointer; font-size: 13px; font-weight: 650; }
+.committee-inbox summary .pill { margin-inline-start: 8px; }
+.committee-inbox details[open] > .ghost { margin-top: 8px; }
+.review-notices { list-style: none; max-height: 320px; overflow: auto; padding: 0; margin: 8px 0 0; }
+.review-notices li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; padding: 8px 10px; border-top: 1px solid var(--line); font-size: 12px; }
+.review-notices li[data-unread="true"] { border-inline-start: 3px solid var(--gold); background: var(--panel); }
+.review-notices li > div { min-width: 0; overflow-wrap: anywhere; }
+.review-notices small { color: var(--muted); }
+.case-review .review-deadline { margin-block: 8px; }
+.review-schedule-button { margin-block-start: 8px; }
+@media (max-width: 700px) { .committee-inbox { padding-inline: 12px; } }
