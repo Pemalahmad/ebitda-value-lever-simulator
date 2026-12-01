@@ -21,4 +21,5 @@ export { DISTRIBUTIONS, FRONTIER_ASSETS, sampleDistribution, histogram, normalDe
   linearRegression, regressionExperiment, overfitExperiment } from './quant.js';
 export { DATASETS, SIGNALS, syntheticBars, priceDataQuality, parsePriceSeries, performance, strategyBacktest, callSpread,
   executionComparison } from './quantResearch.js';
-export { GCC_EQUITY_VENUES, compareGccStrategies, decodeGccArchive, parseGccPriceCsv, tradingDate } from './gccMarket.js';
+export { GCC_EQUITY_VENUES, compareGccStrategies, decodeGccArchive, decodeGccBars, parseGccPriceCsv, tradingDate } from './gccMarket.js';
+export * from './charts/index.js';

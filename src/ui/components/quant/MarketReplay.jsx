@@ -277,7 +277,7 @@ export function MarketReplay() {
         <h4>Data & methodology</h4>
         {bundled ? <p>{archive.catalog?.instruments.length ?? 40} listings in the UAE (Dubai Financial Market), Saudi Arabia, Qatar, Kuwait and Bahrain.
           Daily closes from <a href={archive.catalog?.source ?? 'https://finance.yahoo.com/'}>Yahoo Finance</a>, refreshed every six hours
-          {latestSession && <>; latest session {dayLabel.format(Date.parse(latestSession))}</>}. Prices are not adjusted for dividends or splits.
+          {latestSession && <>; latest session {dayLabel.format(Date.parse(latestSession))}</>}. Prices are adjusted for dividends, splits and bonus shares.
           {primary && <> {primary.symbol}: {primary.first} through {primary.last}.</>} For Muscat (Oman) or Abu Dhabi listings, import a CSV.</p>
           : <p><a href={market.source}>{market.name} data</a>. Save your export as a CSV with Date (YYYY-MM-DD) and {adjusted ? 'Adjusted Close' : 'Close'}.
             Use one file per ticker and the local trading currency. Volume is optional.</p>}

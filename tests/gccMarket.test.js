@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { compareGccStrategies, decodeGccArchive, GCC_EQUITY_VENUES, parseGccPriceCsv, tradingDate } from '../src/engine/index.js';
+import { compareGccStrategies, decodeGccArchive, decodeGccBars, GCC_EQUITY_VENUES, parseGccPriceCsv, tradingDate } from '../src/engine/index.js';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../public/market-history/${file}`, import.meta.url)));
 const dates = Array.from({ length: 150 }, (_, index) => Date.UTC(2025, 0, index + 1))
@@ -13,7 +13,7 @@ const csv = (rows) => ['Trading Date,Closing Price,Adj Close,Volume Traded', ...
 
 test('bundled GCC history covers the UAE and four more markets, decodes cleanly and is recent', () => {
   const { instruments, version, updated } = read('catalog.json');
-  assert.equal(version, 6);
+  assert.equal(version, 7);
   assert.deepEqual([...new Set(instruments.map(({ country }) => country))].sort(), ['AE', 'BH', 'KW', 'QA', 'SA']);
   assert.ok(instruments.some(({ id }) => id === 'ae-EMAAR'), 'UAE default listing is bundled');
   for (const instrument of instruments) {
@@ -26,12 +26,22 @@ test('bundled GCC history covers the UAE and four more markets, decodes cleanly 
   assert.throws(() => decodeGccArchive([], instruments[0]), /catalog/);
 });
 
-test('GCC history fetch keeps one row per session, skips gaps and converts Kuwaiti fils to dinars', async () => {
+test('fetch rows are adjusted OHLCV, valid, deduped and fils-converted; a missing adjclose carries the last factor', async () => {
   const { toRows } = await import('../scripts/fetch-gcc-history.mjs');
   const t = (d) => Date.parse(`${d}T09:00:00Z`) / 1000;
-  const rows = toRows({ timestamp: [t('2026-11-30'), t('2026-11-27'), t('2026-11-27'), t('2026-12-01')],
-    indicators: { quote: [{ close: [885, null, 880, 0], volume: [10, 5, 6, 7] }] } }, 1000);
-  assert.deepEqual(rows, [['2026-11-27', 0.88, 6], ['2026-11-30', 0.885, 10]]);
+  const rows = toRows({ timestamp: [t('2026-11-27'), t('2026-11-30'), t('2026-12-01')],
+    indicators: { quote: [{ open: [900, 880, 10], high: [910, 890, 9], low: [870, 870, 8], close: [880, 885, 9], volume: [6, 10, 7] }],
+      adjclose: [{ adjclose: [440, null, 9] }] } }, 1000);
+  assert.deepEqual(rows, [['2026-11-27', 0.45, 0.455, 0.435, 0.44, 6], ['2026-11-30', 0.44, 0.445, 0.435, 0.4425, 10]]);
+});
+
+test('every bundled listing decodes to valid OHLC bars', () => {
+  const { instruments } = read('catalog.json');
+  for (const i of instruments) {
+    const bars = decodeGccBars(read(`${i.id}.json`), i);
+    assert.equal(bars.length, i.count);
+    for (const b of bars) assert.ok(b.low <= Math.min(b.open, b.close) && Math.max(b.open, b.close) <= b.high && b.low > 0, i.id);
+  }
 });
 
 test('GCC daily price imports use the selected column, validate dates and sort newest-first CSVs', () => {
@@ -74,4 +84,18 @@ test('spread backtests intersect real trading sessions and handle a short or dis
   assert.ok(result.comparison.every(({ holdout }) => holdout.equity.length === result.holdoutCount + 1));
   assert.deepEqual(compareGccStrategies(closes, second.slice(0, 59), window).comparison, []);
   assert.deepEqual(compareGccStrategies(closes, null, { ...window, end: '2024-01-01' }).bars, []);
+});
+
+test('fetch drops isolated one-day price spikes that snap straight back', async () => {
+  const { dropSpikes } = await import('../scripts/fetch-gcc-history.mjs');
+  const rows = [['2010-12-29', 4.2, 4.3, 4.1, 4.2, 1], ['2010-12-30', 4.2, 4.2, 4.1, 4.15, 1], ['2011-01-02', 41.5, 41.5, 41.5, 41.5, 0],
+    ['2011-01-03', 4.16, 4.2, 4.1, 4.18, 1], ['2011-01-04', 4.18, 6.1, 4.1, 6.0, 1], ['2011-01-05', 6.0, 6.2, 5.9, 6.1, 1]];
+  assert.deepEqual(dropSpikes(rows).map((r) => r[0]), ['2010-12-29', '2010-12-30', '2011-01-03', '2011-01-04', '2011-01-05']);
+});
+
+test('fetch drops a multi-day bad stretch that returns to the prior price', async () => {
+  const { dropSpikes } = await import('../scripts/fetch-gcc-history.mjs');
+  const rows = [['2017-08-29', .4768, .4768, .472, .475, 1], ['2017-08-30', .475, .475, .4726, .4726, 1], ['2017-08-31', .0005, .0005, .0005, .0005, 0],
+    ['2017-09-03', .0005, .0005, .0005, .0005, 0], ['2017-09-04', .47, .48, .46, .471, 1]];
+  assert.deepEqual(dropSpikes(rows).map((r) => r[0]), ['2017-08-29', '2017-08-30', '2017-09-04']);
 });

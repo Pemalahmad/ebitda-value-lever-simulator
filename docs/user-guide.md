@@ -65,7 +65,7 @@ The app has five tabs that share one layout: a page header, numbered sections an
 
 Open **Portfolio Lab → Quant Lab → Market Replay**. Choose a **Market** (the UAE opens first, then Saudi Arabia, Qatar, Kuwait and Bahrain) and a **Listing**, or choose **Import a CSV** to run your own daily history. Change the trading window, lookback, fees and slippage to compare strategies on the same observations. Use the session slider or move across the chart to inspect the strategy values on a specific day. Bundled prices are refreshed every six hours.
 
-Use **Explorers** to change one assumption at a time and inspect the chart and readout. A seed reproduces the same experiment.
+**Explorers** opens on **Charts**: pick a market and listing, switch between 1D, 1W and 1M, tick the overlays you want, and zoom or drag the chart. The level reader and latest setups update with the listing; the setup table below backtests three smart-money setups after fees, with a holdout. Use the other explorers to change one assumption at a time and inspect the chart and readout. A seed reproduces the same experiment.
 
 Use **Strategy research** to choose among the 17 topics. Tune the rule, position limit, costs and time split. The dashed vertical line marks the holdout boundary. **Data Quality** accepts price CSV files and shows why an invalid dataset was rejected. [Quant Lab methods and CSV format](quant-lab.md)
 

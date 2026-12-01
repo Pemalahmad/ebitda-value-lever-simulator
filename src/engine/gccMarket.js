@@ -43,15 +43,31 @@ export function parseGccPriceCsv(text, adjusted = false) {
   return bars;
 }
 
-export function decodeGccArchive(rows, instrument) {
+function checkCatalog(rows, instrument) {
   if (!Array.isArray(rows) || rows.length !== instrument.count || rows[0]?.[0] !== instrument.first
     || rows.at(-1)?.[0] !== instrument.last) throw new Error('The downloaded history does not match its catalog.');
-  const bars = rows.map(([day, close, volume]) => ({ time: isoDay(day), close, volume }));
+}
+
+// Rows are [date, close, volume] (legacy) or [date, open, high, low, close, volume] (catalog v7).
+export function decodeGccArchive(rows, instrument) {
+  checkCatalog(rows, instrument);
+  const bars = rows.map((row) => ({ time: isoDay(row[0]), close: row.length >= 6 ? row[4] : row[1], volume: row.length >= 6 ? row[5] : row[2] }));
   const quality = priceDataQuality(bars);
   if (quality.invalid || quality.duplicates || quality.badOrder || rows.length < MIN_BARS) {
     throw new Error('The downloaded history failed its integrity checks.');
   }
   return bars;
+}
+
+// Full OHLCV bars for the Charts tool. Needs 6-column rows.
+export function decodeGccBars(rows, instrument) {
+  const closes = decodeGccArchive(rows, instrument);
+  return rows.map((row, i) => {
+    if (row.length < 6) throw new Error('This history has no open, high and low prices.');
+    const [, open, high, low, close, volume] = row;
+    if (!(low > 0 && low <= Math.min(open, close) && Math.max(open, close) <= high)) throw new Error('The downloaded history failed its integrity checks.');
+    return { time: closes[i].time, open, high, low, close, volume };
+  });
 }
 
 export function compareGccStrategies(primary, comparison, { start, end, ...settings }) {
