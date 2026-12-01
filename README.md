@@ -9,7 +9,7 @@
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**[▶ Open the live app](https://pemalahmad.github.io/ebitda-value-lever-simulator/)**
+**[▶ Open the live app](https://pemalahmad.github.io/ebitda-value-lever-simulator/)** · **[Read a worked case study](docs/case-study.md)**: which value plan a Dubai hotel portfolio should back, and why.
 
 ![Demo](docs/demo.gif)
 

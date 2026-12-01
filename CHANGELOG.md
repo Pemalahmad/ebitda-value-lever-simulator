@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.2 (2026-12-01): Worked case study
+
+- Add docs/case-study.md: the hospitality model end to end, comparing Peak season push, Margin discipline and Softer market on EBITDA, value created, NPV, IRR, payback and scorecard trade-offs, with a staged recommendation. Every figure is reproducible with bin/value-memo.js.
+
 ## 1.16.0 (2026-12-01): Committee voting deadlines and alerts
 
 - Set or change a voting deadline in Dubai time and choose how early to remind members who still need to vote.
