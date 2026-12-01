@@ -41,7 +41,7 @@ A Dubai market and value-creation workspace with five tabs (Live Market, Market 
 
 ## Design rule
 
-One palette and one visual system. Colours come only from the tokens in the "One palette" block of `src/ui/styles.css` (Cloudy White canvas, Galactic Violet accent, Bubblegum touches, green and red for gains and losses), in light and dark mode. Build views from the Dots components (`Section`, `Card`, `KpiStrip`, `DotLine`, `Waterfall`, `Pill`, `Status`); no raw hex colours in components and no second theme.
+One palette and one visual system. Colours come only from the tokens in the "One palette" block of `src/ui/styles.css` (Cloudy White canvas, Galactic Violet accent, Bubblegum touches, green and red for gains and losses), in light and dark mode. Build views from the Dots components (`Section`, `Card`, `KpiStrip`, `DotLine`, `Waterfall`, `Pill`, `Status`); no raw hex colours in components and no second theme. The one approved exception is the **Night desk** chart-panel palette (`--chart-*` tokens in the same block), chosen by Mohammad on 2026-12-01 for Quant Lab Charts and the Explorers charts; it stays dark in both themes.
 
 ## Skills
 

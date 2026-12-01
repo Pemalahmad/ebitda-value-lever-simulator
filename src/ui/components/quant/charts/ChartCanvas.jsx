@@ -132,8 +132,10 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
         const x1 = g.x(b.from) - g.pxPerBar / 2;
         const x2 = b.to == null ? g.plotW : g.x(b.to) + g.pxPerBar / 2;
         if (x2 < 0 || x1 > g.plotW) continue;
-        ctx.fillStyle = alpha(tone(t, b.tone), .12);
+        ctx.fillStyle = alpha(tone(t, b.tone), .1);
         ctx.fillRect(x1, g.y(b.top), x2 - x1, Math.max(1, g.y(b.bottom) - g.y(b.top)));
+        ctx.strokeStyle = alpha(tone(t, b.tone), .35);
+        ctx.strokeRect(Math.round(x1) + .5, Math.round(g.y(b.top)) + .5, Math.round(x2 - x1), Math.round(Math.max(1, g.y(b.bottom) - g.y(b.top))));
       }
       // Candles + volume histogram (bottom 16% of the price pane).
       const [from, to] = visibleRange(bars, view);
@@ -209,6 +211,9 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
       ctx.beginPath(); ctx.rect(0, g.priceTop, g.plotW, g.priceH); ctx.clip();
       ctx.font = `10.5px ${t.font}`;
       ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      // Labels get a halo in the chart background so they stay legible over candles.
+      const label = (text, x, y) => { ctx.save(); ctx.strokeStyle = t.bg; ctx.lineWidth = 3; ctx.strokeText(text, x, y); ctx.restore(); ctx.fillText(text, x, y); };
       for (const line of overlays.lines ?? []) {
         const yy = Math.round(g.y(line.price)) + .5;
         const x1 = line.from == null ? 0 : Math.max(0, g.x(line.from));
@@ -219,7 +224,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
         if (line.label) {
           ctx.fillStyle = tone(t, line.tone);
           ctx.textAlign = 'right';
-          ctx.fillText(line.label, g.plotW - 6, yy - 7);
+          label(line.label, g.plotW - 6, yy - 7);
           ctx.textAlign = 'left';
         }
       }
@@ -228,8 +233,9 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
         const xx = g.x(m.index);
         const yy = g.y(m.price) + (m.placement === 'below' ? 12 : -12);
         ctx.fillStyle = tone(t, m.tone);
+        const half = ctx.measureText(m.label).width / 2;
         ctx.textAlign = 'center';
-        ctx.fillText(m.label, xx, yy);
+        label(m.label, Math.min(g.plotW - half - 2, Math.max(half + 2, xx)), yy);
         ctx.textAlign = 'left';
       }
       for (const tr of overlays.trades ?? []) {
