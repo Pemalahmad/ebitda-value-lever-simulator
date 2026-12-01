@@ -18,7 +18,7 @@ export { GCC_MARKETS, STRESS_FACTORS, ALLOCATION_LABELS, INVESTMENT_SCHEMA, exam
 export { portfolioSotp, capturePortfolioCase, readPortfolioCase, portfolioCaseSettings, comparePortfolioCases,
   PORTFOLIO_CASE_SCHEMA, PORTFOLIO_COMPARISON_SCHEMA } from './portfolioCases.js';
 export { DISTRIBUTIONS, FRONTIER_ASSETS, sampleDistribution, histogram, normalDensity, monteCarlo, efficientFrontier,
-  linearRegression, regressionExperiment, overfitExperiment } from './quant.js';
+  linearRegression, regressionExperiment, overfitExperiment, skewness } from './quant.js';
 export { DATASETS, SIGNALS, syntheticBars, priceDataQuality, parsePriceSeries, performance, strategyBacktest, callSpread,
   executionComparison } from './quantResearch.js';
 export { GCC_EQUITY_VENUES, compareGccStrategies, decodeGccArchive, decodeGccBars, parseGccPriceCsv, tradingDate } from './gccMarket.js';

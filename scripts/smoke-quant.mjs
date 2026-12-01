@@ -188,7 +188,6 @@ try {
   await volatility.press('Home');
   await quant.getByRole('slider', { name: 'Annual drift', exact: true }).press('Home');
   assert.equal(await metric('Paths below starting value').innerText(), '100%');
-  await quant.getByLabel('Chart view', { exact: true }).selectOption('terminal');
   await chart('Monte Carlo terminal distribution').waitFor();
 
   await button('Efficient Frontier').click();

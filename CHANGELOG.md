@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.22.0 (2026-12-01): Explorer studies redesigned
+
+- **Monte Carlo**, **Central Limit Theorem** and **Overfitting Visualizer** are rebuilt as studies: each opens with its answer as a large figure and one sentence, then a chart drawn for that question. Axes use round steps (50, 100, 150… instead of 54.55, 96.07…), labels sit on the data instead of in legends, and every number uses one typeface with tabular figures.
+- Monte Carlo: percentile fan labelled at the right edge, a hover read-out for any month, and a side histogram of where paths finish, red below the start, so the loss share is visible as a shape.
+- Central Limit Theorem: the averages sit beside the single draws they come from, and the headline reports how much skew is left after averaging (new `skewness` in the engine).
+- Overfitting: a slope chart from training Sharpe to holdout Sharpe for every trial; the winner and the top-10% average fall back toward zero.
+
 ## 1.21.1 (2026-12-01): Chart polish
 
 - Scrolling the page over a chart no longer zooms it: click the chart first, then scroll to zoom. Trackpad pinch always zooms, and on touch screens a vertical swipe scrolls the page.
