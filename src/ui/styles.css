@@ -1311,11 +1311,13 @@ table.data tr.clickable { cursor: pointer; }
   --text: #111114; --muted: #6C6C77; --gold: #105BFF; --gold-2: #0A47D6; --touch: #FE8500; --accent: var(--gold);
   --pos: #16915A; --neg: #E5484D; --amber: #B7791F; --track: #E8E8EC; --hue-5: #FE8500; --hue-6: #A9A9B3;
   --shadow: 0 1px 2px rgba(17,17,20,.04), 0 10px 30px -18px rgba(17,17,20,.14);
-  /* Night desk: the chart-panel palette (Quant Lab Charts and Explorers), dark in both themes. */
-  --chart-bg: #0f1318; --chart-grid: #1d232b; --chart-text: #e8eaee; --chart-muted: #7a828d;
-  --chart-up: #26a17b; --chart-down: #e0525a; --chart-signal: #f0b43c;
+  /* Chart panels (Quant Lab Charts, studies and explorers): a light set here, the night-desk set in dark mode. */
+  --chart-bg: #FFFFFF; --chart-grid: #ECECF0; --chart-text: #111114; --chart-muted: #6C6C77;
+  --chart-up: #16915A; --chart-down: #D93F44; --chart-signal: #A66A12;
 }
 :root[data-theme='dark'] {
+  --chart-bg: #0f1318; --chart-grid: #1d232b; --chart-text: #e8eaee; --chart-muted: #7a828d;
+  --chart-up: #26a17b; --chart-down: #e0525a; --chart-signal: #f0b43c;
   --bg: #0E0E12; --panel: #17171C; --panel-2: #1F1F26; --line: #2A2A33; --line-2: #3B3B47;
   --text: #F0F0F0; --muted: #A0A0AB; --gold: #4C82FF; --gold-2: #7DA4FF; --touch: #FF9A2E;
   --pos: #3CCB84; --neg: #FF6B6B; --amber: #E0A43A; --track: #26262E; --hue-5: #FF9A2E; --hue-6: #5E5E69;

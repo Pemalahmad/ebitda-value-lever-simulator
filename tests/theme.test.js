@@ -23,14 +23,25 @@ test('choosing a theme that differs from the system stores it', () => {
   assert.equal(overrideToStore('dark', false), 'dark');
 });
 
-test('Night desk chart text meets WCAG AA (4.5:1) on the chart background', async () => {
+test('chart colours follow the theme: a light and a dark set, each readable on its own background', async () => {
   const { readFileSync } = await import('node:fs');
   const css = readFileSync('src/ui/styles.css', 'utf8');
-  const token = (name) => css.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))[1];
+  // The palette block is the one that declares --chart-bg; the dark one is the [data-theme='dark'] block that does.
+  const blocks = [...css.matchAll(/(:root(?:\[data-theme='dark'\])?)\s*\{([^}]*--chart-bg[^}]*)\}/g)];
+  const light = blocks.find(([, sel]) => sel === ':root')?.[2];
+  const dark = blocks.find(([, sel]) => sel.includes('dark'))?.[2];
+  assert.ok(light && dark, 'both a light and a dark set of --chart-* tokens');
+  const token = (block, name) => block.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))[1];
   const lum = (hex) => {
     const [r, g, b] = [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255).map((c) => (c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4));
     return .2126 * r + .7152 * g + .0722 * b;
   };
   const ratio = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05);
-  for (const name of ['--chart-muted', '--chart-text']) assert.ok(ratio(token(name), token('--chart-bg')) >= 4.5, name);
+  assert.ok(lum(token(light, '--chart-bg')) > .8, 'light charts sit on a light background');
+  assert.ok(lum(token(dark, '--chart-bg')) < .05, 'dark charts sit on a dark background');
+  for (const block of [light, dark]) {
+    const bg = token(block, '--chart-bg');
+    for (const name of ['--chart-muted', '--chart-text']) assert.ok(ratio(token(block, name), bg) >= 4.5, `${name} text`);
+    for (const name of ['--chart-up', '--chart-down', '--chart-signal']) assert.ok(ratio(token(block, name), bg) >= 3, `${name} marks`);
+  }
 });
