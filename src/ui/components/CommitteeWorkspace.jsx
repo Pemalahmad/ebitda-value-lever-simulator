@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { readPortfolioCase } from '../../engine/index.js';
-import { newWorkspaceToken, parseWorkspaceLink, readWorkspaceSession, saveWorkspaceSession, workspaceLink, workspaceRequest } from '../sharedCaseClient.js';
+import { newWorkspaceToken, parseWorkspaceLink, readWorkspaceSession, saveWorkspaceSession, workspaceLink, workspaceRequest, caseReviewRequest } from '../sharedCaseClient.js';
 
 export function useCommitteeWorkspace(invitation, clearInvitation) {
   const [session, setSession] = useState(() => invitation ?? readWorkspaceSession());
@@ -9,7 +9,7 @@ export function useCommitteeWorkspace(invitation, clearInvitation) {
   const [revision, setRevision] = useState(0);
   const refresh = () => setRevision((current) => current + 1);
 
-  useEffect(() => { if (invitation) clearInvitation(); }, [invitation, clearInvitation]);
+  useEffect(() => { if (invitation) clearInvitation(null); }, [invitation, clearInvitation]);
   useEffect(() => {
     if (!session) return undefined;
     const controller = new AbortController();
@@ -71,7 +71,11 @@ export function useCommitteeWorkspace(invitation, clearInvitation) {
     await workspaceRequest(session, action, value);
     refresh();
   };
-  return { session, data: active, error, connect, create, disconnect, mutate, refresh };
+  const mutateReview = async (action, value) => {
+    await caseReviewRequest(session, action, value);
+    refresh();
+  };
+  return { session, data: active, error, connect, create, disconnect, mutate, mutateReview, refresh };
 }
 
 export function CommitteeWorkspace({ workspace, showShared }) {
@@ -80,6 +84,8 @@ export function CommitteeWorkspace({ workspace, showShared }) {
   const [pending, setPending] = useState(false);
   const [confirmRevoke, setConfirmRevoke] = useState(false);
   const [link, setLink] = useState(null);
+  const [memberName, setMemberName] = useState('');
+  const [pendingRevoke, setPendingRevoke] = useState(null);
   const role = workspace.data?.role;
 
   const run = async (task) => {
@@ -112,13 +118,23 @@ export function CommitteeWorkspace({ workspace, showShared }) {
     showShared(false);
     setLink(null);
     setConfirmRevoke(false);
+    setPendingRevoke(null);
     setNotice('');
   };
+
+  const memberLink = (action, member) => run(async () => {
+    setLink(null);
+    const token = newWorkspaceToken();
+    await workspace.mutateReview(action, { ...member, token });
+    setMemberName('');
+    await presentLink(workspaceLink({ workspace: workspace.session.workspace, token }), 'Member voting link');
+  });
 
   return <section className="committee-workspace" aria-label="Committee workspace">
     <div className="committee-heading">
       <div><h3>Committee workspace</h3>
-        <p>{role === 'editor' ? 'Editor access · Publish saved cases and manage committee links.' :
+        <p>{role === 'editor' ? 'Chair access · Publish cases, manage members and record decisions.' :
+          role === 'member' ? `Committee member · ${workspace.data.memberName}` :
           role === 'viewer' ? 'View-only access · Compare, open and export shared cases.' :
             workspace.session && !workspace.error ? 'Connecting to the workspace…' : 'Open the same case library on another device.'}</p>
       </div>
@@ -155,8 +171,39 @@ export function CommitteeWorkspace({ workspace, showShared }) {
         <button type="button" className="ghost" onClick={() => setConfirmRevoke(false)}>Cancel</button></>
         : <button type="button" className="ghost" disabled={pending} onClick={() => setConfirmRevoke(true)}>Revoke view-only links</button>}
     </div>}
+    {role === 'editor' && <details className="case-review-members">
+      <summary>Committee members</summary>
+      <p>Give each member their own voting link. Replacing or revoking a link preserves their submitted votes.</p>
+      <form className="committee-setup" onSubmit={(event) => {
+        event.preventDefault();
+        void memberLink('invite_member', { name: memberName });
+      }}>
+        <label>Member name<input value={memberName} onChange={(event) => setMemberName(event.target.value)} maxLength={80} required /></label>
+        <button className="ghost" type="submit" disabled={!memberName.trim() || pending}>Create voting link</button>
+      </form>
+      {workspace.data.members?.length > 0 && <ul className="review-member-list" aria-label="Committee member links">
+        {workspace.data.members.map((member) => <li key={member.id}>
+          <span><strong>{member.name}</strong> · {member.active ? 'Active link' : 'Access revoked'}</span>
+          <div className="case-library-actions">
+            <button type="button" className="ghost sm" disabled={pending} aria-label={`Replace link for ${member.name}`}
+              onClick={() => memberLink('reissue_member', { memberId: member.id })}>Replace link</button>
+            {member.active && (pendingRevoke === member.id
+              ? <><button type="button" className="ghost sm neg" disabled={pending} onClick={() => run(async () => {
+                await workspace.mutateReview('revoke_member', { memberId: member.id });
+                setPendingRevoke(null);
+                setLink(null);
+                setNotice('Member access revoked.');
+              })}>Confirm revoke member</button><button type="button" className="ghost sm" onClick={() => setPendingRevoke(null)}>Cancel</button></>
+              : <button type="button" className="ghost sm" disabled={pending} aria-label={`Revoke link for ${member.name}`}
+                onClick={() => setPendingRevoke(member.id)}>Revoke link</button>)}
+          </div>
+        </li>)}
+      </ul>}
+    </details>}
     {link && <label className="committee-link">{link.label}<input aria-label={link.label} readOnly value={link.url} onFocus={(event) => event.target.select()} />
-      <small>{link.label === 'Editor link' ? 'Keep this link private. It allows publishing, deletion and access management.' : 'Anyone with this link can view and export the published cases.'}</small>
+      <small>{link.label === 'Editor link' ? 'Keep this link private. It gives chair access and controls the case library.' :
+        link.label === 'Member voting link' ? 'Send only to the named member. The link lets its holder submit votes under their name.' :
+          'Anyone with this link can view and export the published cases.'}</small>
     </label>}
     {workspace.error && <p className="neg" role="alert">{workspace.error}</p>}
     {notice && <p role="status">{notice}</p>}

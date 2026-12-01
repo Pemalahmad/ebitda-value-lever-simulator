@@ -90,3 +90,18 @@ test('exports selected cases with reproducible inputs and renders report text sa
   assert.ok(html.includes('Returns by shared scenario'));
   assert.doesNotMatch(html, /<(script|img)\b/i);
 });
+
+test('committee exports carry recorded decisions and escape decision text', () => {
+  const item = capturePortfolioCase(draft('decision-case'));
+  const comparison = comparePortfolioCases([item], item.id);
+  const decision = { position: 'conditional', chairName: 'Committee chair', rationale: 'Check <script>funding</script>',
+    conditions: 'Confirm pricing', followUpDate: '2026-12-15', recordedAt: at };
+  const decisions = { [item.id]: decision };
+  assert.equal(caseComparisonRows(comparison, decisions).at(-1).values[0], 'Approve with conditions');
+  assert.deepEqual(caseComparisonJson(comparison, at, decisions).cases[0].committeeDecision, decision);
+  assert.equal(Object.hasOwn(caseComparisonJson(comparison, at).cases[0], 'committeeDecision'), false);
+  const html = caseCommitteeReport(comparison, at, decisions);
+  assert.ok(html.includes('Confirm pricing'));
+  assert.ok(html.includes('&lt;script&gt;funding&lt;/script&gt;'));
+  assert.doesNotMatch(html, /<script>/i);
+});

@@ -39,10 +39,10 @@ export function saveWorkspaceSession(session) {
 
 export const newWorkspaceToken = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, '0')).join('');
 
-export async function workspaceRequest(session, action, value = null, signal) {
+async function request(endpoint, session, action, value, signal) {
   let response;
   try {
-    response = await fetch(CASE_BACKEND_ORIGIN + '/rest/v1/rpc/portfolio_case_workspace', {
+    response = await fetch(`${CASE_BACKEND_ORIGIN}/rest/v1/rpc/${endpoint}`, {
       method: 'POST',
       headers: { apikey: CASE_BACKEND_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_action: action, p_workspace: session.workspace, p_token: session.token, p_value: value }),
@@ -60,8 +60,20 @@ export async function workspaceRequest(session, action, value = null, signal) {
   if (!response.ok) {
     const problem = await response.json().catch(() => ({}));
     const safe = ['Workspace creation is temporarily limited', 'A different snapshot already uses this case ID',
-      'This workspace has reached its 100-link limit', 'This workspace has reached its 100-case limit'];
+      'This workspace has reached its 100-link limit', 'This workspace has reached its 100-case limit',
+      'A case with a committee review cannot be deleted.', 'Invalid member link.', 'Enter a member name.',
+      'This workspace has reached its 100-member limit.', 'A member with this name already exists. Use a replacement link.',
+      'Committee member not found.', 'Shared case not found.', 'Voting is closed.', 'Choose a position and enter a comment.',
+      'The vote is no longer collecting.', 'Discussion is closed.', 'Enter a discussion comment.',
+      'This case has reached its discussion comment limit.', 'Open discussion before recording a final decision.',
+      'Enter the decision, chair name, rationale and any required conditions.', 'Enter a valid follow-up date.'];
     throw new Error(safe.includes(problem.message) ? problem.message : 'The workspace could not complete the request. Try again.');
   }
   return response.json();
 }
+
+export const workspaceRequest = (session, action, value = null, signal) =>
+  request('portfolio_case_workspace', session, action, value, signal);
+
+export const caseReviewRequest = (session, action, value, signal) =>
+  request('portfolio_case_review', session, action, value, signal);

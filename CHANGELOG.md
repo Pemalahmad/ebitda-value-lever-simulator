@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.15.0 (2026-12-01): Private committee votes and shared case decisions
+
+- Invite named members to vote and leave comments on shared cases. Each member can update their own sealed vote before discussion.
+- Open discussion using the chair link to reveal the named submissions to committee members and close voting.
+- Record the final outcome, rationale, conditions and follow-up date. Shared case report exports include the recorded decision.
+
 ## 1.14.1 (2026-12-01): Move to React 19 and Vite 8
 
 - Upgrade react and react-dom to 19.3, vite to 8.4 and @vitejs/plugin-react to 6.3 together, replacing four separate Dependabot updates that could not build on their own.

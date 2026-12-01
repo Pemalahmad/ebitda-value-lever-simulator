@@ -4,6 +4,9 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
 import { createServer } from '../server/index.js';
+import { capturePortfolioCase, exampleInvestment } from '../src/engine/index.js';
+import { CASE_BACKEND_ORIGIN } from '../src/config/caseBackend.js';
+import packageInfo from '../package.json' with { type: 'json' };
 
 const pw = await import(process.env.PLAYWRIGHT_PATH || 'playwright');
 const { chromium } = pw.default ?? pw;
@@ -19,6 +22,33 @@ async function saveCase(page, name) {
   await page.getByRole('button', { name: 'Saved cases', exact: true }).click();
   await page.getByLabel('Case name').fill(name);
   await page.getByRole('button', { name: 'Save case', exact: true }).click();
+}
+
+async function sampleReview(page) {
+  const sample = capturePortfolioCase({ id: 'docs-review', name: 'Capital recycling', modelVersion: packageInfo.version,
+    savedAt: '2026-12-01T08:00:00.000Z', bySector: {}, plays: { reit: { on: true } }, investment: exampleInvestment() });
+  const decision = {
+    position: 'conditional', chairName: 'Committee chair', recordedAt: '2026-12-01T09:45:00.000Z',
+    rationale: 'Capital recycling improves net cash. Check the refinancing terms before committing to the pilot.',
+    conditions: 'Confirm binding financing terms and re-run the shipping disruption stress.', followUpDate: '2026-12-15',
+  };
+  // Build the documentation preview with synthetic data and no production writes.
+  const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'apikey, content-type' };
+  await page.route(`${CASE_BACKEND_ORIGIN}/rest/v1/rpc/portfolio_case_workspace`, (route) => route.fulfill({
+    headers, json: { role: 'editor', cases: [sample], members: [], reviews: { [sample.id]: { phase: 'decided', decision } } },
+  }));
+  await page.route(`${CASE_BACKEND_ORIGIN}/rest/v1/rpc/portfolio_case_review`, (route) => route.fulfill({
+    headers, json: { phase: 'decided', decision, submitted: 2, votes: [
+      { name: 'Investment lead', position: 'conditional', comment: 'Advance the pilot once the funding terms are confirmed.' },
+      { name: 'Risk lead', position: 'hold', comment: 'Review the cash requirement under a higher funding spread.' },
+    ], comments: [
+      { id: 'doc-comment', author: 'Chair', postedAt: '2026-12-01T09:30:00.000Z',
+        comment: 'Finance will validate the funding condition before the follow-up date.' },
+    ] },
+  }));
+  await page.goto(url + `?capture=case-review#tab=cases&workspace=00000000-0000-4000-8000-000000000001&access=${'1'.repeat(64)}`);
+  await page.getByRole('button', { name: 'Review Capital recycling', exact: true }).click();
+  await page.getByRole('heading', { name: 'Final decision · Approve with conditions' }).waitFor();
 }
 
 async function shot(name, { width = 1600, height = 1000, hash = '', tab, full = false, action, selector, colorScheme = 'light' } = {}) {
@@ -65,6 +95,7 @@ await shot('screenshot-saved-cases', { hash: '#tab=cases', selector: '#pl-impact
   await page.getByLabel('Country concentration cap (%)', { exact: true }).fill('28');
   await saveCase(page, 'Selective M&A');
 } });
+await shot('screenshot-case-review', { hash: '#tab=cases', selector: '#pl-case-review', height: 1000, action: sampleReview });
 await shot('screenshot-mobile', { width: 390, height: 844, hash: '#s=hospitality&occupancy=79&labourPOR=152' });
 if (!process.argv.includes('--portfolio')) {
   await shot('screenshot-market', { height: 1400 });
@@ -169,6 +200,9 @@ if (process.argv.includes('--gif')) {
   await page.locator('#investment-recommendation').evaluate((element) => element.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(300);
   await frame(8);
+  await sampleReview(page);
+  await page.waitForTimeout(300);
+  await frame(9);
   await page.getByRole('tab', { name: 'Market Entry' }).click();
   await page.waitForTimeout(300);
   await frame(8);

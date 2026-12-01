@@ -96,7 +96,14 @@ Cases saved under **This browser** stay on that device. **Load into Lab** restor
 3. Choose **Create view-only link** and send it to committee members through your team’s approved channel. Anyone with that link can open the shared library, choose a baseline, compare the cases and export the report. Keep links within the committee.
 4. **Shared cases** refreshes automatically while open. Use **Refresh shared cases** to check for changes immediately. Editors can remove published cases or revoke all view-only links. Removing a shared case leaves any browser copy available.
 
-**Disconnect** removes access from that browser. To reconnect, open a workspace link. The shared library includes published case snapshots. The separate GCC review workflow handles independent assessments and minutes.
+**Disconnect** removes access from that browser. To reconnect, open a workspace link. The shared library includes published case snapshots and their committee decisions. The separate GCC review workflow supports proposal file assessments and minutes.
+
+## Run a committee review on a shared case
+
+1. Open the workspace with its private editor link to act as chair. Under **Committee members**, create a voting link for each named member. Send each link privately to the named member. The same link works across the workspace’s case reviews. You can revoke or replace it while retaining their existing submissions.
+2. In **Shared cases**, choose **Review** on a case and **Start private voting**. Members open the case review, choose a vote and submit a comment. They can update their own submission while voting stays open. The chair sees the submission count.
+3. Choose **Open discussion** and confirm. Voting closes and the chair and members can read the named votes, see their original comments and post discussion comments.
+4. Record the final outcome and rationale, with conditions and a follow-up date where applicable. The decision and case are retained in the workspace. View-only links can see the final decision, and comparison HTML and JSON exports include it.
 
 ## GCC investment review
 
