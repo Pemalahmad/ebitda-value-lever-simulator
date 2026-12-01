@@ -11,3 +11,18 @@ export function niceScale(lo, hi, count = 5) {
   for (let t = min; t <= max + step / 2; t += step) ticks.push(Number(t.toFixed(digits)));
   return { min, max, ticks, step };
 }
+
+// Calendar ticks for a time axis (ms): whole years, quarters or months, about `count` of them,
+// all inside [lo, hi].
+export function timeScaleTicks(lo, hi, count = 5) {
+  const start = new Date(lo);
+  const months = (hi - lo) / (30.44 * 86_400_000);
+  const step = [1, 2, 3, 6, 12, 24, 36, 60, 120].find((m) => months / m <= count + 1) ?? 120;
+  let year = start.getUTCFullYear();
+  let month = start.getUTCMonth();
+  if (step >= 12) { month = 0; year = Math.ceil((start.getUTCFullYear() + (start.getUTCMonth() || start.getUTCDate() > 1 ? 1 : 0)) / (step / 12)) * (step / 12); }
+  else month = Math.ceil((month + (start.getUTCDate() > 1 ? 1 : 0)) / step) * step;
+  const ticks = [];
+  for (let t = Date.UTC(year, month, 1); t <= hi; t = Date.UTC(new Date(t).getUTCFullYear(), new Date(t).getUTCMonth() + step, 1)) if (t >= lo) ticks.push(t);
+  return ticks;
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.23.0 (2026-12-01): Every Quant Lab chart redrawn
+
+- **Efficient Frontier**, **Distribution Explorer** and **Regression Playground** are now studies like Monte Carlo, CLT and Overfitting: the answer first, then one chart for it.
+  - Frontier: your mix's return and volatility as the headline; least-risk and best-Sharpe mixes labelled on the curve; capital market line from the risk-free rate; the allocation as a split bar.
+  - Distribution: headline share beyond ±3σ against the normal's 0.27%, with ±2σ alongside, and tail draws shaded red. Skew is only quoted for the skewed source (t with 3 df has none).
+  - Regression: fitted slope against the true slope, the true line dashed, training and holdout points, the outlier circled; residual view keeps the training/holdout split.
+- The shared chart behind **Market Replay** and all **17 research topics** now uses round axis steps, calendar ticks for dates (Jan 22, Jan 24…), the page typeface with tabular figures, and short line keys instead of dots. Quant Lab numbers no longer switch to a monospace face.
+
 ## 1.22.0 (2026-12-01): Explorer studies redesigned
 
 - **Monte Carlo**, **Central Limit Theorem** and **Overfitting Visualizer** are rebuilt as studies: each opens with its answer as a large figure and one sentence, then a chart drawn for that question. Axes use round steps (50, 100, 150… instead of 54.55, 96.07…), labels sit on the data instead of in legends, and every number uses one typeface with tabular figures.

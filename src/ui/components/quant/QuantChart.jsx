@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { niceScale, timeScaleTicks } from './niceScale.js';
 
 const number = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
 export const decimal = (value) => Number.isFinite(value) ? number.format(value) : '—';
@@ -47,15 +48,19 @@ export function QuantChart({ label, lines = NONE, points = NONE, bands = NONE, b
   if (includeZero) verticalValues.push(0);
   const low = verticalValues.length ? Math.min(...verticalValues) : 0;
   const high = verticalValues.length ? Math.max(...verticalValues) : 1;
-  const pad = Math.max((high - low) * .07, high === low ? Math.abs(high) * .05 || .1 : 1e-9);
-  const loY = low - pad, hiY = high + pad;
+  // Round y steps; the axis runs from one step mark to another so every gridline is labelled.
+  const yScale = niceScale(low, high, height < 260 ? 4 : 5);
+  const loY = yScale.min, hiY = yScale.max;
+  // Dates tick on calendar boundaries; other x values on round steps inside the data range.
+  const isTime = loX > 1e11;
+  const xTicks = isTime ? timeScaleTicks(loX, hiX, width < 430 ? 3 : 5)
+    : niceScale(loX, hiX, width < 430 ? 3 : 6).ticks.filter((t) => t >= loX - 1e-9 && t <= hiX + 1e-9);
   const left = width < 430 ? 48 : 61;
-  const right = width - 18, top = 22, bottom = height - 32;
+  const right = width - 18, top = 22, bottom = height - 30;
   const x = (value) => left + (value - loX) / (hiX - loX || 1) * (right - left);
   const y = (value) => bottom - (value - loY) / (hiY - loY || 1) * (bottom - top);
   const polyline = (data) => data.filter((point) => Number.isFinite(point.x) && Number.isFinite(point.y))
     .map((point) => `${x(point.x)},${y(point.y)}`).join(' ');
-  const ticks = width < 430 ? [0, 1 / 3, 2 / 3, 1] : [0, .25, .5, .75, 1];
   const primary = lines.find((series) => series.inspect)?.data;
   const inspect = (event) => {
     if (!primary?.length) return;
@@ -73,17 +78,13 @@ export function QuantChart({ label, lines = NONE, points = NONE, bands = NONE, b
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} onPointerMove={inspect} onPointerLeave={() => setHover(null)}>
       <defs><clipPath id={clip}><rect x={left} y={top} width={right - left} height={bottom - top} /></clipPath></defs>
       <rect className="quant-plot-surface" x={left} y={top} width={right - left} height={bottom - top} />
-      {ticks.map((tick) => {
-        const xv = loX + tick * (hiX - loX), yv = loY + tick * (hiY - loY);
-        return <g key={tick}>
-          <line className="quant-gridline" x1={left} x2={right} y1={y(yv)} y2={y(yv)} />
-          <line className="quant-gridline" x1={x(xv)} x2={x(xv)} y1={top} y2={bottom} />
-          <text className="quant-axis" x={left - 6} y={y(yv) + 4} textAnchor="end">{yFormat(yv)}</text>
-          <text className="quant-axis" x={x(xv)} y={bottom + 13} textAnchor="middle">{xFormat(xv)}</text>
-        </g>;
-      })}
-      <text className="quant-axis" x={left} y={13}>{yLabel}</text>
-      <text className="quant-axis" x={right} y={height - 3} textAnchor="end">{xLabel}</text>
+      {yScale.ticks.map((yv) => <g key={`y${yv}`}>
+        <line className="quant-gridline" x1={left} x2={right} y1={y(yv)} y2={y(yv)} />
+        <text className="quant-axis" x={left - 8} y={y(yv) + 4} textAnchor="end">{yFormat(yv)}</text>
+      </g>)}
+      {xTicks.map((xv) => <text key={`x${xv}`} className="quant-axis" x={x(xv)} y={bottom + 16} textAnchor="middle">{xFormat(xv)}</text>)}
+      <text className="quant-axis quant-axis-title" x={left} y={top - 8}>{yLabel}</text>
+      {xLabel && <text className="quant-axis quant-axis-title" x={right} y={top - 8} textAnchor="end">{xLabel} →</text>}
       <g clipPath={`url(#${clip})`}>
         {diagonal && <line className="quant-guide" x1={x(loX)} x2={x(hiX)} y1={y(loX)} y2={y(hiX)} />}
         {horizontal != null && <line className="quant-guide" x1={left} x2={right} y1={y(horizontal)} y2={y(horizontal)} />}
