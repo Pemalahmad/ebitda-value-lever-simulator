@@ -2147,3 +2147,65 @@ html, body { overflow-x: clip; }
 .study-figure.column > * { min-width: 0; max-width: 100%; }
 @media (max-width: 520px) { .study-mix-part { padding: 0 6px; font-size: 11px; } .study-mix-part b + * { display: none; } }
 @media (max-width: 520px) { .study-answer strong { font-size: clamp(32px, 10vw, 44px); white-space: normal; } }
+
+/* Market Tracker: one overview widget, linked to the bridge and the history chart. */
+.market-overview { padding: 20px 22px 16px; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
+.market-overview > header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.market-overview > header span { font-size: 12px; color: var(--muted); }
+.market-overview > header h3 { margin: 2px 0 0; font-size: 16px; font-weight: 600; }
+.overview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.overview-cell { position: relative; display: grid; grid-template-rows: auto auto auto 1fr; gap: 4px; min-width: 0; padding: 4px 18px 8px; border: 0; border-left: 1px solid var(--line); background: none; color: var(--text); text-align: start; font: inherit; cursor: pointer; transition: background-color .15s ease-out; }
+.overview-cell:first-child { border-left: 0; padding-left: 0; }
+.overview-cell.period { cursor: default; }
+button.overview-cell:hover { background: var(--panel-2); }
+.overview-cell span { font-size: 12.5px; color: var(--muted); }
+.overview-cell b { font-size: clamp(26px, 2.6vw, 38px); font-weight: 400; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.overview-cell small { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.overview-cell.on span { color: var(--text); }
+.overview-cell.on::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: -2px; height: 2px; border-radius: 1px; background: var(--text); }
+.overview-cell:first-child.on::after { left: 0; }
+.mini-bars { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin-top: 8px; }
+.mini-bars i { flex: 1; max-width: 14px; border-radius: 2px 2px 0 0; background: var(--line-2); }
+.mini-bars i.on { background: var(--text); }
+.overview-cell .period-track { margin-top: 12px; }
+.overview-model { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.overview-model b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bridge-model { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 24px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.bridge-model div { display: grid; gap: 2px; }
+.bridge-model dt { font-size: 12px; color: var(--muted); }
+.bridge-model dd { margin: 0; font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
+.bridge-model b { font-weight: 600; }
+@media (max-width: 900px) {
+  .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .overview-cell:nth-child(3) { border-left: 0; padding-left: 0; }
+  .overview-cell:nth-child(3).on::after { left: 0; }
+}
+@media (max-width: 480px) {
+  .overview-grid { grid-template-columns: 1fr; }
+  .overview-cell { border-left: 0; padding-left: 0; }
+  .overview-cell.on::after { left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .overview-cell { transition: none; } }
+/* Studies run full width: controls sit in one strip above the chart instead of a half-empty column. */
+.quant-experiment.study { grid-template-columns: minmax(0, 1fr); }
+.study-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: end; gap: 12px 22px; padding: 14px 16px; border-radius: 10px; background: var(--panel-2); }
+.study-controls .quant-control { margin: 0; }
+.study-controls .quant-check { align-self: center; }
+.study-controls .study-resample { justify-self: start; align-self: center; }
+.study-controls .quant-control:has(select):only-of-type { max-width: 360px; }
+/* Scenario comparison shown directly (no cover to open); calendar detail lists the month's agenda. */
+.comparison-book.open { min-height: 0; }
+.comparison-book .comparison-spread { position: static; opacity: 1; transform: none; }
+.calendar-agenda { display: grid; gap: 2px; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; }
+.calendar-agenda button { display: grid; grid-template-columns: 56px 1fr auto; align-items: baseline; gap: 10px; width: 100%; padding: 7px 8px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 12.5px; text-align: start; cursor: pointer; }
+.calendar-agenda button:hover, .calendar-agenda button.on { background: var(--panel-2); }
+.calendar-agenda time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.calendar-agenda small { color: var(--muted); }
+.comparison-book.open { border: 0; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
+.comparison-book .comparison-spread { height: 100%; grid-template-rows: 1fr auto; background: var(--line); }
+.comparison-spread article { justify-content: flex-start; }
+.comparison-spread article > span { font-size: 12px; }
+.comparison-spread article > b { font-family: inherit; font-size: clamp(26px, 2.6vw, 36px); font-weight: 400; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.comparison-spread p { font-size: 12.5px; line-height: 1.55; }
+.comparison-model { grid-column: 1 / -1; margin: 0 !important; padding: 14px 24px 18px; background: var(--panel); color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.comparison-model b { color: var(--text); font-weight: 600; }

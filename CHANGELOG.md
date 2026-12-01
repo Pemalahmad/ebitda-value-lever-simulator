@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.24.0 (2026-12-01): Connected Market Tracker, no dead space
+
+- **Market Tracker:** the four headline widgets are one **Market overview** card (recorded value, transactions, active investors, current period), each with its change against the year before and a small bar series.
+- **One selected year moves the tab:** picking a pair in the **variance bridge**, or a year in the transaction chart, switches the overview, the chart and the scenario lens to that year. Picking a figure in the overview charts it below.
+- **Transparent models:** the bridge shows its arithmetic (average ticket, volume effect, price and mix effect, and a check that they add up); the overview shows how the average ticket is computed; the scenario comparison shows how each working case is built from the published figures.
+- **Space:** Quant Lab studies run full width with their controls in one strip above the chart, instead of a side column that left empty space below. The review calendar lists the month's agenda beside the grid. The scenario comparison is shown directly instead of behind a cover.
+
 ## 1.23.0 (2026-12-01): Every Quant Lab chart redrawn
 
 - **Efficient Frontier**, **Distribution Explorer** and **Regression Playground** are now studies like Monte Carlo, CLT and Overfitting: the answer first, then one chart for it.
