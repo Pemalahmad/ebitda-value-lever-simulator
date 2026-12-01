@@ -11,6 +11,21 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'sho
 const num = new Intl.NumberFormat('en', { maximumFractionDigits: 4 });
 const vol = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 
+// The canvas paints colours once per frame, so it has to redraw when the page theme changes.
+function useThemeKey() {
+  const read = () => (typeof document === 'undefined' ? '' : `${document.documentElement.dataset.theme ?? ''}:${window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'd' : 'l'}`);
+  const [key, setKey] = useState(read);
+  useEffect(() => {
+    const update = () => setKey(read());
+    const observer = new MutationObserver(update);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const query = window.matchMedia?.('(prefers-color-scheme: dark)');
+    query?.addEventListener?.('change', update);
+    return () => { observer.disconnect(); query?.removeEventListener?.('change', update); };
+  }, []);
+  return key;
+}
+
 function tokens(el) {
   const css = getComputedStyle(el);
   const v = (name) => css.getPropertyValue(name).trim();
@@ -45,6 +60,7 @@ export function layout(width, height, rsiShare) {
 }
 
 export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, label, rsiShare = .22, onRsiShare }) {
+  const theme = useThemeKey();
   const wrap = useRef(null);
   const base = useRef(null);
   const marks = useRef(null);
@@ -215,7 +231,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [bars, overlays, view, width, height, share, ratio]);
+  }, [bars, overlays, view, width, height, share, ratio, theme]);
 
   // Signal layer: lines and labelled marks.
   useEffect(() => {
@@ -266,7 +282,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
       ctx.restore();
     });
     return () => cancelAnimationFrame(frame);
-  }, [bars, overlays, view, width, height, share, ratio]);
+  }, [bars, overlays, view, width, height, share, ratio, theme]);
 
   // Crosshair layer.
   useEffect(() => {
@@ -289,7 +305,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
       ctx.textBaseline = 'middle';
       ctx.fillText(num.format(Number(price.toPrecision(5))), g.plotW + 7, hover.y);
     }
-  }, [hover, width, height, view, bars, share, ratio]);
+  }, [hover, width, height, view, bars, share, ratio, theme]);
 
   const indexAt = (clientX) => {
     const rect = wrap.current.getBoundingClientRect();
