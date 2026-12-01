@@ -29,35 +29,31 @@ export function MarketView() {
   const [importedAggregate, setImportedAggregate] = useState(null);
   const years = OFFICIAL.annual.filter((item) => item.valueAedBn);
   const latest = years.at(-1);
-  const previous = years.at(-2);
   const currentPeriod = OFFICIAL.periods.at(-1);
-  const valueChange = previous ? latest.valueAedBn / previous.valueAedBn - 1 : 0;
-  const transactionChange = previous?.transactions ? latest.transactions / previous.transactions - 1 : 0;
+  // One focus year and one metric drive the overview, the variance bridge and the history chart.
+  const [focusYear, setFocusYear] = useState(latest.year);
+  const [metric, setMetric] = useState('valueAedBn');
+  const focus = years.find((item) => item.year === focusYear) ?? latest;
 
   const activeAggregate = importedAggregate ?? AGG;
 
   return <div className="market-board doc">
     <PageHead status={`Official snapshot · ${OFFICIAL.asOf}`} title="Market tracker" muted="Dubai real estate"
       sub="Official flows, investor activity and community performance, every figure linked to its source." />
-    <section className="market-top" id="market-pulse">
-      <PulseWidget latest={latest} previous={previous} years={years} change={valueChange} />
-      <VelocityWidget latest={latest} previous={previous} years={years} change={transactionChange} />
-      <InvestorWidget latest={latest} />
-      <PeriodWidget period={currentPeriod} />
-    </section>
+    <MarketOverview years={years} focusYear={focusYear} period={currentPeriod} metric={metric} onMetric={setMetric} />
 
-    <MarketVariance years={years} />
+    <MarketVariance years={years} focusYear={focusYear} onFocus={setFocusYear} />
 
     <ReleaseCalendar />
 
     <section className="market-analysis-grid" id="market-history">
-      <HistoryWidget years={years} />
+      <HistoryWidget years={years} focusYear={focusYear} onFocus={setFocusYear} metric={metric} onMetric={setMetric} />
       <CommunityLedger />
     </section>
 
     <section className="scenario-workspace">
-      <ScenarioDeck latest={latest} selectedId={selectedCase} onSelect={setSelectedCase} />
-      <BeforeAfterCard latest={latest} scenarioId={selectedCase} />
+      <ScenarioDeck latest={focus} selectedId={selectedCase} onSelect={setSelectedCase} />
+      <BeforeAfterCard latest={focus} scenarioId={selectedCase} />
     </section>
 
     {OFFICIAL.signals?.length > 0 && <SignalLedger signals={OFFICIAL.signals} />}
@@ -68,61 +64,53 @@ export function MarketView() {
   </div>;
 }
 
-function PulseWidget({ latest, previous, years, change }) {
-  const [metric, setMetric] = useState('value');
-  const metrics = {
-    value: { short: 'Value', label: 'Recorded market value', value: bn(latest.valueAedBn), change, series: years.map((item) => item.valueAedBn), source: latest.source, footer: [`${n0(latest.transactions)} transactions`, `${n0(latest.investors)} investors`] },
-    volume: { short: 'Volume', label: 'Transaction volume', value: n0(latest.transactions), change: latest.transactions / previous.transactions - 1, series: years.map((item) => item.transactions), source: latest.source, footer: [`${bn(latest.valueAedBn)} value`, `${n0(previous.transactions)} in ${previous.year}`] },
-    investors: { short: 'Investors', label: 'Active investor base', value: n0(latest.investors), change: latest.investors / previous.investors - 1, series: years.map((item) => item.investors), source: latest.investorsSource ?? latest.source, footer: [`${n0(latest.newInvestors)} new investors`, `${n0(previous.investors)} in ${previous.year}`] },
-  };
-  const current = metrics[metric];
-  return <article className="pulse-widget">
-    <header><div><span>{current.label}</span><b>{latest.year} full year</b></div><div className="pulse-actions"><div className="pulse-switch" aria-label="Headline metric">{Object.entries(metrics).map(([id, item]) => <button type="button" key={id} className={metric === id ? 'on' : ''} onClick={() => setMetric(id)} aria-pressed={metric === id}>{item.short}</button>)}</div><Source s={current.source} /></div></header>
-    <div className="pulse-number" key={metric}>{current.value}</div>
-    <div className="pulse-change"><strong>{pctS(current.change)}</strong><span>against {previous.year}</span></div>
-    <Sparkline values={current.series} label={`${current.label} annual trend`} />
-    <footer><span>{current.footer[0]}</span><span>{current.footer[1]}</span></footer>
-  </article>;
-}
+const METRIC_KEYS = { valueAedBn: 'value', transactions: 'volume', investors: 'investors' };
 
-function VelocityWidget({ latest, previous, years, change }) {
-  const max = Math.max(...years.map((item) => item.transactions ?? 0));
-  return <article className="instrument velocity-widget">
-    <header><span>Transaction velocity</span><Source s={latest.source} /></header>
-    <div className="instrument-value">{n0(latest.transactions)}</div>
-    <p><b>{pctS(change)}</b> year on year</p>
-    <div className="mini-columns" aria-label="Annual transaction volume">
-      {years.map((item) => <div key={item.year}><i style={{ height: `${(item.transactions / max) * 100}%` }} /><span>{String(item.year).slice(2)}</span></div>)}
-    </div>
-    <footer>{n0(previous.transactions)} in {previous.year}</footer>
-  </article>;
-}
-
-function InvestorWidget({ latest }) {
-  const newShare = latest.newInvestors / latest.investors;
-  return <article className="instrument investor-widget">
-    <header><span>Investor base</span><Source s={latest.investorsSource ?? latest.source} /></header>
-    <div className="investor-body">
-      <div className="investor-ring" style={{ '--share': `${newShare * 100}%` }}><span>{Math.round(newShare * 100)}%</span></div>
-      <div><div className="instrument-value">{n0(latest.investors)}</div><p>active investors in {latest.year}</p></div>
-    </div>
-    <footer><b>{n0(latest.newInvestors)}</b> entered the market</footer>
-  </article>;
-}
-
-function PeriodWidget({ period }) {
+// The four headline figures in one widget, for the focus year against the year before it.
+function MarketOverview({ years, focusYear, period, metric, onMetric }) {
+  const index = years.findIndex((item) => item.year === focusYear);
+  const year = years[index];
+  const prior = years[index - 1];
+  const change = (key) => (prior?.[key] ? year[key] / prior[key] - 1 : null);
+  const newShare = year.newInvestors && year.investors ? year.newInvestors / year.investors : null;
   const elapsed = Math.min(12, Number.parseInt(period.period, 10) || 12);
-  return <article className="instrument period-widget">
-    <header><span>Current reporting period</span><Source s={period.source} /></header>
-    <div className="period-head"><div className="instrument-value">{bn(period.valueAedBn)}</div><span>{period.period}</span></div>
-    <div className="period-track" aria-label={`${elapsed} months reported`}>{Array.from({ length: 12 }, (_, index) => <i key={index} className={index < elapsed ? 'on' : ''} />)}</div>
-    <footer><b>{n0(period.transactions)}</b> transactions reported</footer>
-  </article>;
+  const cells = [
+    { id: 'valueAedBn', label: 'Recorded value', value: bn(year.valueAedBn), sub: prior ? `${pctS(change('valueAedBn'))} vs ${prior.year}` : 'first published year', series: years.map((y) => y.valueAedBn) },
+    { id: 'transactions', label: 'Transactions', value: n0(year.transactions), sub: prior ? `${pctS(change('transactions'))} vs ${prior.year}` : 'first published year', series: years.map((y) => y.transactions) },
+    { id: 'investors', label: 'Active investors', value: year.investors ? n0(year.investors) : '—', sub: newShare ? `${Math.round(newShare * 100)}% new to the market` : prior?.investors ? `${pctS(change('investors'))} vs ${prior.year}` : 'not published', series: years.map((y) => y.investors ?? null) },
+  ];
+  const ticket = year.valueAedBn / year.transactions * 1000;
+  return <section className="market-overview" id="market-pulse" aria-label={`Market overview, ${year.year}`}>
+    <header>
+      <div><span>Market overview</span><h3>{year.year} full year{prior ? ` against ${prior.year}` : ''}</h3></div>
+      <Source s={year.source} />
+    </header>
+    <div className="overview-grid">
+      {cells.map((cell) => <button type="button" key={cell.id} className={`overview-cell${metric === cell.id ? ' on' : ''}`} aria-pressed={metric === cell.id}
+        onClick={() => onMetric(cell.id)} title={`Chart ${cell.label.toLowerCase()} below`}>
+        <span>{cell.label}</span><b>{cell.value}</b><small>{cell.sub}</small>
+        <MiniBars values={cell.series} focus={index} />
+      </button>)}
+      <div className="overview-cell period">
+        <span>Current period · {period.period}</span><b>{bn(period.valueAedBn)}</b><small>{n0(period.transactions)} transactions reported</small>
+        <div className="period-track" aria-label={`${elapsed} of 12 months reported`}>{Array.from({ length: 12 }, (_, k) => <i key={k} className={k < elapsed ? 'on' : ''} />)}</div>
+      </div>
+    </div>
+    <footer className="overview-model">
+      <span>Average ticket <b>AED {ticket.toFixed(2)}m</b> = {bn(year.valueAedBn)} ÷ {n0(year.transactions)} deals</span>
+      <span>Pick a figure to chart it below; pick a year in the bridge or the chart to move every widget.</span>
+    </footer>
+  </section>;
 }
 
-function HistoryWidget({ years }) {
-  const [metric, setMetric] = useState('valueAedBn');
-  const [selectedId, setSelectedId] = useState(`annual-${years.at(-1).year}`);
+function MiniBars({ values, focus }) {
+  const max = Math.max(...values.filter(Number.isFinite));
+  return <span className="mini-bars" aria-hidden="true">{values.map((v, k) => <i key={k} className={k === focus ? 'on' : ''} style={{ height: `${Number.isFinite(v) ? Math.max(6, v / max * 100) : 0}%` }} />)}</span>;
+}
+
+function HistoryWidget({ years, focusYear, onFocus, metric, onMetric: setMetric }) {
+  const [selectedId, setSelectedId] = useState(`annual-${focusYear}`);
+  useEffect(() => setSelectedId(`annual-${focusYear}`), [focusYear]);
   const definition = CHART_METRICS[metric];
   const bars = useMemo(() => [
     ...years.map((item) => ({ ...item, id: `annual-${item.year}`, label: String(item.year), partial: false })),
@@ -144,7 +132,7 @@ function HistoryWidget({ years }) {
       {Object.entries(CHART_METRICS).map(([id, item]) => <button key={id} type="button" className={metric === id ? 'on' : ''} aria-pressed={metric === id} onClick={() => setMetric(id)}>{item.label}</button>)}
     </div>
     <div className="history-chart">
-      {bars.map((item) => <button type="button" className={`history-column ${selected.id === item.id ? 'selected' : ''}`} key={item.id} onClick={() => setSelectedId(item.id)} aria-pressed={selected.id === item.id} aria-label={`${item.label}: ${definition.format(item[metric])}`}>
+      {bars.map((item) => <button type="button" className={`history-column ${selected.id === item.id ? 'selected' : ''}`} key={item.id} onClick={() => { setSelectedId(item.id); if (!item.partial) onFocus(item.year); }} aria-pressed={selected.id === item.id} aria-label={`${item.label}: ${definition.format(item[metric])}`}>
         <span className="history-bar-space"><i className={item.partial ? 'partial' : ''} style={{ height: `${(item[metric] / max) * 100}%` }} /></span>
         <b>{metric === 'valueAedBn' ? Math.round(item[metric]) : Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(item[metric])}</b><span>{item.label}</span>
       </button>)}
@@ -241,20 +229,13 @@ function MomentumTable({ title, rows, windowDays, ppsm }) {
   return <article className="momentum-table"><h3>{title}</h3><p>Median AED/m², last {windowDays} days versus the preceding window.</p><table className="market-table"><thead><tr><th>Area</th><th>Now</th><th>Change</th></tr></thead><tbody>{rows.map((row) => <tr key={row.area}><td>{row.area}</td><td>{ppsm(row.recentPpsm)}</td><td className={row.change >= 0 ? 'pos' : 'neg'}>{pctS(row.change)}</td></tr>)}</tbody></table></article>;
 }
 
-function Sparkline({ values, label = 'Annual transaction value trend' }) {
-  const width = 420, height = 112, pad = 8;
-  const min = Math.min(...values), max = Math.max(...values), range = max - min || 1;
-  const points = values.map((value, index) => `${pad + (index / Math.max(1, values.length - 1)) * (width - pad * 2)},${height - pad - ((value - min) / range) * (height - pad * 2)}`).join(' ');
-  const area = `${pad},${height - pad} ${points} ${width - pad},${height - pad}`;
-  return <svg className="pulse-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}><polygon points={area} /><polyline points={points} />{points.split(' ').map((point) => { const [cx, cy] = point.split(','); return <circle key={point} cx={cx} cy={cy} r="4" />; })}</svg>;
-}
-
 const Metric = ({ label, value }) => <div><span>{label}</span><b>{value}</b></div>;
 
 // Year-on-year variance: how much of the change in market value came from more deals vs a higher ticket.
-function MarketVariance({ years }) {
+function MarketVariance({ years, focusYear, onFocus }) {
   const pairs = years.slice(1).map((y, i) => [years[i], y]);
-  const [pick, setPick] = useState(pairs.length - 1);
+  const pick = Math.max(0, pairs.findIndex(([, y]) => y.year === focusYear));
+  const setPick = (i) => onFocus(pairs[i][1].year);
   const [a, b] = pairs[pick];
   const br = priceVolumeBridge({ value: a.valueAedBn, volume: a.transactions }, { value: b.valueAedBn, volume: b.transactions });
   const share = br.steps[0].delta / (br.end - br.start);
@@ -268,6 +249,12 @@ function MarketVariance({ years }) {
         { id: 'share', label: 'Growth from volume', value: `${Math.round(share * 100)}%`, sub: share > 0.6 ? 'activity-led market' : share < 0.4 ? 'price-led market' : 'balanced growth' },
       ]} />
     </div>
-    <footer className="w-foot">Source: the annual DLD and Dubai Media Office figures above. Partial periods are excluded because they are not comparable.</footer>
+    <dl className="bridge-model" aria-label="How the bridge is calculated">
+      <div><dt>Average ticket</dt><dd>{bn(a.valueAedBn)} ÷ {n0(a.transactions)} = AED {(br.ticket.prev * 1000).toFixed(2)}m in {a.year}; {bn(b.valueAedBn)} ÷ {n0(b.transactions)} = AED {(br.ticket.cur * 1000).toFixed(2)}m in {b.year}</dd></div>
+      <div><dt>Volume effect</dt><dd>({n0(b.transactions)} − {n0(a.transactions)}) deals × AED {(br.ticket.prev * 1000).toFixed(2)}m = <b>AED {br.steps[0].delta.toFixed(1)}bn</b></dd></div>
+      <div><dt>Price &amp; mix effect</dt><dd>(AED {(br.ticket.cur * 1000).toFixed(2)}m − {(br.ticket.prev * 1000).toFixed(2)}m) × {n0(b.transactions)} deals = <b>AED {br.steps[1].delta.toFixed(1)}bn</b></dd></div>
+      <div><dt>Check</dt><dd>{bn(a.valueAedBn)} + {br.steps[0].delta.toFixed(1)} + {br.steps[1].delta.toFixed(1)} = {bn(b.valueAedBn)}</dd></div>
+    </dl>
+    <footer className="w-foot">Source: the annual DLD and Dubai Media Office figures above. Partial periods are excluded because they are not comparable. The year chosen here also sets the overview and the transaction chart.</footer>
   </Card>;
 }
