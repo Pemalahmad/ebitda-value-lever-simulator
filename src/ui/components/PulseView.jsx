@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { useLivePulse } from '../livePulse.js';
+import { MarketMarks, SinceLastVisit, useMarks } from './MarketMarks.jsx';
 import { detectDeals, dealExposure, portfolioSotp } from '../../engine/index.js';
-import BUNDLED from '../../../data/pulse/pulse.json';
 import { PageHead, Section, Card, CardHead, KpiStrip, DotLine, FolderTabs, Pill, Status, DotTrack } from './Dots.jsx';
 import { CHOKEPOINTS, CHECKLIST, STANCES, byCountry, byTheme, classify, noteErrors, reviewDue, signals, snapshotLevels, stats } from '../../engine/pulse.js';
 
@@ -109,9 +108,13 @@ function Journal({ sigs, pulse: PULSE }) {
   );
 }
 
-export function PulseView() {
-  const live = useLivePulse(BUNDLED);
+const MODEL_ROWS = portfolioSotp({}, {}).rows.map((r) => ({ id: r.id, name: r.name, baseEv: r.baseEv }));
+
+export function PulseView({ live, onOpenSector }) {
   const PULSE = live.pulse;
+  const deals = useMemo(() => detectDeals(PULSE.news, { now: Date.parse(PULSE.generatedAt), windowDays: 14 }), [PULSE]);
+  const [markPeriod, setMarkPeriod] = useState('m1');
+  const marks = useMarks(MODEL_ROWS, PULSE.markets, markPeriod);
   const sigs = useMemo(() => signals(PULSE), [PULSE]);
   const themes = useMemo(() => byTheme(PULSE.news), [PULSE]);
   const countries = useMemo(() => byCountry(PULSE.news), [PULSE]);
@@ -132,6 +135,8 @@ export function PulseView() {
       <PageHead status={`Data as of ${stamp(PULSE.generatedAt)} · ${liveSources}/${PULSE.sources.length} sources live · ${live.status === 'live' ? `checked ${live.checkedAt ? 'just now' : ''}, refreshes every 15 min in GCC market hours` : 'refreshes every 15 min in GCC market hours'}`} title="Market pulse" muted="for a Dubai portfolio"
         sub={<>What moved, what it means, and what the local papers are saying, in one read before the investment committee. Delayed quotes; not investment advice. Live maps of conflicts and shipping: <a href="https://www.worldmonitor.app/" target="_blank" rel="noreferrer">World Monitor</a>.</>} />
 
+      <SinceLastVisit pulse={PULSE} deals={deals} rows={MODEL_ROWS} />
+
       <Section n={1} title="Headline markets" sub="Pick a market to redraw the three-month chart. On the right, the KPIs to watch against the thresholds that trigger a signal.">
         <div className="split-main">
           <Card className="chart-card">
@@ -145,11 +150,15 @@ export function PulseView() {
         </div>
       </Section>
 
-      <Section n={2} title="Deal flow" sub="GCC deals in the last 14 days, read from the headlines: what kind, how big, and which of the portfolio's sectors and tracked listings each one touches.">
-        <DealFlow pulse={PULSE} byId={byId} />
+      <Section n={2} title="Portfolio, marked to market" sub="The six modelled businesses, moved with listed Dubai companies in the same line of business. Prices refresh through the day, so these values do too. Hover a row for why that peer.">
+        <Card className="marks-card"><MarketMarks marks={marks} period={markPeriod} setPeriod={setMarkPeriod} onOpen={onOpenSector} /></Card>
       </Section>
 
-      <Section n={3} title="Signal register" sub="Every signal past its threshold, once. Open a row for the evidence and the headlines behind it.">
+      <Section n={3} title="Deal flow" sub="GCC deals in the last 14 days, read from the headlines: what kind, how big, and which of the portfolio's sectors and tracked listings each one touches.">
+        <DealFlow deals={deals} byId={byId} />
+      </Section>
+
+      <Section n={4} title="Signal register" sub="Every signal past its threshold, once. Open a row for the evidence and the headlines behind it.">
         <Card className="register">
           {sigs.length === 0 ? <p className="empty-card">No market or news signal past its threshold today.</p> : (
             <div className="table-wrap"><table className="data reg-table">
@@ -173,7 +182,7 @@ export function PulseView() {
         </Card>
       </Section>
 
-      <Section n={4} title="Markets" sub="Dubai and GCC first, then the global drivers that reach Dubai through the dollar peg, oil and capital flows.">
+      <Section n={5} title="Markets" sub="Dubai and GCC first, then the global drivers that reach Dubai through the dollar peg, oil and capital flows.">
         <FolderTabs value={group} onChange={setGroup} tabs={GROUPS.map((g) => ({ id: g, label: g, count: rows.filter((r) => r.group === g).length }))} />
         <Card className="folder-body">
           <div className="table-wrap">
@@ -196,7 +205,7 @@ export function PulseView() {
         </Card>
       </Section>
 
-      <Section n={5} title="Trade, countries and news" sub="Shipping chokepoints, who is in the news, and the local headlines by theme.">
+      <Section n={6} title="Trade, countries and news" sub="Shipping chokepoints, who is in the news, and the local headlines by theme.">
       <div className="grid-2">
         <section className="card">
           <h3>Trade, maritime and logistics</h3>
@@ -243,11 +252,11 @@ export function PulseView() {
 
       </Section>
 
-      <Section n={6} title="Decision journal" sub="Write the call before you make it, and review it against what moved.">
+      <Section n={7} title="Decision journal" sub="Write the call before you make it, and review it against what moved.">
       <Journal sigs={sigs} pulse={PULSE} />
       </Section>
 
-      <Section n={7} title="Sources" sub="Refreshed every 15 minutes in GCC market hours and every 6 hours otherwise; failed sources keep their last good data.">
+      <Section n={8} title="Sources" sub="Refreshed every 15 minutes in GCC market hours and every 6 hours otherwise; failed sources keep their last good data.">
       <section className="card">
         <p className="card-sub">Refreshed every 15 minutes during GCC trading hours (Sunday to Friday) and every 6 hours otherwise; an open page picks up each refresh within a minute. If a source fails, its last good data is kept and marked here. Prices: Yahoo Finance delayed quotes. News: each publisher's own feed, or Google News where the site blocks direct reading. Only headlines and links are stored.</p>
         <div className="chips">{PULSE.sources.map((s) => <span key={s.name} className={`chip sm ${s.ok ? '' : 'neg'}`} title={s.ok ? `${s.kind}: ${s.count}` : `${s.kind}: ${s.error}`}>{s.ok ? '●' : '○'} {s.name}</span>)}</div>
@@ -287,8 +296,7 @@ const LISTING_SHORT = { emaar: 'Emaar', 'emaar-dev': 'Emaar Development', enbd: 
 const aedBn = (v) => `AED ${v >= 10 ? Math.round(v) : v.toFixed(v >= 1 ? 1 : 2)}bn`;
 
 // Deals read from the headlines, sized in AED and tied to the portfolio's sectors and tracked listings.
-function DealFlow({ pulse, byId }) {
-  const deals = useMemo(() => detectDeals(pulse.news, { now: Date.parse(pulse.generatedAt), windowDays: 14 }), [pulse]);
+function DealFlow({ deals, byId }) {
   const sectors = useMemo(() => portfolioSotp({}, {}).rows.map((r) => ({ id: r.id, name: r.name, baseEv: r.baseEv / 1000 })), []);
   const [kind, setKind] = useState('all');
   const [sector, setSector] = useState('all');

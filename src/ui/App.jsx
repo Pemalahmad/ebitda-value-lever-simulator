@@ -6,6 +6,8 @@ import { initialInvestmentReview } from './components/InvestmentReview.jsx';
 import { PortfolioView } from './components/PortfolioView.jsx';
 import { MarketView } from './components/MarketView.jsx';
 import { PulseView } from './components/PulseView.jsx';
+import { useLivePulse } from './livePulse.js';
+import BUNDLED_PULSE from '../../data/pulse/pulse.json';
 import { EntryView } from './components/EntryView.jsx';
 import { Icon } from './components/Icons.jsx';
 import { ChecksButton, ChecksDrawer, useChecks } from './components/ChecksDrawer.jsx';
@@ -51,6 +53,8 @@ export default function App() {
     try { if (next) window.localStorage.setItem(THEME_KEY, next); else window.localStorage.removeItem(THEME_KEY); } catch { /* Keep the in-session preference. */ }
   };
   const [trackers, setTrackers] = useState(loadTrackers);
+  // One live market feed for the whole app, so every tab that uses prices moves together.
+  const live = useLivePulse(BUNDLED_PULSE);
 
   const sector = getSector(sectorId);
   const levers = bySector[sectorId] ?? baseLevers(sector);
@@ -187,8 +191,8 @@ export default function App() {
         {tab === 'value' && <LeverPanel sector={sector} levers={levers} cost={cost} onChange={setLever} onReset={reset} onScenario={applyScenario} activeScenario={activeScenario} />}
         <div className="center" key={tab}>
           {tab === 'portfolio' && <PortfolioView investment={investment} setInvestment={setInvestment} bySector={bySector} plays={plays} setPlays={setPlays} reference={portfolioReference} setReference={setPortfolioReference} onLoadCase={loadPortfolioCase} caseInvitation={caseInvitation} clearInvitation={setCaseInvitation}
-            labView={labView} setLabView={(view) => { setInvestmentLink(false); setLabView(view); }} intercompany={intercompany} setIntercompany={setIntercompany} onOpenSector={(id) => { pickSector(id); go('value'); }} />}
-          {tab === 'pulse' && <PulseView />}
+            labView={labView} setLabView={(view) => { setInvestmentLink(false); setLabView(view); }} intercompany={intercompany} setIntercompany={setIntercompany} live={live} onOpenSector={(id) => { pickSector(id); go('value'); }} />}
+          {tab === 'pulse' && <PulseView live={live} onOpenSector={(id) => { pickSector(id); go('value'); }} />}
           {tab === 'market' && <MarketView />}
           {tab === 'entry' && <EntryView />}
           {tab === 'value' && <ValuePlanView sector={sector} levers={levers} e={e} onNudge={nudge} onPickSector={pickSector} tracker={{ plan: trackers[sectorId] ?? null, onChange: setPlan, onImport: importPlan, onLoadLevers: loadLevers, onOpenExample: openExample, onDelete: deletePlan }} />}

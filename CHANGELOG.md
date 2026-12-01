@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.26.0 (2026-12-01): Portfolio marked to market, and what changed since your last visit
+
+- **Portfolio, marked to market:** each of the six modelled businesses now moves with listed Dubai companies in the same line of business: real estate with Emaar Development; hospitality, leisure and retail with Emaar Properties (its hotels, Dubai Mall attractions and the former Emaar Malls); urban services with the average of DEWA and Salik; community management with the MSCI UAE fund, as there is no listed peer. Pick 1 day, 1 week, 1 month or 3 months. The rule, a worked example, a check that the sector changes add up, and the limits are shown under the table. It is a new Live Market section and a new **Marked to market** measure in Portfolio Lab; a click on a sector opens its value plan.
+- **One live feed for the whole app:** the live price feed now sits at the top of the app, so the Live Market page and Portfolio Lab move together when a refresh lands, without a reload.
+- **Since your last visit:** a strip at the top of Live Market lists the deals that are new since your last visit, the markets that moved most, and how much the portfolio's marked value changed (each sector's peer move between the two visits, applied to its modelled value). It is kept only in your browser; reloading keeps the same comparison point for the session, and **Mark as seen** resets it.
+- New engine module `marks.js` (`marketMarks`, `visitSnapshot`, `sinceLastVisit`) with tests; the Live Market smoke test now checks that a new Emaar price moves the marked portfolio.
+
 ## 1.25.1 (2026-12-01): Chart switching fix
 
 - Switching the Charts market or tool quickly could throw a page error: React detaches element refs on unmount before its effect cleanups cancel a pending animation frame, so a frame could run against a removed chart. Every canvas frame and the crosshair now stop if their elements are gone. The Quant Lab smoke test switches market 15 times in a row to catch it (it failed 2 of 3 runs before the fix and passes after).

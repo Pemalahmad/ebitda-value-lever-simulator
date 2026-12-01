@@ -5,17 +5,21 @@ import { InvestmentReview, useInvestmentResult } from './InvestmentReview.jsx';
 import { NewcoCalc } from './NewcoCalc.jsx';
 import { SpotCard } from './Effects.jsx';
 import { PortfolioLab, ValueBridge } from './PortfolioLab.jsx';
+import { MarketMarks, useMarks } from './MarketMarks.jsx';
 
 const { money } = fmt;
 const signed = (x) => money(x, { sign: true });
 const tone = (value) => (value > 0.5 ? 'pos' : value < -0.5 ? 'neg' : '');
 const HUES = ['var(--text)', 'var(--gold)', 'var(--pos)', 'var(--amber)', 'var(--hue-5)', 'var(--hue-6)'];
 
-export function PortfolioView({ investment, setInvestment, bySector, plays, setPlays, intercompany = [], setIntercompany = () => {}, onOpenSector, reference, setReference, labView, setLabView, onLoadCase, caseInvitation, clearInvitation }) {
+export function PortfolioView({ live, investment, setInvestment, bySector, plays, setPlays, intercompany = [], setIntercompany = () => {}, onOpenSector, reference, setReference, labView, setLabView, onLoadCase, caseInvitation, clearInvitation }) {
   const review = useInvestmentResult(investment.input);
   const portfolio = useMemo(() => portfolioSotp(bySector, plays), [bySector, plays]);
   const [view, setView] = useState('mix');
   const [focus, setFocus] = useState(null);
+  const [markPeriod, setMarkPeriod] = useState('m1');
+  const markRows = useMemo(() => portfolio.rows.map((r) => ({ id: r.id, name: r.name, baseEv: r.baseEv })), [portfolio.rows]);
+  const marks = useMarks(markRows, live?.pulse.markets ?? [], markPeriod);
   const toggle = (id) => setPlays((current) => ({ ...current, [id]: { on: !current[id]?.on, params: current[id]?.params ?? {} } }));
   const setParam = (id, key, value) => setPlays((current) => ({ ...current, [id]: { on: !!current[id]?.on, params: { ...(current[id]?.params ?? {}), [key]: value } } }));
   const change = portfolio.total - portfolio.baseEv;
@@ -46,7 +50,9 @@ export function PortfolioView({ investment, setInvestment, bySector, plays, setP
           { id: 'bridge', label: 'Scenario value', money: portfolio.total, delta: `${((change / portfolio.baseEv) * 100).toFixed(1)}%`, tone: tone(change) },
           { id: 'ops', label: 'Operating value created', money: portfolio.operating, sign: true, tone: tone(portfolio.operating) },
           { id: 'plays', label: 'Value from plays', value: signed(portfolio.playValue), sub: `net cash ${signed(portfolio.cash)}` },
+          { id: 'marks', label: 'Marked to market', money: marks.markedEv, delta: `${marks.change >= 0 ? '+' : '−'}${Math.abs(marks.change * 100).toFixed(1)}%`, tone: tone(marks.delta) },
         ]} />
+        {view === 'marks' && <div className="pad"><MarketMarks marks={marks} period={markPeriod} setPeriod={setMarkPeriod} onOpen={onOpenSector} /></div>}
         {view === 'mix' && <Composition rows={portfolio.rows} focus={focus} setFocus={setFocus} onOpen={onOpenSector} />}
         {view === 'bridge' && <ValueBridge portfolio={portfolio} />}
         {view === 'ops' && <div className="pad"><DotRows valueWidth={110} onRow={(r) => onOpenSector(r.id)} rows={portfolio.rows.map((r) => ({ id: r.id, label: r.name, to: Math.abs(r.uplift) / Math.max(1, ...portfolio.rows.map((x) => Math.abs(x.uplift))), tone: r.uplift >= 0 ? 'pos' : 'neg', value: Math.abs(r.uplift) < 0.5 ? '—' : signed(r.uplift), dim: Math.abs(r.uplift) < 0.5 }))} /><p className="w-foot">{portfolio.operating ? 'Click a business to open its levers.' : 'No levers moved yet. Click a business to open its value plan.'}</p></div>}
