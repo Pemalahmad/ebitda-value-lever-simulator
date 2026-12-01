@@ -28,14 +28,14 @@ try {
   const sourceResponse = await page.request.get(new URL('market-history/ae-EMAAR.json', base).href);
   assert.equal(sourceResponse.status(), 200);
   const sourceRows = await sourceResponse.json();
-  const [lastDay, lastClose] = sourceRows.at(-1);
+  const [lastDay, , , , lastClose] = sourceRows.at(-1);
   const fmt = new Intl.NumberFormat('en', { maximumFractionDigits: 4 }).format;
   const dayText = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(Date.parse(lastDay));
   assert.match(await replay.locator('.replay-close').innerText(), new RegExp(`${fmt(lastClose).replace('.', '\\.')}\\s+AED`));
   assert.match(await replay.locator('.replay-tape').innerText(), new RegExp(new Intl.NumberFormat('en').format(sourceRows.length)));
   const holdoutStart = 22 + Math.floor((sourceRows.length - 22) * .65) - 1;
   const expected = new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format(
-    (lastClose / sourceRows[holdoutStart][1] - 1) * 100);
+    (lastClose / sourceRows[holdoutStart][4] - 1) * 100);
   assert.equal(await strategyTable.getByRole('row', { name: /^Buy and hold/ }).getByRole('cell').first().innerText(), `${expected}%`);
   assert.equal(await strategyTable.locator('tbody tr').count(), 3);
   const cursor = replay.getByRole('slider', { name: /^Inspect session/ });
@@ -81,7 +81,7 @@ try {
   await replay.getByRole('button', { name: 'Import a CSV' }).click();
   assert.equal(await replay.getByLabel('GCC exchange').locator('option').count(), 7);
   await replay.getByLabel('GCC exchange').selectOption('XSAU');
-  const tradingRows = sourceRows.slice(-180).reverse().map((row) => row.join(','));
+  const tradingRows = sourceRows.slice(-180).reverse().map(([day, , , , close, volume]) => [day, close, volume].join(','));
   const venueCsv = (rows) => ({
     name: '1120-history.csv', mimeType: 'text/csv', buffer: Buffer.from('Date,Close,Volume\n' + rows.join('\n')),
   });
@@ -93,6 +93,55 @@ try {
   assert.equal(await strategyTable.count(), 0);
 
   await button('Explorers').click();
+  // Charts opens first on Emaar daily bars with every overlay family and the setup backtests.
+  const charts = quant.locator('.quant-charts');
+  const candles = charts.getByRole('img', { name: /^EMAAR daily candles on Dubai Financial Market/ });
+  await candles.waitFor();
+  assert.equal(await charts.locator('.quant-charts-backtest tbody tr').count(), 3);
+  assert.ok(await charts.locator('.quant-levels li').count() > 0, 'level reader lists levels');
+  const rsiBox = charts.getByRole('checkbox', { name: 'RSI 14', exact: true });
+  await rsiBox.uncheck();
+  assert.equal(await charts.getByRole('separator', { name: 'Resize RSI pane' }).count(), 0);
+  await rsiBox.check();
+  await charts.getByRole('separator', { name: 'Resize RSI pane' }).waitFor();
+  const span = async () => Number(await candles.getAttribute('data-span'));
+  const spanBefore = await span();
+  await candles.focus();
+  await candles.press('+');
+  assert.ok(await span() < spanBefore, '+ zooms in');
+  await candles.press('Home');
+  const pinned = await charts.locator('.quant-charts-backtest td').allInnerTexts();
+  await charts.getByRole('slider', { name: 'Fees per turnover' }).press('End');
+  assert.notDeepEqual(await charts.locator('.quant-charts-backtest td').allInnerTexts(), pinned);
+  await charts.getByRole('button', { name: '1W', exact: true }).click();
+  await charts.getByRole('img', { name: /^EMAAR weekly candles/ }).waitFor();
+  await charts.getByRole('button', { name: '1D', exact: true }).click();
+  // Main-thread cost of 20 wheel zooms and a full-width drag pan on 4,000+ daily bars.
+  const busy = await page.evaluate(async () => {
+    const el = document.querySelector('.chart-canvas');
+    const box = el.getBoundingClientRect();
+    const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const t0 = performance.now();
+    for (let k = 0; k < 20; k += 1) el.dispatchEvent(new WheelEvent('wheel', { deltaY: 100, clientX: box.left + box.width / 2, clientY: box.top + 100, bubbles: true, cancelable: true }));
+    await frame();
+    const opts = (x) => ({ pointerId: 1, clientX: x, clientY: box.top + 100, bubbles: true });
+    el.dispatchEvent(new PointerEvent('pointerdown', opts(box.right - 80)));
+    for (let x = box.right - 80; x > box.left; x -= 40) el.dispatchEvent(new PointerEvent('pointermove', opts(x)));
+    el.dispatchEvent(new PointerEvent('pointerup', opts(box.left)));
+    await frame();
+    return performance.now() - t0;
+  });
+  assert.ok(busy < 1000, `zoom + pan took ${Math.round(busy)} ms`);
+  for (const [country, currency] of [['SA', 'SAR'], ['QA', 'QAR'], ['KW', 'KWD'], ['BH', 'BHD'], ['AE', 'AED']]) {
+    await charts.getByLabel('Market', { exact: true }).selectOption(country);
+    await charts.getByRole('img', { name: new RegExp(` ${currency} on `) }).waitFor();
+  }
+  await page.setViewportSize({ width: 320, height: 850 });
+  await candles.waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Charts fits a 320px viewport');
+  await page.setViewportSize({ width: 1440, height: 920 });
+
+  await button('Monte Carlo').click();
   await chart('Monte Carlo percentile fan').waitFor();
   const volatility = quant.getByRole('slider', { name: 'Annual volatility', exact: true });
   await volatility.press('Home');
@@ -181,7 +230,7 @@ try {
     await button('Strategy research').click();
   }
   assert.deepEqual(errors, []);
-  console.log('Verified historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, all six explorers and 17 research topics, and 320–1440px navigation.');
+  console.log('Verified historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, Charts overlays, zoom, timeframes, five markets and setup backtests, all seven explorers and 17 research topics, and 320–1440px navigation.');
 } finally {
   await browser.close();
 }

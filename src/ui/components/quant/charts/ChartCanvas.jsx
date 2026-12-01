@@ -339,7 +339,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
   const change = hb && prev ? hb.close / prev.close - 1 : 0;
   const g = width ? layout(width, height, share) : null;
 
-  return <div className="chart-canvas" ref={wrap} style={{ height }} tabIndex={0} role="img" aria-label={label}
+  return <div className="chart-canvas" ref={wrap} style={{ height }} tabIndex={0} role="img" aria-label={label} data-span={Math.round(view.end - view.start)}
     onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
     onPointerLeave={() => setHover(null)} onDoubleClick={() => onView(initialView(bars.length))} onKeyDown={onKeyDown}>
     <canvas ref={base} aria-hidden="true" />

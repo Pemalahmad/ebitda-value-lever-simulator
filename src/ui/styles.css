@@ -1983,7 +1983,7 @@ html, body { overflow-x: clip; }
 .chart-down { color: var(--chart-down); }
 .chart-splitter { position: absolute; left: 0; height: 8px; cursor: row-resize; }
 .chart-splitter:hover { background: color-mix(in srgb, var(--chart-text) 8%, transparent); }
-.quant-charts-side { display: grid; align-content: start; gap: 12px; min-width: 0; }
+.quant-charts-side { grid-row: span 2; display: grid; align-content: start; gap: 12px; min-width: 0; }
 .quant-charts-group { margin: 0; padding: 14px; border: 0; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); display: grid; gap: 8px; }
 .quant-charts-group h5, .quant-charts-group legend { margin: 0; font-size: 13px; font-weight: 600; color: var(--text); }
 .quant-charts-group legend { float: left; width: 100%; margin-bottom: 6px; }
@@ -1998,7 +1998,7 @@ html, body { overflow-x: clip; }
 .quant-setups small { display: block; color: var(--muted); }
 .quant-setups .chart-up { color: var(--pos); } .quant-setups .chart-down { color: var(--neg); }
 .quant-charts-note { margin: 0; font-size: 12px; color: var(--muted); }
-.quant-charts-backtest { grid-column: 1 / -1; padding: 16px; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); min-width: 0; overflow-x: auto; }
+.quant-charts-backtest { grid-column: 1; align-self: start; padding: 16px; border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); min-width: 0; overflow-x: auto; }
 .quant-charts-backtest > header { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .quant-charts-backtest h5 { margin: 0; font-size: 15px; }
 .quant-charts-backtest header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
@@ -2017,5 +2017,6 @@ html, body { overflow-x: clip; }
 .quant-explorers .quant-plot .quant-hover { fill: var(--chart-text); stroke: var(--chart-bg); }
 @media (max-width: 900px) {
   .quant-charts { grid-template-columns: 1fr; }
+  .quant-charts-side { grid-row: auto; }
   .quant-charts-costs { grid-template-columns: 1fr; }
 }

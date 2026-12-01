@@ -111,9 +111,16 @@ await shot('screenshot-quant-market', { hash: '#tab=quant', selector: '.quant-la
   await page.getByLabel('Second listing for spread').selectOption('ae-EMIRATESNBD');
   await page.getByRole('row', { name: /^Market-neutral spread/ }).waitFor();
 } });
+await shot('screenshot-quant-charts', { hash: '#tab=quant', selector: '.quant-lab', height: 1500, colorScheme: 'dark', action: async (page) => {
+  await page.addStyleTag({ content: '.top{position:static!important}' });
+  await page.getByRole('button', { name: 'Explorers', exact: true }).click();
+  await page.getByRole('img', { name: /^EMAAR daily candles/ }).waitFor();
+  await page.waitForTimeout(300);
+} });
 await shot('screenshot-quant-lab', { hash: '#tab=quant', selector: '.quant-lab', height: 1040, action: async (page) => {
   await page.addStyleTag({ content: '.top{position:static!important}' });
   await page.getByRole('button', { name: 'Explorers', exact: true }).click();
+  await page.getByRole('button', { name: 'Monte Carlo', exact: true }).click();
 } });
 await shot('screenshot-quant-research', { hash: '#tab=quant', selector: '.quant-lab', height: 1250, colorScheme: 'dark', action: async (page) => {
   await page.addStyleTag({ content: '.top{position:static!important}' });
