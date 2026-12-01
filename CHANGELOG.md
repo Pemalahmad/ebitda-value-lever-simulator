@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.18.0 (2026-12-01): GCC equity Market Replay
+
+- Backtest 18 archived Saudi Exchange stocks and compare buy-and-hold, momentum, mean reversion and an optional two-stock spread on common trading dates.
+- Import newer daily closes or adjusted closes from any GCC market directly in your browser.
+- Explore full-window and holdout equity, drawdown, fees and slippage, and inspect individual trading sessions from the redesigned Quant Lab.
+
 ## 1.17.0 (2026-12-01): Quant Lab and strategy research
 
 - Add six interactive tools for Monte Carlo, the efficient frontier, the central limit theorem, overfitting, distributions, and regression.

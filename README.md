@@ -3,7 +3,7 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-143%20passing-1b9a59)
+![Tests](https://img.shields.io/badge/tests-147%20passing-1b9a59)
 ![Checks](https://img.shields.io/badge/workbook%20checks-90-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
@@ -117,7 +117,7 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 - **Stress matrix.** Compare up to 20 one-year scenarios in absolute return or against Hold. Select a cell to see the scenario P/L and the contribution of each factor.
 - **Saved cases.** Compare named snapshots in this browser or publish selected cases to a committee workspace. View-only links open the same value, cash and stress comparison on another device. Export the committee report or the underlying assumptions and results as JSON.
 - **Shared case reviews.** Set a voting deadline in Dubai time and send members a reminder through their workspace inbox. The chair opens sealed votes for discussion and records the final decision. Comparison exports include the final decisions for the selected cases.
-- **Quant Lab.** Explore Monte Carlo outcomes, a constrained efficient frontier, the central limit theorem, selection bias, distributions, and regression. The research workspace covers 17 strategy, validation, execution, and risk topics using seeded scenarios or locally imported price data. [Quant Lab methods and CSV format](docs/quant-lab.md)
+- **Quant Lab.** Replay 18 Saudi Exchange stocks using archived closes through 23 April 2020 or import daily prices from GCC exchanges. Compare buy-and-hold, momentum, mean reversion and a two-stock spread on matching sessions. Six experiment tools and 17 strategy research topics cover portfolio risk, validation, execution and more. [Quant Lab methods and CSV format](docs/quant-lab.md)
 - **Portfolio value:** each dot is 1% of portfolio EV. Hover a business to isolate it, click to open its value plan. Switch to the value bridge, the operating value or the plays.
 - **Consolidation:** an intercompany elimination helper with balance checks.
 - **Portfolio plays:** seven transparent corporate-finance plays (REIT carve-out, subsidiary IPO, land-bank JV, asset-light hospitality, platform consolidation, bolt-on M&A, master-planned launch).
@@ -137,6 +137,8 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 ![Shared case committee review and final decision](docs/screenshot-case-review.png)
 
 ![Chair inbox showing completed voting and a passed deadline](docs/screenshot-review-notifications.png)
+
+![GCC Market Replay with four strategies on aligned historical Saudi Exchange sessions](docs/screenshot-quant-market.png)
 
 ![Quant Lab Monte Carlo percentile fan](docs/screenshot-quant-lab.png)
 
@@ -236,7 +238,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 143 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 147 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API |
 | `npm run pulse` | Refreshes the Live Market snapshot |
@@ -306,7 +308,7 @@ data/pulse/              live market snapshot written by CI
 scripts/                 market refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   143 tests, including security and tooling
+tests/                   147 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 

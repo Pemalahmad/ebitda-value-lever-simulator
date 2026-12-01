@@ -27,7 +27,8 @@ export function Legend({ items }) {
 }
 
 export function QuantChart({ label, lines = NONE, points = NONE, bands = NONE, bars = NONE,
-  vertical, horizontal, diagonal = false, xLabel, yLabel, xFormat = decimal, yFormat = decimal, includeZero = false, height = 300 }) {
+  vertical, horizontal, diagonal = false, xLabel, yLabel, xFormat = decimal,
+  yFormat = decimal, includeZero = false, height = 300, inspectX, onInspect }) {
   const ref = useRef(null);
   const clip = useId();
   const [width, setWidth] = useState(700);
@@ -57,15 +58,17 @@ export function QuantChart({ label, lines = NONE, points = NONE, bands = NONE, b
   const ticks = width < 430 ? [0, 1 / 3, 2 / 3, 1] : [0, .25, .5, .75, 1];
   const primary = lines.find((series) => series.inspect)?.data;
   const inspect = (event) => {
-    if (!primary) return;
+    if (!primary?.length) return;
     const box = event.currentTarget.getBoundingClientRect();
     const px = (event.clientX - box.left) / box.width * width;
     if (px < left || px > right) { setHover(null); return; }
     const nearX = loX + (px - left) / (right - left) * (hiX - loX);
     const nearest = primary.reduce((best, point) => Math.abs(point.x - nearX) < Math.abs(best.x - nearX) ? point : best);
-    setHover(nearest);
+    if (onInspect) onInspect(nearest.x);
+    else setHover(nearest);
   };
-  const visibleHover = hover && primary ? primary.find((point) => point.x === hover.x) : null;
+  const activeX = inspectX ?? hover?.x;
+  const visibleHover = activeX != null ? primary?.find((point) => point.x === activeX) : null;
   return <div ref={ref} className="quant-plot">
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} onPointerMove={inspect} onPointerLeave={() => setHover(null)}>
       <defs><clipPath id={clip}><rect x={left} y={top} width={right - left} height={bottom - top} /></clipPath></defs>
@@ -95,9 +98,14 @@ export function QuantChart({ label, lines = NONE, points = NONE, bands = NONE, b
         {points.map(({ data, ink, dim, radius = 3 }, index) => <g key={index} data-ink={ink}>{data
           .filter((point) => Number.isFinite(point.x) && Number.isFinite(point.y)).map((point, i) =>
           <circle key={i} className={dim ? 'quant-point dim' : 'quant-point'} cx={x(point.x)} cy={y(point.y)} r={radius} />)}</g>)}
-        {visibleHover && <line className="quant-guide" x1={x(visibleHover.x)} x2={x(visibleHover.x)} y1={top} y2={bottom} />}
+        {visibleHover && <line className={onInspect ? 'quant-guide replay-crosshair' : 'quant-guide'}
+          x1={x(visibleHover.x)} x2={x(visibleHover.x)} y1={top} y2={bottom} />}
+        {visibleHover && onInspect && lines.map(({ data, ink }) => {
+          const value = data.find((point) => point.x === activeX);
+          return value && <circle key={ink} className="replay-waypoint" data-ink={ink} cx={x(value.x)} cy={y(value.y)} r={4} />;
+        })}
       </g>
-      {visibleHover && <text className="quant-hover" x={left + 8} y={top + 17}>{xFormat(visibleHover.x)} · {yFormat(visibleHover.y)}</text>}
+      {visibleHover && !onInspect && <text className="quant-hover" x={left + 8} y={top + 17}>{xFormat(visibleHover.x)} · {yFormat(visibleHover.y)}</text>}
     </svg>
   </div>;
 }

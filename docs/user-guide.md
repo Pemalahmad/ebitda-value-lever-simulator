@@ -63,7 +63,9 @@ The app has five tabs that share one layout: a page header, numbered sections an
 
 ## Quant Lab
 
-Open **Portfolio Lab → Quant Lab**. Use **Explorers** to change one assumption at a time and inspect the chart and readout. A seed reproduces the same experiment.
+Open **Portfolio Lab → Quant Lab → Market Replay**. Select a Saudi listing or choose **Import GCC data** to run your own daily history. Change the trading window, lookback, fees and slippage to compare strategies on the same observations. Use the session slider or move across the chart to inspect the strategy values on a specific day. The Saudi archive ends on 23 April 2020.
+
+Use **Explorers** to change one assumption at a time and inspect the chart and readout. A seed reproduces the same experiment.
 
 Use **Strategy research** to choose among the 17 topics. Tune the rule, position limit, costs and time split. The dashed vertical line marks the holdout boundary. **Data Quality** accepts price CSV files and shows why an invalid dataset was rejected. [Quant Lab methods and CSV format](quant-lab.md)
 
