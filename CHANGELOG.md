@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.18.2 (2026-12-01): Native dialog drawer and announced slider values
+
+- The workbook checks drawer is now a native modal `<dialog>`: focus stays inside while it is open, the page behind is inert, Escape and a backdrop click close it, and focus returns to the Checks button.
+- Lever and new-company sliders expose `aria-valuetext`, so screen readers announce "1,800 units" or "AED 1,850" instead of a bare number (Chrome modern-web-guidance: html, slider).
+
 ## 1.18.1 (2026-12-01): Theme follows the system
 
 - With no explicit choice the app now follows the operating-system light/dark setting, including when it changes while the app is open. Choosing the opposite theme stores an override; choosing the system's theme again clears it.
