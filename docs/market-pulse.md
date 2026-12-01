@@ -31,8 +31,25 @@ with a journal that holds each decision to account. **It is a reading aid, not i
 
 ## Sources and refresh
 
-`npm run pulse` (`scripts/fetch-pulse.mjs`) writes `data/pulse/pulse.json`. CI runs it before every build on `main` and
-every 6 hours, so the deployed site carries data at most about 6 hours old; the committed snapshot is the fallback.
+`npm run pulse` (`scripts/fetch-pulse.mjs`) writes `data/pulse/pulse.json`. CI runs it before every build on `main`, every
+15 minutes during GCC trading hours (05:00–12:59 UTC, Sunday to Friday) and every 6 hours otherwise; the committed snapshot
+is the fallback. Each build also publishes the snapshot as `live/pulse.json`. An open Live Market page re-reads it once a
+minute (a 304 when unchanged) and when the tab comes back into view, swaps in newer data and flashes the prices that moved.
+
+## Deal flow
+
+`src/engine/deals.js` reads deals out of the headlines with plain keyword rules you can audit:
+
+- **Kind:** acquire/merger/stake (M&A), IPO/listing/debut, bond/sukuk/loan/raises + amount (financing), contract/agreement/tender,
+  launch/unveil + a project noun in a tracked sector (project launch), profit/revenue/results. Prizes, charity, festivals and
+  questions are excluded.
+- **Size:** "$1.2bn", "AED 3.5 billion", "Dh2bn", "SAR 5bn", "$90mln" are converted to AED at pegged rates (USD 3.6725,
+  SAR 0.9793, QAR 1.0089, KWD 11.95, BHD 9.74, OMR 9.54).
+- **One story, one deal:** rewordings within four days (most words shared) or the same kind at the same AED size (±3%) count
+  once, with the number of reports. Cumulative figures ("contracts hit $21.8bn") can still overlap a single award.
+- **What it touches:** sector words map to the portfolio's six sectors; Emaar, Emaar Development, Emirates NBD, DEWA and
+  Salik map to their tracked listings. Each deal shows the sector's share of modelled portfolio EV, the deal's size against
+  that sector's value, and the listing's 1-day and 1-month move.
 
 - **Prices:** Yahoo Finance delayed quotes. The DFM and Tadawul indices only publish monthly history on this source,
   and it currently stops in March 2025, so they show today's level and daily move only. Changes are never computed

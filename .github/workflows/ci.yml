@@ -5,8 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  # Market Pulse: refresh prices and headlines every 6 hours (fresh data is built into the deployed site).
+  # Market Pulse: refresh prices and headlines every 15 minutes during GCC trading hours
+  # (05:00–12:59 UTC, Sunday to Friday, covering UAE Mon–Fri and Saudi/Qatar/Kuwait/Bahrain Sun–Thu),
+  # and every 6 hours otherwise. Each run publishes live/pulse.json, which open pages re-read every minute.
   schedule:
+    - cron: '*/15 5-12 * * 0-5'
     - cron: '17 */6 * * *'
 
 permissions:
