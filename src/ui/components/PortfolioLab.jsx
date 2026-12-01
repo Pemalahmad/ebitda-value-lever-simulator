@@ -9,7 +9,7 @@ const QuantLab = lazy(() => import('./QuantLab.jsx'));
 const { money } = fmt;
 const signed = (value) => money(value, { sign: true });
 const tone = (value) => value > 0 ? 'pos' : value < 0 ? 'neg' : '';
-const VIEWS = [['impact', 'Live impact'], ['risk', 'Allocation risk'], ['stress', 'Stress matrix'], ['cases', 'Saved cases'], ['quant', 'Quant Lab']];
+import { LAB_VIEWS as VIEWS } from '../routes.js';
 const VALUE_VIEWS = [['plays', 'EV & cash by play'], ['bridge', 'Value bridge']];
 
 const axisNumber = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });

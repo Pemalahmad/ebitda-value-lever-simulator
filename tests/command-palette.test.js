@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { matchScore, rankItems, buildCommands } from '../src/ui/search.js';
+import { requestNavigation, takeNavigation } from '../src/ui/navigation.js';
+
+const catalog = { instruments: [
+  { id: 'ae-EMAAR', symbol: 'EMAAR', name: 'Emaar Properties', sector: 'Real estate', country: 'AE', venue: 'XDFM' },
+  { id: 'kw-NBK', symbol: 'NBK', name: 'National Bank of Kuwait', sector: 'Banks', country: 'KW', venue: 'XKUW' },
+  { id: 'sa-1120', symbol: '1120', name: 'Al Rajhi Bank', sector: 'Banks', country: 'SA', venue: 'XSAU' },
+] };
+
+test('every query word must match the start of a word or appear inside one', () => {
+  assert.ok(matchScore('National Bank of Kuwait', 'kuwait bank') > 0);
+  assert.equal(matchScore('National Bank of Kuwait', 'kuwait oil'), null);
+  assert.ok(matchScore('Emaar Properties', 'prop') > matchScore('Emaar Properties', 'rop'), 'word starts rank above inner matches');
+  assert.ok(matchScore('Monte Carlo', '') === 0, 'an empty query matches everything');
+});
+
+test('matching ignores case and Arabic-style diacritics in Latin names', () => {
+  assert.ok(matchScore('Société Générale', 'societe') > 0);
+  assert.ok(matchScore('EMAAR', 'emaar') > 0);
+});
+
+test('ranking puts exact symbol matches first and keeps ties in input order', () => {
+  const items = [{ text: 'NBK National Bank of Kuwait' }, { text: 'Al Rajhi Bank' }, { text: 'Banks sector' }];
+  assert.deepEqual(rankItems(items, 'bank', { text: (x) => x.text }).map((x) => x.text), ['NBK National Bank of Kuwait', 'Al Rajhi Bank', 'Banks sector']);
+  assert.deepEqual(rankItems(items, 'nbk', { text: (x) => x.text }).map((x) => x.text), ['NBK National Bank of Kuwait']);
+  assert.equal(rankItems(items, '', { text: (x) => x.text, limit: 2 }).length, 2);
+});
+
+test('the command index covers tabs, lab views, quant workspaces, explorers, research topics and listings', () => {
+  const commands = buildCommands({ catalog });
+  const groups = new Set(commands.map((c) => c.group));
+  assert.deepEqual([...groups], ['Go to', 'Portfolio Lab', 'Quant Lab', 'Explorers', 'Strategy research', 'GCC listings']);
+  assert.equal(commands.filter((c) => c.group === 'Strategy research').length, 17);
+  assert.equal(commands.filter((c) => c.group === 'GCC listings').length, 3);
+  const nbk = commands.find((c) => c.id === 'listing:kw-NBK');
+  assert.deepEqual(nbk.target, { tab: 'portfolio', lab: 'quant', workspace: 'explore', tool: 'charts', listing: 'kw-NBK' });
+  assert.match(nbk.hint, /Boursa Kuwait/);
+  assert.equal(rankItems(commands, 'rajhi', { text: (c) => c.text })[0].id, 'listing:sa-1120');
+  assert.equal(rankItems(commands, 'monte', { text: (c) => c.text })[0].id, 'explorer:monte');
+  assert.ok(commands.every((c) => c.label && c.text && c.target), 'every command has a label, search text and target');
+});
+
+test('without a catalog the index still lists every non-listing command', () => {
+  assert.equal(buildCommands({}).filter((c) => c.group === 'GCC listings').length, 0);
+  assert.ok(buildCommands({}).length > 30);
+});
+
+test('a navigation request is taken once per field, by whoever handles it', () => {
+  requestNavigation({ tab: 'portfolio', lab: 'quant', workspace: 'explore', tool: 'charts', listing: 'kw-NBK' });
+  assert.deepEqual(takeNavigation(['tab', 'lab']), { tab: 'portfolio', lab: 'quant' });
+  assert.deepEqual(takeNavigation(['tab', 'lab']), {}, 'already taken');
+  assert.deepEqual(takeNavigation(['workspace', 'tool', 'topic']), { workspace: 'explore', tool: 'charts' });
+  assert.deepEqual(takeNavigation(['listing']), { listing: 'kw-NBK' });
+  requestNavigation({ tab: 'pulse' });
+  assert.deepEqual(takeNavigation(['listing']), {}, 'a new request clears unconsumed fields of the old one');
+});

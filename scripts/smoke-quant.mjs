@@ -140,6 +140,25 @@ try {
     await charts.getByLabel('Market', { exact: true }).selectOption(country);
     await charts.getByRole('group', { name: new RegExp(` ${currency} on `) }).waitFor();
   }
+  // Listing picker: search across every market from Charts.
+  const picker = charts.getByRole('combobox', { name: 'Listing' });
+  await picker.click();
+  await picker.fill('rajhi');
+  await charts.getByRole('option', { name: /1120/ }).waitFor();
+  await picker.press('Enter');
+  await charts.getByRole('group', { name: /^1120 daily candles on Saudi Exchange/ }).waitFor();
+  assert.equal(await charts.getByLabel('Market', { exact: true }).inputValue(), 'SA');
+  // Command palette: ⌘K / Ctrl+K from anywhere jumps straight to a listing chart.
+  await page.keyboard.press('Control+K');
+  const palette = page.getByRole('dialog', { name: 'Search the workspace' });
+  await palette.getByRole('combobox').fill('kuwait national bank');
+  await palette.getByRole('option').first().getByText('NBK · National Bank of Kuwait').waitFor();
+  await page.keyboard.press('Enter');
+  await charts.getByRole('group', { name: /^NBK daily candles on Boursa Kuwait/ }).waitFor();
+  assert.equal(await palette.count(), 0);
+  await charts.getByLabel('Market', { exact: true }).selectOption('AE');
+  await candles.waitFor();
+
   await page.setViewportSize({ width: 320, height: 850 });
   await candles.waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Charts fits a 320px viewport');
@@ -183,6 +202,11 @@ try {
   await button('Overfitting Visualizer').click();
   await chart('Training versus holdout Sharpe by strategy trial').waitFor();
 
+  // The palette opens a research topic from anywhere.
+  await page.keyboard.press('Control+K');
+  await page.getByRole('dialog', { name: 'Search the workspace' }).getByRole('combobox').fill('execution algo');
+  await page.keyboard.press('Enter');
+  await quant.getByRole('heading', { name: 'Execution Algorithms', exact: true }).waitFor();
   await button('Strategy research').click();
   const topics = [
     'Equity Strategies', 'Intraday Strategies', 'Options Strategies', 'Strategy Families', 'Crypto Strategies', 'Signal Research',
@@ -207,6 +231,16 @@ try {
     `${new Date(Date.UTC(2025, 0, index + 1)).toISOString().slice(0, 10)},${(100 + index + 3 * Math.sin(index)).toFixed(4)},${(150 + index).toFixed(4)}`);
   const file = (rows) => ({ name: 'prices.csv', mimeType: 'text/csv', buffer: Buffer.from('Date,Close,CloseB\n' + rows.join('\n')) });
   const upload = quant.getByLabel('Import price CSV');
+  // Drag and drop: a non-CSV file is refused before parsing, a CSV loads like a picked file.
+  const drop = (name, type, text) => quant.locator('.file-drop').filter({ has: page.getByLabel('Import price CSV') }).evaluate((zone, [n, t, body]) => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([body], n, { type: t }));
+    for (const kind of ['dragenter', 'dragover', 'drop']) zone.dispatchEvent(new DragEvent(kind, { dataTransfer: transfer, bubbles: true, cancelable: true }));
+  }, [name, type, text]);
+  await drop('notes.pdf', 'application/pdf', '%PDF');
+  await quant.getByRole('alert').getByText(/Drop a \.csv file/).waitFor();
+  await drop('prices.csv', 'text/csv', 'Date,Close,CloseB\n' + data.join('\n'));
+  await quant.getByRole('status').getByText(/Dataset ready/).waitFor();
   await upload.setInputFiles(file(data));
   await quant.getByRole('status').getByText(/Dataset ready/).waitFor();
   assert.equal(await metric('Observations').innerText(), '90');
@@ -234,7 +268,7 @@ try {
     await button('Strategy research').click();
   }
   assert.deepEqual(errors, []);
-  console.log('Verified historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, Charts overlays, zoom, timeframes, five markets and setup backtests, all seven explorers and 17 research topics, and 320–1440px navigation.');
+  console.log('Verified historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, Charts overlays, zoom, timeframes, five markets and setup backtests, the listing picker, the ⌘K palette, CSV drag and drop, all seven explorers and 17 research topics, and 320–1440px navigation.');
 } finally {
   await browser.close();
 }

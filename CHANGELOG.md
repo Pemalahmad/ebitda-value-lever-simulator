@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.21.0 (2026-12-01): Search everywhere
+
+- **⌘K / Ctrl+K** (or **/**) opens a command palette from any tab: type to jump to a tab, Portfolio Lab view, Quant Lab workspace, explorer, research topic, or any of the 40 GCC listings, which opens straight on its chart. A Search button in the header does the same.
+- The **Listing** box in Charts and Market Replay is now searchable across every market: type a symbol, company, sector or country ("tel", "rajhi", "kuwait bank"); picking a listing elsewhere switches the market. Arrow keys, Enter and Escape work as in a native list, and screen readers follow the highlighted option.
+- Both price-CSV imports (Market Replay and Data Quality) accept a dropped file. Anything that is not a .csv is refused before it is read.
+- Patterns adapted, not installed: the combobox and listbox model from Adobe React Aria (Apache-2.0), the command-palette layout from BoardUI's free MIT components and the drop-zone behaviour from Uppy (MIT). No new dependencies.
+
 ## 1.20.0 (2026-12-01): Charts
 
 - New **Charts** explorer, first in Quant Lab Explorers: canvas candles with volume on all 40 bundled GCC listings (UAE first), daily, weekly or monthly, with scroll/pinch zoom, drag pan, keyboard control and a crosshair readout, on the Night desk chart panel.

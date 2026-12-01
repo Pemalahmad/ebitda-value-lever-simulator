@@ -7,6 +7,8 @@ import { resample, rsi as rsiSeries, chartContext, volumeProfile, levelsAt, conf
 import { Segmented } from '../../Dots.jsx';
 import { Select, Slider, decimal, pct } from '../QuantChart.jsx';
 import { ChartCanvas } from './ChartCanvas.jsx';
+import { ListingPicker } from '../ListingPicker.jsx';
+import { onNavigation } from '../../../navigation.js';
 import { initialView, visibleRange } from './viewport.js';
 
 const MARKETS = [['AE', 'United Arab Emirates'], ['SA', 'Saudi Arabia'], ['QA', 'Qatar'], ['KW', 'Kuwait'], ['BH', 'Bahrain']];
@@ -132,13 +134,18 @@ export function ChartsTool({ settings: s, update }) {
     return out;
   }, [bars, view, ctx, s.layers, s.timeframe, enough, rsi, levels, zones, active, cisd, last, backtests, family]);
 
-  const instruments = listing.catalog?.instruments.filter((item) => item.country === s.country).map(({ id, symbol, name }) => [id, `${symbol} · ${name}`]) ?? [[s.id, s.id]];
   const venue = listing.instrument ? GCC_EQUITY_VENUES[listing.instrument.venue] : null;
   const chooseCountry = (value) => {
     const first = listing.catalog?.instruments.find((item) => item.country === value);
     update('country', value);
     if (first) update('id', first.id);
   };
+  const chooseListing = (instrument) => { update('country', instrument.country); update('id', instrument.id); };
+  useEffect(() => onNavigation(['listing'], ({ listing: next }) => {
+    const [country] = next.split('-');
+    update('country', country.toUpperCase());
+    update('id', next);
+  }), []);
   const toggle = (key) => update('layers', { ...s.layers, [key]: !s.layers[key] });
   const tfName = { D: 'daily', W: 'weekly', M: 'monthly' }[s.timeframe];
   const label = bars && listing.instrument ? `${listing.instrument.symbol} ${tfName} candles on ${venue.name}, last close ${price(bars[last].close)} ${venue.currency} on ${dayLabel.format(bars[last].time)}` : 'Loading chart';
@@ -162,7 +169,7 @@ export function ChartsTool({ settings: s, update }) {
     <aside className="quant-charts-side" aria-label="Chart settings">
       <div className="quant-charts-group">
         <Select label="Market" value={s.country} options={MARKETS} onChange={chooseCountry} />
-        <Select label="Listing" value={s.id} options={instruments} onChange={(v) => update('id', v)} />
+        <ListingPicker instruments={listing.catalog?.instruments} value={s.id} country={s.country} onChange={chooseListing} />
       </div>
       <fieldset className="quant-charts-group quant-charts-layers"><legend>Indicators</legend>
         {CHART_LAYERS.map(([key, name]) => <label key={key}><input type="checkbox" checked={!!s.layers[key]} onChange={() => toggle(key)} />{name}</label>)}

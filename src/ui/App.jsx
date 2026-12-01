@@ -9,17 +9,13 @@ import { PulseView } from './components/PulseView.jsx';
 import { EntryView } from './components/EntryView.jsx';
 import { Icon } from './components/Icons.jsx';
 import { ChecksButton, ChecksDrawer, useChecks } from './components/ChecksDrawer.jsx';
+import { CommandPalette, PaletteButton, usePaletteShortcut } from './components/CommandPalette.jsx';
+import { onNavigation } from './navigation.js';
 import { Sparks } from './components/Effects.jsx';
 import { readHash, writeHash, loadTrackers, saveTrackers } from './state.js';
 import { THEME_KEY, resolveTheme, overrideToStore } from './theme.js';
 
-const TABS = [
-  { id: 'pulse', label: 'Live Market', compact: 'Markets' },
-  { id: 'market', label: 'Market Tracker', compact: 'Tracker' },
-  { id: 'entry', label: 'Market Entry', compact: 'Entry' },
-  { id: 'value', label: 'Value Plan', compact: 'Value plan' },
-  { id: 'portfolio', label: 'Portfolio Lab', compact: 'Portfolio' },
-];
+import { TABS } from './routes.js';
 // Old links (#tab=simulator, scorecard, case, memo) open the matching section of the Value Plan.
 const LEGACY = { simulator: 'vp-value', scorecard: 'vp-scorecard', case: 'vp-case', memo: 'vp-memo', tracker: 'vp-tracker' };
 const LAB_LINKS = { investment: 'pl-investment', risk: 'pl-impact', stress: 'pl-impact', cases: 'pl-impact', quant: 'pl-impact' };
@@ -44,6 +40,8 @@ export default function App() {
   const [labView, setLabView] = useState(['risk', 'stress', 'cases', 'quant'].includes(initial.tab) ? initial.tab : 'impact');
   const [intercompany, setIntercompany] = useState([]);
   const [checksOpen, setChecksOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  usePaletteShortcut(setPaletteOpen);
   const [themeOverride, setThemeOverride] = useState(readOverride);
   const [systemDark, setSystemDark] = useState(() => Boolean(systemQuery()?.matches));
   const theme = resolveTheme(themeOverride, systemDark);
@@ -71,6 +69,16 @@ export default function App() {
     }
   }, [initial.tab]);
   const go = (id) => { setInvestmentLink(false); setTab(id); window.scrollTo({ top: 0 }); };
+  // Palette jumps: switch tab and Portfolio Lab view, then bring the view into sight.
+  useEffect(() => onNavigation(['tab', 'lab'], ({ tab: next, lab }) => {
+    setInvestmentLink(false);
+    if (next) setTab(next);
+    if (lab) setLabView(lab);
+    setTimeout(() => {
+      const target = lab ? document.getElementById(LAB_LINKS[lab] ?? 'pl-impact') : null;
+      if (target) target.scrollIntoView({ block: 'start' }); else window.scrollTo({ top: 0 });
+    }, 60);
+  }), []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => {
     const query = systemQuery();
@@ -165,6 +173,7 @@ export default function App() {
           ))}
         </nav>
         <div className="player">
+          <PaletteButton onOpen={() => setPaletteOpen(true)} />
           <ChecksButton result={checks} onOpen={() => setChecksOpen(true)} />
           <button className="ghost sm icon-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
@@ -188,6 +197,7 @@ export default function App() {
       </Sparks>
 
       <ChecksDrawer open={checksOpen} onClose={() => setChecksOpen(false)} result={checks} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <footer className="foot no-print">
         Independent market analysis. Public figures link to their sources; operating models and scenarios are illustrative. Not affiliated with or endorsed by DLD. Method: <code>docs/methodology.md</code>.
       </footer>
