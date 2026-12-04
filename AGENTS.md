@@ -20,6 +20,8 @@ A Dubai market and value-creation workspace with seven tabs (Overview, Live Mark
 | `npm test` | All tests |
 | `npm run build` | Production build in `dist/` |
 | `npm run ship-check` | Pass/fail list before any push (`-- --fast` skips audit and build) |
+| `npm run smoke` | Browser smoke tests against the build (`npm i --no-save playwright` first); CI runs them before deploy |
+| `npm run market-study` | Rebuilds `breadth.json` and `evidence.json` from the bundled price history |
 | `npm run lint:skills` | Lints `.agents/skills/` |
 | `npm run papercut -- --summary` | Logged friction, grouped by area |
 

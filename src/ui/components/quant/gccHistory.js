@@ -36,3 +36,17 @@ export function useGccListing(id, enabled) {
   }, [enabled, catalog, id]);
   return { catalog, ...state };
 }
+
+/** One of the study files built beside the price history (breadth.json, evidence.json): { data, error }. Nothing is fetched until `enabled`. */
+export function useMarketStudy(name, enabled = true) {
+  const [state, setState] = useState({});
+  useEffect(() => {
+    if (!enabled || state.data) return undefined;
+    const controller = new AbortController();
+    historyJson(`${name}.json`, controller.signal)
+      .then((data) => { if (data?.version !== 1) throw new Error('Unexpected study file.'); setState({ data }); })
+      .catch(() => { if (!controller.signal.aborted) setState({ error: 'This study is unavailable. Try again later.' }); });
+    return () => controller.abort();
+  }, [name, enabled, state.data]);
+  return state;
+}

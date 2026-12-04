@@ -146,4 +146,8 @@ The Overview scores each business from five inputs, each normalised to s ∈ [0,
 
 Score = 100 × Σ wᵢsᵢ ÷ Σ wᵢ, summed over the inputs available for that business. Posture: Accelerate at 65 or more, Build at 50, Hold at 35, Protect below. If the 100-day plan's realised share is under the plan's own threshold, the posture is capped at Hold.
 
+**Changing the weights.** The points under the table replace w; they are rescaled to sum to 1 and kept in the browser (`normaliseWeights`). All zero restores the defaults.
+
+**Evidence for the price inputs.** `scoreboardEvidence` (`src/engine/marketStudy.js`) scores the momentum input (buy at s ≥ 0.6, sell at s ≤ 0.4) and the chart input (buy at c ≥ 0.2, sell at c ≤ −0.2) 21 sessions ahead on the last 35% of each of 40 GCC listings, pooled, against always buying. The Overview prints the result. On the data of 4 December 2026: momentum 48.0%, chart 48.4%, always buying 51.5%. Neither input predicts direction on its own, which is why the score is described as ranking attention. Deals, value plan and delivery have no price history to test against.
+
 Limits: the weights and thresholds are assumptions, not estimates; momentum and chart both read the same peer's prices, so they are correlated; deal totals are GCC-wide headlines, not deals of the modelled business; operating models are illustrative. The score ranks attention, it does not forecast returns.

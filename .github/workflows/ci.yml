@@ -22,7 +22,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,12 +44,26 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: npm run gcc-history
+      - name: Rebuild market breadth and indicator evidence from the price history
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: npm run market-study
       - run: npm test
       - name: Lint agent skills
         run: npm run lint:skills
       - run: npm run build
       - name: Smoke-test CLI
         run: node bin/value-memo.js --sector hospitality --scenario "Margin discipline" --summary
+      # Opens the built site in a real browser before it can deploy. Skipped on the scheduled data refreshes,
+      # which change no code. Playwright is not a dependency, so it is installed here at a fixed version.
+      - name: Browser smoke tests
+        if: github.event_name != 'schedule'
+        timeout-minutes: 8
+        run: |
+          npm i --no-save playwright@1.65.2
+          npx playwright install --with-deps chromium
+          npm run smoke
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

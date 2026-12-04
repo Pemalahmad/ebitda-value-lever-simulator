@@ -1849,7 +1849,7 @@ html, body { overflow-x: clip; }
 .quant-workspaces .seg {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   isolation: isolate;
   width: 100%;
@@ -2480,3 +2480,48 @@ button.overview-cell:hover { background: var(--panel-2); }
 tr.clickable:focus-visible, .dot-row.clickable:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 main.layout[hidden] { display: none; }
 .stage-strip b .pill { margin-inline-start: 6px; font-size: 10.5px; vertical-align: 2px; }
+
+/* ---------- Quant Lab: market breadth ---------- */
+.quant-breadth { padding: 16px 20px 20px; }
+.breadth-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 16px; }
+.breadth-head h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.breadth-head p { margin: 3px 0 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.impact-board .quant-breadth .kpi-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.impact-board .quant-breadth .kpi { padding: 14px 16px; background: transparent; }
+.impact-board .quant-breadth .kpi:first-child { padding-inline-start: 0; }
+.impact-board .quant-breadth .kpi .kpi-value, .impact-board .quant-breadth .kpi:first-child .kpi-value { font-size: clamp(20px, 2.1vw, 30px); letter-spacing: -.04em; }
+.breadth-chart { padding: 14px 0 0; min-height: 276px; display: grid; align-content: center; }
+.breadth-rules { margin-top: 16px; border-collapse: collapse; font-size: 12px; }
+.breadth-rules caption { text-align: start; padding-bottom: 6px; color: var(--muted); font-size: 11.5px; }
+.breadth-rules th, .breadth-rules td { padding: 5px 14px 5px 0; text-align: start; font-weight: 400; color: var(--muted); }
+.breadth-rules tr.on td { color: var(--text); }
+.breadth-rules tr:not(.on) .pill { opacity: .55; }
+.breadth-note { margin: 12px 0 0; max-width: 78ch; font-size: 11.5px; color: var(--muted); }
+@media (max-width: 720px) {
+  .quant-breadth { padding-inline: 12px; }
+  .impact-board .quant-breadth .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .impact-board .quant-breadth .kpi { padding: 10px 12px 10px 0; border: 0; }
+  .impact-board .quant-breadth .kpi:first-child { grid-column: auto; border-bottom: 0; }
+  .breadth-head .seg { width: 100%; }
+}
+@media (min-width: 1240px) { .quant-workspaces .seg { grid-template-columns: repeat(6, max-content); } }
+
+/* ---------- Overview: scoreboard weights and evidence ---------- */
+.doctrine-weights { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 16px; margin: 14px 20px 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+.doctrine-weights-title { align-self: center; color: var(--text); font-weight: 500; font-size: 12.5px; margin-inline-end: 4px; }
+.doctrine-weights label { display: grid; grid-template-columns: auto auto; align-items: center; gap: 3px 6px; }
+.doctrine-weights label input { grid-row: 2; width: 62px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: 500 13px var(--mono); font-variant-numeric: tabular-nums; }
+.doctrine-weights label input:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.doctrine-weights label small { grid-row: 2; font-family: var(--mono); font-size: 11px; min-width: 30px; }
+.doctrine-weights label { grid-template-rows: auto auto; }
+.doctrine-weights label > :first-child { grid-column: 1 / -1; }
+.doctrine-weights .ghost { margin-inline-start: auto; }
+.doctrine-evidence { margin: 14px 20px 0; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.doctrine-evidence caption { text-align: start; padding-bottom: 6px; color: var(--muted); font-size: 11.5px; }
+.doctrine-evidence th, .doctrine-evidence td { padding: 5px 22px 5px 0; text-align: start; font-weight: 400; border-top: 1px solid var(--line); }
+.doctrine-evidence thead th { border-top: 0; color: var(--muted); font-size: 11.5px; }
+.doctrine-evidence td { font-family: var(--mono); font-size: 11.5px; }
+.doctrine-evidence td.pos { color: var(--pos); }
+.doctrine-evidence td.neg { color: var(--neg); }
+.doctrine-evidence td[colspan] { font-family: inherit; color: var(--muted); }
+@media (max-width: 620px) { .doctrine-weights, .doctrine-evidence { margin-inline: 12px; } .doctrine-weights .ghost { margin-inline-start: 0; } }

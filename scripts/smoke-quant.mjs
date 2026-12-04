@@ -21,6 +21,20 @@ try {
   await page.goto(base.href);
   // Quant Lab opens on Charts & signals; the replay checks start from Market Replay.
   await quant.getByRole('region', { name: 'Signal board' }).waitFor();
+  // Market breadth: five figures, a chart per figure, every market, and the regime rules.
+  await button('Market breadth').click();
+  const breadth = quant.locator('.quant-breadth');
+  await breadth.getByRole('heading', { name: 'Market breadth · All GCC' }).waitFor();
+  assert.equal(await breadth.locator('.kpi').count(), 5);
+  assert.match(await breadth.locator('.kpi').first().innerText(), /Above 50-day average\s+\d+%/);
+  for (const view of [2, 3, 4]) { await breadth.locator('.kpi').nth(view - 1).click(); await breadth.locator('.dotline svg').waitFor(); }
+  await breadth.locator('.kpi').nth(4).click();
+  assert.equal(await breadth.locator('.dot-row').count(), 7, 'the region and six markets');
+  await breadth.locator('.dot-row', { hasText: 'Qatar' }).click();
+  await breadth.getByRole('heading', { name: 'Market breadth · Qatar' }).waitFor();
+  assert.equal(await breadth.locator('.breadth-rules tr').count(), 5);
+  assert.equal(await breadth.locator('.breadth-rules tr.on').count(), 1, 'one regime applies');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'Market breadth fits the viewport');
   await button('Market Replay').click();
   const replay = quant.getByRole('region', { name: 'GCC market replay' });
   const strategyTable = replay.getByRole('region', { name: 'Strategy comparison' });
@@ -108,18 +122,25 @@ try {
   const board = charts.getByRole('region', { name: 'Signal board' });
   assert.equal(await board.getByRole('checkbox').count(), 10);
   assert.equal(await board.locator('.signal-family').count(), 5);
-  assert.match(await board.locator('.signal-summary').innerText(), /(Strong buy|Buy|Neutral|Sell|Strong sell)/);
-  assert.equal(await board.locator('.signal-study tbody tr').count(), 10);
-  assert.match(await board.locator('.signal-verdict').innerText(), /holdout hit rate peaks at \d+ indicator/);
-  const summary = await board.locator('.signal-summary').innerText();
+  assert.match(await board.getByRole('group', { name: 'Composite signal' }).innerText(), /(Strong buy|Buy|Neutral|Sell|Strong sell)/);
+  assert.equal(await board.locator('.signal-study:not(.signal-pooled) tbody tr').count(), 10);
+  assert.match(await board.locator('.signal-study:not(.signal-pooled) .signal-verdict').innerText(), /holdout hit rate peaks at \d+ indicator/);
+  // The same scoring pooled over every listing with full bars.
+  const pooled = board.locator('.signal-pooled');
+  await pooled.getByRole('heading', { name: /^Across \d+ listings$/ }).waitFor();
+  assert.equal(await pooled.locator('tbody tr').count(), 10);
+  assert.match(await pooled.getByRole('group', { name: 'Pooled evidence' }).innerText(), /Always-buy baseline\s+\d+(\.\d+)?%/);
+  assert.match(await pooled.locator('.signal-verdict').innerText(), /against always buying/);
+  const summary = await board.getByRole('group', { name: 'Composite signal' }).innerText();
   await board.getByRole('checkbox', { name: 'Use RSI 14 in the composite' }).uncheck();
   await board.getByText('9 of 10 indicators in the composite').waitFor();
   await board.getByRole('button', { name: /^Use the best holdout set/ }).click();
   await board.getByRole('button', { name: 'Use all 10' }).click();
   await board.getByText('10 of 10 indicators in the composite').waitFor();
-  assert.equal(await board.locator('.signal-summary').innerText(), summary, 'restoring all ten restores the composite');
+  assert.equal(await board.getByRole('group', { name: 'Composite signal' }).innerText(), summary, 'restoring all ten restores the composite');
   await board.getByRole('button', { name: '20 bars', exact: true }).click();
-  await board.getByText(/each call scored 20 bars later/).waitFor();
+  await board.getByText(/bars · each call scored 20 bars later · holdout from/).waitFor();
+  await pooled.getByText(/each call scored 20 bars later on the last/).waitFor();
   await board.getByRole('button', { name: '10 bars', exact: true }).click();
   for (const name of ['Bollinger bands 20, 2', 'Supertrend 10, 3', 'Composite buy / sell flips']) await charts.getByRole('checkbox', { name, exact: true }).check();
   assert.ok(await charts.locator('.quant-levels li').count() > 0, 'level reader lists levels');
@@ -327,7 +348,7 @@ try {
   assert.ok(narrowed > 0 && narrowed <= moves, 'a fund filter narrows the list');
   await busiest.click();
   assert.deepEqual(errors, [], `page errors: ${JSON.stringify(errors)}`);
-  console.log('Verified GCC fund moves (8 funds, filter), historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, Charts & signals (ten indicators, five panes, signal board and indicator-count study), overlays, zoom, timeframes, five markets and setup backtests, the listing picker, the ⌘K palette, CSV drag and drop, all six explorers and 17 research topics, and 320–1440px navigation.');
+  console.log('Verified GCC fund moves (8 funds, filter), historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, Charts & signals (ten indicators, five panes, signal board, indicator-count study and pooled evidence), market breadth for six markets, overlays, zoom, timeframes, five markets and setup backtests, the listing picker, the ⌘K palette, CSV drag and drop, all six explorers and 17 research topics, and 320–1440px navigation.');
 } finally {
   await browser.close();
 }

@@ -26,7 +26,7 @@ export function nextStep(tab) {
   return step ? { tab: step[1], label: TABS.find((t) => t.id === step[1]).label, why: step[2] } : null;
 }
 export const LAB_VIEWS = [['impact', 'Live impact'], ['risk', 'Allocation risk'], ['stress', 'Stress matrix'], ['cases', 'Saved cases']];
-export const QUANT_WORKSPACES = [['charts', 'Charts & signals'], ['replay', 'Market Replay'], ['explore', 'Explorers'], ['research', 'Strategy research'], ['funds', 'GCC fund moves']];
+export const QUANT_WORKSPACES = [['charts', 'Charts & signals'], ['breadth', 'Market breadth'], ['replay', 'Market Replay'], ['explore', 'Explorers'], ['research', 'Strategy research'], ['funds', 'GCC fund moves']];
 export const EXPLORERS = [
   ['monte', 'Monte Carlo'], ['frontier', 'Efficient Frontier'], ['clt', 'Central Limit Theorem'],
   ['overfit', 'Overfitting Visualizer'], ['distribution', 'Distribution Explorer'], ['regression', 'Regression Playground'],

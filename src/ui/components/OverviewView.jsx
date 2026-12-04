@@ -2,11 +2,12 @@
 // figure each, and a scoreboard that turns five measured inputs into one score and a posture per business.
 // Every figure comes from src/engine/overview.js; this file only lays it out.
 import React, { useEffect, useMemo, useState } from 'react';
-import { DOCTRINE, INDICATORS, PEER_LISTINGS, SECTORS, compositeScores, decodeGccBars, indicatorSignals, markedPath, scoreLabel,
+import { DOCTRINE, INDICATORS, PEER_LISTINGS, SECTORS, breadthRead, compositeScores, decodeGccBars, indicatorSignals, markedPath, normaliseWeights, scoreLabel,
   strategyDoctrine, strategyOverview, fmt } from '../../engine/index.js';
 import { stats } from '../../engine/pulse.js';
 import { PageHead, Section, Card, KpiStrip, DotLine, DotRows, DotColumns, DotTrack, Dot, pressable } from './Dots.jsx';
 import { TABS, nextStep } from '../routes.js';
+import { useMarketStudy } from './quant/gccHistory.js';
 import OFFICIAL from '../../../data/market/dld-official.json';
 
 const { money, pct } = fmt;
@@ -18,6 +19,28 @@ const short = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short',
 const tabLabel = (target) => (target.tab === 'checks' ? 'Checks' : TABS.find((t) => t.id === target.tab)?.label ?? 'Open');
 const signedPct = (x, dp = 1) => pct(x, { sign: true, dp });
 const tone = (x) => (x > 0 ? 'pos' : x < 0 ? 'neg' : '');
+const points = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${(Math.abs(x) * 100).toFixed(1)} pts`;
+const rate = (x) => (x == null ? '—' : `${(x * 100).toFixed(1)}%`);
+
+// Scoreboard weights as whole points per input, kept in this browser. The engine rescales them to 100%.
+const WEIGHT_KEY = 'vls.doctrine-weights';
+const WEIGHT_NAMES = { momentum: 'Momentum', trend: 'Chart', deals: 'Deals', value: 'Value plan', delivery: 'Delivery' };
+const DEFAULT_POINTS = Object.fromEntries(Object.entries(DOCTRINE.weights).map(([k, w]) => [k, Math.round(w * 100)]));
+function readPoints() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(WEIGHT_KEY) ?? 'null');
+    if (!saved || typeof saved !== 'object') return DEFAULT_POINTS;
+    return Object.fromEntries(Object.keys(DEFAULT_POINTS).map((k) => [k, Number.isFinite(saved[k]) ? Math.min(100, Math.max(0, Math.round(saved[k]))) : DEFAULT_POINTS[k]]));
+  } catch { return DEFAULT_POINTS; }
+}
+function useWeightPoints() {
+  const [pointsByKey, setPoints] = useState(readPoints);
+  const set = (next) => {
+    setPoints(next);
+    try { if (next === DEFAULT_POINTS) window.localStorage.removeItem(WEIGHT_KEY); else window.localStorage.setItem(WEIGHT_KEY, JSON.stringify(next)); } catch { /* kept for this visit only */ }
+  };
+  return [pointsByKey, set];
+}
 
 /** Composite chart reads for the listed peers, loaded after first paint. A failed load leaves the chart column empty. */
 function usePeerReads() {
@@ -58,11 +81,17 @@ export function OverviewView({ live, bySector, plays, trackers, sectorId, checks
   const peers = usePeerReads();
   const pulse = live?.pulse;
   const [kpi, setKpi] = useState('portfolio');
+  const [weightPoints, setWeightPoints] = useWeightPoints();
+  const weights = useMemo(() => normaliseWeights(weightPoints), [weightPoints]);
+  const customWeights = Object.keys(DEFAULT_POINTS).some((k) => weightPoints[k] !== DEFAULT_POINTS[k]);
+  const breadth = useMarketStudy('breadth').data;
+  const evidence = useMarketStudy('evidence').data?.scoreboard;
+  const gcc = useMemo(() => (breadth?.groups?.GCC ? breadthRead(breadth.groups.GCC) : null), [breadth]);
   const o = useMemo(() => strategyOverview({
     pulse, official: OFFICIAL, bySector, plays, trackers, sectorId, peers,
     checks: { fails: checks.fails, warns: checks.warns, total: checks.checks.length },
   }), [pulse, bySector, plays, trackers, sectorId, peers, checks]);
-  const doctrine = useMemo(() => strategyDoctrine({ pulse, bySector, plays, trackers, peers }), [pulse, bySector, plays, trackers, peers]);
+  const doctrine = useMemo(() => strategyDoctrine({ pulse, bySector, plays, trackers, peers, weights }), [pulse, bySector, plays, trackers, peers, weights]);
   const path = useMemo(() => (pulse ? markedPath(o.portfolioRows, pulse.markets, 60) : []), [o.portfolioRows, pulse]);
   const f = o.facts;
   const sector = SECTORS.find((s) => s.id === o.sector);
@@ -76,6 +105,8 @@ export function OverviewView({ live, bySector, plays, trackers, sectorId, checks
       ? <DotLine series={path.map((p) => ({ label: short.format(Date.parse(p.label)), value: p.value }))} baseline={100} format={(v) => v.toFixed(1)} label="Marked portfolio value, index" height={220} />
       : <p className="muted">No daily peer prices in this snapshot.</p>,
     market: <DotRows valueWidth={78} rows={moves.map(({ m, s }) => ({ id: m.id, label: m.label, from: 0.5, to: 0.5 + (s.m1 / swing) / 2, tone: tone(s.m1), value: signedPct(s.m1) }))} />,
+    breadth: gcc ? <DotLine series={breadth.groups.GCC.dates.map((d, i) => ({ label: short.format(Date.parse(d)), value: breadth.groups.GCC.above50[i] * 100 }))} baseline={50} format={(v) => `${Math.round(v)}%`} label="Share of GCC listings above their 50-day average" height={220} />
+      : <p className="muted">Market breadth is loading.</p>,
     evidence: <DotColumns cols={(OFFICIAL.annual ?? []).map((a) => ({ label: String(a.year), value: a.valueAedBn }))} format={(v) => `AED ${v}bn`} />,
     value: <DotRows valueWidth={96} rows={doctrine.map((r) => ({ id: r.id, label: r.name, to: Math.min(1, Math.abs(r.value.pct) / DOCTRINE.valueCap), tone: tone(r.value.created), value: r.value.created ? money(r.value.created, { sign: true }) : '—' }))}
       onRow={(r) => onOpen({ tab: 'value', sector: r.id })} />,
@@ -88,6 +119,7 @@ export function OverviewView({ live, bySector, plays, trackers, sectorId, checks
   const captions = {
     portfolio: 'Index, 100 = 60 sessions ago. Each business moves with its listed peers, weighted by modelled value.',
     market: 'Largest one-month moves in the markets watched.',
+    breadth: gcc ? `Share of ${gcc.n} GCC listings above their 50-day average; ${Math.round((gcc.above200 ?? 0) * 100)}% are above the 200-day. Regime by rule: ${gcc.regime ?? '—'}.` : '',
     evidence: 'Dubai recorded transaction value, AED bn (DLD).',
     value: `Value created by each lever plan; bar full at ${DOCTRINE.valueCap * 100}% of baseline EV.`,
     delivery: f.delivery == null ? '' : `Day ${f.deliveryDay} of 100 · ${f.highRisks} high risk${f.highRisks === 1 ? '' : 's'}.`,
@@ -104,6 +136,7 @@ export function OverviewView({ live, bySector, plays, trackers, sectorId, checks
       <KpiStrip active={kpi} onSelect={setKpi} items={[
         { id: 'portfolio', label: 'Portfolio value', money: f.portfolio, delta: f.markedChange != null ? `${signedPct(f.markedChange)} marked` : null, tone: tone(f.markedChange) },
         { id: 'market', label: 'Market signals', value: `${f.alerts} alert${f.alerts === 1 ? '' : 's'}`, sub: `${f.tailwinds} tailwind${f.tailwinds === 1 ? '' : 's'} · ${f.watch} watch` },
+        { id: 'breadth', label: 'GCC breadth', value: gcc ? `${Math.round(gcc.above50 * 100)}%` : '—', delta: gcc?.change50 != null ? `${gcc.change50 > 0 ? '+' : gcc.change50 < 0 ? '−' : ''}${Math.abs(Math.round(gcc.change50 * 100))} pts` : null, tone: tone(gcc?.change50), sub: gcc ? `above 50-day · ${gcc.regime ?? '—'}` : 'loading' },
         { id: 'evidence', label: `Dubai property ${f.evidenceYear ?? ''}`, value: f.evidenceValue != null ? `AED ${f.evidenceValue}bn` : '—', delta: f.evidenceGrowth != null ? signedPct(f.evidenceGrowth) : null, tone: tone(f.evidenceGrowth) },
         { id: 'value', label: `Value plan · ${sector.name}`, money: f.valueCreated, sign: true, delta: f.ebitdaUplift ? `${money(f.ebitdaUplift, { sign: true })} EBITDA` : null, tone: tone(f.ebitdaUplift) },
         { id: 'delivery', label: '100-day delivery', value: f.delivery != null ? `${Math.round(f.delivery * 100)}%` : '—', sub: f.delivery != null ? `day ${f.deliveryDay} · ${f.highRisks} high risk${f.highRisks === 1 ? '' : 's'}` : 'no plan' },
@@ -148,8 +181,26 @@ export function OverviewView({ live, bySector, plays, trackers, sectorId, checks
             </tr>)}</tbody>
           </table>
         </div>
-        <p className="doctrine-formula">Score = 100 × Σ wᵢsᵢ ÷ Σ wᵢ · w = {Object.entries(DOCTRINE.weights).map(([k, w]) => `${k} ${Math.round(w * 100)}`).join(' · ')}
+        <div className="doctrine-weights" role="group" aria-label="Scoreboard weights">
+          <span className="doctrine-weights-title">Weights</span>
+          {Object.keys(DEFAULT_POINTS).map((k) => <label key={k}>{WEIGHT_NAMES[k]}
+            <input type="number" min="0" max="100" step="5" inputMode="numeric" value={weightPoints[k]} aria-label={`${WEIGHT_NAMES[k]} weight, points`}
+              onChange={(e) => setWeightPoints({ ...weightPoints, [k]: Math.min(100, Math.max(0, Math.round(e.target.valueAsNumber || 0))) })} />
+            <small>{Math.round(weights[k] * 100)}%</small></label>)}
+          <button type="button" className="ghost sm" disabled={!customWeights} onClick={() => setWeightPoints(DEFAULT_POINTS)}>Reset</button>
+        </div>
+        <p className="doctrine-formula">Score = 100 × Σ wᵢsᵢ ÷ Σ wᵢ · w = {Object.entries(weights).map(([k, w]) => `${k} ${Math.round(w * 100)}`).join(' · ')}{customWeights ? ' (yours)' : ''}
           {' · '}{DOCTRINE.postures.map(([min, name], k) => (min > 0 ? `${name} ≥ ${min}` : `${name} < ${DOCTRINE.postures[k - 1][0]}`)).join(' · ')}</p>
+        {evidence && <table className="doctrine-evidence">
+          <caption>Tested on {evidence.listings ?? breadth?.listings ?? ''} GCC listings: was the call right {evidence.horizon} sessions later, on the last 35% of each history?</caption>
+          <thead><tr><th scope="col">Input</th><th scope="col">Hit rate</th><th scope="col">Against always buying</th><th scope="col">Calls</th></tr></thead>
+          <tbody>
+            {[['Momentum', evidence.momentum], ['Chart', evidence.trend]].map(([name, r]) => <tr key={name}><th scope="row">{name}</th><td>{rate(r.holdout.rate)}</td>
+              <td className={r.edge > 0 ? 'pos' : r.edge < 0 ? 'neg' : ''}>{points(r.edge)}</td><td>{r.holdout.calls.toLocaleString('en')}</td></tr>)}
+            <tr><th scope="row">Always buying</th><td>{rate(evidence.baseline.rate)}</td><td>—</td><td>{evidence.baseline.calls.toLocaleString('en')}</td></tr>
+            <tr><th scope="row">Deals · Value plan · Delivery</th><td colSpan={3}>no price history to test against</td></tr>
+          </tbody>
+        </table>}
         <details className="doctrine-method"><summary>How each input is scored</summary>
           <dl>
             <div><dt>Momentum</dt><dd>s = Φ(z), z = ln(P₀ ÷ P₋₂₁) ÷ (σ<sub>daily</sub> √21), σ from the 60 sessions before. Without that history, s = ½ + change ÷ 40%.</dd></div>
@@ -157,7 +208,8 @@ export function OverviewView({ live, bySector, plays, trackers, sectorId, checks
             <div><dt>Deals</dt><dd>s = sector's sized deal value ÷ the largest sector's, last 14 days.</dd></div>
             <div><dt>Value plan</dt><dd>s = (value created ÷ baseline EV) ÷ {DOCTRINE.valueCap * 100}%, capped at 1.</dd></div>
             <div><dt>Delivery</dt><dd>s = realised ÷ planned, capped at 1. Behind the plan's threshold caps the posture at Hold.</dd></div>
-            <div><dt>Missing input</dt><dd>Left out, and the other weights rescaled. Weights are stated assumptions; the models are illustrative. Not investment advice.</dd></div>
+            <div><dt>Missing input</dt><dd>Left out, and the other weights rescaled.</dd></div>
+            <div><dt>Weights</dt><dd>Stated assumptions, not fitted. Change the points above; they are rescaled to 100% and kept in this browser. The models are illustrative. Not investment advice.</dd></div>
           </dl>
         </details>
       </Card>

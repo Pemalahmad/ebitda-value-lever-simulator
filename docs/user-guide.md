@@ -2,7 +2,9 @@
 
 The app opens on the **Overview**. Read the KPI strip (pick one to redraw the chart), the seven stages
 (one figure and a status dot each) and the **Scoreboard**, which gives each business a 0–100 score and a
-posture; hover a column heading for how it is measured. Select a stage, a row or a **Next** item to open it.
+posture; hover a column heading for how it is measured. Under the table, **Weights** lets you set how much each
+input counts (your points are rescaled to 100% and kept in this browser; **Reset** restores the defaults), and a
+small table shows how the two price inputs did when tested on 40 GCC listings. Select a stage, a row or a **Next** item to open it.
 Every tab ends with a **Next** button to the following stage and one back to the Overview. The **Checks**
 button in the top bar is available everywhere, and each group of checks links to the tab that fixes it.
 
@@ -78,7 +80,10 @@ Open the **Quant Lab** tab. It opens on **Charts & signals**, and keeps your lis
 1. **Read the chart.** Pick a **Market** and a **Listing**, switch between 1D, 1W and 1M, and zoom or drag. Under **On the chart**, tick what to draw: EMA 20 / 50 / 200, Bollinger bands, Supertrend, the composite's buy and sell flips, volume profile, liquidity, key levels and the smart-money overlays. **Lower indicator pane** switches between RSI, MACD, Stochastic, ADX and on-balance volume.
 2. **Read the signal board** under the chart. Each of the ten indicators shows its reading and its call today (hover a name for its rule). **Composite now** combines them, balanced across the five families. The **holdout hit rate** column shows how often each call was right on later bars it was not fitted to; compare it with the **always-buy baseline** in the summary, because in a rising stock every bullish reading looks right.
 3. **Choose which indicators to use.** Untick an indicator to drop it from the composite. **Does adding indicators help?** adds them one at a time and shows whether accuracy on unseen bars went up or down; **Use the best holdout set** loads the set that did best. More indicators usually do not mean better calls, so check the table rather than ticking everything.
-4. **Check the setups.** The setup table at the bottom backtests three smart-money setups after fees, with a holdout.
+4. **Check it across the market.** **Across 40 listings** under the study pools the same scoring over every listing with full price bars, so you can tell a pattern from one stock's luck.
+5. **Check the setups.** The setup table at the bottom backtests three smart-money setups after fees, with a holdout.
+
+**Market breadth** answers how broad a move is. Pick the region or one market, then select a figure to draw it: the share of listings above their 50-day or 200-day average, advancers minus decliners, new highs minus lows, or the regime by market. The rules that set the regime are listed under the chart.
 
 **Market Replay** compares buy-and-hold, momentum, mean reversion and a two-stock spread for any listing in the six markets (the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman), or for your own CSV. Change the trading window, lookback, fees and slippage; use the session slider or move across the chart to inspect a specific day. Bundled prices are refreshed every six hours.
 
