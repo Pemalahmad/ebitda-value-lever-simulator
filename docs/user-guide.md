@@ -1,10 +1,10 @@
 # User guide: from market signal to a board memo
 
-The app opens on the **Overview**: where each stage of the plan stands, how the stages connect and what to
-do next. Start there, open the stage it sends you to, and use the **Next step** link at the bottom of each
-tab to move on, or **Back to overview** to see everything together. The seven tabs share one layout: a page
-header, numbered sections and a contents bar. The **Checks** button in the top bar is available everywhere,
-and each group of checks links to the tab that fixes it.
+The app opens on the **Overview**. Read the KPI strip (pick one to redraw the chart), the seven stages
+(one figure and a status dot each) and the **Scoreboard**, which gives each business a 0–100 score and a
+posture; hover a column heading for how it is measured. Select a stage, a row or a **Next** item to open it.
+Every tab ends with a **Next** button to the following stage and one back to the Overview. The **Checks**
+button in the top bar is available everywhere, and each group of checks links to the tab that fixes it.
 
 ## 1. Live Market: what moved
 

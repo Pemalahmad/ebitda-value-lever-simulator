@@ -1,22 +1,25 @@
-// Strategy overview: the landing page. Every stage of the plan in order, what connects the stages,
-// and what to do next. All text comes from src/engine/overview.js; this file only lays it out.
+// Strategy overview: the landing page, read in numbers. A KPI strip with its chart, the seven stages as one
+// figure each, and a scoreboard that turns five measured inputs into one score and a posture per business.
+// Every figure comes from src/engine/overview.js; this file only lays it out.
 import React, { useEffect, useMemo, useState } from 'react';
-import { INDICATORS, SECTORS, compositeScores, decodeGccBars, indicatorSignals, scoreLabel, strategyOverview } from '../../engine/index.js';
-import { PageHead, Section, Card, Dot } from './Dots.jsx';
+import { DOCTRINE, INDICATORS, PEER_LISTINGS, SECTORS, compositeScores, decodeGccBars, indicatorSignals, markedPath, scoreLabel,
+  strategyDoctrine, strategyOverview, fmt } from '../../engine/index.js';
+import { stats } from '../../engine/pulse.js';
+import { PageHead, Section, Card, KpiStrip, DotLine, DotRows, DotColumns, DotTrack, Dot, pressable } from './Dots.jsx';
 import { TABS, nextStep } from '../routes.js';
 import OFFICIAL from '../../../data/market/dld-official.json';
 
-const STATUS = {
-  attention: ['Needs attention', 'fail'], watch: ['Watch', 'warn'], ok: ['On track', 'pass'],
-  todo: ['Not started', 'near'], reference: ['Reference', ''],
-};
-const TONE = { alert: ['red', 'Risk'], watch: ['amber', 'Watch'], positive: ['green', 'Tailwind'], info: ['ink', 'Context'] };
-// Listed Dubai peers the portfolio is marked against; their charts give the timing read.
-const PEERS = ['ae-EMAAR', 'ae-EMAARDEV', 'ae-DEWA', 'ae-SALIK'];
-const dateLabel = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dubai' });
+const { money, pct } = fmt;
+const STATUS = { attention: ['red', 'Needs attention'], watch: ['amber', 'Watch'], ok: ['green', 'On track'], todo: ['', 'Not started'], reference: ['ink', 'Reference'] };
+const POSTURE_TONE = { Accelerate: 'pos', Build: 'pos', Hold: '', Protect: 'neg' };
+const PEERS = Object.values(PEER_LISTINGS);
+const dateLabel = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Dubai' });
+const short = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const tabLabel = (target) => (target.tab === 'checks' ? 'Checks' : TABS.find((t) => t.id === target.tab)?.label ?? 'Open');
+const signedPct = (x, dp = 1) => pct(x, { sign: true, dp });
+const tone = (x) => (x > 0 ? 'pos' : x < 0 ? 'neg' : '');
 
-/** Composite chart reads for the listed peers, loaded after first paint. A failed load leaves the stage as "not started". */
+/** Composite chart reads for the listed peers, loaded after first paint. A failed load leaves the chart column empty. */
 function usePeerReads() {
   const [reads, setReads] = useState([]);
   useEffect(() => {
@@ -38,71 +41,136 @@ function usePeerReads() {
         return { id, symbol: instrument.symbol, score, label: scoreLabel(score) };
       }));
       if (!controller.signal.aborted) setReads(out.filter(Boolean));
-    })().catch(() => { /* The timing stage stays "not started"; Quant Lab reports the load error itself. */ });
+    })().catch(() => { /* Quant Lab reports the load error itself. */ });
     return () => controller.abort();
   }, []);
   return reads;
 }
 
-export function StatusChip({ status }) {
-  const [label, cls] = STATUS[status] ?? [status, ''];
-  return <span className={`status ${cls}`}>{label}</span>;
+// A 0–1 component as a number and a dot bar.
+// `signed`: a low value is a bad reading (momentum, chart, delivery), so it is red; otherwise low is just small.
+function Part({ part, text, signed = false }) {
+  if (!part) return <td className="muted">—</td>;
+  return <td><span className="doctrine-cell"><b>{text}</b><DotTrack to={part.s} slots={12} tone={part.s >= 0.6 ? 'pos' : signed && part.s <= 0.4 ? 'neg' : 'ink'} /></span></td>;
 }
 
 export function OverviewView({ live, bySector, plays, trackers, sectorId, checks, onOpen, onPickSector }) {
   const peers = usePeerReads();
   const pulse = live?.pulse;
+  const [kpi, setKpi] = useState('portfolio');
   const o = useMemo(() => strategyOverview({
     pulse, official: OFFICIAL, bySector, plays, trackers, sectorId, peers,
     checks: { fails: checks.fails, warns: checks.warns, total: checks.checks.length },
   }), [pulse, bySector, plays, trackers, sectorId, peers, checks]);
-  const needs = o.stages.filter((s) => s.status === 'attention').length;
-  const open = (target, listing) => onOpen(listing ? { ...target, workspace: 'charts', listing } : target);
+  const doctrine = useMemo(() => strategyDoctrine({ pulse, bySector, plays, trackers, peers }), [pulse, bySector, plays, trackers, peers]);
+  const path = useMemo(() => (pulse ? markedPath(o.portfolioRows, pulse.markets, 60) : []), [o.portfolioRows, pulse]);
+  const f = o.facts;
+  const sector = SECTORS.find((s) => s.id === o.sector);
+
+  // Chart under the KPI strip, one per KPI.
+  const moves = useMemo(() => (pulse?.markets ?? []).map((m) => ({ m, s: stats(m.series, m) })).filter((x) => x.s.m1 != null)
+    .sort((a, b) => Math.abs(b.s.m1) - Math.abs(a.s.m1)).slice(0, 8), [pulse]);
+  const swing = Math.max(0.05, ...moves.map((x) => Math.abs(x.s.m1)));
+  const charts = {
+    portfolio: path.length > 1
+      ? <DotLine series={path.map((p) => ({ label: short.format(Date.parse(p.label)), value: p.value }))} baseline={100} format={(v) => v.toFixed(1)} label="Marked portfolio value, index" height={220} />
+      : <p className="muted">No daily peer prices in this snapshot.</p>,
+    market: <DotRows valueWidth={78} rows={moves.map(({ m, s }) => ({ id: m.id, label: m.label, from: 0.5, to: 0.5 + (s.m1 / swing) / 2, tone: tone(s.m1), value: signedPct(s.m1) }))} />,
+    evidence: <DotColumns cols={(OFFICIAL.annual ?? []).map((a) => ({ label: String(a.year), value: a.valueAedBn }))} format={(v) => `AED ${v}bn`} />,
+    value: <DotRows valueWidth={96} rows={doctrine.map((r) => ({ id: r.id, label: r.name, to: Math.min(1, Math.abs(r.value.pct) / DOCTRINE.valueCap), tone: tone(r.value.created), value: r.value.created ? money(r.value.created, { sign: true }) : '—' }))}
+      onRow={(r) => onOpen({ tab: 'value', sector: r.id })} />,
+    delivery: f.delivery == null ? <p className="muted">No 100-day plan yet.</p>
+      : <DotRows valueWidth={96} rows={[
+        { id: 'planned', label: 'Planned to date', to: 1, tone: 'ink', value: money(f.planned) },
+        { id: 'realised', label: 'Realised to date', to: Math.min(1, f.delivery), tone: f.delivery >= 0.8 ? 'pos' : 'neg', value: money(f.realised) },
+      ]} />,
+  };
+  const captions = {
+    portfolio: 'Index, 100 = 60 sessions ago. Each business moves with its listed peers, weighted by modelled value.',
+    market: 'Largest one-month moves in the markets watched.',
+    evidence: 'Dubai recorded transaction value, AED bn (DLD).',
+    value: `Value created by each lever plan; bar full at ${DOCTRINE.valueCap * 100}% of baseline EV.`,
+    delivery: f.delivery == null ? '' : `Day ${f.deliveryDay} of 100 · ${f.highRisks} high risk${f.highRisks === 1 ? '' : 's'}.`,
+  };
 
   return <div className="doc overview-doc">
     <PageHead status={o.asOf ? `Market snapshot · ${dateLabel.format(Date.parse(o.asOf))} Dubai` : 'Strategy overview'}
       title="Strategy overview" muted="Dubai"
-      sub="The whole plan in one read: where each stage stands, what connects them and what to do next. Every line comes from the tab it links to."
-      meta={[['Stages needing attention', `${needs} of ${o.stages.length}`], ['Workbook checks', `${checks.checks.length - checks.fails - checks.warns}/${checks.checks.length} pass`]]}
       actions={<label className="overview-focus">Business in focus
         <select value={o.sector} onChange={(e) => onPickSector(e.target.value)}>{SECTORS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
       </label>} />
 
-    <Section id="ov-next" n={1} title="What to do next" sub="The stages that need work, most urgent first.">
-      {o.actions.length ? <ol className="overview-actions">{o.actions.map((a) => <li key={a.stage}>
-        <StatusChip status={a.status} />
-        <span>{a.text}</span>
-        <button type="button" className="btn" onClick={() => open(a.target)}>Open {tabLabel(a.target)}</button>
-      </li>)}</ol> : <p className="muted">Every stage is on track. Review the connections below.</p>}
+    <Card className="chart-card overview-kpis">
+      <KpiStrip active={kpi} onSelect={setKpi} items={[
+        { id: 'portfolio', label: 'Portfolio value', money: f.portfolio, delta: f.markedChange != null ? `${signedPct(f.markedChange)} marked` : null, tone: tone(f.markedChange) },
+        { id: 'market', label: 'Market signals', value: `${f.alerts} alert${f.alerts === 1 ? '' : 's'}`, sub: `${f.tailwinds} tailwind${f.tailwinds === 1 ? '' : 's'} · ${f.watch} watch` },
+        { id: 'evidence', label: `Dubai property ${f.evidenceYear ?? ''}`, value: f.evidenceValue != null ? `AED ${f.evidenceValue}bn` : '—', delta: f.evidenceGrowth != null ? signedPct(f.evidenceGrowth) : null, tone: tone(f.evidenceGrowth) },
+        { id: 'value', label: `Value plan · ${sector.name}`, money: f.valueCreated, sign: true, delta: f.ebitdaUplift ? `${money(f.ebitdaUplift, { sign: true })} EBITDA` : null, tone: tone(f.ebitdaUplift) },
+        { id: 'delivery', label: '100-day delivery', value: f.delivery != null ? `${Math.round(f.delivery * 100)}%` : '—', sub: f.delivery != null ? `day ${f.deliveryDay} · ${f.highRisks} high risk${f.highRisks === 1 ? '' : 's'}` : 'no plan' },
+      ]} />
+      <div className="overview-chart">{charts[kpi]}</div>
+      {captions[kpi] && <p className="w-foot">{captions[kpi]}</p>}
+    </Card>
+
+    <Section id="ov-stages" n={1} title="Seven stages">
+      <ol className="stage-strip">{o.stages.map((s) => {
+        const [dot, word] = STATUS[s.status];
+        return <li key={s.id}><button type="button" onClick={() => onOpen(s.target)} title={`${s.question} ${s.headline}. ${word}.`}>
+          <span className="stage-top"><span className="doc-n">{String(s.step).padStart(2, '0')}</span><Dot tone={dot} /><span className="visually-hidden">{word}</span></span>
+          <b>{s.metric}{s.delta != null && <span className={`pill ${tone(s.delta)}`}>{signedPct(s.delta)}</span>}</b>
+          <span className="stage-name">{s.title}</span>
+        </button></li>;
+      })}</ol>
     </Section>
 
-    <Section id="ov-stages" n={2} title="Where the plan stands" sub="Seven stages in the order a decision is built. Open any stage to work on it.">
-      <ol className="overview-stages">{o.stages.map((s) => <li key={s.id}>
-        <Card className="overview-stage">
-          <header><span className="doc-n">{String(s.step).padStart(2, '0')}</span>
-            <div><h4>{s.title}</h4><p>{s.question}</p></div>
-            <StatusChip status={s.status} /></header>
-          <p className="overview-headline">{s.headline}</p>
-          {s.detail && <p className="overview-detail">{s.detail}</p>}
-          <div className="row-actions">
-            <button type="button" className="btn" onClick={() => open(s.target)}>Open {tabLabel(s.target)}</button>
-            {s.id === 'timing' && peers.map((p) => <button key={p.id} type="button" className="btn" onClick={() => open(s.target, p.id)}>{p.symbol} chart</button>)}
-          </div>
-        </Card>
-      </li>)}</ol>
+    <Section id="ov-doctrine" n={2} title="Scoreboard" sub="One score per business from five measured inputs. Select a row to open its value plan.">
+      <Card className="doctrine-card">
+        <div className="doctrine-wrap" tabIndex={0} role="region" aria-label="Scoreboard by business">
+          <table className="doctrine-table">
+            <thead><tr><th scope="col">Business</th>
+              <th scope="col" title="Listed peer, 21 sessions. Score = Φ(z), z = log move ÷ (daily volatility × √21)">Momentum</th>
+              <th scope="col" title="Composite of ten chart indicators on the peer, −1 to +1">Chart</th>
+              <th scope="col" title="Sized GCC deals naming the sector in 14 days, against the busiest sector">Deals</th>
+              <th scope="col" title="Value created by the lever plan as a share of baseline EV">Value plan</th>
+              <th scope="col" title="Realised ÷ planned impact of the 100-day plan">Delivery</th>
+              <th scope="col">Signals</th><th scope="col">Score</th><th scope="col">Posture</th></tr></thead>
+            <tbody>{doctrine.map((r) => <tr key={r.id} className={`clickable ${r.id === o.sector ? 'on' : ''}`} {...pressable(() => onOpen({ tab: 'value', sector: r.id }))}>
+              <th scope="row">{r.name}<small>{money(r.baseEv)}</small></th>
+              <Part signed part={r.momentum} text={r.momentum ? signedPct(r.momentum.change) : ''} />
+              <Part signed part={r.trend} text={r.trend ? `${r.trend.composite >= 0 ? '+' : '−'}${Math.abs(r.trend.composite).toFixed(2)}` : ''} />
+              <Part part={r.deals.count ? r.deals : null} text={`AED ${r.deals.aedBn.toFixed(1)}bn`} />
+              <Part part={r.value.created ? r.value : null} text={pct(r.value.pct, { dp: 0 })} />
+              <Part signed part={r.delivery} text={r.delivery ? `${Math.round(r.delivery.ratio * 100)}%` : ''} />
+              <td>{r.signals.alerts + r.signals.tailwinds === 0 ? <span className="muted">—</span> : <>
+                {r.signals.alerts > 0 && <span className="pill neg">{r.signals.alerts} risk</span>} {r.signals.tailwinds > 0 && <span className="pill pos">{r.signals.tailwinds} tailwind</span>}</>}</td>
+              <td><span className="doctrine-score"><b>{Math.round(r.score)}</b><DotTrack to={r.score / 100} slots={16} tone="accent" /></span></td>
+              <td><span className={`pill ${POSTURE_TONE[r.posture]}`}>{r.posture}</span>{r.capped && <small title="The 100-day plan is behind its threshold, so the posture is capped at Hold">capped</small>}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <p className="doctrine-formula">Score = 100 × Σ wᵢsᵢ ÷ Σ wᵢ · w = {Object.entries(DOCTRINE.weights).map(([k, w]) => `${k} ${Math.round(w * 100)}`).join(' · ')}
+          {' · '}{DOCTRINE.postures.map(([min, name], k) => (min > 0 ? `${name} ≥ ${min}` : `${name} < ${DOCTRINE.postures[k - 1][0]}`)).join(' · ')}</p>
+        <details className="doctrine-method"><summary>How each input is scored</summary>
+          <dl>
+            <div><dt>Momentum</dt><dd>s = Φ(z), z = ln(P₀ ÷ P₋₂₁) ÷ (σ<sub>daily</sub> √21), σ from the 60 sessions before. Without that history, s = ½ + change ÷ 40%.</dd></div>
+            <div><dt>Chart</dt><dd>s = (c + 1) ÷ 2, c = family-balanced composite of ten indicators on the listed peer.</dd></div>
+            <div><dt>Deals</dt><dd>s = sector's sized deal value ÷ the largest sector's, last 14 days.</dd></div>
+            <div><dt>Value plan</dt><dd>s = (value created ÷ baseline EV) ÷ {DOCTRINE.valueCap * 100}%, capped at 1.</dd></div>
+            <div><dt>Delivery</dt><dd>s = realised ÷ planned, capped at 1. Behind the plan's threshold caps the posture at Hold.</dd></div>
+            <div><dt>Missing input</dt><dd>Left out, and the other weights rescaled. Weights are stated assumptions; the models are illustrative. Not investment advice.</dd></div>
+          </dl>
+        </details>
+      </Card>
     </Section>
 
-    <Section id="ov-links" n={3} title="How it connects" sub="Links between stages, derived from the data: a market signal reaches a business through its listed peer, a deal through the sector it names.">
-      {o.links.length ? <ul className="overview-links">{o.links.map((l) => {
-        const [dot, word] = TONE[l.tone];
-        return <li key={l.id}>
-          <span className="overview-tone"><Dot tone={dot} /> {word}</span>
-          <span><b>{l.from}.</b> {l.text}</span>
-          <button type="button" className="btn" onClick={() => open(l.target)}>Open {tabLabel(l.target)}</button>
-        </li>;
-      })}</ul> : <p className="muted">No signal, deal or plan links the stages right now.</p>}
-      <p className="overview-note">Signals are prompts to look closer, not trades. Operating models are illustrative. Not investment advice.</p>
-    </Section>
+    {o.actions.length > 0 && <Section id="ov-next" n={3} title="Next">
+      <ul className="overview-next">{o.actions.map((a) => {
+        const [dot] = STATUS[a.status];
+        return <li key={a.stage}><Dot tone={dot} /><span>{a.label}</span><button type="button" className="play" onClick={() => onOpen(a.target)} title={a.text}>{tabLabel(a.target)}</button></li>;
+      })}
+      {peers.map((p) => <li key={p.id}><Dot tone={p.score >= 0.2 ? 'green' : p.score <= -0.2 ? 'red' : ''} /><span>{p.symbol} chart · {p.label} <small>{p.score >= 0 ? '+' : '−'}{Math.abs(p.score).toFixed(2)}</small></span>
+        <button type="button" className="play" onClick={() => onOpen({ tab: 'quant', workspace: 'charts', listing: p.id })}>Chart</button></li>)}</ul>
+    </Section>}
   </div>;
 }
 
@@ -111,10 +179,8 @@ export function StageNav({ tab, onOpen }) {
   const next = nextStep(tab);
   if (!next) return null;
   return <nav className="stage-nav no-print" aria-label="Next step">
-    <div><span className="stage-nav-label">Next step</span><p>{next.why}</p></div>
-    <div className="row-actions">
-      {next.tab !== 'overview' && <button type="button" className="btn" onClick={() => onOpen({ tab: 'overview' })}>Back to overview</button>}
-      <button type="button" className="btn primary" onClick={() => onOpen({ tab: next.tab })}>{next.tab === 'overview' ? 'Back to overview' : `Continue to ${next.label}`}</button>
-    </div>
+    <span className="stage-nav-label">Next</span>
+    {next.tab !== 'overview' && <button type="button" className="ghost" onClick={() => onOpen({ tab: 'overview' })}>Overview</button>}
+    <button type="button" className="play" onClick={() => onOpen({ tab: next.tab })} title={next.why}>{next.label} →</button>
   </nav>;
 }

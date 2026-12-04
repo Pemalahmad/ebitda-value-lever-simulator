@@ -130,7 +130,7 @@ await shot('screenshot-quant-research', { hash: '#tab=quant', selector: '.quant-
 } });
 await shot('screenshot-mobile', { width: 390, height: 844, hash: '#tab=value&s=hospitality&occupancy=79&labourPOR=152' });
 if (!process.argv.includes('--portfolio')) {
-  await shot('screenshot-overview', { height: 1500, colorScheme: 'dark', action: async (page) => { await page.getByText(/EMAAR (Strong buy|Buy|Neutral|Sell|Strong sell)/).first().waitFor(); } });
+  await shot('screenshot-overview', { height: 1650, action: async (page) => { await page.getByText(/EMAAR chart/).first().waitFor(); } });
   await shot('screenshot-market', { hash: '#tab=market', height: 1400 });
   await shot('screenshot-pulse', { height: 1400, tab: 'Live Market' });
   await shot('screenshot-entry', { height: 1300, tab: 'Market Entry' });

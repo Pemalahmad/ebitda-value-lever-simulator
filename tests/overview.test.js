@@ -128,3 +128,73 @@ test('every check area links to the place that fixes it', async () => {
   assert.deepEqual(checkAreaTarget('Value plan'), { tab: 'value' });
   assert.equal(checkAreaTarget('Something new'), null);
 });
+
+// ---------- doctrine: one score per business from measured inputs ----------
+test('the normal distribution function is accurate where the score uses it', async () => {
+  const { normalCdf } = await import('../src/engine/overview.js');
+  assert.ok(Math.abs(normalCdf(0) - 0.5) < 1e-7);
+  assert.ok(Math.abs(normalCdf(1.96) - 0.975) < 1e-4);
+  assert.ok(Math.abs(normalCdf(-1) - 0.158655) < 1e-4);
+});
+
+test('the doctrine scores each business from weighted, normalised components and skips what cannot be measured', async () => {
+  const { DOCTRINE, strategyDoctrine } = await import('../src/engine/overview.js');
+  assert.ok(Math.abs(Object.values(DOCTRINE.weights).reduce((a, b) => a + b, 0) - 1) < 1e-12, 'weights sum to 1');
+  const rows = strategyDoctrine({ pulse: PULSE, bySector: {}, plays: {}, trackers: {}, now: NOW });
+  assert.deepEqual(rows.map((r) => r.id), ['realEstate', 'hospitality', 'leisure', 'retail', 'community', 'urbanServices']);
+  const re = rows.find((r) => r.id === 'realEstate');
+  // Peer +25% after a flat history (no volatility to scale by): momentum at its cap. One sized deal: the largest.
+  assert.equal(re.momentum.change, 0.25);
+  assert.equal(re.momentum.s, 1);
+  assert.equal(re.deals.s, 1);
+  assert.equal(re.value.s, 0);
+  assert.equal(re.trend, null, 'no chart read supplied');
+  assert.equal(re.delivery, null, 'no 100-day plan');
+  // Available weights: momentum .25, deals .15, value .20 → 100 × (.25 + .15 + 0) / .60.
+  assert.ok(Math.abs(re.score - 100 * 0.4 / 0.6) < 1e-9);
+  assert.equal(re.posture, 'Accelerate');
+  assert.deepEqual(re.signals, { alerts: 0, tailwinds: 1 }, 'the Emaar tailwind rests on its peer');
+  const us = rows.find((r) => r.id === 'urbanServices');
+  assert.equal(us.momentum.s, 0.5, 'a flat peer is neutral');
+  assert.ok(Math.abs(us.score - 100 * 0.125 / 0.6) < 1e-9);
+  assert.equal(us.posture, 'Protect');
+});
+
+test('volatility scales momentum, chart reads and plans add components, and a plan behind threshold caps the posture', async () => {
+  const { strategyDoctrine } = await import('../src/engine/overview.js');
+  // 80 sessions alternating ±1% (σ ≈ 1% a day), then +4.58% over the last 21 sessions ≈ +1σ√21.
+  const wobble = Array.from({ length: 80 }, (_, i) => [day(79 - i), 100 * (i % 2 ? 1.01 : 1)]);
+  const lift = wobble.map(([d, v], i) => [d, i >= 59 ? v * (1 + 0.0458 * (i - 58) / 21) : v]);
+  const pulse = { ...PULSE, markets: PULSE.markets.map((m) => (m.id === 'emaar-dev' ? { ...m, series: lift } : m)) };
+  const sector = getSector('urbanServices');
+  const plan = examplePlan();
+  const rows = strategyDoctrine({ pulse, bySector: { urbanServices: { ...baseLevers(sector), ...plan.targets } }, plays: {},
+    trackers: { urbanServices: { ...plan, threshold: 0.99 } }, peers: [{ id: 'ae-EMAARDEV', score: 0.5 }], now: NOW });
+  const re = rows.find((r) => r.id === 'realEstate');
+  assert.ok(re.momentum.z > 0.5 && re.momentum.z < 1.6, `z ${re.momentum.z}`);
+  assert.ok(re.momentum.s > 0.69 && re.momentum.s < 0.95, 'Φ(z), not a raw percentage');
+  assert.deepEqual(re.trend, { composite: 0.5, s: 0.75 });
+  const us = rows.find((r) => r.id === 'urbanServices');
+  assert.ok(us.value.s > 0.9, 'value created is 79% of baseline EV, above the 25% cap');
+  assert.ok(Math.abs(us.delivery.ratio - 0.9434) < 1e-3 && us.delivery.s === us.delivery.ratio);
+  assert.equal(us.capped, 'delivery', 'realised 94% is under this plan’s 99% threshold');
+  assert.ok(['Hold', 'Protect'].includes(us.posture));
+});
+
+test('the overview carries the numbers behind each stage and a marked-value path for the chart', async () => {
+  const { markedPath } = await import('../src/engine/overview.js');
+  const o = strategyOverview(base);
+  assert.equal(o.facts.alerts, 1);
+  assert.equal(o.facts.tailwinds, 1);
+  assert.ok(Math.abs(o.facts.evidenceGrowth - (917 / 761 - 1)) < 1e-12);
+  assert.ok(o.facts.portfolio > 30_000 && o.facts.markedChange > 0);
+  assert.equal(o.facts.valueCreated, 0);
+  assert.equal(o.facts.delivery, null);
+  for (const s of o.stages) assert.ok(s.metric && s.metric.length <= 24, `${s.id} metric "${s.metric}" is a short figure`);
+  for (const a of o.actions) assert.ok(a.label.length <= 44, `"${a.label}" is short`);
+  const path = markedPath(o.portfolioRows, PULSE.markets, 30);
+  assert.equal(path.length, 30);
+  assert.equal(path[0].value, 100);
+  assert.ok(path.at(-1).value > 100, 'the peers rose on the last day');
+  assert.deepEqual(markedPath(o.portfolioRows, [], 30), []);
+});

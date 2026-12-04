@@ -25,4 +25,4 @@ export { GCC_COUNTRIES, GCC_EQUITY_VENUES, compareGccStrategies, countrySearchTe
 export * from './charts/index.js';
 export { parseAmountAedBn, dealKind, dealSectors, dealListings, detectDeals, dealExposure } from './deals.js';
 export { MARK_PROXIES, MARK_PERIODS, marketMarks, visitSnapshot, sinceLastVisit } from './marks.js';
-export { STRATEGY_STAGES, strategyOverview } from './overview.js';
+export { DOCTRINE, PEER_LISTINGS, STRATEGY_STAGES, markedPath, normalCdf, strategyDoctrine, strategyOverview } from './overview.js';

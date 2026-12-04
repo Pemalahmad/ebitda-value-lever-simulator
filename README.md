@@ -3,7 +3,7 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-297%20passing-1b9a59)
+![Tests](https://img.shields.io/badge/tests-301%20passing-1b9a59)
 ![Checks](https://img.shields.io/badge/workbook%20checks-90-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
@@ -34,7 +34,7 @@ An investment or strategy team in Dubai builds a decision in stages. The app ope
 
 | Tab | The question it answers | Key tools |
 |---|---|---|
-| **Overview** | Where does the whole plan stand, and what should I do next? | Seven stages with live status, what connects them (signal → listed peer → business, deals → sector, plan → portfolio), prioritised next actions |
+| **Overview** | Where does the whole plan stand, and what should I do next? | KPI strip with a chart, seven stages as one figure each, a scoreboard with one score and posture per business, next actions |
 | **Live Market** | What moved, and does it matter for a Dubai portfolio? | Headline chart, KPIs to watch with triggers, signal register, markets, shipping chokepoints, local news by theme, decision journal |
 | **Market Tracker** | How is Dubai real estate actually performing? | Official DLD value, volume and investors, volume-vs-price variance bridge, community ledger, scenario deck, DLD import lab |
 | **Market Entry** | What does it take to enter the UAE? | Regulator routing, company set-up procedure, VARA licensing stages, capital and fee calculator, cash-before-launch waterfall |
@@ -48,14 +48,24 @@ Every tab ends with a **Next step** link to the following stage and a way back t
 
 ### Overview
 
-The landing page: the whole plan in one read. Everything on it is derived from the other tabs' own calculations, so nothing is typed in twice.
+The landing page, read in numbers.
 
-- **What to do next:** the stages that need work, most urgent first, each with a button to the place that fixes it.
-- **Where the plan stands:** seven stages in the order a decision is built: read the market, check the evidence, plan the entry, build the value plan, run the first 100 days, test it in the portfolio, time it with charts. Each shows its current figure and a status (needs attention, watch, on track, not started, reference).
-- **How it connects:** links between stages, derived from data. A market signal reaches a business through the listed peer used to mark it; a deal through the sector its headline names; a value plan through its share of portfolio value and the state of its 100-day plan. Market alerts with no listed peer point to the stress matrix.
-- **Business in focus** picks which business the value and execution stages describe. The four listed Dubai peers (Emaar, Emaar Development, DEWA, Salik) each show a composite indicator read with a link to their chart.
+- **KPI strip with a chart:** portfolio value and its marked change, market signals, Dubai property value, the value plan and 100-day delivery. Pick a KPI to redraw the chart below it.
+- **Seven stages:** one figure and a status dot each, in the order a decision is built. Select a stage to open it.
+- **Scoreboard:** one 0–100 score and a posture (Accelerate, Build, Hold, Protect) per business, from five measured inputs:
 
-![Strategy overview: next actions, the seven stages and how they connect](docs/screenshot-overview.png)
+  | Input | Measured as | Weight |
+  |---|---|---|
+  | Momentum | Listed peer's 21-session move, scaled by its own volatility: Φ(z) | 25 |
+  | Chart | Composite of ten indicators on the peer, −1 to +1 | 20 |
+  | Deals | Sized GCC deals naming the sector in 14 days | 15 |
+  | Value plan | Value created ÷ baseline EV, full at 25% | 20 |
+  | Delivery | Realised ÷ planned impact of the 100-day plan | 20 |
+
+  Score = 100 × Σ wᵢsᵢ ÷ Σ wᵢ over the inputs that can be measured. A plan behind its threshold caps the posture at Hold. Weights are stated assumptions; [the method](docs/methodology.md#strategy-scoreboard) has every formula.
+- **Next:** the stages that need work, each with one button.
+
+![Strategy overview: KPI strip and chart, seven stages and the scoreboard](docs/screenshot-overview.png)
 
 ### Live Market
 
@@ -277,7 +287,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 297 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 301 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API on this computer (`HOST=0.0.0.0` to serve other machines) |
 | `npm run pulse` | Refreshes the Live Market snapshot |
@@ -342,7 +352,7 @@ src/engine/              calculation engine (no dependencies)
   entry.js               UAE market-entry rules, VARA fees and capital
   pulse.js               market signals, news themes, decision journal rules
   plays.js               portfolio plays
-  overview.js            strategy overview: stage status, links between stages, next actions
+  overview.js            strategy overview: stage figures, scoreboard (score and posture per business), next actions
   charts/                Quant Lab charts: indicators, signal board and scoring, SMC structure, levels, setups
   gccMarket.js           GCC price history decoding and strategy comparison
   quantResearch.js       strategy research backtests and metrics
@@ -353,7 +363,7 @@ public/market-history/   GCC daily price history (49 listings) and its catalog, 
 scripts/                 market and GCC price refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   297 tests, including security and tooling
+tests/                   301 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 

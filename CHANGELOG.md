@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.33.0 (2026-12-04): Overview in numbers, with a scoreboard
+
+- **The Overview is rebuilt around figures and charts** in the app's own design language: a KPI strip that redraws the chart below it (marked portfolio value, largest market moves, Dubai property by year, value by business, plan delivery), seven stages as one figure and a status dot each, and next actions as one line with one button. The paragraphs are gone; detail is on hover and in the tab each item opens.
+- **Scoreboard:** one 0–100 score and a posture (Accelerate, Build, Hold, Protect) per business from five measured inputs with stated weights: peer momentum scaled by its own volatility (Φ(z)), the ten-indicator chart composite, sized deal flow, value created against baseline EV, and 100-day delivery. An input that cannot be measured is left out and the weights rescaled; a plan behind its threshold caps the posture at Hold. The formula is printed under the table.
+- The next-step footer on every tab is two pill buttons instead of a card.
+
 ## 1.32.0 (2026-12-04): Strategy overview, simpler navigation and a whole-code review
 
 **New**
