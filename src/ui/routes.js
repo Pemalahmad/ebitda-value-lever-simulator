@@ -9,9 +9,9 @@ export const TABS = [
   { id: 'portfolio', label: 'Portfolio Lab', compact: 'Portfolio' },
 ];
 export const LAB_VIEWS = [['impact', 'Live impact'], ['risk', 'Allocation risk'], ['stress', 'Stress matrix'], ['cases', 'Saved cases'], ['quant', 'Quant Lab']];
-export const QUANT_WORKSPACES = [['replay', 'Market Replay'], ['explore', 'Explorers'], ['research', 'Strategy research'], ['funds', 'GCC fund moves']];
+export const QUANT_WORKSPACES = [['charts', 'Charts & signals'], ['replay', 'Market Replay'], ['explore', 'Explorers'], ['research', 'Strategy research'], ['funds', 'GCC fund moves']];
 export const EXPLORERS = [
-  ['charts', 'Charts'], ['monte', 'Monte Carlo'], ['frontier', 'Efficient Frontier'], ['clt', 'Central Limit Theorem'],
+  ['monte', 'Monte Carlo'], ['frontier', 'Efficient Frontier'], ['clt', 'Central Limit Theorem'],
   ['overfit', 'Overfitting Visualizer'], ['distribution', 'Distribution Explorer'], ['regression', 'Regression Playground'],
 ];
 export const RESEARCH_TOPICS = [

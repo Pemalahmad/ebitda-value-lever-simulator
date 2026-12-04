@@ -3,7 +3,7 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-249%20passing-1b9a59)
+![Tests](https://img.shields.io/badge/tests-266%20passing-1b9a59)
 ![Checks](https://img.shields.io/badge/workbook%20checks-90-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
@@ -38,7 +38,7 @@ An investment or strategy team in Dubai needs answers to five questions. Each ta
 | **Market Tracker** | How is Dubai real estate actually performing? | Official DLD value, volume and investors, volume-vs-price variance bridge, community ledger, scenario deck, DLD import lab |
 | **Market Entry** | What does it take to enter the UAE? | Regulator routing, company set-up procedure, VARA licensing stages, capital and fee calculator, cash-before-launch waterfall |
 | **Value Plan** | What is a business worth if we pull these levers? | EBITDA variance bridge, KPIs to watch, rolling 12 months, assumption sensitivity, balanced scorecard, business case, board memo, 100-day value-creation tracker |
-| **Portfolio Lab** | What drives value, and how does a proposed allocation hold up under stress? | Value and cash comparison, risk and return plot, scenario matrix, committee workflow |
+| **Portfolio Lab** | What drives value, and how does a proposed allocation hold up under stress? | Value and cash comparison, risk and return plot, scenario matrix, committee workflow, and the **Quant Lab**: GCC charts read through ten indicators, a signal board that tests them, backtests and fund moves |
 
 A **Checks** button in the top bar runs 90 consistency checks across all five tabs and lists the data that is still missing.
 
@@ -122,7 +122,7 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 - **Stress matrix.** Compare up to 20 one-year scenarios in absolute return or against Hold. Select a cell to see the scenario P/L and the contribution of each factor.
 - **Saved cases.** Compare named snapshots in this browser or publish selected cases to a committee workspace. View-only links open the same value, cash and stress comparison on another device. Export the committee report or the underlying assumptions and results as JSON.
 - **Shared case reviews.** Set a voting deadline in Dubai time and send members a reminder through their workspace inbox. The chair opens sealed votes for discussion and records the final decision. Comparison exports include the final decisions for the selected cases.
-- **Quant Lab.** Backtest 49 listings across all six GCC markets, the UAE (Dubai Financial Market), Saudi Arabia, Qatar, Kuwait, Bahrain and Oman (Muscat Stock Exchange), on daily closes since 2010, refreshed every six hours, in Market Replay or any Strategy research topic. No CSV needed; import one for Abu Dhabi listings. Compare buy-and-hold, momentum, mean reversion and a two-stock spread on matching sessions. Press ⌘K (Ctrl+K) anywhere to jump to any tab, tool, research topic or listing chart. A Charts view draws candles with volume profile, liquidity pools, key levels, RSI, smart-money structure, confluence target zones and HTF sweep + CISD setups, and backtests three setups after costs. **GCC fund moves** lists what PIF, ADIA, Mubadala, ADQ, QIA, KIA, ICD and the Oman Investment Authority are buying, selling and raising, read from the headlines with the stated size in AED. Seven explorer tools and 17 strategy research topics cover portfolio risk, validation, execution and more. [Quant Lab methods and CSV format](docs/quant-lab.md)
+- **Quant Lab.** Charts, indicators and backtests on 49 GCC listings; see [Quant Lab](#quant-lab) below.
 - **Portfolio value:** each dot is 1% of portfolio EV. Hover a business to isolate it, click to open its value plan. Switch to the value bridge, the operating value or the plays.
 - **Consolidation:** an intercompany elimination helper with balance checks.
 - **Portfolio plays:** seven transparent corporate-finance plays (REIT carve-out, subsidiary IPO, land-bank JV, asset-light hospitality, platform consolidation, bolt-on M&A, master-planned launch).
@@ -143,13 +143,32 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 
 ![Chair inbox showing completed voting and a passed deadline](docs/screenshot-review-notifications.png)
 
+
+### Quant Lab
+
+**Portfolio Lab → Quant Lab** works on 49 listings across all six GCC markets: the UAE (Dubai Financial Market, 10), Saudi Arabia (10), Qatar (8), Kuwait (7), Bahrain (5) and Oman (Muscat Stock Exchange, 9). Daily history runs from 2010 and CI refreshes it every six hours, so no CSV is needed (import one for Abu Dhabi listings). Press ⌘K (Ctrl+K) anywhere to open any listing.
+
+- **Charts & signals** (opens first). Daily, weekly or monthly candles with volume, zoom and pan.
+  - **Ten indicators in five families:** trend (price vs EMA 200, EMA 20/50, MACD 12/26/9, Supertrend 10/3, ADX/DMI 14), momentum (RSI 14, Stochastic 14/3), volatility (Bollinger %B 20/2), volume (on-balance volume) and market structure (SMC break of structure / change of character).
+  - **On the chart:** EMA 20/50/200, Bollinger bands, Supertrend, composite buy/sell flips, volume profile, liquidity pools, key levels, smart-money structure, confluence target zones, SMC targets and HTF sweep + CISD setups.
+  - **Lower indicator pane:** RSI, MACD with histogram, Stochastic, ADX with ±DI, or OBV.
+  - **Signal board:** every indicator's reading and call today, a family-balanced composite (Strong buy to Strong sell), and each call's **holdout hit rate** against an always-buy baseline, plus a long/flat test of the composite against buy and hold after costs.
+  - **Does adding indicators help?** Adds indicators one at a time by training accuracy and shows the holdout accuracy at each step. On most listings it peaks at one to three indicators and falls as more are added, because most indicators read the same price moves. Load the best set or any set you choose.
+  - **Setup backtests:** HTF sweep + CISD, BOS + order-block retest and liquidity sweep reversal, after fees and slippage.
+- **Market Replay.** Buy-and-hold, momentum, mean reversion and a two-stock spread on matching sessions, with a holdout.
+- **Strategy research.** 17 topics (strategy families, validation, overfitting, costs, risk and ratios) run on any bundled listing over the last 3, 5 or 10 years or the full history, or on synthetic data or your own CSV.
+- **Explorers.** Monte Carlo, efficient frontier, central limit theorem, overfitting, distributions and regression.
+- **GCC fund moves.** What PIF, ADIA, Mubadala, ADQ, QIA, KIA, ICD and the Oman Investment Authority are buying, selling and raising, read from the headlines with the stated size in AED.
+
+Indicator definitions, scoring rules and data sources: [Quant Lab methods](docs/quant-lab.md).
+
+![Quant Lab Charts & signals on Emaar: EMAs, MACD pane, smart-money overlays and the signal board](docs/screenshot-quant-charts.png)
+
 ![GCC Market Replay with four strategies on aligned historical Saudi Exchange sessions](docs/screenshot-quant-market.png)
 
-![Quant Lab Charts on Emaar daily candles with volume profile, liquidity pools, smart-money structure and setup backtests](docs/screenshot-quant-charts.png)
+![Quant Lab strategy research on Emaar's bundled daily history with a time-ordered holdout](docs/screenshot-quant-research.png)
 
 ![Quant Lab Monte Carlo percentile fan](docs/screenshot-quant-lab.png)
-
-![Quant Lab strategy research and time-ordered holdout](docs/screenshot-quant-research.png)
 
 ## Analysis toolkit
 
@@ -231,6 +250,7 @@ Methods for every calculation: [docs/variance-and-controls.md](docs/variance-and
 | Dubai real-estate aggregates | Dubai Land Department and Dubai Media Office releases | Curated in `data/market/dld-official.json`, each with its source |
 | Deal-level transactions (optional) | DLD Open Data Transactions CSV | Local: `scripts/ingest-dld.mjs` or the in-browser import lab |
 | UAE entry rules, VARA fees and capital | VARA rulebooks and adviser summaries, CBUAE, SCA, ADGM, DFSA, FTA, TDRA | As at 24 Nov 2026, cited in `src/engine/entry.js` |
+| GCC daily price history (49 listings, six markets) | Yahoo Finance daily chart history (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, adjusted for dividends and splits); Muscat Stock Exchange company chart data (Oman, closes only) | Every 6 hours by CI into `public/market-history/`; last good file kept per listing |
 | Operating models and plays | Illustrative assumptions | Deterministic; documented in [docs/methodology.md](docs/methodology.md) |
 
 ## Quick start
@@ -245,10 +265,11 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 249 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 266 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API |
 | `npm run pulse` | Refreshes the Live Market snapshot |
+| `npm run gcc-history` | Refreshes the 49-listing GCC price history for the Quant Lab |
 | `npm run memo` | Writes a board memo from the command line |
 | `node scripts/ingest-dld.mjs <csv>` | Builds the deal-level market aggregate from a DLD CSV |
 | `node scripts/capture.mjs --gif` | Regenerates the screenshots and demo GIF (needs Playwright) |
@@ -309,13 +330,17 @@ src/engine/              calculation engine (no dependencies)
   entry.js               UAE market-entry rules, VARA fees and capital
   pulse.js               market signals, news themes, decision journal rules
   plays.js               portfolio plays
+  charts/                Quant Lab charts: indicators, signal board and scoring, SMC structure, levels, setups
+  gccMarket.js           GCC price history decoding and strategy comparison
+  quantResearch.js       strategy research backtests and metrics
 src/ui/components/       tabs and the shared design components
 data/market/             cited DLD aggregates (+ optional deal-level aggregate)
 data/pulse/              live market snapshot written by CI
-scripts/                 market refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
+public/market-history/   GCC daily price history (49 listings) and its catalog, written by CI
+scripts/                 market and GCC price refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   249 tests, including security and tooling
+tests/                   266 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 
@@ -326,8 +351,9 @@ docs/                    methods, user guide, screenshots
 - **Operating models, plays and templates:** illustrative and deterministic. They are not forecasts, valuations or a profile of any named organisation.
 - **Variance:** measured against the model baseline until monthly actuals are loaded.
 - **Market Entry:** a planning aid, not legal advice. Confirm every requirement with the regulator and UAE counsel.
+- **Quant Lab:** indicators describe past prices and the hit rates and backtests are historical, after modelled costs only. A set chosen by looking at the holdout needs fresh data to be trusted. Oman's prices are close-only and not adjusted for ordinary cash dividends. Research, not investment advice.
 
-Further reading: [methodology](docs/methodology.md) · [variance and controls](docs/variance-and-controls.md) · [market pulse](docs/market-pulse.md) · [market entry](docs/market-entry.md) · [user guide](docs/user-guide.md) · [changelog](CHANGELOG.md)
+Further reading: [methodology](docs/methodology.md) · [variance and controls](docs/variance-and-controls.md) · [market pulse](docs/market-pulse.md) · [market entry](docs/market-entry.md) · [Quant Lab](docs/quant-lab.md) · [user guide](docs/user-guide.md) · [changelog](CHANGELOG.md)
 
 ## Security
 

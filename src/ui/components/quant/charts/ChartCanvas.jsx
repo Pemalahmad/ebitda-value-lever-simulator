@@ -1,8 +1,9 @@
-// Canvas 2D trading chart: candles, volume, overlays and an optional RSI pane.
+// Canvas 2D trading chart: candles, volume, price-scale indicator lines, overlays and an optional
+// lower indicator pane (RSI, MACD, Stochastic, ADX or OBV).
 // Three stacked canvases: `base` (grid, profile, zones, candles), `marks` (signals, labels)
 // and `cross` (crosshair). Colours come from the --chart-* tokens on the wrapper.
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { initialView, zoomView, panView, priceScale, niceTicks, timeTicks, visibleRange, alpha } from './viewport.js';
+import { initialView, zoomView, panView, priceScale, niceTicks, timeTicks, visibleRange, alpha, paneRange } from './viewport.js';
 
 const AXIS = 64;
 const TIME_AXIS = 22;
@@ -30,7 +31,8 @@ function tokens(el) {
   const css = getComputedStyle(el);
   const v = (name) => css.getPropertyValue(name).trim();
   return { bg: v('--chart-bg'), grid: v('--chart-grid'), text: v('--chart-text'), muted: v('--chart-muted'),
-    up: v('--chart-up'), down: v('--chart-down'), signal: v('--chart-signal'), font: getComputedStyle(document.body).fontFamily };
+    up: v('--chart-up'), down: v('--chart-down'), signal: v('--chart-signal'), accent: v('--gold'), touch: v('--touch'),
+    font: getComputedStyle(document.body).fontFamily };
 }
 
 // Resizes the backing store only when the size or pixel ratio changed; otherwise just clears.
@@ -49,7 +51,19 @@ function setup(canvas, width, height, ratio) {
   return ctx;
 }
 
-const tone = (t, name) => (name === 'up' ? t.up : name === 'down' ? t.down : name === 'signal' ? t.signal : t.muted);
+const tone = (t, name) => ({ up: t.up, down: t.down, signal: t.signal, text: t.text, accent: t.accent, touch: t.touch })[name] ?? t.muted;
+
+// Strokes one value series across the visible bars; nulls break the line.
+function strokeSeries(ctx, values, from, to, x, y) {
+  ctx.beginPath();
+  let pen = false;
+  for (let i = from; i < to; i += 1) {
+    const v = values[i];
+    if (v == null || !Number.isFinite(v)) { pen = false; continue; }
+    if (!pen) { ctx.moveTo(x(i), y(v)); pen = true; } else ctx.lineTo(x(i), y(v));
+  }
+  ctx.stroke();
+}
 
 export function layout(width, height, rsiShare) {
   const plotW = Math.max(10, width - AXIS);
@@ -59,7 +73,7 @@ export function layout(width, height, rsiShare) {
   return { plotW, priceTop: HEADER, priceH, rsiTop: HEADER + priceH + 8, rsiH, timeTop: height - TIME_AXIS };
 }
 
-export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, label, rsiShare = .22, onRsiShare }) {
+export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, label, paneShare = .22, onPaneShare }) {
   const theme = useThemeKey();
   const wrap = useRef(null);
   const base = useRef(null);
@@ -85,8 +99,9 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
   viewRef.current = view;
   const move = (next) => { viewRef.current = next; onView(next); };
   const pinch = useRef(new Map());
-  const showRsi = Boolean(overlays.rsi);
-  const share = showRsi ? rsiShare : 0;
+  const pane = overlays.pane ?? null;
+  const showPane = Boolean(pane);
+  const share = showPane ? paneShare : 0;
 
   useLayoutEffect(() => {
     const el = wrap.current;
@@ -189,31 +204,50 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
         ctx.fillStyle = color;
         ctx.fillRect(xx - bodyW / 2, top, bodyW, Math.max(1, g.y(Math.min(b.open, b.close)) - top));
       }
+      // Indicator lines on the price scale (moving averages, bands, trailing stops).
+      for (const line of overlays.series ?? []) {
+        ctx.strokeStyle = tone(t, line.tone);
+        ctx.lineWidth = line.width ?? 1.2;
+        ctx.setLineDash(line.dash ? [4, 3] : []);
+        strokeSeries(ctx, line.values, from, to, g.x, g.y);
+      }
+      ctx.setLineDash([]);
+      ctx.lineWidth = 1;
       ctx.restore();
-      // RSI pane.
-      if (showRsi) {
-        const ry = (v) => g.rsiTop + (100 - v) / 100 * g.rsiH;
+      // Lower indicator pane.
+      if (showPane) {
+        const [lo, hi] = paneRange(pane, from, to);
+        const py = (v) => g.rsiTop + (hi - v) / (hi - lo) * g.rsiH;
         ctx.strokeStyle = t.grid;
         ctx.beginPath(); ctx.moveTo(0, g.rsiTop - 4.5); ctx.lineTo(width, g.rsiTop - 4.5); ctx.stroke();
+        ctx.save();
+        ctx.beginPath(); ctx.rect(0, g.rsiTop, width, g.rsiH); ctx.clip();
         ctx.fillStyle = t.muted;
-        for (const v of [30, 50, 70]) {
-          ctx.setLineDash(v === 50 ? [] : [2, 3]);
-          ctx.beginPath(); ctx.moveTo(0, Math.round(ry(v)) + .5); ctx.lineTo(g.plotW, Math.round(ry(v)) + .5); ctx.stroke();
-          ctx.fillText(String(v), g.plotW + 8, ry(v));
+        for (const v of pane.guides ?? []) {
+          ctx.setLineDash(v === 0 || v === 50 ? [] : [2, 3]);
+          ctx.beginPath(); ctx.moveTo(0, Math.round(py(v)) + .5); ctx.lineTo(g.plotW, Math.round(py(v)) + .5); ctx.stroke();
+          ctx.fillText(num.format(v), g.plotW + 8, py(v));
         }
         ctx.setLineDash([]);
-        ctx.fillText('RSI 14', 8, g.rsiTop + 8);
-        ctx.strokeStyle = t.text;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        let started = false;
-        for (let i = from; i < to; i += 1) {
-          const v = overlays.rsi[i];
-          if (v == null) continue;
-          if (!started) { ctx.moveTo(g.x(i), ry(v)); started = true; } else ctx.lineTo(g.x(i), ry(v));
+        if (pane.hist) {
+          const w = Math.max(1, Math.min(10, g.pxPerBar * .6));
+          for (let i = from; i < to; i += 1) {
+            const v = pane.hist[i];
+            if (v == null) continue;
+            ctx.fillStyle = alpha(v >= 0 ? t.up : t.down, .55);
+            const y0 = py(0);
+            ctx.fillRect(g.x(i) - w / 2, Math.min(y0, py(v)), w, Math.max(1, Math.abs(py(v) - y0)));
+          }
         }
-        ctx.stroke();
+        for (const line of pane.lines) {
+          ctx.strokeStyle = tone(t, line.tone);
+          ctx.lineWidth = 1.2;
+          strokeSeries(ctx, line.values, from, to, g.x, py);
+        }
         ctx.lineWidth = 1;
+        ctx.fillStyle = t.muted;
+        ctx.fillText(pane.title, 8, g.rsiTop + 8);
+        ctx.restore();
       }
       // Last price tag.
       const last = bars.at(-1);
@@ -368,7 +402,7 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
     event.stopPropagation();
     splitDrag.current?.();
     const rect = wrap.current.getBoundingClientRect();
-    const follow = (e) => onRsiShare?.(clampShare((rect.bottom - TIME_AXIS - e.clientY) / (rect.height - TIME_AXIS)));
+    const follow = (e) => onPaneShare?.(clampShare((rect.bottom - TIME_AXIS - e.clientY) / (rect.height - TIME_AXIS)));
     const stop = () => {
       removeEventListener('pointermove', follow);
       removeEventListener('pointerup', stop);
@@ -382,11 +416,11 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
   };
   const onSplitterKey = (event) => {
     const steps = { ArrowUp: .02, ArrowDown: -.02, PageUp: .08, PageDown: -.08 };
-    const next = event.key === 'Home' ? .12 : event.key === 'End' ? .45 : steps[event.key] != null ? clampShare(rsiShare + steps[event.key]) : null;
+    const next = event.key === 'Home' ? .12 : event.key === 'End' ? .45 : steps[event.key] != null ? clampShare(paneShare + steps[event.key]) : null;
     if (next == null) return;
     event.preventDefault();
     event.stopPropagation();
-    onRsiShare?.(next);
+    onPaneShare?.(next);
   };
 
   const hb = hover ? bars[hover.index] : bars.at(-1);
@@ -407,9 +441,9 @@ export function ChartCanvas({ bars, overlays = {}, view, onView, height = 460, l
       <span className={change >= 0 ? 'chart-up' : 'chart-down'}>{change >= 0 ? '+' : ''}{(change * 100).toFixed(2)}%</span>
       {hb.volume != null && <span>Vol <b>{vol.format(hb.volume)}</b></span>}
     </div>}
-    {showRsi && g && <div className="chart-splitter" style={{ top: g.rsiTop - 8, width: g.plotW }} onPointerDown={onSplitter}
-      onKeyDown={onSplitterKey} tabIndex={0} role="separator" aria-orientation="horizontal" aria-label="Resize RSI pane"
-      aria-valuemin={12} aria-valuemax={45} aria-valuenow={Math.round(rsiShare * 100)} aria-valuetext={`RSI pane ${Math.round(rsiShare * 100)}% of the chart`} />}
+    {showPane && g && <div className="chart-splitter" style={{ top: g.rsiTop - 8, width: g.plotW }} onPointerDown={onSplitter}
+      onKeyDown={onSplitterKey} tabIndex={0} role="separator" aria-orientation="horizontal" aria-label={`Resize ${pane.title} pane`}
+      aria-valuemin={12} aria-valuemax={45} aria-valuenow={Math.round(paneShare * 100)} aria-valuetext={`${pane.title} pane ${Math.round(paneShare * 100)}% of the chart`} />}
     {overlays.summary?.length > 0 && <ul className="visually-hidden">{overlays.summary.map((s) => <li key={s}>{s}</li>)}</ul>}
   </div>;
 }

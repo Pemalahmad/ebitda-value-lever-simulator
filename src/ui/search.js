@@ -48,7 +48,7 @@ export function buildCommands({ catalog } = {}) {
     const charts = x.ohlc !== false;
     out.push({ id: `listing:${x.id}`, group: 'GCC listings', label: `${x.symbol} · ${x.name}`, hint: `${venue} · ${charts ? 'chart' : 'backtest'}`,
       keywords: `${x.sector ?? ''} ${countrySearchText(x.country)}`,
-      target: charts ? { ...quant, workspace: 'explore', tool: 'charts', listing: x.id } : { ...quant, workspace: 'replay', replayListing: x.id } });
+      target: charts ? { ...quant, workspace: 'charts', listing: x.id } : { ...quant, workspace: 'replay', replayListing: x.id } });
   }
   return out.map((c) => ({ ...c, text: `${c.label} ${c.group} ${c.hint} ${c.keywords ?? ''}` }));
 }

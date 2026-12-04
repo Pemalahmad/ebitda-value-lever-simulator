@@ -1,10 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { onNavigation } from '../../navigation.js';
 import { FileDrop } from './FileDrop.jsx';
 import { ListingPicker } from './ListingPicker.jsx';
 import { useGccListing } from './gccHistory.js';
 import {
-  DATASETS, SIGNALS, callSpread, executionComparison, lastYears, parsePriceSeries, priceDataQuality, strategyBacktest, syntheticBars,
+  DATASETS, SIGNALS, callSpread, executionComparison, lastYears, parsePriceSeries, priceDataQuality, strategyBacktest, syntheticBars, topicPreset,
 } from '../../../engine/index.js';
 import { Experiment, Legend, QuantChart, Select, Slider, decimal, pct } from './QuantChart.jsx';
 
@@ -12,9 +12,6 @@ export { RESEARCH_TOPICS } from '../../routes.js';
 import { RESEARCH_TOPICS } from '../../routes.js';
 
 const ALL_TOPICS = RESEARCH_TOPICS.flatMap(([, topics]) => topics);
-const PRESETS = {
-  equity: ['equity', 'trend'], intraday: ['intraday', 'revert'], crypto: ['crypto', 'trend'], arbitrage: ['pair', 'spread'],
-};
 const POSITION_TOPICS = new Set(['signals', 'position', 'arbitrage']);
 const VALIDATION_TOPICS = new Set(['methodology', 'overfitting', 'evaluation', 'validation', 'ratios']);
 const line = (data, ink, inspect = false) => ({ data, ink, inspect });
@@ -174,11 +171,14 @@ export function Research({ openOverfit }) {
   const [topic, setTopic] = useState('equity');
   const [settings, setSettings] = useState(INITIAL);
   const [uploaded, setUploaded] = useState(null);
+  // The navigation listener is registered once, so it reads the latest upload through a ref.
+  const uploadedRef = useRef(uploaded);
+  uploadedRef.current = uploaded;
   const gcc = useGccListing(settings.gccId, settings.dataset === 'gcc');
   const choose = (id) => {
     setTopic(id);
-    const preset = PRESETS[id];
-    if (preset) setSettings((current) => ({ ...current, dataset: ['csv', 'gcc'].includes(current.dataset) ? current.dataset : preset[0], signal: preset[1] }));
+    const csvPair = Boolean(uploadedRef.current?.valid && uploadedRef.current.bars.every(({ closeB }) => Number.isFinite(closeB)));
+    setSettings((current) => topicPreset(id, current, { csvPair }));
   };
   const change = (field, value) => setSettings((current) => ({ ...current, [field]: value }));
   useEffect(() => onNavigation(['topic'], ({ topic: t }) => choose(t)), []);

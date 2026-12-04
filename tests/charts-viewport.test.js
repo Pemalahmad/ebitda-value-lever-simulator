@@ -70,3 +70,14 @@ test('date axes tick on calendar boundaries inside the range', async () => {
   assert.ok(months.every((d) => d.endsWith('-01')) && months[0] >= '2026-03-14' && months.at(-1) <= '2026-11-20');
   assert.ok(months.length >= 3 && months.length <= 9);
 });
+
+test('the indicator pane uses a fixed range for bounded oscillators and fits the visible values otherwise', async () => {
+  const { paneRange } = await import('../src/ui/components/quant/charts/viewport.js');
+  assert.deepEqual(paneRange({ min: 0, max: 100, lines: [] }, 0, 3), [0, 100]);
+  const fitted = paneRange({ lines: [{ values: [null, 2, 4, 99] }] }, 0, 3);
+  assert.ok(fitted[0] < 2 && fitted[1] > 4 && fitted[1] < 99, 'only visible bars count');
+  const withHist = paneRange({ lines: [{ values: [2, 3] }], hist: [1, 2] }, 0, 2);
+  assert.ok(withHist[0] <= 0, 'a histogram keeps its zero line in view');
+  assert.deepEqual(paneRange({ lines: [{ values: [5, 5] }] }, 0, 2), [4, 6]);
+  assert.deepEqual(paneRange({ lines: [{ values: [null] }] }, 0, 1), [0, 1]);
+});

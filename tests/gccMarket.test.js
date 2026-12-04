@@ -145,3 +145,20 @@ test('research windows keep the last N years of a listing, or everything', async
   assert.equal(lastYears(bars, 'all'), bars);
   assert.deepEqual(lastYears([], 5), []);
 });
+
+test('research topics pick a dataset that fits them: real GCC prices for equities, synthetic for intraday, crypto and pairs', async () => {
+  const { topicPreset } = await import('../src/engine/index.js');
+  const gcc = { dataset: 'gcc', signal: 'trend', lookback: 20 };
+  assert.deepEqual(topicPreset('equity', { ...gcc, dataset: 'pair', signal: 'spread' }), { dataset: 'gcc', signal: 'trend', lookback: 20 });
+  assert.deepEqual(topicPreset('arbitrage', gcc), { dataset: 'pair', signal: 'spread', lookback: 20 }, 'a spread needs two series');
+  assert.equal(topicPreset('intraday', gcc).dataset, 'intraday');
+  assert.equal(topicPreset('crypto', gcc).dataset, 'crypto');
+  assert.equal(topicPreset('costs', gcc), gcc, 'topics without a preset keep the current data');
+  // An imported CSV stays selected, except that a spread without a second column falls back to a pair.
+  const csv = { dataset: 'csv', signal: 'trend', lookback: 20 };
+  assert.equal(topicPreset('intraday', csv).dataset, 'csv');
+  assert.deepEqual(topicPreset('arbitrage', csv, { csvPair: true }), { dataset: 'csv', signal: 'spread', lookback: 20 });
+  assert.equal(topicPreset('arbitrage', csv, { csvPair: false }).dataset, 'pair');
+  // Leaving a spread for real single-listing data never keeps the spread signal.
+  assert.equal(topicPreset('equity', { dataset: 'gcc', signal: 'spread', lookback: 20 }).signal, 'trend');
+});
