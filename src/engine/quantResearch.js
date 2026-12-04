@@ -12,6 +12,19 @@ export const SIGNALS = {
   market: 'Buy and hold', trend: 'Long / flat momentum', revert: 'Long / flat mean reversion', spread: 'Market-neutral spread',
 };
 
+// Topics about one kind of data open on it: equities on real GCC prices; intraday, crypto and pair
+// topics on synthetic series, because the bundled GCC history is daily and one listing at a time.
+const TOPIC_PRESETS = { equity: ['gcc', 'trend'], intraday: ['intraday', 'revert'], crypto: ['crypto', 'trend'], arbitrage: ['pair', 'spread'] };
+
+/** Settings for a research topic. An imported CSV stays selected unless the topic needs a second series it lacks. */
+export function topicPreset(topic, settings, { csvPair = false } = {}) {
+  const preset = TOPIC_PRESETS[topic];
+  if (!preset) return settings;
+  const [dataset, signal] = preset;
+  if (settings.dataset === 'csv' && (signal !== 'spread' || csvPair)) return { ...settings, signal };
+  return { ...settings, dataset, signal };
+}
+
 const clamp = (value, min, max, fallback) => Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
 
 export function syntheticBars(dataset = 'equity', seed = 42) {

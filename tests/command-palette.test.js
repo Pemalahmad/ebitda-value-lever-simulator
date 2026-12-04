@@ -36,7 +36,10 @@ test('the command index covers tabs, lab views, quant workspaces, explorers, res
   assert.equal(commands.filter((c) => c.group === 'Strategy research').length, 17);
   assert.equal(commands.filter((c) => c.group === 'GCC listings').length, 4);
   const nbk = commands.find((c) => c.id === 'listing:kw-NBK');
-  assert.deepEqual(nbk.target, { tab: 'portfolio', lab: 'quant', workspace: 'explore', tool: 'charts', listing: 'kw-NBK' });
+  assert.deepEqual(nbk.target, { tab: 'portfolio', lab: 'quant', workspace: 'charts', listing: 'kw-NBK' });
+  // Charts & signals is the first Quant Lab workspace, and Charts is no longer an explorer.
+  assert.equal(commands.find((c) => c.group === 'Quant Lab').id, 'quant:charts');
+  assert.ok(!commands.some((c) => c.id === 'explorer:charts'));
   assert.match(nbk.hint, /Boursa Kuwait/);
   assert.equal(rankItems(commands, 'rajhi', { text: (c) => c.text })[0].id, 'listing:sa-1120');
   // A close-only listing (Oman) has no candles, so it opens in Market Replay instead of Charts.

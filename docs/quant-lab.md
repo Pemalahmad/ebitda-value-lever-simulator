@@ -1,6 +1,6 @@
 # Quant Lab
 
-Open **Portfolio Lab → Quant Lab**. Market Replay starts with historical equities. Explorers use reproducible seeds. Strategy research starts with synthetic prices and accepts its own optional price CSV.
+Open **Portfolio Lab → Quant Lab**. It opens on **Charts & signals**: the trading chart, ten indicators and the signal board that scores them. Market Replay and Strategy research backtest the same bundled GCC history; Explorers use reproducible seeds.
 
 ## GCC Market Replay
 
@@ -11,16 +11,41 @@ Open **Portfolio Lab → Quant Lab**. Market Replay starts with historical equit
 
 To refresh the bundled files locally, run `npm run gcc-history`. `catalog.json` records each listing's market, venue, first and last session and row count.
 
-## Charts
+## Charts & signals
 
-Charts is the first Explorers tool. It draws daily, weekly or monthly candles for any bundled GCC listing (prices adjusted for dividends, splits and bonus shares) on a dark chart panel, with volume under the candles. Click the chart, then scroll to zoom (pinch always zooms), drag to pan, use the arrow keys and + / − with the chart focused, resize the RSI pane by dragging or with the arrow keys on its divider, and double-click to reset to the latest 120 bars. Every overlay uses only bars up to the one it is drawn on, so nothing on the chart looks ahead.
+The first Quant Lab workspace. It draws daily, weekly or monthly candles for any bundled GCC listing with open, high and low prices (40 listings in five markets; Oman publishes closes only) with volume under the candles. Click the chart, then scroll to zoom (pinch always zooms), drag to pan, use the arrow keys and + / − with the chart focused, resize the lower pane by dragging or with the arrow keys on its divider, and double-click to reset to the latest 120 bars. Every indicator and overlay uses only bars up to the one it is drawn on, so nothing on the chart looks ahead.
+
+### Indicators
+
+All ten are computed in `src/engine/charts/indicators.js` and `signals.js` and tested against hand-worked values.
+
+| Indicator | Family | Definition | Call on each bar |
+| --- | --- | --- | --- |
+| Price vs EMA 200 | Trend | Exponential moving average, k = 2/(n+1), seeded with the SMA | Buy above, sell below |
+| EMA 20 / 50 | Trend | The same EMAs over 20 and 50 bars | Buy while 20 > 50, sell while below |
+| MACD 12/26/9 | Trend | EMA 12 − EMA 26, its 9-bar EMA signal line and histogram | Buy while MACD > signal, sell while below |
+| Supertrend 10, 3 | Trend | A band 3 × ATR(10) around the bar midpoint that only trails price, flipping when the close crosses it | Buy in an uptrend, sell in a downtrend |
+| ADX / DMI 14 | Trend | Wilder's +DI, −DI and ADX | Neutral below ADX 20; otherwise the leading DI |
+| RSI 14 | Momentum | Wilder's relative strength index | Buy above 55, sell below 45 |
+| Stochastic 14, 3 | Momentum | %K = close's place in the 14-bar range, %D its 3-bar mean | Buy when %K > %D below 80; sell when %K < %D above 20 |
+| Bollinger %B 20, 2 | Volatility | SMA 20 ± 2 population standard deviations; %B is the close's place between the bands | Buy above 0.8, sell below 0.2 |
+| On-balance volume | Volume | Running volume, added on up closes and subtracted on down closes | Buy while OBV is above its 20-bar EMA |
+| SMC structure | Market structure | The latest break of structure or change of character (see SMC signals below) | Follow its direction |
+
+EMA 20 / 50 / 200, Bollinger bands and Supertrend can be drawn on the price chart. The **lower indicator pane** shows one of RSI (30 / 50 / 70 guides), MACD with its histogram, Stochastic (20 / 50 / 80), ADX with +DI and −DI (20 / 40 guides) or OBV with its 20-bar EMA.
+
+### Signal board
+
+- **Composite.** Each indicator's call is +1, 0 or −1. Calls are averaged inside each family, then across families, so five trend indicators count as one trend reading and cannot outvote momentum, volatility, volume and structure. A score of +0.2 or more is a buy call, −0.2 or less a sell call; ±0.5 reads as strong. Untick an indicator to drop it from the composite. **Composite buy / sell flips** marks on the chart where the composite call changes.
+- **Hit rate.** A buy (sell) call on a bar is right when the close a chosen 5, 10 or 20 bars later is higher (lower); neutral bars are not calls. Training is the first part of the history (65% by default, set by the training-share slider) and holdout the rest. Only the holdout says anything about future use. The **always-buy baseline** is the share of windows that rose: in a rising stock any bullish indicator looks right more than half the time, so an indicator is only useful if it beats that.
+- **Long/flat test.** Long the next bar while the composite score is +0.2 or more, otherwise in cash, paying the fees and slippage on each switch, against buy and hold on the same holdout.
+- **Does adding indicators help?** Starting from none, each step adds the indicator that most improves the composite's *training* hit rate and reports the *holdout* hit rate of that set. If accuracy came from using more indicators, the holdout column would keep rising. On the bundled listings it usually peaks at one to three indicators and falls as the rest are added: most indicators read the same price moves, so extra ones add noise and fit the past. **Use the best holdout set** loads that set into the composite; choosing a set this way uses the holdout, so test it again on other listings, horizons or later data before trusting it.
 
 | Overlay | Definition |
 | --- | --- |
 | Volume profile | Volume of the visible bars spread evenly across each bar's high–low range in 48 price bins. POC is the busiest bin's midpoint; the value area is the 70% of volume around it. |
 | Liquidity hunter | Pools of two or more swing highs (buy-side) or lows (sell-side) within a quarter of ATR(14). A pool is swept when a bar trades through it and closes back inside, and broken when a bar closes beyond it. The three untouched pools nearest price on each side are drawn. |
 | Level reader | Swing highs and lows, the volume-profile POC and value-area edges, the prior week and month high and low, and round numbers, scored by touches, recency and type. The four strongest above and at or below the last close are listed. |
-| RSI 14 | Wilder's relative strength index in its own resizable pane with 30 / 50 / 70 guides. |
 | SMC signals | Swings use a strict two-bar fractal, confirmed two bars later. A close beyond the last swing in the trend's direction is a break of structure (BOS); against it, a change of character (CHoCH). The order block is the last opposite candle before the break; fair-value gaps are three-bar gaps. Boxes end where price returns to them. |
 | Confluence target zones | Levels from the level reader within half an ATR of each other merge into one zone; zones with two or more level types are shaded. |
 | SMC targets | For the latest setup, the next untouched liquidity pool, open fair-value gap, order block and confluence zone in the trade's direction, nearest first. |
@@ -42,7 +67,6 @@ The history fetch drops bad source prints: a close more than 40% from the last g
 
 | Tool | What to vary | How to read it |
 | --- | --- | --- |
-| Charts | Market, listing, timeframe, overlays, fees, slippage and holdout share | See [Charts](#charts) above. |
 | Monte Carlo | Annual drift, volatility, horizon and path count | Leads with the share of paths that finish below 100. The fan shows the 5th, 25th, median, 75th and 95th percentiles, labelled at the right edge; the side histogram shows where paths finish, in red below the start. Hover for any month. Independent monthly lognormal shocks from an index of 100. |
 | Efficient Frontier | Three asset return assumptions, common correlation, maximum weight and risk-free rate | Every feasible long-only mix in 1% steps. The headline is the selected mix's return at its volatility; the least-risk and best-Sharpe mixes are labelled, the dashed capital market line runs from the risk-free rate through the best-Sharpe mix, and the bar below shows the allocation. Risk is the square root of (w^{T}\Sigma w), return (w^{T}\mu). |
 | Central Limit Theorem | Source distribution and observations per mean | Leads with the skew left after averaging n draws, against the skew of single draws (about 2 for the exponential, falling roughly as 2 / √n). The main panel compares √n × sample mean with the normal curve; the inset shows the source draws themselves. |

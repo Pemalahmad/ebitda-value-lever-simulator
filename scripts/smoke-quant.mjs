@@ -19,6 +19,9 @@ const chart = (name) => quant.getByRole('img', { name, exact: true });
 
 try {
   await page.goto(base.href);
+  // Quant Lab opens on Charts & signals; the replay checks start from Market Replay.
+  await quant.getByRole('region', { name: 'Signal board' }).waitFor();
+  await button('Market Replay').click();
   const replay = quant.getByRole('region', { name: 'GCC market replay' });
   const strategyTable = replay.getByRole('region', { name: 'Strategy comparison' });
   const equity = chart('Net strategy equity · holdout');
@@ -92,35 +95,56 @@ try {
   await replay.getByRole('alert').getByText(/duplicate dates/).waitFor();
   assert.equal(await strategyTable.count(), 0);
 
-  await button('Explorers').click();
-  // Charts opens first on Emaar daily bars with every overlay family and the setup backtests.
+  await button('Charts & signals').click();
+  // Charts & signals shows Emaar daily bars with every overlay family, the signal board and the setup backtests.
   const charts = quant.locator('.quant-charts');
   const candles = charts.getByRole('group', { name: /^EMAAR daily candles on Dubai Financial Market/ });
   // Screen readers reach the level and liquidity summary inside the chart.
   assert.ok(await candles.getByRole('listitem').count() > 0, 'chart summary is exposed');
   await candles.waitFor();
-  assert.equal(await charts.locator('.quant-charts-backtest tbody tr').count(), 3);
+  const setups = charts.getByRole('region', { name: 'Setup backtests' });
+  assert.equal(await setups.locator('tbody tr').count(), 3);
+  // Signal board: ten indicators in five families, a composite call, and the indicator-count study.
+  const board = charts.getByRole('region', { name: 'Signal board' });
+  assert.equal(await board.getByRole('checkbox').count(), 10);
+  assert.equal(await board.locator('.signal-family').count(), 5);
+  assert.match(await board.locator('.signal-summary').innerText(), /(Strong buy|Buy|Neutral|Sell|Strong sell)/);
+  assert.equal(await board.locator('.signal-study tbody tr').count(), 10);
+  assert.match(await board.locator('.signal-verdict').innerText(), /holdout hit rate peaks at \d+ indicator/);
+  const summary = await board.locator('.signal-summary').innerText();
+  await board.getByRole('checkbox', { name: 'Use RSI 14 in the composite' }).uncheck();
+  await board.getByText('9 of 10 indicators in the composite').waitFor();
+  await board.getByRole('button', { name: /^Use the best holdout set/ }).click();
+  await board.getByRole('button', { name: 'Use all 10' }).click();
+  await board.getByText('10 of 10 indicators in the composite').waitFor();
+  assert.equal(await board.locator('.signal-summary').innerText(), summary, 'restoring all ten restores the composite');
+  await board.getByRole('button', { name: '20 bars', exact: true }).click();
+  await board.getByText(/each call scored 20 bars later/).waitFor();
+  await board.getByRole('button', { name: '10 bars', exact: true }).click();
+  for (const name of ['Bollinger bands 20, 2', 'Supertrend 10, 3', 'Composite buy / sell flips']) await charts.getByRole('checkbox', { name, exact: true }).check();
   assert.ok(await charts.locator('.quant-levels li').count() > 0, 'level reader lists levels');
-  const rsiBox = charts.getByRole('checkbox', { name: 'RSI 14', exact: true });
-  await rsiBox.uncheck();
-  assert.equal(await charts.getByRole('separator', { name: 'Resize RSI pane' }).count(), 0);
-  await rsiBox.check();
-  const splitter = charts.getByRole('separator', { name: 'Resize RSI pane' });
-  await splitter.waitFor();
-  // The RSI pane resizes from the keyboard too.
+  const pane = charts.getByLabel('Lower indicator pane');
+  await pane.selectOption('none');
+  assert.equal(await charts.getByRole('separator').count(), 0);
+  for (const [id, title] of [['macd', 'MACD 12/26/9'], ['stoch', 'Stochastic 14, 3'], ['adx', 'ADX 14 · +DI · −DI'], ['obv', 'On-balance volume · 20 EMA'], ['rsi', 'RSI 14']]) {
+    await pane.selectOption(id);
+    await charts.getByRole('separator', { name: `Resize ${title} pane` }).waitFor();
+  }
+  const splitter = charts.getByRole('separator', { name: 'Resize RSI 14 pane' });
+  // The indicator pane resizes from the keyboard too.
   const share = Number(await splitter.getAttribute('aria-valuenow'));
   await splitter.focus();
   await splitter.press('ArrowUp');
-  assert.ok(Number(await splitter.getAttribute('aria-valuenow')) > share, 'ArrowUp grows the RSI pane');
+  assert.ok(Number(await splitter.getAttribute('aria-valuenow')) > share, 'ArrowUp grows the indicator pane');
   const span = async () => Number(await candles.getAttribute('data-span'));
   const spanBefore = await span();
   await candles.focus();
   await candles.press('+');
   assert.ok(await span() < spanBefore, '+ zooms in');
   await candles.press('Home');
-  const pinned = await charts.locator('.quant-charts-backtest td').allInnerTexts();
+  const pinned = await setups.locator('td').allInnerTexts();
   await charts.getByRole('slider', { name: 'Fees per turnover' }).press('End');
-  assert.notDeepEqual(await charts.locator('.quant-charts-backtest td').allInnerTexts(), pinned);
+  assert.notDeepEqual(await setups.locator('td').allInnerTexts(), pinned);
   await charts.getByRole('button', { name: '1W', exact: true }).click();
   await charts.getByRole('group', { name: /^EMAAR weekly candles/ }).waitFor();
   await charts.getByRole('button', { name: '1D', exact: true }).click();
@@ -186,6 +210,7 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Charts fits a 320px viewport');
   await page.setViewportSize({ width: 1440, height: 920 });
 
+  await button('Explorers').click();
   await button('Monte Carlo').click();
   await chart('Monte Carlo percentile fan').waitFor();
   const volatility = quant.getByRole('slider', { name: 'Annual volatility', exact: true });
@@ -302,7 +327,7 @@ try {
   assert.ok(narrowed > 0 && narrowed <= moves, 'a fund filter narrows the list');
   await busiest.click();
   assert.deepEqual(errors, [], `page errors: ${JSON.stringify(errors)}`);
-  console.log('Verified GCC fund moves (8 funds, filter), historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, Charts overlays, zoom, timeframes, five markets and setup backtests, the listing picker, the ⌘K palette, CSV drag and drop, all seven explorers and 17 research topics, and 320–1440px navigation.');
+  console.log('Verified GCC fund moves (8 funds, filter), historical closes and holdout return, pair alignment, costs, chart views, GCC CSV inputs, Charts & signals (ten indicators, five panes, signal board and indicator-count study), overlays, zoom, timeframes, five markets and setup backtests, the listing picker, the ⌘K palette, CSV drag and drop, all six explorers and 17 research topics, and 320–1440px navigation.');
 } finally {
   await browser.close();
 }

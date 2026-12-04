@@ -95,3 +95,18 @@ export function alpha(color, a) {
   const [r, g, b] = rgb ?? [128, 128, 128];
   return `rgba(${r}, ${g}, ${b}, ${Number((base * a).toFixed(4))})`;
 }
+
+// The lower pane's value range over the visible bars: fixed for bounded oscillators, fitted otherwise.
+export function paneRange(pane, from, to) {
+  if (pane.min != null && pane.max != null) return [pane.min, pane.max];
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const values of [...pane.lines.map((l) => l.values), pane.hist ?? []]) {
+    for (let i = from; i < to; i += 1) { const v = values[i]; if (v != null && Number.isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+  }
+  if (pane.hist) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+  if (!Number.isFinite(lo)) return [0, 1];
+  if (lo === hi) return [lo - 1, hi + 1];
+  const pad = (hi - lo) * .06;
+  return [lo - pad, hi + pad];
+}

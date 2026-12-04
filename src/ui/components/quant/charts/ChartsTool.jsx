@@ -1,9 +1,10 @@
-// Charts explorer: Night-desk trading chart on bundled GCC history with smart-money overlays
-// and fixed-rule setup backtests.
+// Charts & signals: the Quant Lab's main trading chart on bundled GCC history, with indicator overlays,
+// a selectable lower indicator pane, smart-money overlays, the signal board and fixed-rule setup backtests.
 import React, { useEffect, useMemo, useState } from 'react';
 import { decodeGccBars, GCC_COUNTRIES, GCC_EQUITY_VENUES } from '../../../../engine/gccMarket.js';
-import { resample, rsi as rsiSeries, chartContext, volumeProfile, levelsAt, confluenceZones, smcTargets,
-  htfSweepCisd, runSetups, SETUP_FAMILIES } from '../../../../engine/charts/index.js';
+import { resample, chartContext, volumeProfile, levelsAt, confluenceZones, smcTargets,
+  htfSweepCisd, runSetups, SETUP_FAMILIES, INDICATORS, indicatorSignals, compositeScores, scoreVotes } from '../../../../engine/charts/index.js';
+import { SignalBoard } from './SignalBoard.jsx';
 import { Segmented } from '../../Dots.jsx';
 import { Select, Slider, decimal, pct } from '../QuantChart.jsx';
 import { ChartCanvas } from './ChartCanvas.jsx';
@@ -16,9 +17,29 @@ const MARKETS = GCC_COUNTRIES.filter(([id]) => id !== 'OM').map(([id, name]) => 
 const withCandles = (catalog) => catalog?.instruments.filter((item) => item.ohlc !== false);
 const TIMEFRAMES = [['D', '1D'], ['W', '1W'], ['M', '1M']];
 export const CHART_LAYERS = [
-  ['profile', 'Volume profile'], ['liquidity', 'Liquidity hunter'], ['levels', 'Level reader'], ['rsi', 'RSI 14'],
+  ['ema', 'EMA 20 / 50 / 200'], ['bollinger', 'Bollinger bands 20, 2'], ['supertrend', 'Supertrend 10, 3'], ['flips', 'Composite buy / sell flips'],
+  ['profile', 'Volume profile'], ['liquidity', 'Liquidity hunter'], ['levels', 'Level reader'],
   ['smc', 'SMC signals'], ['zones', 'Confluence target zones'], ['targets', 'SMC targets'], ['cisd', 'HTF sweep + CISD'], ['trades', 'Backtest trades'],
 ];
+export const PANES = [['none', 'None'], ['rsi', 'RSI 14'], ['macd', 'MACD 12/26/9'], ['stoch', 'Stochastic 14, 3'], ['adx', 'ADX / DMI 14'], ['obv', 'On-balance volume']];
+export const CHART_DEFAULTS = { country: 'AE', id: 'ae-EMAAR', timeframe: 'D', costBps: 8, slippageBps: 5, split: .65, pane: 'macd', horizon: '10',
+  chosen: INDICATORS.map((x) => x.id),
+  layers: { ema: true, bollinger: false, supertrend: false, flips: false, profile: true, liquidity: true, levels: false, smc: true, zones: true, targets: true, cisd: true, trades: false } };
+
+// Lower-pane definitions from the indicator series.
+function paneFor(kind, sig) {
+  switch (kind) {
+    case 'rsi': return { title: 'RSI 14', min: 0, max: 100, guides: [30, 50, 70], lines: [{ values: sig.rsi.series.rsi, tone: 'text' }] };
+    case 'macd': return { title: 'MACD 12/26/9', guides: [0], hist: sig.macd.series.hist,
+      lines: [{ values: sig.macd.series.macd, tone: 'accent' }, { values: sig.macd.series.signal, tone: 'signal' }] };
+    case 'stoch': return { title: 'Stochastic 14, 3', min: 0, max: 100, guides: [20, 50, 80],
+      lines: [{ values: sig.stoch.series.k, tone: 'accent' }, { values: sig.stoch.series.d, tone: 'signal' }] };
+    case 'adx': return { title: 'ADX 14 · +DI · −DI', min: 0, max: 100, guides: [20, 40],
+      lines: [{ values: sig.adx.series.adx, tone: 'text' }, { values: sig.adx.series.plus, tone: 'up' }, { values: sig.adx.series.minus, tone: 'down' }] };
+    case 'obv': return { title: 'On-balance volume · 20 EMA', lines: [{ values: sig.obv.series.obv, tone: 'text' }, { values: sig.obv.series.obvEma, tone: 'signal' }] };
+    default: return null;
+  }
+}
 const LEVEL_NAMES = { 'swing-high': 'Swing high', 'swing-low': 'Swing low', poc: 'POC', vah: 'Value high', val: 'Value low',
   'week-high': 'Prior week high', 'week-low': 'Prior week low', 'month-high': 'Prior month high', 'month-low': 'Prior month low', round: 'Round number' };
 const TARGET_NAMES = { liquidity: 'Liquidity', fvg: 'Fair-value gap', 'order-block': 'Order block', zone: 'Confluence zone' };
@@ -66,12 +87,14 @@ export function ChartsTool({ settings: s, update }) {
   const [viewState, setViewState] = useState({ bars: null, view: null });
   const view = !bars ? null : viewState.bars === bars ? viewState.view : initialView(bars.length);
   const setView = (next) => setViewState({ bars, view: next });
-  const [rsiShare, setRsiShare] = useState(.22);
+  const [paneShare, setPaneShare] = useState(.22);
   const [period, setPeriod] = useState('holdout');
   const [family, setFamily] = useState('cisd');
 
   const ctx = useMemo(() => (bars ? chartContext(bars) : null), [bars]);
-  const rsi = useMemo(() => (bars ? rsiSeries(bars) : null), [bars]);
+  const signals = useMemo(() => (bars && bars.length >= 30 ? indicatorSignals(bars) : null), [bars]);
+  const chosen = s.chosen ?? CHART_DEFAULTS.chosen;
+  const scores = useMemo(() => (signals ? compositeScores(signals, chosen) : null), [signals, chosen]);
   const cisd = useMemo(() => (daily && s.timeframe === 'D' ? htfSweepCisd(daily, 'W') : []), [daily, s.timeframe]);
   const backtests = useMemo(() => (daily ? runSetups(daily, { costBps: s.costBps, slippageBps: s.slippageBps, split: s.split }) : null),
     [daily, s.costBps, s.slippageBps, s.split]);
@@ -97,9 +120,29 @@ export function ChartsTool({ settings: s, update }) {
     if (!bars || !view || !ctx) return {};
     const on = s.layers;
     const [from, to] = visibleRange(bars, view);
-    const out = { lines: [], marks: [], boxes: [], zones: [], summary: [] };
+    const out = { lines: [], marks: [], boxes: [], zones: [], series: [], summary: [] };
     if (on.profile) out.profile = volumeProfile(bars.slice(from, to));
-    if (on.rsi && enough) out.rsi = rsi;
+    if (signals) {
+      const sig = signals;
+      if (on.ema) out.series.push({ values: sig.emaCross.series.ema20, tone: 'accent' }, { values: sig.emaCross.series.ema50, tone: 'signal' },
+        { values: sig.ema200.series.ema200, tone: 'text', width: 1.8 });
+      if (on.bollinger) out.series.push({ values: sig.bollinger.series.upper, tone: 'muted', dash: true }, { values: sig.bollinger.series.mid, tone: 'muted' },
+        { values: sig.bollinger.series.lower, tone: 'muted', dash: true });
+      if (on.supertrend) {
+        const { line, dir } = sig.supertrend.series;
+        out.series.push({ values: line.map((v, i) => (dir[i] === 1 ? v : null)), tone: 'up', width: 1.6 },
+          { values: line.map((v, i) => (dir[i] === -1 ? v : null)), tone: 'down', width: 1.6 });
+      }
+      out.pane = paneFor(s.pane ?? 'macd', sig);
+      if (on.flips && scores) {
+        const calls = scoreVotes(scores);
+        for (let i = Math.max(1, from); i < to; i += 1) {
+          if (calls[i] === calls[i - 1] || calls[i] === 0) continue;
+          out.marks.push({ index: i, price: calls[i] === 1 ? bars[i].low : bars[i].high, label: calls[i] === 1 ? 'Buy' : 'Sell', tone: calls[i] === 1 ? 'up' : 'down', placement: calls[i] === 1 ? 'below' : 'above' });
+        }
+      }
+      if (scores) out.summary.push(`Composite signal ${decimal(scores[last])} of ${chosen.length} indicators`);
+    }
     if (on.liquidity) {
       // Untouched pools: the three nearest to price on each side, only the nearest labelled.
       const close = bars[last].close;
@@ -137,7 +180,7 @@ export function ChartsTool({ settings: s, update }) {
       out.trades = fam.trades.map((t) => ({ ...t, win: t.r > 0 }));
     }
     return out;
-  }, [bars, view, ctx, s.layers, s.timeframe, enough, rsi, levels, zones, active, cisd, last, backtests, family]);
+  }, [bars, view, ctx, s.layers, s.timeframe, s.pane, signals, scores, chosen, levels, zones, active, cisd, last, backtests, family]);
 
   const venue = listing.instrument ? GCC_EQUITY_VENUES[listing.instrument.venue] : null;
   const chooseCountry = (value) => {
@@ -164,12 +207,12 @@ export function ChartsTool({ settings: s, update }) {
         </div>
         <Segmented label="Chart timeframe" value={s.timeframe} options={TIMEFRAMES} onChange={(v) => update('timeframe', v)} />
       </header>
-      {bars && view ? <ChartCanvas bars={bars} overlays={overlays} view={view} onView={setView} height={500} label={label}
-        rsiShare={rsiShare} onRsiShare={setRsiShare} />
+      {bars && view ? <ChartCanvas bars={bars} overlays={overlays} view={view} onView={setView} height={540} label={label}
+        paneShare={paneShare} onPaneShare={setPaneShare} />
         : <div className="quant-charts-placeholder" role={listing.error ? 'alert' : 'status'}>{listing.error ?? 'Loading market history…'}</div>}
       <p className="quant-charts-hint">Click the chart, then scroll to zoom (or pinch), drag to pan, use the arrow keys and + / −; double-click to reset.
         {s.timeframe !== 'D' && ' HTF sweep + CISD and backtest trades confirm on daily bars; switch to 1D to see them.'}
-        {bars && !enough && ' Not enough history on this timeframe for RSI, levels and zones.'}</p>
+        {bars && !enough && ' Not enough history on this timeframe for indicators, levels and zones.'}</p>
     </section>
     <aside className="quant-charts-side" aria-label="Chart settings">
       <div className="quant-charts-group">
@@ -177,7 +220,10 @@ export function ChartsTool({ settings: s, update }) {
         <ListingPicker instruments={withCandles(listing.catalog)} value={s.id} country={s.country} onChange={chooseListing} />
         <p className="quant-charts-note">Oman listings have daily closes only, so they are in Market Replay and Strategy research.</p>
       </div>
-      <fieldset className="quant-charts-group quant-charts-layers"><legend>Indicators</legend>
+      <div className="quant-charts-group">
+        <Select label="Lower indicator pane" value={s.pane ?? 'macd'} options={PANES} onChange={(v) => update('pane', v)} />
+      </div>
+      <fieldset className="quant-charts-group quant-charts-layers"><legend>On the chart</legend>
         {CHART_LAYERS.map(([key, name]) => <label key={key}><input type="checkbox" checked={!!s.layers[key]} onChange={() => toggle(key)} />{name}</label>)}
       </fieldset>
       <div className="quant-charts-group"><h5>Level reader</h5>
@@ -191,6 +237,8 @@ export function ChartsTool({ settings: s, update }) {
           : <p className="quant-charts-note">No setups yet.</p>}
       </div>
     </aside>
+    {bars && signals && <SignalBoard bars={bars} signals={signals} chosen={chosen} onChosen={(ids) => update('chosen', ids)}
+      horizon={s.horizon ?? '10'} onHorizon={(v) => update('horizon', v)} split={s.split} costBps={s.costBps} slippageBps={s.slippageBps} unit={tfName === 'daily' ? 'Daily' : tfName === 'weekly' ? 'Weekly' : 'Monthly'} />}
     {backtests && <section className="quant-charts-backtest" aria-label="Setup backtests">
       <header><div><h5>Setup backtests</h5><p>Daily bars · fixed rules · after fees and slippage · {period === 'holdout' ? 'holdout trades' : 'all trades'}</p></div>
         <Segmented label="Backtest period" value={period} options={[['holdout', 'Holdout'], ['all', 'All trades']]} onChange={setPeriod} /></header>

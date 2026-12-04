@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.31.0 (2026-12-04): Quant Lab built around charts and indicators
+
+- **Charts & signals is now the first Quant Lab workspace** (it was one of the Explorers), and ⌘K opens listings there.
+- **Ten indicators in five families:** price vs EMA 200, EMA 20/50, MACD 12/26/9, Supertrend 10/3 and ADX/DMI 14 (trend); RSI 14 and Stochastic 14/3 (momentum); Bollinger %B 20/2 (volatility); on-balance volume (volume); and SMC structure. EMA 20/50/200, Bollinger bands and Supertrend draw on the price chart, and the lower pane switches between RSI, MACD, Stochastic, ADX and OBV.
+- **Signal board:** each indicator's reading and call on the latest bar, a composite from Strong buy to Strong sell that averages inside each family first (so five trend indicators cannot outvote the rest), and each call's hit rate 5, 10 or 20 bars later on held-out bars, beside an always-buy baseline and a long/flat test against buy and hold after costs. Composite buy and sell flips can be marked on the chart.
+- **Does adding indicators help?** A table adds indicators one at a time by training accuracy and shows the holdout accuracy at each step, with one click to load the best set. On the bundled listings the holdout accuracy usually peaks at one to three indicators and falls as more are added, so the board shows the evidence instead of assuming that more indicators mean better calls.
+- **Fix:** in Strategy research, opening Statistical Arbitrage on GCC data left that topic and later ones empty. Equity topics now use real GCC prices, and intraday, crypto and pair topics use the synthetic series they describe.
+- README and guides rewritten around the new Quant Lab; the README's project tree, commands and data sources now include the GCC price history.
+
 ## 1.30.0 (2026-12-04): All six GCC markets in Quant Lab, no CSV needed
 
 - **Oman joins the bundled history:** nine Muscat Stock Exchange listings (Bank Muscat, Sohar International, National Bank of Oman, Bank Dhofar, Omantel, Ooredoo Oman, OQ Gas Networks, OQ Exploration and Production, Asyad Shipping), daily closes since 2010 from the exchange's own data, refreshed every six hours with the other 40 listings. Quant Lab now covers 49 listings across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.

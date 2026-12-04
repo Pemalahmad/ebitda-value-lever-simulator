@@ -107,14 +107,15 @@ await shot('screenshot-review-notifications', { hash: '#tab=cases', selector: '.
 } });
 await shot('screenshot-quant-market', { hash: '#tab=quant', selector: '.quant-lab', height: 1170, colorScheme: 'dark', action: async (page) => {
   await page.addStyleTag({ content: '.top{position:static!important}' });
+  await page.getByRole('button', { name: 'Market Replay', exact: true }).click();
   await page.getByRole('img', { name: 'Net strategy equity · holdout', exact: true }).waitFor();
   await page.getByLabel('Second listing for spread').selectOption('ae-EMIRATESNBD');
   await page.getByRole('row', { name: /^Market-neutral spread/ }).waitFor();
 } });
-await shot('screenshot-quant-charts', { hash: '#tab=quant', selector: '.quant-lab', height: 1500, colorScheme: 'dark', action: async (page) => {
+await shot('screenshot-quant-charts', { hash: '#tab=quant', selector: '.quant-lab', height: 1900, colorScheme: 'dark', action: async (page) => {
   await page.addStyleTag({ content: '.top{position:static!important}' });
-  await page.getByRole('button', { name: 'Explorers', exact: true }).click();
   await page.getByRole('group', { name: /^EMAAR daily candles/ }).waitFor();
+  await page.getByRole('region', { name: 'Signal board' }).waitFor();
   await page.waitForTimeout(300);
 } });
 await shot('screenshot-quant-lab', { hash: '#tab=quant', selector: '.quant-lab', height: 1040, action: async (page) => {
@@ -236,6 +237,10 @@ if (process.argv.includes('--gif')) {
   await page.locator('.committee-inbox summary').click();
   await frame(7);
   await page.goto(url + '?capture=quant#tab=quant');
+  await page.getByRole('group', { name: /^EMAAR daily candles/ }).waitFor();
+  await page.getByRole('region', { name: 'Signal board' }).waitFor();
+  await frame(10);
+  await page.getByRole('button', { name: 'Market Replay', exact: true }).click();
   await page.getByRole('img', { name: 'Net strategy equity · holdout', exact: true }).waitFor();
   await page.getByLabel('Second listing for spread').selectOption('ae-EMIRATESNBD');
   await page.getByRole('row', { name: /^Market-neutral spread/ }).waitFor();

@@ -70,13 +70,18 @@ The app has five tabs that share one layout: a page header, numbered sections an
 
 ## Quant Lab
 
-Open **Portfolio Lab → Quant Lab → Market Replay**. Choose a **Market** (the UAE opens first, then Saudi Arabia, Qatar, Kuwait and Bahrain) and a **Listing**, or choose **Import a CSV** to run your own daily history. Change the trading window, lookback, fees and slippage to compare strategies on the same observations. Use the session slider or move across the chart to inspect the strategy values on a specific day. Bundled prices are refreshed every six hours.
+Open **Portfolio Lab → Quant Lab**. It opens on **Charts & signals**.
 
-Press **⌘K** (Ctrl+K on Windows) or **/** anywhere to search tabs, Quant Lab tools, research topics and all 40 GCC listings; Enter opens the highlighted result. In Charts and Market Replay the **Listing** box searches every market by symbol, company, sector or country. You can also drop a price CSV onto either import box.
+1. **Read the chart.** Pick a **Market** and a **Listing**, switch between 1D, 1W and 1M, and zoom or drag. Under **On the chart**, tick what to draw: EMA 20 / 50 / 200, Bollinger bands, Supertrend, the composite's buy and sell flips, volume profile, liquidity, key levels and the smart-money overlays. **Lower indicator pane** switches between RSI, MACD, Stochastic, ADX and on-balance volume.
+2. **Read the signal board** under the chart. Each of the ten indicators shows its reading and its call today (hover a name for its rule). **Composite now** combines them, balanced across the five families. The **holdout hit rate** column shows how often each call was right on later bars it was not fitted to; compare it with the **always-buy baseline** in the summary, because in a rising stock every bullish reading looks right.
+3. **Choose which indicators to use.** Untick an indicator to drop it from the composite. **Does adding indicators help?** adds them one at a time and shows whether accuracy on unseen bars went up or down; **Use the best holdout set** loads the set that did best. More indicators usually do not mean better calls, so check the table rather than ticking everything.
+4. **Check the setups.** The setup table at the bottom backtests three smart-money setups after fees, with a holdout.
 
-**Explorers** opens on **Charts**: pick a market and listing, switch between 1D, 1W and 1M, tick the overlays you want, and zoom or drag the chart. The level reader and latest setups update with the listing; the setup table below backtests three smart-money setups after fees, with a holdout. Use the other explorers to change one assumption at a time and inspect the chart and readout. A seed reproduces the same experiment.
+**Market Replay** compares buy-and-hold, momentum, mean reversion and a two-stock spread for any listing in the six markets (the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman), or for your own CSV. Change the trading window, lookback, fees and slippage; use the session slider or move across the chart to inspect a specific day. Bundled prices are refreshed every six hours.
 
-Use **Strategy research** to choose among the 17 topics. Tune the rule, position limit, costs and time split. The dashed vertical line marks the holdout boundary. **Data Quality** accepts price CSV files and shows why an invalid dataset was rejected. [Quant Lab methods and CSV format](quant-lab.md)
+Press **⌘K** (Ctrl+K on Windows) or **/** anywhere to search tabs, Quant Lab tools, research topics and all 49 GCC listings; Enter opens the highlighted result. The **Listing** box searches every market by symbol, company, sector or country. You can also drop a price CSV onto either import box.
+
+**Strategy research** has 17 topics. Equity topics open on real GCC prices: pick a listing and a window of 3, 5 or 10 years or the full history. Intraday, crypto and pair topics use synthetic series. Tune the rule, position limit, costs and time split; the dashed vertical line marks the holdout boundary. **Data Quality** accepts price CSV files and shows why an invalid dataset was rejected. **Explorers** change one assumption at a time (Monte Carlo, efficient frontier and more); a seed reproduces the same experiment. [Quant Lab methods and CSV format](quant-lab.md)
 
 ## Checks and sharing
 
