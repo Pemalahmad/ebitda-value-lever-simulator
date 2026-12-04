@@ -46,3 +46,16 @@ test('the review calendar is built around today: last month, this month and next
   assert.equal(late.months[2].events[0].status, 'Next');
   assert.equal(releaseMonths(new Date(Date.UTC(2028, 1, 10))).months[1].days, 29, 'leap February');
 });
+
+test('a missing code file triggers one automatic reload, never a reload loop', async () => {
+  const { isChunkError, shouldReload } = await import('../src/ui/chunkRecovery.js');
+  assert.ok(isChunkError(new TypeError('Failed to fetch dynamically imported module: https://x/assets/QuantLab-abc.js')));
+  assert.ok(isChunkError(new Error('Importing a module script failed.')), 'Safari wording');
+  assert.ok(isChunkError(new Error('error loading dynamically imported module')), 'Firefox wording');
+  assert.ok(!isChunkError(new TypeError('x is not a function')));
+  const now = 1_000_000;
+  assert.equal(shouldReload(null, now), true, 'first failure reloads');
+  assert.equal(shouldReload(String(now - 5_000), now), false, 'a failure right after a reload does not reload again');
+  assert.equal(shouldReload(String(now - 120_000), now), true, 'a new failure much later may reload');
+  assert.equal(shouldReload('garbage', now), true);
+});
