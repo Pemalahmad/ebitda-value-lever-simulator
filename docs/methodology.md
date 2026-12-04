@@ -131,3 +131,19 @@ The official aggregates are hand-curated from DLD and Dubai Media Office publica
 ## GCC investment decisions
 
 The Portfolio Lab review uses a one-year factor scenario model and compares allocations under an explicit probability uncertainty budget. See the [model specification, risk limits and worked example](gcc-investment-review.md).
+
+## Strategy scoreboard
+
+The Overview scores each business from five inputs, each normalised to s ∈ [0, 1] (`src/engine/overview.js`, `strategyDoctrine`).
+
+| Input | s | Weight w |
+|---|---|---|
+| Momentum | Φ(z), z = ln(P₀ ÷ P₋₂₁) ÷ (σ √21), where P is the listed peer's close and σ the standard deviation of its daily log returns over the 60 sessions before the move. Businesses with several peers use the mean. Without that history, s = ½ + change ÷ 40%, clamped. | 0.25 |
+| Chart | (c + 1) ÷ 2, c = the family-balanced composite of ten indicators on the peer's daily bars (see [Quant Lab](quant-lab.md)). | 0.20 |
+| Deals | Sector's total of sized GCC deals in 14 days ÷ the largest sector total. | 0.15 |
+| Value plan | (value created ÷ baseline EV) ÷ 25%, capped at 1. | 0.20 |
+| Delivery | Realised ÷ planned impact to date of the 100-day plan, capped at 1. | 0.20 |
+
+Score = 100 × Σ wᵢsᵢ ÷ Σ wᵢ, summed over the inputs available for that business. Posture: Accelerate at 65 or more, Build at 50, Hold at 35, Protect below. If the 100-day plan's realised share is under the plan's own threshold, the posture is capped at Hold.
+
+Limits: the weights and thresholds are assumptions, not estimates; momentum and chart both read the same peer's prices, so they are correlated; deal totals are GCC-wide headlines, not deals of the modelled business; operating models are illustrative. The score ranks attention, it does not forecast returns.
