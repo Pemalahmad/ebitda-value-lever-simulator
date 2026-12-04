@@ -216,6 +216,14 @@ export const DOCTRINE = {
   valueCap: 0.25,   // value created worth 25% of baseline EV scores the full component
   momentumSpan: 0.4,   // without volatility history, ±20% over a month spans the component
 };
+/** Scoreboard weights from a reader's input: unknown keys dropped, bad or negative values read as 0, the rest rescaled to sum to 1. All zero (or no input) gives the defaults. */
+export function normaliseWeights(input) {
+  const keys = Object.keys(DOCTRINE.weights);
+  const raw = keys.map((k) => { const v = Number(input?.[k]); return Number.isFinite(v) && v > 0 ? v : 0; });
+  const total = raw.reduce((a, b) => a + b, 0);
+  if (!(total > 0)) return { ...DOCTRINE.weights };
+  return Object.fromEntries(keys.map((k, i) => [k, raw[i] / total]));
+}
 // The listed peer behind each market-pulse id, where the Quant Lab has its chart.
 export const PEER_LISTINGS = { emaar: 'ae-EMAAR', 'emaar-dev': 'ae-EMAARDEV', dewa: 'ae-DEWA', salik: 'ae-SALIK' };
 
@@ -227,15 +235,16 @@ export const PEER_LISTINGS = { emaar: 'ae-EMAAR', 'emaar-dev': 'ae-EMAARDEV', de
  *  value     value created by the lever plan ÷ baseline EV; s = that share ÷ 25%, capped at 1
  *  delivery  realised ÷ planned impact of the 100-day plan; s = the ratio, capped at 1
  * score = 100 × Σ wᵢsᵢ ÷ Σ wᵢ over the measurable components. A plan behind its threshold caps the posture at Hold.
+ * `weights` replaces the default weights (see normaliseWeights).
  */
-export function strategyDoctrine({ pulse, bySector = {}, plays = {}, trackers = {}, peers = [], now = Date.now() } = {}) {
+export function strategyDoctrine({ pulse, bySector = {}, plays = {}, trackers = {}, peers = [], weights, now = Date.now() } = {}) {
   const markets = Object.fromEntries((pulse?.markets ?? []).map((m) => [m.id, m]));
   const deals = pulse?.markets?.length ? detectDeals(pulse.news ?? [], { now }).filter((d) => d.amountAedBn != null && d.sectors.length) : [];
   const dealBn = Object.fromEntries(SECTORS.map((x) => [x.id, deals.filter((d) => d.sectors.includes(x.id))]));
   const maxDeal = Math.max(0, ...Object.values(dealBn).map((list) => list.reduce((a, d) => a + d.amountAedBn, 0)));
   const peerScore = Object.fromEntries(peers.filter((p) => p?.id && Number.isFinite(p.score)).map((p) => [p.id, p.score]));
   const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
-  const W = DOCTRINE.weights;
+  const W = normaliseWeights(weights);
   void plays;
   const sig = pulse?.markets?.length ? pulseSignals(pulse, now) : [];
 

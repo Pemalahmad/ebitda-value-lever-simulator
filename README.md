@@ -3,7 +3,7 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-306%20passing-1b9a59)
+![Tests](https://img.shields.io/badge/tests-317%20passing-1b9a59)
 ![Checks](https://img.shields.io/badge/workbook%20checks-90-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
@@ -34,13 +34,13 @@ An investment or strategy team in Dubai builds a decision in stages. The app ope
 
 | Tab | The question it answers | Key tools |
 |---|---|---|
-| **Overview** | Where does the whole plan stand, and what should I do next? | KPI strip with a chart, seven stages as one figure each, a scoreboard with one score and posture per business, next actions |
+| **Overview** | Where does the whole plan stand, and what should I do next? | KPI strip with a chart (including GCC market breadth), seven stages as one figure each, a scoreboard with one score and posture per business and weights you can change, next actions |
 | **Live Market** | What moved, and does it matter for a Dubai portfolio? | Headline chart, KPIs to watch with triggers, signal register, markets, shipping chokepoints, local news by theme, decision journal |
 | **Market Tracker** | How is Dubai real estate actually performing? | Official DLD value, volume and investors, volume-vs-price variance bridge, community ledger, scenario deck, DLD import lab |
 | **Market Entry** | What does it take to enter the UAE? | Regulator routing, company set-up procedure, VARA licensing stages, capital and fee calculator, cash-before-launch waterfall |
 | **Value Plan** | What is a business worth if we pull these levers? | EBITDA variance bridge, KPIs to watch, rolling 12 months, assumption sensitivity, balanced scorecard, business case, board memo, 100-day value-creation tracker |
 | **Portfolio Lab** | What drives value, and how does a proposed allocation hold up under stress? | Value and cash comparison, risk and return plot, scenario matrix, committee workflow |
-| **Quant Lab** | What are the listed peers' charts and indicators saying? | GCC charts with ten indicators, a signal board that tests them, strategy backtests, fund moves |
+| **Quant Lab** | What are the listed peers' charts and indicators saying? | GCC charts with ten indicators, a signal board that tests them on one listing and across all of them, market breadth for six markets, strategy backtests, fund moves |
 
 Every tab ends with a **Next step** link to the following stage and a way back to the Overview. A **Checks** button in the top bar runs 90 consistency checks across the tabs and lists the data that is still missing; each group of checks links to the tab that fixes it. Press ⌘K (Ctrl+K) to jump anywhere.
 
@@ -62,7 +62,8 @@ The landing page, read in numbers.
   | Value plan | Value created ÷ baseline EV, full at 25% | 20 |
   | Delivery | Realised ÷ planned impact of the 100-day plan | 20 |
 
-  Score = 100 × Σ wᵢsᵢ ÷ Σ wᵢ over the inputs that can be measured. A plan behind its threshold caps the posture at Hold. Weights are stated assumptions; [the method](docs/methodology.md#strategy-scoreboard) has every formula.
+  Score = 100 × Σ wᵢsᵢ ÷ Σ wᵢ over the inputs that can be measured. A plan behind its threshold caps the posture at Hold. Weights are stated assumptions that you can change under the table (kept in your browser); [the method](docs/methodology.md#strategy-scoreboard) has every formula.
+- **The price inputs are tested, and the result is shown.** Under the table, the momentum and chart inputs are scored 21 sessions ahead on held-out bars of 40 GCC listings, against always buying. On the current data neither beats that baseline (48.0% and 48.4% against 51.5% on 4 December 2026), so the score ranks where to look; it does not forecast direction.
 - **Next:** the stages that need work, each with one button.
 
 ![Strategy overview: KPI strip and chart, seven stages and the scoreboard](docs/screenshot-overview.png)
@@ -176,7 +177,9 @@ The **Quant Lab** tab works on 49 listings across all six GCC markets: the UAE (
   - **Lower indicator pane:** RSI, MACD with histogram, Stochastic, ADX with ±DI, or OBV.
   - **Signal board:** every indicator's reading and call today, a family-balanced composite (Strong buy to Strong sell), and each call's **holdout hit rate** against an always-buy baseline, plus a long/flat test of the composite against buy and hold after costs.
   - **Does adding indicators help?** Adds indicators one at a time by training accuracy and shows the holdout accuracy at each step. On most listings it peaks at one to three indicators and falls as more are added, because most indicators read the same price moves. Load the best set or any set you choose.
+  - **Across all listings:** the same scoring pooled over the 40 listings with full price bars (142,000 daily bars): each indicator's holdout hit rate against always buying, and the hit rate at every indicator count. On the current data no indicator or set is more than two points from the baseline at 5 or 10 bars.
   - **Setup backtests:** HTF sweep + CISD, BOS + order-block retest and liquidity sweep reversal, after fees and slippage.
+- **Market breadth.** How many listings take part in a move, for the region and each of the six markets: the share above their 50- and 200-day averages, advancers against decliners, new 52-week highs against lows, and a regime (Broad advance, Pullback in an uptrend, Rebound in a downtrend, Broad decline, Mixed) set by printed rules. Rebuilt with every price refresh.
 - **Market Replay.** Buy-and-hold, momentum, mean reversion and a two-stock spread on matching sessions, with a holdout.
 - **Strategy research.** 17 topics (strategy families, validation, overfitting, costs, risk and ratios) run on any bundled listing over the last 3, 5 or 10 years or the full history, or on synthetic data or your own CSV.
 - **Explorers.** Monte Carlo, efficient frontier, central limit theorem, overfitting, distributions and regression.
@@ -185,6 +188,8 @@ The **Quant Lab** tab works on 49 listings across all six GCC markets: the UAE (
 Indicator definitions, scoring rules and data sources: [Quant Lab methods](docs/quant-lab.md).
 
 ![Quant Lab Charts & signals on Emaar: EMAs, MACD pane, smart-money overlays and the signal board](docs/screenshot-quant-charts.png)
+
+![Market breadth for the six GCC markets: share above the 50- and 200-day averages, with the regime rules](docs/screenshot-quant-breadth.png)
 
 ![GCC Market Replay with four strategies on aligned historical Saudi Exchange sessions](docs/screenshot-quant-market.png)
 
@@ -287,11 +292,13 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 306 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 317 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API on this computer (`HOST=0.0.0.0` to serve other machines) |
 | `npm run pulse` | Refreshes the Live Market snapshot |
 | `npm run gcc-history` | Refreshes the 49-listing GCC price history for the Quant Lab |
+| `npm run market-study` | Rebuilds market breadth and the pooled indicator evidence from that history |
+| `npm run smoke` | Opens the built site in a browser and runs the smoke tests (needs Playwright; CI runs it before every deploy) |
 | `npm run memo` | Writes a board memo from the command line |
 | `node scripts/ingest-dld.mjs <csv>` | Builds the deal-level market aggregate from a DLD CSV |
 | `node scripts/capture.mjs --gif` | Regenerates the screenshots and demo GIF (needs Playwright) |
@@ -334,7 +341,7 @@ After `npm run build && npm start`: `GET /api/health`, `GET /api/sectors`, `POST
 ## How it is built
 
 - **Engine** (`src/engine`): pure, zero-dependency JavaScript shared by the app, the API and the CLI. Every number on screen comes from a tested function.
-- **Interface** (`src/ui`): React and Vite, with one shared visual language in `components/Dots.jsx`. The shareable state (business, tab, moved levers) lives in the URL (`urlState.js`), each view sits inside an error boundary so one failure cannot blank the app, and the Quant Lab keeps its settings while you visit other tabs:
+- **Interface** (`src/ui`): React and Vite, with one shared visual language in `components/Dots.jsx`. Each tab's code loads when it is first opened and the market snapshot is fetched as a data file, so the first screen loads about half the script it used to (589 KB instead of 1,117 KB before compression). The shareable state (business, tab, moved levers) lives in the URL (`urlState.js`), each view sits inside an error boundary so one failure cannot blank the app, and the Quant Lab keeps its settings while you visit other tabs:
   - page header, numbered document sections and contents bar;
   - KPI strips that switch the chart below them;
   - dot-matrix line charts with hover read-outs, and waterfalls;
@@ -363,7 +370,7 @@ public/market-history/   GCC daily price history (49 listings) and its catalog, 
 scripts/                 market and GCC price refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   306 tests, including security and tooling
+tests/                   317 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 
@@ -374,7 +381,7 @@ docs/                    methods, user guide, screenshots
 - **Operating models, plays and templates:** illustrative and deterministic. They are not forecasts, valuations or a profile of any named organisation.
 - **Variance:** measured against the model baseline until monthly actuals are loaded.
 - **Market Entry:** a planning aid, not legal advice. Confirm every requirement with the regulator and UAE counsel.
-- **Quant Lab:** indicators describe past prices and the hit rates and backtests are historical, after modelled costs only. A set chosen by looking at the holdout needs fresh data to be trusted. Oman's prices are close-only and not adjusted for ordinary cash dividends. Research, not investment advice.
+- **Quant Lab:** indicators describe past prices and the hit rates and backtests are historical, after modelled costs only. Pooled over 40 listings, the ten indicators and the scoreboard's two price inputs do not beat an always-buy baseline on held-out bars; treat them as a description of the chart. Breadth covers 49 large listings, not every stock in each market. A set chosen by looking at the holdout needs fresh data to be trusted. Oman's prices are close-only and not adjusted for ordinary cash dividends. Research, not investment advice.
 
 Further reading: [methodology](docs/methodology.md) · [variance and controls](docs/variance-and-controls.md) · [market pulse](docs/market-pulse.md) · [market entry](docs/market-entry.md) · [Quant Lab](docs/quant-lab.md) · [user guide](docs/user-guide.md) · [changelog](CHANGELOG.md)
 

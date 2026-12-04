@@ -48,6 +48,8 @@ EMA 20 / 50 / 200, Bollinger bands and Supertrend can be drawn on the price char
 - **Long/flat test.** Long the next bar while the composite score is +0.2 or more, otherwise in cash, paying the fees and slippage on each switch, against buy and hold on the same holdout.
 - **Does adding indicators help?** Starting from none, each step adds the indicator that most improves the composite's *training* hit rate and reports the *holdout* hit rate of that set. If accuracy came from using more indicators, the holdout column would keep rising. On the bundled listings it usually peaks at one to three indicators and falls as the rest are added: most indicators read the same price moves, so extra ones add noise and fit the past. **Use the best holdout set** loads that set into the composite; choosing a set this way uses the holdout, so test it again on other listings, horizons or later data before trusting it.
 
+- **Across all listings.** The same scoring pooled over every bundled listing that has open, high and low prices and at least 260 bars (`src/engine/marketStudy.js`, `indicatorEvidence`; built by `npm run market-study` after each price refresh into `market-history/evidence.json`). Calls and hits are added up across listings, on the last 35% of each history. The table gives each indicator's pooled holdout hit rate and its difference from always buying; the summary gives the hit rate of the best single indicator, the best set and all ten. Indicators are added in the order that most improves the pooled *training* hit rate. Oman's close-only listings are left out, and the count is stated. A pooled result within a point or two of the baseline means the rules describe the chart but do not predict direction on their own.
+
 | Overlay | Definition |
 | --- | --- |
 | Volume profile | Volume of the visible bars spread evenly across each bar's high–low range in 48 price bins. POC is the busiest bin's midpoint; the value area is the 70% of volume around it. |
@@ -69,6 +71,20 @@ Three fixed-rule setups run on daily bars after fees and slippage (8 and 5 bps p
 The target is the first SMC target at least 1R away, otherwise 2R. A stop that gaps fills at the open; the stop wins when stop and target fall inside the same bar; trades still open after 30 sessions exit at the close; stops tighter than a quarter of ATR are skipped. The table shows trades, win rate, average R, average trade return, compounded net return, maximum drawdown and profit factor for the holdout (the last 35% of sessions by default) or all trades. Select a setup to draw its trades on the chart.
 
 The history fetch drops bad source prints: a close more than 40% from the last good close that returns within 20% of it inside five sessions.
+
+## Market breadth
+
+How many listings take part in a move (`src/engine/marketStudy.js`, `marketBreadth`; built by `npm run market-study` into `market-history/breadth.json`). One reading per session over the last 260 sessions, for the region and each market.
+
+| Figure | Definition |
+| --- | --- |
+| Above 50-day average | Share of listings whose close is above their own 50-session simple average. The change beside it is against 21 sessions earlier. |
+| Above 200-day average | The same against the 200-session average, over listings with 200 bars. |
+| Advancers · decliners | Listings that closed up or down on the latest session. The chart is the running total of advancers minus decliners. |
+| 52-week highs · lows | Listings closing above or below every close of the previous 252 sessions. The chart is the running total of highs minus lows. |
+| Regime | Tried in order: **Broad advance** (60% or more above both averages), **Pullback in an uptrend** (60% or more above the 200-day, 40% or fewer above the 50-day), **Rebound in a downtrend** (40% or fewer above the 200-day, 60% or more above the 50-day), **Broad decline** (40% or fewer above both), otherwise **Mixed**. |
+
+A listing counts from its latest close when that close is under a week old, so markets with different weekends stay comparable; advancers, decliners, highs and lows count only listings that traded that day. Every value uses bars up to that day only. Breadth covers the 49 bundled listings (the largest in each market), not every stock, and it describes participation: it is not a forecast.
 
 ## Explorers
 

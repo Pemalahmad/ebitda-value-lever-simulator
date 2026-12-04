@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.35.0 (2026-12-05): Market breadth, tested inputs and a faster first load
+
+**New**
+
+- **Market breadth** in the Quant Lab: for the region and each of the six GCC markets, the share of listings above their 50- and 200-day averages, advancers against decliners, new 52-week highs against lows, and a regime (Broad advance, Pullback in an uptrend, Rebound in a downtrend, Broad decline, Mixed) set by rules printed under the chart. Select a figure to draw its 260-session history. The Overview shows the regional reading as a sixth figure.
+- **Indicator evidence across all listings.** The signal board now pools its scoring over the 40 listings with full price bars (142,000 daily bars): each indicator's holdout hit rate against always buying, and the hit rate at every indicator count, at 5, 10 and 20 bars. On the current data no indicator or set is more than two points from the baseline at 5 or 10 bars, and the page says so.
+- **Scoreboard weights you can change.** Set the points for momentum, chart, deals, value plan and delivery under the table; they are rescaled to 100%, the scores and postures update at once, and your weights are kept in the browser. Reset restores the defaults.
+- **The scoreboard's price inputs are tested.** A table under the formula scores the momentum and chart inputs 21 sessions ahead on held-out bars of 40 listings. Neither beats always buying on the current data (48.0% and 48.4% against 51.5%), so the score is a ranking of where to look, not a forecast.
+
+**Faster**
+
+- The first screen loads about half the script: 589 KB instead of 1,117 KB before compression (202 KB instead of 390 KB compressed). Each tab's code loads when it is first opened and is fetched in the background once the page is idle; the market snapshot is read as a data file in parallel with the code.
+- The workbook checks now read the live market snapshot, not the copy built into the release.
+
+**Tooling**
+
+- `npm run smoke` opens the built site in a browser and runs the smoke tests, including a new one that opens every tab by link and by click at two widths. CI runs it before every deploy.
+- `npm run market-study` rebuilds breadth and evidence from the price history; CI runs it after every price refresh.
+- CodeQL code scanning runs on every push and weekly.
+- Updated Vite to 8.4.1, the React plugin to 6.3.1 and Motion to 15.0.1.
+
 ## 1.34.0 (2026-12-04): Private GCC market-data connection
 
 - Add an Argaam connection to Market Replay for licensed workspace editors. Select an exchange across all six GCC countries, including Abu Dhabi and Muscat, and fetch daily history without importing a file once the provider is configured.

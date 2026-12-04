@@ -4,13 +4,13 @@ import {
   evaluateInvestment, investmentBallot, addInvestmentBallot, orderedAssessments, investmentMinutes,
 } from '../../engine/index.js';
 import { Section, Card, CardHead, Pill } from './Dots.jsx';
+import { initialInvestmentReview, newMinute } from '../investmentState.js';
 
 const number = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 const aed = new Intl.NumberFormat(undefined, { style: 'currency', currency: 'AED', maximumFractionDigits: 0 });
 const pct = (value) => number.format(value) + '%';
 const points = (value) => `${value > 0 ? '+' : ''}${number.format(value)} pp`;
 const newBallot = { member: '', role: 'member', order: 1, position: 'hold', rationale: '', challenge: '' };
-const newMinute = { decision: 'hold', rationale: '', conditions: '', followUp: '', challenger: '' };
 const SLEEVES = [['current', 'Existing portfolio'], ['candidate', 'Proposed investment']];
 
 function saveJson(kind, payload) {
@@ -237,4 +237,4 @@ export function InvestmentReview({ state, setState, review, onExploreRisk }) {
   </Section>;
 }
 
-export const initialInvestmentReview = () => ({ input: exampleInvestment(), ballots: [], revealed: false, revisions: {}, minute: newMinute });
+export { initialInvestmentReview };

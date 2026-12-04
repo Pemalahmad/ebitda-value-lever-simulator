@@ -4,6 +4,41 @@ import React, { useMemo } from 'react';
 import { FAMILIES, INDICATORS, compositeScores, forwardSelection, hitRate, scoreLabel, scoreVotes, signalBacktest } from '../../../../engine/charts/index.js';
 import { Segmented } from '../../Dots.jsx';
 import { decimal, pct } from '../QuantChart.jsx';
+import { useMarketStudy } from '../gccHistory.js';
+
+const whole = new Intl.NumberFormat('en');
+const edgeText = (x) => (x == null ? '—' : `${x > 0 ? '+' : x < 0 ? '−' : ''}${(Math.abs(x) * 100).toFixed(1)} pts`);
+
+/** The same scoring pooled over every bundled listing with full price bars: is a result on one listing luck or a pattern? */
+function AllListings({ horizon }) {
+  const { data, error } = useMarketStudy('evidence');
+  const ev = data?.horizons?.[horizon];
+  if (error || !ev) return error ? <p className="quant-note" role="status">{error}</p> : null;
+  const best = ev.path[ev.best - 1];
+  const all = ev.path.at(-1);
+  const name = (id) => INDICATORS.find((x) => x.id === id)?.name ?? id;
+  return <div className="signal-study signal-pooled">
+    <header><div><h5>Across {data.listings} listings</h5>
+      <p>{whole.format(data.bars)} daily bars · each call scored {horizon} bars later on the last {Math.round((1 - data.split) * 100)}% of every history · updated {data.updated}</p></div></header>
+    <div className="signal-summary" role="group" aria-label="Pooled evidence">
+      <div><span>Always-buy baseline</span><b>{rate(ev.baseline)}</b><small>{whole.format(ev.baseline.calls)} windows</small></div>
+      <div><span>Best single indicator</span><b>{rate(ev.path[0].holdout)}</b><small>{name(ev.path[0].added)} · {edgeText(ev.path[0].holdout.rate - ev.baseline.rate)}</small></div>
+      <div><span>Best set · {ev.best} indicator{ev.best === 1 ? '' : 's'}</span><b>{rate(best.holdout)}</b><small>{edgeText(best.holdout.rate - ev.baseline.rate)} against the baseline</small></div>
+      <div><span>All {INDICATORS.length} together</span><b className={all.holdout.rate < ev.baseline.rate ? 'chart-down' : 'chart-up'}>{rate(all.holdout)}</b><small>{edgeText(all.holdout.rate - ev.baseline.rate)} against the baseline</small></div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Indicator</th><th scope="col">Holdout hit rate</th><th scope="col">Against always buying</th><th scope="col">Holdout calls</th><th scope="col">Added at step</th></tr></thead>
+      <tbody>{ev.indicators.map((x) => <tr key={x.id}><th scope="row">{name(x.id)}</th><td>{rate(x.holdout)}</td>
+        <td className={x.edge > 0 ? 'chart-up' : x.edge < 0 ? 'chart-down' : ''}>{edgeText(x.edge)}</td><td>{whole.format(x.holdout.calls)}</td>
+        <td>{ev.path.find((s) => s.added === x.id)?.count ?? '—'}</td></tr>)}</tbody>
+    </table>
+    <p className="signal-verdict" role="status">{all.holdout.rate <= best.holdout.rate && ev.best < INDICATORS.length
+      ? `Pooled, the hit rate peaks at ${ev.best} indicator${ev.best === 1 ? '' : 's'} and all ${INDICATORS.length} score ${edgeText(all.holdout.rate - ev.baseline.rate)} against always buying. `
+      : `Pooled, the full set scores ${edgeText(all.holdout.rate - ev.baseline.rate)} against always buying. `}
+      {Math.abs(best.holdout.rate - ev.baseline.rate) < 0.02 ? 'No indicator or set is more than 2 points from the baseline: on these markets the rules describe the chart but do not predict direction on their own.' : 'An edge of a few points over this many calls is worth testing further with costs.'}
+      {data.skipped > 0 && ` ${data.skipped} listing${data.skipped === 1 ? ' is' : 's are'} left out (closing prices only, or under 260 bars).`}</p>
+  </div>;
+}
 
 const HORIZONS = [['5', '5 bars'], ['10', '10 bars'], ['20', '20 bars']];
 const CALL = { 1: ['Buy', 'chart-up'], 0: ['Neutral', ''], [-1]: ['Sell', 'chart-down'] };
@@ -74,6 +109,8 @@ export function SignalBoard({ bars, signals, chosen, onChosen, horizon, onHorizo
           ? ' More indicators did not make the calls more accurate here: most of them read the same price moves, so extra ones add noise and fit the past.'
           : ' Here the full set held up on unseen bars; check it on other listings and horizons before relying on it.'}</p>
     </div>
+
+    <AllListings horizon={h} />
 
     <details><summary>How calls are made and scored</summary>
       {INDICATORS.map((x) => <p key={x.id}><b>{x.name}:</b> {x.rule}</p>)}

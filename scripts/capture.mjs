@@ -112,6 +112,13 @@ await shot('screenshot-quant-market', { hash: '#tab=quant', selector: '.quant-la
   await page.getByLabel('Second listing for spread').selectOption('ae-EMIRATESNBD');
   await page.getByRole('row', { name: /^Market-neutral spread/ }).waitFor();
 } });
+await shot('screenshot-quant-breadth', { hash: '#tab=quant', selector: '.quant-lab', height: 1200, action: async (page) => {
+  await page.addStyleTag({ content: '.top{position:static!important}' });
+  await page.getByRole('button', { name: 'Market breadth', exact: true }).click();
+  await page.getByRole('heading', { name: 'Market breadth · All GCC' }).waitFor();
+  await page.locator('.quant-breadth .dotline svg').waitFor();
+  await page.waitForTimeout(300);
+} });
 await shot('screenshot-quant-charts', { hash: '#tab=quant', selector: '.quant-lab', height: 1900, colorScheme: 'dark', action: async (page) => {
   await page.addStyleTag({ content: '.top{position:static!important}' });
   await page.getByRole('group', { name: /^EMAAR daily candles/ }).waitFor();

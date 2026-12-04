@@ -4,17 +4,16 @@ import { logicChecks, dataGaps } from '../../engine/index.js';
 import { FolderTabs, Dot, Status } from './Dots.jsx';
 import { checkAreaTarget } from '../routes.js';
 import OFFICIAL from '../../../data/market/dld-official.json';
-import PULSE from '../../../data/pulse/pulse.json';
 
 const optional = import.meta.glob('../../../data/market/dld-aggregate.json', { eager: true, import: 'default' });
 const AGG = Object.values(optional)[0] ?? null;
 
-export function useChecks(bySector, plays, intercompany, trackers, investment) {
+export function useChecks(bySector, plays, intercompany, trackers, investment, pulse) {
   return useMemo(() => {
-    const checks = logicChecks({ bySector, plays, official: OFFICIAL, pulse: PULSE, trackers, investment });
-    const gaps = dataGaps({ official: OFFICIAL, pulse: PULSE, aggregate: AGG, bySector, intercompany });
+    const checks = logicChecks({ bySector, plays, official: OFFICIAL, pulse, trackers, investment });
+    const gaps = dataGaps({ official: OFFICIAL, pulse, aggregate: AGG, bySector, intercompany });
     return { checks, gaps, fails: checks.filter((c) => c.status === 'fail').length, warns: checks.filter((c) => c.status === 'warn').length };
-  }, [bySector, plays, intercompany, trackers, investment]);
+  }, [bySector, plays, intercompany, trackers, investment, pulse]);
 }
 
 export function ChecksButton({ result, onOpen }) {

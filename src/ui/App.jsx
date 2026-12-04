@@ -1,14 +1,7 @@
 import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { getSector, baseLevers, evaluate, investmentByLever, examplePlan, portfolioCaseSettings } from '../engine/index.js';
-import { LeverPanel } from './components/Levers.jsx';
-import { ValuePlanView } from './components/ValuePlanView.jsx';
-import { initialInvestmentReview } from './components/InvestmentReview.jsx';
-import { PortfolioView } from './components/PortfolioView.jsx';
-import { MarketView } from './components/MarketView.jsx';
-import { PulseView } from './components/PulseView.jsx';
+import { initialInvestmentReview } from './investmentState.js';
 import { useLivePulse } from './livePulse.js';
-import BUNDLED_PULSE from '../../data/pulse/pulse.json';
-import { EntryView } from './components/EntryView.jsx';
 import { OverviewView, StageNav } from './components/OverviewView.jsx';
 import { ErrorBoundary } from './components/ErrorBoundary.jsx';
 import { Card } from './components/Dots.jsx';
@@ -23,7 +16,29 @@ import { THEME_KEY, resolveTheme, overrideToStore } from './theme.js';
 import { TABS } from './routes.js';
 import { recoverChunk } from './chunkRecovery.js';
 
-const QuantLab = lazy(() => import('./components/QuantLab.jsx').catch(recoverChunk));
+// Each tab's code loads when the tab is first opened, so the first screen does not wait for the other six.
+// `recoverChunk` reloads once if a release replaced the file while this page was open.
+const tabCode = {
+  pulse: () => import('./components/PulseView.jsx'),
+  market: () => import('./components/MarketView.jsx'),
+  entry: () => import('./components/EntryView.jsx'),
+  value: () => import('./components/ValuePlanView.jsx'),
+  levers: () => import('./components/Levers.jsx'),
+  portfolio: () => import('./components/PortfolioView.jsx'),
+  quant: () => import('./components/QuantLab.jsx'),
+};
+const lazyView = (key, name) => lazy(() => tabCode[key]().then((m) => ({ default: m[name] })).catch(recoverChunk));
+const PulseView = lazyView('pulse', 'PulseView');
+const MarketView = lazyView('market', 'MarketView');
+const EntryView = lazyView('entry', 'EntryView');
+const ValuePlanView = lazyView('value', 'ValuePlanView');
+const LeverPanel = lazyView('levers', 'LeverPanel');
+const PortfolioView = lazyView('portfolio', 'PortfolioView');
+const QuantLab = lazy(() => tabCode.quant().catch(recoverChunk));
+/** Fetches the other tabs' code while the browser is idle, so the first click on a tab does not wait. Quant Lab is left to load on demand. */
+function warmTabs() {
+  for (const [key, load] of Object.entries(tabCode)) if (key !== 'quant') load().catch(() => {});
+}
 // Old links (#tab=simulator, scorecard, case, memo) open the matching section of the Value Plan.
 const LEGACY = { simulator: 'vp-value', scorecard: 'vp-scorecard', case: 'vp-case', memo: 'vp-memo', tracker: 'vp-tracker' };
 const LAB_LINKS = { investment: 'pl-investment', risk: 'pl-impact', stress: 'pl-impact', cases: 'pl-impact' };
@@ -48,7 +63,7 @@ function tabKeys(event) {
   next.click();
 }
 
-export default function App() {
+export default function App({ initialPulse }) {
   const initial = useMemo(readHash, []);
   const [caseInvitation, setCaseInvitation] = useState(initial.invitation);
   const [sectorId, setSectorId] = useState(initial.sector);
@@ -78,13 +93,13 @@ export default function App() {
   };
   const [trackers, setTrackers] = useState(loadTrackers);
   // One live market feed for the whole app, so every tab that uses prices moves together.
-  const live = useLivePulse(BUNDLED_PULSE);
+  const live = useLivePulse(initialPulse);
 
   const sector = getSector(sectorId);
   const levers = bySector[sectorId] ?? baseLevers(sector);
   const e = useMemo(() => evaluate(sector, levers), [sector, levers]);
   const cost = useMemo(() => investmentByLever(sector, levers), [sector, levers]);
-  const checks = useChecks(bySector, plays, intercompany, trackers, investment.input);
+  const checks = useChecks(bySector, plays, intercompany, trackers, investment.input, live.pulse);
 
   const portfolioRoute = investmentLink ? 'investment' : labView === 'impact' ? 'portfolio' : labView;
   const route = tab === 'portfolio' ? portfolioRoute : tab;
@@ -137,6 +152,12 @@ export default function App() {
     return () => window.removeEventListener('hashchange', follow);
   }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((run) => setTimeout(run, 1500));
+    const cancel = window.cancelIdleCallback ?? clearTimeout;
+    const id = idle(warmTabs, { timeout: 4000 });
+    return () => cancel(id);
+  }, []);
   useEffect(() => {
     const query = systemQuery();
     if (!query) return undefined;
@@ -241,9 +262,10 @@ export default function App() {
 
       <Sparks enabled={tab !== 'portfolio'}>
       <main className={`layout ${WIDE.includes(tab) ? 'wide' : ''}`} hidden={tab === 'quant'}>
-        {tab === 'value' && <LeverPanel sector={sector} levers={levers} cost={cost} onChange={setLever} onReset={reset} onScenario={applyScenario} activeScenario={activeScenario} />}
+        {tab === 'value' && <Suspense fallback={null}><LeverPanel sector={sector} levers={levers} cost={cost} onChange={setLever} onReset={reset} onScenario={applyScenario} activeScenario={activeScenario} /></Suspense>}
         {tab !== 'quant' && <div className="center" key={tab} id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
           <ErrorBoundary resetKey={tab} onHome={() => go('overview')}>
+          <Suspense fallback={<p className="quant-empty" role="status">Loading…</p>}>
           {tab === 'portfolio' && <PortfolioView investment={investment} setInvestment={setInvestment} bySector={bySector} plays={plays} setPlays={setPlays} reference={portfolioReference} setReference={setPortfolioReference} onLoadCase={loadPortfolioCase} caseInvitation={caseInvitation} clearInvitation={setCaseInvitation}
             labView={labView} setLabView={(view) => { setInvestmentLink(false); setLabView(view); }} intercompany={intercompany} setIntercompany={setIntercompany} live={live} onOpenSector={(id) => { pickSector(id); go('value'); }} />}
           {tab === 'overview' && <OverviewView live={live} bySector={bySector} plays={plays} trackers={trackers} sectorId={sectorId} checks={checks} onOpen={openTarget} onPickSector={pickSector} />}
@@ -251,6 +273,7 @@ export default function App() {
           {tab === 'market' && <MarketView />}
           {tab === 'entry' && <EntryView />}
           {tab === 'value' && <ValuePlanView sector={sector} levers={levers} e={e} onNudge={nudge} onPickSector={pickSector} tracker={{ plan: trackers[sectorId] ?? null, onChange: setPlan, onImport: importPlan, onLoadLevers: loadLevers, onOpenExample: openExample, onDelete: deletePlan }} />}
+          </Suspense>
           </ErrorBoundary>
           <StageNav tab={tab} onOpen={openTarget} />
         </div>}
