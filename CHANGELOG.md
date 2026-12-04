@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.33.1 (2026-12-04): Quant Lab recovers after an update
+
+- **Fix:** a tab left open while a new version was released could not open the Quant Lab, because it asked for a code file the release had replaced (a blank page on versions before 1.32.0, a "could not be loaded" message since). The app now reloads itself once to pick up the current version and returns to the Quant Lab; if the file is still unavailable it shows the message instead of reloading again.
+
 ## 1.33.0 (2026-12-04): Overview in numbers, with a scoreboard
 
 - **The Overview is rebuilt around figures and charts** in the app's own design language: a KPI strip that redraws the chart below it (marked portfolio value, largest market moves, Dubai property by year, value by business, plan delivery), seven stages as one figure and a status dot each, and next actions as one line with one button. The paragraphs are gone; detail is on hover and in the tab each item opens.

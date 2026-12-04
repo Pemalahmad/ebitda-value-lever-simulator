@@ -21,8 +21,9 @@ import { readHash, writeHash, loadTrackers, saveTrackers } from './state.js';
 import { THEME_KEY, resolveTheme, overrideToStore } from './theme.js';
 
 import { TABS } from './routes.js';
+import { recoverChunk } from './chunkRecovery.js';
 
-const QuantLab = lazy(() => import('./components/QuantLab.jsx'));
+const QuantLab = lazy(() => import('./components/QuantLab.jsx').catch(recoverChunk));
 // Old links (#tab=simulator, scorecard, case, memo) open the matching section of the Value Plan.
 const LEGACY = { simulator: 'vp-value', scorecard: 'vp-scorecard', case: 'vp-case', memo: 'vp-memo', tracker: 'vp-tracker' };
 const LAB_LINKS = { investment: 'pl-investment', risk: 'pl-impact', stress: 'pl-impact', cases: 'pl-impact' };
