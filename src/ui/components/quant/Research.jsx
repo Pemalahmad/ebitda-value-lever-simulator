@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { onNavigation } from '../../navigation.js';
 import { FileDrop } from './FileDrop.jsx';
+import { ListingPicker } from './ListingPicker.jsx';
+import { useGccListing } from './gccHistory.js';
 import {
-  DATASETS, SIGNALS, callSpread, executionComparison, parsePriceSeries, priceDataQuality, strategyBacktest, syntheticBars,
+  DATASETS, SIGNALS, callSpread, executionComparison, lastYears, parsePriceSeries, priceDataQuality, strategyBacktest, syntheticBars,
 } from '../../../engine/index.js';
 import { Experiment, Legend, QuantChart, Select, Slider, decimal, pct } from './QuantChart.jsx';
 
@@ -17,6 +19,12 @@ const POSITION_TOPICS = new Set(['signals', 'position', 'arbitrage']);
 const VALIDATION_TOPICS = new Set(['methodology', 'overfitting', 'evaluation', 'validation', 'ratios']);
 const line = (data, ink, inspect = false) => ({ data, ink, inspect });
 const percent = (value) => `${decimal(value)}%`;
+const WINDOWS = [['3', 'Last 3 years'], ['5', 'Last 5 years'], ['10', 'Last 10 years'], ['all', 'Full history']];
+const YEAR = 365.25 * 86_400_000;
+// Sessions per year as observed in the listing (GCC markets trade about 245 to 250 days a year).
+const observedBarsPerYear = (bars) => bars.length > 1
+  ? Math.round(Math.min(262, Math.max(200, (bars.length - 1) / ((bars.at(-1).time - bars[0].time) / YEAR)))) : 252;
+const dayText = (time) => new Date(time).toISOString().slice(0, 10);
 const timeGap = (value) => value >= 86400000 ? `${decimal(value / 86400000)} days` : `${decimal(value / 60000)} min`;
 
 function ResultTable({ label, rows }) {
@@ -83,10 +91,13 @@ function DataQuality({ description, bars, quality, uploaded, upload }) {
   </Experiment>;
 }
 
-function Strategy({ topic, description, settings: s, change, uploaded, upload, openOverfit }) {
-  const input = useMemo(() => s.dataset === 'csv' && uploaded?.valid ? uploaded.bars : syntheticBars(s.dataset, s.seed),
-    [s.dataset, s.seed, uploaded]);
-  const barsPerYear = s.dataset === 'csv' ? Number(s.csvYear) : DATASETS[s.dataset].barsPerYear;
+function Strategy({ topic, description, settings: s, change, uploaded, upload, openOverfit, gcc }) {
+  const live = s.dataset === 'gcc';
+  const input = useMemo(() => {
+    if (live) return gcc.bars ? lastYears(gcc.bars, s.gccYears === 'all' ? 'all' : Number(s.gccYears)) : [];
+    return s.dataset === 'csv' && uploaded?.valid ? uploaded.bars : syntheticBars(s.dataset, s.seed);
+  }, [live, gcc.bars, s.gccYears, s.dataset, s.seed, uploaded]);
+  const barsPerYear = live ? observedBarsPerYear(input) : s.dataset === 'csv' ? Number(s.csvYear) : DATASETS[s.dataset].barsPerYear;
   const assumptions = useMemo(() => ({
     signal: s.signal, lookback: s.lookback, grossLimit: s.gross / 100, costBps: s.cost, slippageBps: s.slippage,
     split: s.split / 100, barsPerYear, riskFree: s.riskFree / 100, intraday: barsPerYear === 3276,
@@ -98,28 +109,39 @@ function Strategy({ topic, description, settings: s, change, uploaded, upload, o
   }) : [], [topic, input, assumptions]);
   const controls = <>
     <Select label="Research dataset" value={s.dataset} onChange={(value) => change('dataset', value)} options={[
+      ['gcc', 'GCC market history (six markets, daily)'],
       ...Object.entries(DATASETS).map(([id, { name }]) => [id, name]), ...(uploaded?.valid ? [['csv', 'Imported price CSV']] : []),
     ]} />
+    {live && <>
+      <ListingPicker instruments={gcc.catalog?.instruments} value={s.gccId} country={gcc.instrument?.country ?? 'AE'} onChange={(x) => change('gccId', x.id)} />
+      <Select label="Backtest window" value={s.gccYears} onChange={(v) => change('gccYears', v)} options={WINDOWS} />
+      {gcc.error ? <p className="neg" role="alert">{gcc.error}</p>
+        : gcc.loading ? <p className="quant-note" role="status">Loading prices…</p>
+          : input.length > 0 && <p className="quant-note">{input.length.toLocaleString('en')} sessions, {dayText(input[0].time)} to {dayText(input.at(-1).time)}.
+            {gcc.instrument?.adjustment && ` ${gcc.instrument.adjustment}.`}</p>}
+    </>}
     {s.dataset === 'csv' && <Select label="Bars per year" value={s.csvYear} onChange={(v) => change('csvYear', v)}
       options={[[ '252', '252 trading days'], ['365', '365 calendar days'], ['3276', '3,276 intraday bars']]} />}
     <Select label="Signal rule" value={s.signal} onChange={(v) => change('signal', v)} options={Object.entries(SIGNALS)} />
-    <Slider label="Lookback (bars)" value={s.lookback} min={3} max={Math.min(60, input.length - 5)} onChange={(v) => change('lookback', v)} />
+    <Slider label="Lookback (bars)" value={s.lookback} min={3} max={Math.max(3, Math.min(60, input.length - 5))} onChange={(v) => change('lookback', v)} />
     <Slider label="Gross exposure limit" value={s.gross} min={0} max={100} step={5} format={percent} onChange={(v) => change('gross', v)} />
     <Slider label="Fee (bps)" value={s.cost} min={0} max={50} onChange={(v) => change('cost', v)} />
     <Slider label="Slippage (bps)" value={s.slippage} min={0} max={60} onChange={(v) => change('slippage', v)} />
     <Slider label="Training share" value={s.split} min={50} max={85} step={5} format={percent} onChange={(v) => change('split', v)} />
     {topic === 'ratios' && <Slider label="Annual risk-free rate" value={s.riskFree} min={0} max={10} step={.25} format={percent} onChange={(v) => change('riskFree', v)} />}
-    {s.dataset !== 'csv' && <button className="ghost quant-seed" type="button" onClick={() => change('seed', s.seed + 1)}>Draw a new sample</button>}
+    {s.dataset !== 'csv' && !live && <button className="ghost quant-seed" type="button" onClick={() => change('seed', s.seed + 1)}>Draw a new sample</button>}
     {topic === 'overfitting' && <button className="ghost" type="button" onClick={openOverfit}>Open Overfitting Visualizer</button>}
   </>;
   if (topic === 'quality') {
-    const bars = uploaded?.bars ?? input;
-    return <DataQuality description={description} bars={bars} quality={uploaded?.quality ?? priceDataQuality(bars)}
+    const bars = live ? input : uploaded?.bars ?? input;
+    return <DataQuality description={description} bars={bars} quality={live ? priceDataQuality(bars) : uploaded?.quality ?? priceDataQuality(bars)}
       uploaded={uploaded} upload={upload} />;
   }
   const title = ALL_TOPICS.find(([id]) => id === topic)[1];
   if (!test) return <Experiment title={title} description={description} controls={controls}>
-    <p className="quant-empty">This signal needs enough observations for its lookback. A pair also needs a complete CloseB column.</p>
+    <p className="quant-empty">{live && (gcc.loading || gcc.error) ? 'Waiting for the listing\u2019s price history.'
+      : live && s.signal === 'spread' ? 'A spread needs two listings: use Market Replay for GCC pairs, or import a CSV with a CloseB column.'
+        : 'This signal needs enough observations for its lookback. A pair also needs a complete CloseB column.'}</p>
   </Experiment>;
   const positions = POSITION_TOPICS.has(topic);
   const risk = topic === 'risk';
@@ -135,7 +157,7 @@ function Strategy({ topic, description, settings: s, change, uploaded, upload, o
       : [[ 'Net return', pct(test.net.totalReturn)], ['Holdout return', pct(test.split.test.totalReturn)],
         ['Gross turnover', `${decimal(test.turnover)}×`], ['Sum of bar cost drag', pct(test.cost)]];
   return <Experiment title={title} description={description} controls={controls} readout={metrics}
-    note={`${s.dataset === 'csv' ? 'Imported prices' : 'Synthetic prices'} · ${barsPerYear.toLocaleString('en')} bars/year. The signal uses prices through t−2, assumes a fill at t−1 and earns the t−1 to t return.${assumptions.intraday ? ' Positions flatten at UTC session boundaries.' : ''}`}>
+    note={`${live ? `${gcc.instrument?.symbol ?? 'GCC'} daily closes (${gcc.instrument?.source ?? 'bundled history'})` : s.dataset === 'csv' ? 'Imported prices' : 'Synthetic prices'} · ${barsPerYear.toLocaleString('en')} bars/year. The signal uses prices through t−2, assumes a fill at t−1 and earns the t−1 to t return.${assumptions.intraday ? ' Positions flatten at UTC session boundaries.' : ''}`}>
     <QuantChart label={`${title} chart`} yLabel={kind} xLabel="Modeled bar" vertical={test.boundary} horizontal={positions || risk ? 0 : 100}
       xFormat={(value) => decimal(Math.round(value))} yFormat={positions || risk ? pct : decimal} lines={lines} />
     {!positions && !risk && <Legend items={[[ 'Net strategy', 'accent'], ['Before costs', 'pos'], ['Underlying benchmark', 'muted'], ['Holdout starts at dashed line', 'touch']]} />}
@@ -145,17 +167,18 @@ function Strategy({ topic, description, settings: s, change, uploaded, upload, o
   </Experiment>;
 }
 
-const INITIAL = { dataset: 'equity', signal: 'trend', lookback: 20, gross: 100, cost: 8, slippage: 5, split: 65,
-  seed: 42, csvYear: '252', riskFree: 0 };
+const INITIAL = { dataset: 'gcc', signal: 'trend', lookback: 20, gross: 100, cost: 8, slippage: 5, split: 65,
+  seed: 42, csvYear: '252', riskFree: 0, gccId: 'ae-EMAAR', gccYears: '5' };
 
 export function Research({ openOverfit }) {
   const [topic, setTopic] = useState('equity');
   const [settings, setSettings] = useState(INITIAL);
   const [uploaded, setUploaded] = useState(null);
+  const gcc = useGccListing(settings.gccId, settings.dataset === 'gcc');
   const choose = (id) => {
     setTopic(id);
     const preset = PRESETS[id];
-    if (preset) setSettings((current) => ({ ...current, dataset: current.dataset === 'csv' ? 'csv' : preset[0], signal: preset[1] }));
+    if (preset) setSettings((current) => ({ ...current, dataset: ['csv', 'gcc'].includes(current.dataset) ? current.dataset : preset[0], signal: preset[1] }));
   };
   const change = (field, value) => setSettings((current) => ({ ...current, [field]: value }));
   useEffect(() => onNavigation(['topic'], ({ topic: t }) => choose(t)), []);
@@ -180,7 +203,7 @@ export function Research({ openOverfit }) {
     <div className="quant-research-content">
       {topic === 'options' ? <Options description={description} />
         : topic === 'execution' ? <Execution description={description} />
-          : <Strategy topic={topic} description={description} settings={settings} change={change} uploaded={uploaded} upload={upload} openOverfit={openOverfit} />}
+          : <Strategy topic={topic} description={description} settings={settings} change={change} uploaded={uploaded} upload={upload} openOverfit={openOverfit} gcc={gcc} />}
     </div>
   </div>;
 }

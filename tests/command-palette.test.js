@@ -7,6 +7,7 @@ const catalog = { instruments: [
   { id: 'ae-EMAAR', symbol: 'EMAAR', name: 'Emaar Properties', sector: 'Real estate', country: 'AE', venue: 'XDFM' },
   { id: 'kw-NBK', symbol: 'NBK', name: 'National Bank of Kuwait', sector: 'Banks', country: 'KW', venue: 'XKUW' },
   { id: 'sa-1120', symbol: '1120', name: 'Al Rajhi Bank', sector: 'Banks', country: 'SA', venue: 'XSAU' },
+  { id: 'om-BKMB', symbol: 'BKMB', name: 'Bank Muscat', sector: 'Financials', country: 'OM', venue: 'MSX', ohlc: false },
 ] };
 
 test('every query word must match the start of a word or appear inside one', () => {
@@ -33,11 +34,16 @@ test('the command index covers tabs, lab views, quant workspaces, explorers, res
   const groups = new Set(commands.map((c) => c.group));
   assert.deepEqual([...groups], ['Go to', 'Portfolio Lab', 'Quant Lab', 'Explorers', 'Strategy research', 'GCC listings']);
   assert.equal(commands.filter((c) => c.group === 'Strategy research').length, 17);
-  assert.equal(commands.filter((c) => c.group === 'GCC listings').length, 3);
+  assert.equal(commands.filter((c) => c.group === 'GCC listings').length, 4);
   const nbk = commands.find((c) => c.id === 'listing:kw-NBK');
   assert.deepEqual(nbk.target, { tab: 'portfolio', lab: 'quant', workspace: 'explore', tool: 'charts', listing: 'kw-NBK' });
   assert.match(nbk.hint, /Boursa Kuwait/);
   assert.equal(rankItems(commands, 'rajhi', { text: (c) => c.text })[0].id, 'listing:sa-1120');
+  // A close-only listing (Oman) has no candles, so it opens in Market Replay instead of Charts.
+  const bkmb = commands.find((c) => c.id === 'listing:om-BKMB');
+  assert.deepEqual(bkmb.target, { tab: 'portfolio', lab: 'quant', workspace: 'replay', replayListing: 'om-BKMB' });
+  assert.match(bkmb.hint, /Muscat Stock Exchange · backtest/);
+  assert.equal(rankItems(commands, 'oman', { text: (c) => c.text })[0].id, 'listing:om-BKMB');
   assert.equal(rankItems(commands, 'monte', { text: (c) => c.text })[0].id, 'explorer:monte');
   assert.ok(commands.every((c) => c.label && c.text && c.target), 'every command has a label, search text and target');
 });

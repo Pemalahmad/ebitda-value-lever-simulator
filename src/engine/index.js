@@ -21,7 +21,7 @@ export { DISTRIBUTIONS, FRONTIER_ASSETS, sampleDistribution, histogram, normalDe
   linearRegression, regressionExperiment, overfitExperiment, skewness } from './quant.js';
 export { DATASETS, SIGNALS, syntheticBars, priceDataQuality, parsePriceSeries, performance, strategyBacktest, callSpread,
   executionComparison } from './quantResearch.js';
-export { GCC_EQUITY_VENUES, compareGccStrategies, decodeGccArchive, decodeGccBars, parseGccPriceCsv, tradingDate } from './gccMarket.js';
+export { GCC_COUNTRIES, GCC_EQUITY_VENUES, compareGccStrategies, countrySearchText, lastYears, decodeGccArchive, decodeGccBars, parseGccPriceCsv, tradingDate } from './gccMarket.js';
 export * from './charts/index.js';
 export { parseAmountAedBn, dealKind, dealSectors, dealListings, detectDeals, dealExposure } from './deals.js';
 export { MARK_PROXIES, MARK_PERIODS, marketMarks, visitSnapshot, sinceLastVisit } from './marks.js';

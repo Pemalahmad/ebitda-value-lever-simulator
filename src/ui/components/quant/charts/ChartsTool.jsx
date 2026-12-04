@@ -1,7 +1,7 @@
 // Charts explorer: Night-desk trading chart on bundled GCC history with smart-money overlays
 // and fixed-rule setup backtests.
 import React, { useEffect, useMemo, useState } from 'react';
-import { decodeGccBars, GCC_EQUITY_VENUES } from '../../../../engine/gccMarket.js';
+import { decodeGccBars, GCC_COUNTRIES, GCC_EQUITY_VENUES } from '../../../../engine/gccMarket.js';
 import { resample, rsi as rsiSeries, chartContext, volumeProfile, levelsAt, confluenceZones, smcTargets,
   htfSweepCisd, runSetups, SETUP_FAMILIES } from '../../../../engine/charts/index.js';
 import { Segmented } from '../../Dots.jsx';
@@ -11,7 +11,9 @@ import { ListingPicker } from '../ListingPicker.jsx';
 import { onNavigation } from '../../../navigation.js';
 import { initialView, visibleRange } from './viewport.js';
 
-const MARKETS = [['AE', 'United Arab Emirates'], ['SA', 'Saudi Arabia'], ['QA', 'Qatar'], ['KW', 'Kuwait'], ['BH', 'Bahrain']];
+// Charts need open, high and low prices; Oman's source publishes closes only, so it is backtested in Market Replay.
+const MARKETS = GCC_COUNTRIES.filter(([id]) => id !== 'OM').map(([id, name]) => [id, name]);
+const withCandles = (catalog) => catalog?.instruments.filter((item) => item.ohlc !== false);
 const TIMEFRAMES = [['D', '1D'], ['W', '1W'], ['M', '1M']];
 export const CHART_LAYERS = [
   ['profile', 'Volume profile'], ['liquidity', 'Liquidity hunter'], ['levels', 'Level reader'], ['rsi', 'RSI 14'],
@@ -172,7 +174,8 @@ export function ChartsTool({ settings: s, update }) {
     <aside className="quant-charts-side" aria-label="Chart settings">
       <div className="quant-charts-group">
         <Select label="Market" value={s.country} options={MARKETS} onChange={chooseCountry} />
-        <ListingPicker instruments={listing.catalog?.instruments} value={s.id} country={s.country} onChange={chooseListing} />
+        <ListingPicker instruments={withCandles(listing.catalog)} value={s.id} country={s.country} onChange={chooseListing} />
+        <p className="quant-charts-note">Oman listings have daily closes only, so they are in Market Replay and Strategy research.</p>
       </div>
       <fieldset className="quant-charts-group quant-charts-layers"><legend>Indicators</legend>
         {CHART_LAYERS.map(([key, name]) => <label key={key}><input type="checkbox" checked={!!s.layers[key]} onChange={() => toggle(key)} />{name}</label>)}

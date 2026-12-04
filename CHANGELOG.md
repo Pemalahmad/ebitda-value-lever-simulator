@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.30.0 (2026-12-04): All six GCC markets in Quant Lab, no CSV needed
+
+- **Oman joins the bundled history:** nine Muscat Stock Exchange listings (Bank Muscat, Sohar International, National Bank of Oman, Bank Dhofar, Omantel, Ooredoo Oman, OQ Gas Networks, OQ Exploration and Production, Asyad Shipping), daily closes since 2010 from the exchange's own data, refreshed every six hours with the other 40 listings. Quant Lab now covers 49 listings across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.
+- **Strategy research runs on real prices:** the research dataset defaults to GCC market history. Pick any of the 49 listings, choose the last 3, 5 or 10 years or the full history, and every strategy topic (equity, families, validation, risk, ratios, data quality and more) backtests on those sessions. Synthetic data and CSV import are still there.
+- **Oman's prices are close-only and partly adjusted:** the exchange publishes no open, high or low, so Oman is in Market Replay and Strategy research but not in Charts. A move beyond the 10% daily price limit is treated as a split, bonus or rights issue and the history before it is rescaled; other cash dividends are not added. Each listing states its source and adjustment.
+- ⌘K finds Omani listings and opens them in Market Replay.
+
 ## 1.29.0 (2026-12-02): Alert rules
 
 - **Alert rules** on Live Market (new section 2): set conditions and the page checks them on every data refresh. Five kinds: a deal's stated size as a share of a portfolio sector's value; a market move over 1 day, 1 week or 1 month, in percent or in standard deviations, up, down or either way; a GCC fund move by fund and direction; the marked portfolio's change over a period; and words in the last 3 days of headlines. Each rule reads as one sentence, shows its current reading (for example "DEWA 1D −0.7%, 0.6σ"), and can be switched off or deleted. Five example rules load until you change them; rules stay in this browser.

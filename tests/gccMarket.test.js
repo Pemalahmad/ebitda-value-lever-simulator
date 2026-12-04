@@ -11,19 +11,47 @@ const window = { start: tradingDate(dates[0]), end: tradingDate(dates.at(-1)), l
 const csvRows = closes.map(({ time, close }) => `${tradingDate(time)},${close},${close / 2},15000`);
 const csv = (rows) => ['Trading Date,Closing Price,Adj Close,Volume Traded', ...rows].join('\n');
 
-test('bundled GCC history covers the UAE and four more markets, decodes cleanly and is recent', () => {
+test('bundled GCC history covers all six GCC markets, decodes cleanly and is recent', () => {
   const { instruments, version, updated } = read('catalog.json');
-  assert.equal(version, 7);
-  assert.deepEqual([...new Set(instruments.map(({ country }) => country))].sort(), ['AE', 'BH', 'KW', 'QA', 'SA']);
+  assert.equal(version, 8);
+  assert.deepEqual([...new Set(instruments.map(({ country }) => country))].sort(), ['AE', 'BH', 'KW', 'OM', 'QA', 'SA']);
   assert.ok(instruments.some(({ id }) => id === 'ae-EMAAR'), 'UAE default listing is bundled');
   for (const instrument of instruments) {
     assert.match(instrument.id, /^[a-z]{2}-[A-Z0-9]{1,12}$/);
     assert.ok(GCC_EQUITY_VENUES[instrument.venue], `${instrument.id} has a known venue`);
+    assert.equal(typeof instrument.ohlc, 'boolean', `${instrument.id} says whether it has OHLC`);
+    assert.ok(instrument.source && instrument.adjustment, `${instrument.id} names its source and adjustment`);
     const bars = decodeGccArchive(read(`${instrument.id}.json`), instrument);
     assert.equal(bars.length, instrument.count);
     assert.ok(Date.parse(updated) - bars.at(-1).time < 21 * 86_400_000, `${instrument.id} reaches the catalog date`);
   }
+  const oman = instruments.filter(({ country }) => country === 'OM');
+  assert.ok(oman.length >= 5 && oman.every(({ venue, ohlc }) => venue === 'MSX' && ohlc === false), 'Oman is close-only, from the Muscat Stock Exchange');
   assert.throws(() => decodeGccArchive([], instruments[0]), /catalog/);
+});
+
+test('Muscat Stock Exchange history keeps daily closes only, sorted, one row per day', async () => {
+  const { msxRows } = await import('../scripts/fetch-gcc-history.mjs');
+  const rows = msxRows([
+    { Date: 'header' },
+    { Date: '2026-12-02', Value: '0.410', Volume: '1,000' },
+    { Date: '2026-12-01', Value: '0.400', Volume: '500' },
+    { Date: '2026-12-02', Value: '0.411', Volume: '1200' },
+    { Date: '2026-12-03', Value: '', Volume: '10' },
+    { Date: '2026-12-03 14:55:14', Value: 0.418, Volume: 250 },
+    { Date: '2026-12-04', Value: '0.420', Volume: '-5' },
+  ]);
+  assert.deepEqual(rows, [['2026-12-01', 0.4, 500], ['2026-12-02', 0.411, 1200], ['2026-12-04', 0.42, null]]);
+});
+
+test('capital changes beyond the daily price limit are back-adjusted; trading moves inside it are kept', async () => {
+  const { adjustCapitalChanges } = await import('../scripts/fetch-gcc-history.mjs');
+  const rows = [['2006-03-14', 10, 100], ['2006-03-16', 10.5, 100], ['2006-03-21', 1.05, 1000], ['2006-03-22', 1.0, 900], ['2006-03-23', 0.95, 800]];
+  const { rows: out, events } = adjustCapitalChanges(rows, { limit: 0.1 });
+  assert.deepEqual(events, [{ day: '2006-03-21', ratio: 0.1 }]);
+  assert.deepEqual(out, [['2006-03-14', 1, 1000], ['2006-03-16', 1.05, 1000], ['2006-03-21', 1.05, 1000], ['2006-03-22', 1, 900], ['2006-03-23', 0.95, 800]]);
+  const limitMove = [['2026-01-01', 1, 10], ['2026-01-04', 0.9, 10], ['2026-01-05', 0.81, 10]];
+  assert.deepEqual(adjustCapitalChanges(limitMove, { limit: 0.1 }).events, [], 'a 10% limit-down day is a market move');
 });
 
 test('fetch rows are adjusted OHLCV, valid, deduped and fils-converted; a missing adjclose carries the last factor', async () => {
@@ -35,9 +63,9 @@ test('fetch rows are adjusted OHLCV, valid, deduped and fils-converted; a missin
   assert.deepEqual(rows, [['2026-11-27', 0.45, 0.455, 0.435, 0.44, 6], ['2026-11-30', 0.44, 0.445, 0.435, 0.4425, 10]]);
 });
 
-test('every bundled listing decodes to valid OHLC bars', () => {
+test('every bundled OHLC listing decodes to valid OHLC bars', () => {
   const { instruments } = read('catalog.json');
-  for (const i of instruments) {
+  for (const i of instruments.filter(({ ohlc }) => ohlc)) {
     const bars = decodeGccBars(read(`${i.id}.json`), i);
     assert.equal(bars.length, i.count);
     for (const b of bars) assert.ok(b.low <= Math.min(b.open, b.close) && Math.max(b.open, b.close) <= b.high && b.low > 0, i.id);
@@ -108,4 +136,12 @@ test('fetch drops a bad first print and tames a bad intraday high or low', async
   assert.deepEqual(out.map((r) => r[0]), ['2010-01-04', '2010-01-05', '2010-01-06', '2010-01-07']);
   assert.deepEqual(out[2].slice(1, 5), [10.1, 10.2, 9.9, 10.2], 'a high 5x the body is cut to the body');
   assert.deepEqual(out[3].slice(1, 5), [10.2, 10.4, 10.2, 10.3], 'a low near zero is cut to the body');
+});
+
+test('research windows keep the last N years of a listing, or everything', async () => {
+  const { lastYears } = await import('../src/engine/index.js');
+  const bars = Array.from({ length: 11 }, (_, i) => ({ time: Date.UTC(2016 + i, 5, 1), close: 1 + i }));
+  assert.deepEqual(lastYears(bars, 3).map(({ close }) => close), [8, 9, 10, 11]);
+  assert.equal(lastYears(bars, 'all'), bars);
+  assert.deepEqual(lastYears([], 5), []);
 });
