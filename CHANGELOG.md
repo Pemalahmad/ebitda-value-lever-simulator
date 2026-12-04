@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.34.0 (2026-12-04): Private GCC market-data connection
+
+- Add an Argaam connection to Market Replay for licensed workspace editors. Select an exchange across all six GCC countries, including Abu Dhabi and Muscat, and fetch daily history without importing a file once the provider is configured.
+- Validate the workspace editor link on the server and keep provider keys and licensed responses out of the public site. Show the latest available observation and price adjustment basis for each series.
+
 ## 1.33.1 (2026-12-04): Quant Lab recovers after an update
 
 - **Fix:** a tab left open while a new version was released could not open the Quant Lab, because it asked for a code file the release had replaced (a blank page on versions before 1.32.0, a "could not be loaded" message since). The app now reloads itself once to pick up the current version and returns to the Quant Lab; if the file is still unavailable it shows the message instead of reloading again.

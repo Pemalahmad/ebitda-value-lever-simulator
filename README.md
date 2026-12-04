@@ -3,7 +3,7 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-302%20passing-1b9a59)
+![Tests](https://img.shields.io/badge/tests-306%20passing-1b9a59)
 ![Checks](https://img.shields.io/badge/workbook%20checks-90-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
@@ -168,7 +168,7 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 
 ### Quant Lab
 
-The **Quant Lab** tab works on 49 listings across all six GCC markets: the UAE (Dubai Financial Market, 10), Saudi Arabia (10), Qatar (8), Kuwait (7), Bahrain (5) and Oman (Muscat Stock Exchange, 9). Daily history runs from 2010 and CI refreshes it every six hours, so no CSV is needed (import one for Abu Dhabi listings). Press ⌘K (Ctrl+K) anywhere to open any listing.
+The **Quant Lab** tab works on 49 listings across all six GCC markets: the UAE (Dubai Financial Market, 10), Saudi Arabia (10), Qatar (8), Kuwait (7), Bahrain (5) and Oman (Muscat Stock Exchange, 9). Daily history runs from 2010 or the listing date, and CI refreshes it every six hours. Press ⌘K (Ctrl+K) anywhere to open a bundled listing. A licensed **Private GCC feed** in Market Replay supports Abu Dhabi as well. [Private feed setup](docs/quant-lab.md#enable-the-private-feed)
 
 - **Charts & signals** (opens first). Daily, weekly or monthly candles with volume, zoom and pan.
   - **Ten indicators in five families:** trend (price vs EMA 200, EMA 20/50, MACD 12/26/9, Supertrend 10/3, ADX/DMI 14), momentum (RSI 14, Stochastic 14/3), volatility (Bollinger %B 20/2), volume (on-balance volume) and market structure (SMC break of structure / change of character).
@@ -287,7 +287,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 302 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 306 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API on this computer (`HOST=0.0.0.0` to serve other machines) |
 | `npm run pulse` | Refreshes the Live Market snapshot |
@@ -363,7 +363,7 @@ public/market-history/   GCC daily price history (49 listings) and its catalog, 
 scripts/                 market and GCC price refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   302 tests, including security and tooling
+tests/                   306 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 
