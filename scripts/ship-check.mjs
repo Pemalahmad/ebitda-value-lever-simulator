@@ -40,7 +40,7 @@ export function versionsMatch(pkg, lock) {
 
 // A release heading looks like "## 1.10.0 (2026-11-26): Title".
 export function changelogHasEntry(changelog, version) {
-  const esc = version.replace(/\./g, '\\.');
+  const esc = version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`^## ${esc} \\(\\d{4}-\\d{2}-\\d{2}\\)`, 'm').test(changelog);
 }
 

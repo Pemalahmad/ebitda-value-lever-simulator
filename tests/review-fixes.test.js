@@ -129,3 +129,20 @@ test('smaller fixes: leap-day windows, EMA re-seeding after a gap, and 5-column 
   const rows = Array.from({ length: 60 }, (_, i) => [new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), 1, 2, 3, 4]);
   assert.throws(() => E.decodeGccArchive(rows, instrument), /integrity|columns/);
 });
+
+test('code-scanning fixes: prize filter stays fast, tag stripping leaves no open tag, version text is escaped', async () => {
+  const { dealKind } = await import('../src/engine/deals.js');
+  const { decode } = await import('../src/engine/pulse.js');
+  const { changelogHasEntry } = await import('../scripts/ship-check.mjs');
+  const started = Date.now();
+  assert.equal(dealKind(`Emaar wins ${'thea '.repeat(60)}contract to buy tower`) !== undefined, true);
+  assert.ok(Date.now() - started < 200, `prize filter took ${Date.now() - started} ms on a repetitive headline`);
+  assert.equal(dealKind('Emaar wins the best developer award'), null);
+  assert.equal(dealKind('Dubai Municipality wins multiple global, regional awards in Q3 2026'), null);
+  assert.equal(decode('Rates &lt;b&gt;rise&lt;/b&gt; <scr<script>ipt>again'), 'Rates rise ipt>again');
+  assert.equal(decode('Headline <script src=x'), 'Headline');
+  assert.equal(decode('Brent &lt; $60 a barrel'), 'Brent < $60 a barrel', 'a real less-than sign stays');
+  assert.equal(changelogHasEntry('## 1x35x0 (2026-12-05): T', '1.35.0'), false);
+  assert.equal(changelogHasEntry('## 1.35.0 (2026-12-05): T', '1.35.0'), true);
+  assert.equal(changelogHasEntry('## 1.35.0 (2026-12-05): T', '1.35.0\\'), false, 'a stray backslash does not break the pattern');
+});

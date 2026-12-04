@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.35.1 (2026-12-05): Fixes from the first code scan
+
+- **Fix:** a headline that repeats a word after "wins" (for example a feed item with a stuck title) could make the deal filter take exponentially long and freeze Live Market. The prize pattern now allows a fixed number of words and runs in linear time.
+- **Fix:** headline clean-up removes tags until none is left and drops a tag left open at the end of a title; a real less-than sign is kept.
+- The release check escapes every special character in the version it looks for, and the feed pause for Google News compares the host name exactly.
+
 ## 1.35.0 (2026-12-05): Market breadth, tested inputs and a faster first load
 
 **New**
