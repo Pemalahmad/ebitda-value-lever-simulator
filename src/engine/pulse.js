@@ -8,12 +8,20 @@ const DAY = 864e5;
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', hellip: '…' };
 // A numeric entity outside Unicode (or a lone surrogate) is dropped; String.fromCodePoint would throw and lose the feed.
 const codePoint = (n) => (Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : '');
-export const decode = (s) => s
+const decodeEntities = (s) => s
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
   .replace(/&#(\d+);/g, (_, n) => codePoint(Number(n)))
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => codePoint(parseInt(n, 16)))
   .replace(/&([a-z#0-9]+);/gi, (m, e) => ENTITIES[e.toLowerCase()] ?? m)
-  .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  .replace(/\s+/g, ' ');
+// Remove tags until none is left (removing one can join the pieces of another), then any tag left open at the end.
+function stripTags(text) {
+  let s = text;
+  let before;
+  do { before = s; s = s.replace(/<[^>]+>/g, ''); } while (s !== before);
+  return s.replace(/<[a-z/!?][^>]*$/i, '').replace(/\s+/g, ' ').trim();
+}
+export const decode = (s) => stripTags(decodeEntities(s));
 
 const tag = (block, name) => { const m = block.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, 'i')); return m ? decode(m[1]) : ''; };
 

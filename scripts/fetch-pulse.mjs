@@ -115,7 +115,7 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const f of FEEDS) {
   // Past the time budget, keep each remaining feed's previous headlines so the snapshot is still written.
   const overBudget = Date.now() - now > BUDGET_MS;
-  if (!overBudget && f.url.includes('news.google.com')) await pause(2500);   // Google News rate-limits bursts
+  if (!overBudget && new URL(f.url).hostname === 'news.google.com') await pause(2500);   // Google News rate-limits bursts
   try {
     if (overBudget) throw new Error('time budget used; kept previous headlines');
     let items;

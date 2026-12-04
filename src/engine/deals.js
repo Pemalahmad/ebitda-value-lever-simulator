@@ -27,7 +27,9 @@ const KINDS = [
 
 const NOT_DEAL = /\?|\b(predictions?|auction|charity|in memory|festival|light show|fireworks|concert)\b/i;
 const PROJECT = /\b(projects?|towers?|community|communities|development|hotels?|resorts?|malls?|district|villas|apartments|homes|park|island|master-?plan\w*|off-plan|plots?)\b/i;
-const PRIZE = /\b(wins? (?:best|the|multiple|several|\w+ )*awards?|awards? (?:for|ceremony|night)|named best|ranked)\b/i;
+// Up to eight words between "wins" and "award". A bounded count, because an unbounded choice of overlapping
+// alternatives here took exponential time on a headline that repeats a word.
+const PRIZE = /\b(wins? (?:\w+ ){0,8}awards?|awards? (?:for|ceremony|night)|named best|ranked)\b/i;
 
 export function dealKind(title) {
   if (PRIZE.test(title) || NOT_DEAL.test(title)) return null;
