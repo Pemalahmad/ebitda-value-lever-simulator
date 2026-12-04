@@ -2,12 +2,14 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ListingPicker } from './ListingPicker.jsx';
 import { FileDrop } from './FileDrop.jsx';
 import { GCC_COUNTRIES, GCC_EQUITY_VENUES, compareGccStrategies, decodeGccArchive, parseGccPriceCsv, tradingDate } from '../../../engine/gccMarket.js';
-import { onNavigation } from '../../navigation.js';
+import { onNavigation, requestNavigation } from '../../navigation.js';
 import { SIGNALS } from '../../../engine/quantResearch.js';
+import { privateMarketRequest } from '../../privateMarketClient.js';
+import { readWorkspaceSession } from '../../sharedCaseClient.js';
 import { Card, Segmented } from '../Dots.jsx';
 import { QuantChart, Select, Slider, decimal, pct } from './QuantChart.jsx';
 
-const SOURCES = [['archive', 'GCC market history'], ['csv', 'Import a CSV']];
+const SOURCES = [['archive', 'GCC market history'], ['private', 'Private GCC feed'], ['csv', 'Import a CSV']];
 // Markets bundled in public/market-history (refreshed by scripts/fetch-gcc-history.mjs), UAE first.
 const MARKETS = GCC_COUNTRIES.map(([id, name]) => [id, name]);
 const ARCHIVE_ID = /^[a-z]{2}-[A-Z0-9]{1,12}$/;
@@ -62,6 +64,48 @@ function useArchive(symbol, pair, attempt) {
   return { catalog, ...(state?.key === key ? state : { loading: true }) };
 }
 
+function usePrivateHistory(enabled, venue, symbol, pair, attempt) {
+  const [listingState, setListingState] = useState(null);
+  const [priceState, setPriceState] = useState(null);
+  const listingKey = `${venue}/${attempt}`;
+  const instruments = enabled && listingState?.key === listingKey ? listingState.instruments : undefined;
+  const selected = instruments?.find(({ id }) => id === symbol) ?? instruments?.[0];
+  const priceKey = `${listingKey}/${selected?.id}/${pair}`;
+  useEffect(() => {
+    if (!enabled) return;
+    const controller = new AbortController();
+    privateMarketRequest(readWorkspaceSession(), venue, null, controller.signal).then(({ instruments: rows }) => {
+      if (!Array.isArray(rows)) throw new Error('The private listing catalog is unavailable.');
+      if (!controller.signal.aborted) setListingState({ key: listingKey, instruments: rows });
+    }).catch((error) => {
+      if (!controller.signal.aborted) setListingState({ key: listingKey, error: error.message });
+    });
+    return () => controller.abort();
+  }, [enabled, venue, listingKey]);
+  useEffect(() => {
+    if (!selected) return;
+    const controller = new AbortController();
+    const session = readWorkspaceSession();
+    const fetchBars = async (listing) => {
+      const { rows, adjustment } = await privateMarketRequest(session, venue, listing.id, controller.signal);
+      if (!Array.isArray(rows) || rows.length < 60) throw new Error('This listing has fewer than 60 daily price observations.');
+      const instrument = { ...listing, first: rows[0]?.[0], last: rows.at(-1)?.[0], count: rows.length, adjustment };
+      return { ...instrument, bars: decodeGccArchive(rows, instrument) };
+    };
+    const alternate = instruments.find(({ id }) => id === pair && id !== selected.id);
+    Promise.all([fetchBars(selected), alternate ? fetchBars(alternate) : null]).then(([primary, secondary]) => {
+      if (!controller.signal.aborted) setPriceState({ key: priceKey, primary, secondary });
+    }).catch((error) => {
+      if (!controller.signal.aborted) setPriceState({ key: priceKey, error: error.message });
+    });
+    return () => controller.abort();
+  }, [selected, instruments, venue, pair, priceKey]);
+  if (!enabled) return {};
+  if (listingState?.key === listingKey && listingState.error) return { error: listingState.error };
+  if (instruments?.length === 0) return { error: 'The provider returned no listings for this exchange.' };
+  return { instruments, selected, ...(priceState?.key === priceKey ? priceState : { loading: true }) };
+}
+
 function CsvFile({ label, adjusted, onLoad }) {
   const [status, setStatus] = useState(null);
   const selectedFile = useRef(null);
@@ -114,6 +158,11 @@ export function MarketReplay() {
   const [pair, setPair] = useState('');
   const [attempt, setAttempt] = useState(0);
   const archive = useArchive(symbol, pair, attempt);
+  const [privateVenue, setPrivateVenue] = useState('XDFM');
+  const [privateSymbol, setPrivateSymbol] = useState('');
+  const [privatePair, setPrivatePair] = useState('');
+  const [privateAttempt, setPrivateAttempt] = useState(0);
+  const privateHistory = usePrivateHistory(source === 'private', privateVenue, privateSymbol, privatePair, privateAttempt);
   const [venue, setVenue] = useState('XDFM');
   const [adjusted, setAdjusted] = useState(false);
   const [csvPrimary, setCsvPrimary] = useState(null);
@@ -129,12 +178,15 @@ export function MarketReplay() {
   const [split, setSplit] = useState(.65);
 
   const bundled = source === 'archive';
-  const market = GCC_EQUITY_VENUES[bundled ? archive.primary?.venue ?? 'XDFM' : venue];
-  const primary = bundled ? archive.primary : csvPrimary;
-  const secondary = bundled ? archive.secondary : csvSecondary;
-  const hasIdenticalPair = !bundled && primary && secondary && primary.bars.length === secondary.bars.length
+  const licensed = source === 'private';
+  const feed = licensed ? privateHistory : archive;
+  const market = GCC_EQUITY_VENUES[licensed ? privateVenue : bundled ? archive.primary?.venue ?? 'XDFM' : venue];
+  const primary = source === 'csv' ? csvPrimary : feed.primary;
+  const secondary = source === 'csv' ? csvSecondary : feed.secondary;
+  const hasIdenticalPair = source === 'csv' && primary && secondary && primary.bars.length === secondary.bars.length
     && primary.bars.every(({ time, close }, i) => time === secondary.bars[i].time && close === secondary.bars[i].close);
-  const comparisonListing = hasIdenticalPair ? null : secondary;
+  const differentPriceBasis = licensed && secondary && primary.adjustment !== secondary.adjustment;
+  const comparisonListing = hasIdenticalPair || differentPriceBasis ? null : secondary;
   const resetRange = () => setDateRange(null);
   const resetCsv = () => { setCsvPrimary(null); setCsvSecondary(null); resetRange(); };
   const start = dateRange?.start ?? primary?.first ?? '';
@@ -145,6 +197,7 @@ export function MarketReplay() {
   const instruments = archive.catalog?.instruments.filter((item) => item.country === country)
     .map(({ id, symbol: ticker, name }) => [id, `${ticker} · ${name}`]);
   const latestSession = archive.catalog?.instruments.reduce((last, item) => (item.last > last ? item.last : last), '');
+  const olderHistory = licensed && primary && Date.now() - Date.parse(primary.last) > 7 * 86_400_000;
   const chooseCountry = (value) => {
     const first = archive.catalog?.instruments.find((item) => item.country === value);
     setCountry(value);
@@ -193,8 +246,13 @@ export function MarketReplay() {
 
   return <section className="market-replay" aria-label="GCC market replay">
     <div className="replay-source">
-      <Segmented label="Market data source" options={SOURCES} value={source} onChange={(value) => { setSource(value); resetRange(); }} />
-      <span>{bundled ? `Daily closes${latestSession ? `, updated ${dayLabel.format(Date.parse(latestSession))}` : ''}` : 'Your daily price files'}</span>
+      <Segmented label="Market data source" options={SOURCES} value={source} onChange={(value) => {
+        if (value === 'private') setPrivateAttempt((current) => current + 1);
+        setSource(value);
+        resetRange();
+      }} />
+      <span>{licensed ? 'Restricted end-of-day history'
+        : bundled ? `Daily closes${primary ? ` through ${dayLabel.format(Date.parse(primary.last))}` : ''}` : 'Your daily price files'}</span>
     </div>
     <div className="replay-grid">
       <Card className="replay-chart">
@@ -233,12 +291,14 @@ export function MarketReplay() {
                 </div>}
             </div>
           </>
-            : <div className="replay-placeholder" role={bundled && archive.error ? 'alert' : 'status'}>
-              {bundled && archive.loading ? 'Loading market history…'
-                : bundled && archive.error ? archive.error
+            : <div className="replay-placeholder" role={source !== 'csv' && feed.error ? 'alert' : 'status'}>
+              {source !== 'csv' && feed.loading ? 'Loading market history…'
+                : source !== 'csv' && feed.error ? feed.error
                   : primary ? 'Choose a window with at least 60 matching sessions and sufficient history for the selected lookback.'
                     : 'Import a daily price CSV to start a backtest.'}
               {bundled && archive.error && <button className="ghost" type="button" onClick={() => setAttempt(attempt + 1)}>Retry archive</button>}
+              {licensed && privateHistory.error && <button className="ghost" type="button"
+                onClick={() => setPrivateAttempt(privateAttempt + 1)}>Retry private history</button>}
             </div>}
         </div>
         {model && <dl className="replay-tape">
@@ -249,7 +309,23 @@ export function MarketReplay() {
       </Card>
       <Card className="replay-controls">
         <h4>Backtest setup</h4>
-        {bundled ? <div className="replay-fields">
+        {licensed ? <div className="replay-fields">
+          <Select label="Licensed exchange" value={privateVenue} options={VENUES} onChange={(value) => {
+            setPrivateVenue(value); setPrivateSymbol(''); setPrivatePair(''); resetRange();
+          }} />
+          <ListingPicker instruments={privateHistory.instruments} value={privateHistory.selected?.id ?? ''}
+            country={privateHistory.selected?.country} onChange={({ id }) => {
+              setPrivateSymbol(id);
+              if (id === privatePair) setPrivatePair('');
+              resetRange();
+            }} />
+          <Select label="Second listing for spread" value={privatePair} options={[[ '', 'None' ],
+            ...(privateHistory.instruments ?? []).filter(({ id }) => id !== privateHistory.selected?.id)
+              .map(({ id, name }) => [id, `${id} · ${name}`])]} onChange={setPrivatePair} />
+          <button type="button" className="ghost" onClick={() => requestNavigation({ tab: 'portfolio', lab: 'cases' })}>Manage workspace access</button>
+          {primary && <button type="button" className="ghost" onClick={() => setPrivateAttempt((current) => current + 1)}>Refresh prices</button>}
+          {differentPriceBasis && <small role="status">This pair uses different price adjustment bases. Choose another listing.</small>}
+        </div> : bundled ? <div className="replay-fields">
           <Select label="Market" value={country} options={MARKETS} onChange={chooseCountry} />
           <ListingPicker instruments={archive.catalog?.instruments} value={symbol} country={country} onChange={chooseListing} />
           <Select label="Second listing for spread" value={pair}
@@ -286,11 +362,15 @@ export function MarketReplay() {
       </Card>}
       <Card className="replay-source-notes">
         <h4>Data & methodology</h4>
-        {bundled ? <p>{archive.catalog?.instruments.length ?? 49} listings across all six GCC markets: the UAE (Dubai Financial Market), Saudi Arabia, Qatar, Kuwait,
-          Bahrain and Oman. Daily closes from <a href="https://finance.yahoo.com/">Yahoo Finance</a> (adjusted for dividends, splits and bonus shares) and, for Oman,
-          from the <a href="https://www.msx.om/">Muscat Stock Exchange</a>, refreshed every six hours
-          {latestSession && <>; latest session {dayLabel.format(Date.parse(latestSession))}</>}.
-          {primary && <> {primary.symbol}: {primary.first} through {primary.last}.{primary.adjustment && <> {primary.adjustment}.</>}</>} For Abu Dhabi listings, import a CSV.</p>
+        {licensed ? <p>Daily historical prices from <a href="https://developer.argaam.com/market-data-overview">Argaam</a> for the licensed workspace.
+          {primary && <> {primary.first} through {primary.last}. {primary.adjustment === 'adjusted'
+            ? 'Provider-adjusted closes.' : 'Reported closes. Corporate-action adjustment is unverified.'}</>}
+          {olderHistory && <> This listing has no observation in the last seven calendar days.</>}</p>
+          : bundled ? <p>{archive.catalog?.instruments.length ?? 49} listings across all six GCC countries.
+            Daily closes from <a href="https://finance.yahoo.com/">Yahoo Finance</a> and the <a href="https://www.msx.om/">Muscat Stock Exchange</a>
+            {' '}refresh every six hours{latestSession && <>. Latest session {dayLabel.format(Date.parse(latestSession))}</>}.
+            {primary && <> {primary.symbol} runs from {primary.first} through {primary.last}.{primary.adjustment && <> {primary.adjustment}.</>}</>}
+            {' '}For Abu Dhabi, connect the licensed feed or import a CSV.</p>
           : <p><a href={market.source}>{market.name} data</a>. Save your export as a CSV with Date (YYYY-MM-DD) and {adjusted ? 'Adjusted Close' : 'Close'}.
             Use one file per ticker and the local trading currency. Volume is optional.</p>}
         {model && <p>{model.summary.largestGap} calendar days in the largest interval.
