@@ -25,8 +25,8 @@ export function PortfolioView({ live, investment, setInvestment, bySector, plays
   const change = portfolio.total - portfolio.baseEv;
 
   const maxPlay = Math.max(1, ...portfolio.playRows.map(({ result }) => Math.abs(result.value)));
-  const links = [['pl-impact', 'Analysis'], ['pl-value', 'Portfolio value'], ['pl-ic', 'Consolidation'],
-    ['pl-plays', 'Portfolio plays'], ['pl-newco', 'New company case'], ['pl-investment', 'GCC review']];
+  const links = [['pl-impact', 'Value and risk analysis'], ['pl-value', 'Portfolio value'], ['pl-ic', 'Consolidation'],
+    ['pl-plays', 'Portfolio plays'], ['pl-newco', 'New company case'], ['pl-investment', 'GCC investment review']];
   const showRisk = () => {
     setLabView('risk');
     document.getElementById('pl-impact')?.scrollIntoView({ block: 'start' });
@@ -39,7 +39,7 @@ export function PortfolioView({ live, investment, setInvestment, bySector, plays
         <button key={id} type="button" onClick={() => document.getElementById(id)?.scrollIntoView({ block: 'start' })}>{label}</button>)}</nav>
     </header>
 
-    <PortfolioLab pulse={live?.pulse} view={labView} setView={setLabView} portfolio={portfolio} onToggle={toggle}
+    <PortfolioLab view={labView} setView={setLabView} portfolio={portfolio} onToggle={toggle}
       review={review} reference={reference} setReference={setReference} caseDraft={{ bySector, plays, investment: investment.input }}
       canLoadCase={investment.ballots.length === 0} onLoadCase={onLoadCase} caseInvitation={caseInvitation} clearInvitation={clearInvitation} />
 

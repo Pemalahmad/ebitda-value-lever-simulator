@@ -30,7 +30,8 @@ export function SearchResults({ id, label, results, active, setActive, pick, gro
   useEffect(() => {
     list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   }, [active, results]);
-  if (!results.length) return <p className="search-empty" role="status">{empty}</p>;
+  // The empty state keeps the id the combobox points at with aria-controls.
+  if (!results.length) return <p id={id} className="search-empty" role="status">{empty}</p>;
   let last = null;
   return <ul ref={list} id={id} className="search-results" role="listbox" aria-label={label}>
     {results.map((item, k) => {

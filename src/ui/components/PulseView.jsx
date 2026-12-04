@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { MarketMarks, SinceLastVisit, useMarks } from './MarketMarks.jsx';
 import { AlertMark, AlertRules, useAlerts } from './AlertRules.jsx';
 import { detectDeals, dealExposure, portfolioSotp } from '../../engine/index.js';
-import { PageHead, Section, Card, CardHead, KpiStrip, DotLine, FolderTabs, Pill, Status, DotTrack } from './Dots.jsx';
+import { PageHead, Section, Card, CardHead, KpiStrip, DotLine, FolderTabs, Pill, Status, DotTrack, pressable } from './Dots.jsx';
 import { CHOKEPOINTS, CHECKLIST, STANCES, byCountry, byTheme, classify, noteErrors, reviewDue, signals, snapshotLevels, stats } from '../../engine/pulse.js';
 
 const JOURNAL_KEY = 'vls.journal.v1';
@@ -111,6 +111,13 @@ function Journal({ sigs, pulse: PULSE }) {
 
 const MODEL_ROWS = portfolioSotp({}, {}).rows.map((r) => ({ id: r.id, name: r.name, baseEv: r.baseEv }));
 
+// "just now", "3 min ago", "2 h ago": when the live feed last answered.
+function checkedAgo(time) {
+  if (!time) return 'just now';
+  const minutes = Math.floor((Date.now() - time) / 60_000);
+  return minutes < 1 ? 'just now' : minutes < 60 ? `${minutes} min ago` : `${Math.floor(minutes / 60)} h ago`;
+}
+
 export function PulseView({ live, onOpenSector }) {
   const PULSE = live.pulse;
   const deals = useMemo(() => detectDeals(PULSE.news, { now: Date.parse(PULSE.generatedAt), windowDays: 14 }), [PULSE]);
@@ -135,7 +142,7 @@ export function PulseView({ live, onOpenSector }) {
 
   return (
     <div className="doc">
-      <PageHead status={`Data as of ${stamp(PULSE.generatedAt)} · ${liveSources}/${PULSE.sources.length} sources live · ${live.status === 'live' ? `checked ${live.checkedAt ? 'just now' : ''}, refreshes every 15 min in GCC market hours` : 'refreshes every 15 min in GCC market hours'}`} title="Market pulse" muted="for a Dubai portfolio"
+      <PageHead status={`Data as of ${stamp(PULSE.generatedAt)} · ${liveSources}/${PULSE.sources.length} sources live · ${live.status === 'live' ? `checked ${checkedAgo(live.checkedAt)}, refreshes every 15 min in GCC market hours` : live.status === 'offline' ? `offline${live.checkedAt ? `, last checked ${checkedAgo(live.checkedAt)}` : ''}: showing the last saved snapshot` : 'refreshes every 15 min in GCC market hours'}`} title="Live market" muted="for a Dubai portfolio"
         sub={<>What moved, what it means, and what the local papers are saying, in one read before the investment committee. Delayed quotes; not investment advice. Live maps of conflicts and shipping: <a href="https://www.worldmonitor.app/" target="_blank" rel="noreferrer">World Monitor</a>.</>} />
 
       <SinceLastVisit pulse={PULSE} deals={deals} rows={MODEL_ROWS} />
@@ -172,7 +179,7 @@ export function PulseView({ live, onOpenSector }) {
               <thead><tr><th>Level</th><th>Signal</th><th>Why it matters for a Dubai portfolio</th><th>Evidence</th><th /></tr></thead>
               <tbody>{sigs.map((x) => (
                 <React.Fragment key={x.id}>
-                  <tr className="clickable" onClick={() => setOpenSig(openSig === x.id ? null : x.id)} aria-expanded={openSig === x.id}>
+                  <tr className="clickable" {...pressable(() => setOpenSig(openSig === x.id ? null : x.id))} aria-expanded={openSig === x.id}>
                     <td><span className={`chip sm ${LEVEL[x.level][1]}`}>{LEVEL[x.level][0]}</span></td>
                     <td><b>{x.title}</b></td>
                     <td className="muted reg-why">{x.why}</td>
@@ -196,7 +203,7 @@ export function PulseView({ live, onOpenSector }) {
             <table className="data">
               <thead><tr><th>Market</th><th className="r">Last</th><th className="r">1D</th><th className="r">1W</th><th className="r">1M</th><th className="r">3M</th><th className="r">Trend</th></tr></thead>
               <tbody>{rows.filter((r) => r.group === group).map((r) => (
-                <tr key={r.id} className="clickable" onClick={() => { setFocus(r.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                <tr key={r.id} className="clickable" {...pressable(() => { setFocus(r.id); window.scrollTo({ top: 0, behavior: 'smooth' }); })}>
                   <td>{r.label}{at.markets.has(r.id) && <> <AlertMark /></>}
                     {Date.now() - Date.parse(r.s.asOf) > 4 * 864e5
                       ? <div className="neg" style={{ fontSize: 11 }}>Last updated {r.s.asOf}; source unavailable since then</div>
@@ -236,7 +243,7 @@ export function PulseView({ live, onOpenSector }) {
           <table className="data">
             <thead><tr><th>Country</th><th className="r">Headlines</th><th className="r">Last 2 days</th><th>Main theme</th></tr></thead>
             <tbody>{countries.map((c) => (
-              <tr key={c.id} style={{ cursor: 'pointer' }} onClick={() => setCountry(country === c.id ? 'all' : c.id)}>
+              <tr key={c.id} className="clickable" aria-pressed={country === c.id} {...pressable(() => setCountry(country === c.id ? 'all' : c.id))}>
                 <td>{country === c.id ? <b>{c.label}</b> : c.label}</td><td className="r">{c.total}</td>
                 <td className={`r ${c.recent > c.prior ? 'neg' : ''}`}>{c.recent}{c.recent > c.prior ? ' · rising' : ''}</td><td>{c.dominant ?? '—'}</td>
               </tr>))}

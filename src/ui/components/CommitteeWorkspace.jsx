@@ -9,7 +9,9 @@ export function useCommitteeWorkspace(invitation, clearInvitation) {
   const [revision, setRevision] = useState(0);
   const refresh = () => setRevision((current) => current + 1);
 
-  useEffect(() => { if (invitation) clearInvitation(null); }, [invitation, clearInvitation]);
+  // Keep the invitation before it leaves the address bar, so a failed first connection does not lose it.
+  // A refused invitation is removed again below.
+  useEffect(() => { if (invitation) { saveWorkspaceSession(invitation); clearInvitation(null); } }, [invitation, clearInvitation]);
   useEffect(() => {
     if (!session) return undefined;
     const controller = new AbortController();

@@ -282,7 +282,8 @@ export function planFromCsv(textIn) {
   rows.forEach((r, n) => {
     const line = n + 2;
     const l = sector.levers.find((x) => x.id === r.lever);
-    if (!l) errors.push(`Row ${line}: unknown lever "${text(r.lever, 40)}".`);
+    // An empty lever is an unlinked initiative: allowed here, and flagged by the plan checks.
+    if (!l && r.lever) errors.push(`Row ${line}: unknown lever "${text(r.lever, 40)}".`);
     if (!STATUSES.includes(r.status)) errors.push(`Row ${line}: status must be one of ${STATUSES.join(', ')}.`);
     for (const c of ['start', 'due']) if (!isIso(r[c])) errors.push(`Row ${line}: ${c} must be a date (YYYY-MM-DD).`);
     for (const m of PLAN_MONTHS) if (r[`actual_m${m.k}`] && !Number.isFinite(Number(r[`actual_m${m.k}`]))) errors.push(`Row ${line}: actual_m${m.k} must be a number.`);

@@ -6,7 +6,10 @@ import { MARK_PERIODS } from '../../engine/marks.js';
 
 const KEY = 'vls.alerts.v1';
 const EVENT = 'vls-alerts';
+// When the browser refuses to store rules (blocked or full storage) they live here for the page's lifetime.
+let memory = null;
 const load = () => {
+  if (memory) return memory;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
     return Array.isArray(saved) ? saved.filter(validRule) : DEFAULT_RULES;
@@ -23,7 +26,7 @@ export function useAlertRules() {
     return () => { window.removeEventListener(EVENT, sync); window.removeEventListener('storage', sync); };
   }, []);
   const setRules = (next) => {
-    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage blocked: rules last for this page only */ }
+    try { localStorage.setItem(KEY, JSON.stringify(next)); memory = null; } catch { memory = next; /* storage blocked: rules last for this page only */ }
     setState(next);
     window.dispatchEvent(new Event(EVENT));
   };

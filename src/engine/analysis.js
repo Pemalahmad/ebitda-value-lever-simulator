@@ -16,7 +16,8 @@ export function bridge(sector, levers) {
   steps.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
   const explained = steps.reduce((a, s) => a + s.delta, 0);
   const interaction = scn.ebitda - base.ebitda - explained;
-  if (Math.abs(interaction) > 0.05) steps.push({ id: '_interaction', label: 'Interaction effects', delta: interaction });
+  // Always kept, however small, so start + steps = end exactly (the checker and the business case rely on it).
+  if (Math.abs(interaction) > 1e-9) steps.push({ id: '_interaction', label: 'Interaction effects', delta: interaction });
   return { start: base.ebitda, end: scn.ebitda, steps };
 }
 

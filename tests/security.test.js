@@ -118,3 +118,40 @@ test('third-party React Bits components keep their licence notice', () => {
     assert.doesNotMatch(src, /\bfetch\(|\beval\(|new Function\(|dangerouslySetInnerHTML|innerHTML/, `${f} has no network or raw-HTML code`);
   }
 });
+
+test('static files stay inside the site folder even through symlinks', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, realpathSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { staticPath } = await import('../server/index.js');
+  const top = realpathSync(mkdtempSync(join(tmpdir(), 'vls-static-')));
+  const root = join(top, 'dist');
+  mkdirSync(join(root, 'assets'), { recursive: true });
+  writeFileSync(join(root, 'index.html'), 'home');
+  writeFileSync(join(root, 'assets', 'app.js'), 'x');
+  writeFileSync(join(top, 'outside.txt'), 'secret');
+  symlinkSync(join(top, 'outside.txt'), join(root, 'link.txt'));
+  symlinkSync(top, join(root, 'up'));
+  assert.equal(await staticPath(root, '/assets/app.js'), join(root, 'assets', 'app.js'));
+  assert.equal(await staticPath(root, '/'), join(root, 'index.html'));
+  assert.equal(await staticPath(root, '/link.txt'), null, 'a link to a file outside is not served');
+  assert.equal(await staticPath(root, '/up/outside.txt'), null, 'a link to a folder outside is not followed');
+  assert.equal(await staticPath(root, '/../outside.txt'), null);
+  assert.equal(await staticPath(root, '/missing.js'), null);
+});
+
+test('a JSON body that is not an object is a 400, never a 500', async () => {
+  for (const body of ['null', '5', '"x"', '[]']) {
+    for (const path of ['/api/simulate', '/api/memo', '/api/sensitivity']) {
+      const res = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+      assert.equal(res.status, 400, `${path} ${body}`);
+    }
+  }
+});
+
+test('the server policy forbids frames like the build policy, and a feed entity out of range cannot drop the feed', () => {
+  assert.match(SECURITY_HEADERS['content-security-policy'], /frame-src 'none'/);
+  const items = parseFeed('<rss><item><title>Bad &#99999999999; entity &#x110000; here</title><link>https://a.com/1</link></item><item><title>Good</title><link>https://a.com/2</link></item></rss>');
+  assert.equal(items.length, 2);
+  assert.equal(items[1].title, 'Good');
+});

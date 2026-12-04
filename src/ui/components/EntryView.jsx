@@ -60,8 +60,9 @@ export function EntryView() {
       <article className="w-card ov-profile">
         <span className="w-eyebrow">Your entry</span>
         <div className="entry-profile">
-          <Segments label="Business" value={model} onChange={setModel} options={MODELS.map((x) => [x.id, SHORT_MODEL[x.id]])} />
-          <Segments label="Zone" value={zone} onChange={setZone} options={JURISDICTIONS.map((x) => [x.id, SHORT_ZONE[x.id]])} />
+          {/* The readiness and timeline cards read the route and the regulated flag, so both follow these choices. */}
+          <Segments label="Business" value={model} onChange={(id) => { setModel(id); setRegulated(MODELS.find((x) => x.id === id).va === true); }} options={MODELS.map((x) => [x.id, SHORT_MODEL[x.id]])} />
+          <Segments label="Zone" value={zone} onChange={(id) => { setZone(id); setRoute(ROUTE_OF[id]); }} options={JURISDICTIONS.map((x) => [x.id, SHORT_ZONE[x.id]])} />
           {model === 'selfcustody' && <label className="entry-toggle"><input type="checkbox" checked={inApp} onChange={(e) => setInApp(e.target.checked)} /> App offers buy, swap or staking through partners</label>}
         </div>
         <ul className="ov-needs">

@@ -1,6 +1,6 @@
 ---
 name: add-tab-feature
-description: Use when adding a new analysis section, widget or calculation to one of the five tabs. Covers the engine function, golden tests, workbook checks, the Dots-based view, the share link and the docs, then hands over to the release skill.
+description: Use when adding a new analysis section, widget or calculation to one of the tabs. Covers the engine function, golden tests, workbook checks, the Dots-based view, the share link and the docs, then hands over to the release skill.
 ---
 
 # Add a tab feature
@@ -71,7 +71,7 @@ Verify: opening `http://localhost:5173/#tab=feature` lands on the new section in
 
 ### 7. Add the screenshot
 
-Add a `shot('screenshot-feature', { ... selector: '#your-section-id' })` line to `scripts/capture.mjs` and an image line plus a short section under "The five tabs" in `README.md`.
+Add a `shot('screenshot-feature', { ... selector: '#your-section-id' })` line to `scripts/capture.mjs` and an image line plus a short section under "The seven tabs" in `README.md`.
 
 ```bash
 grep -n "screenshot-feature" scripts/capture.mjs README.md

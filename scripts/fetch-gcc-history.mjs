@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 const OUT = fileURLToPath(new URL('../public/market-history/', import.meta.url));
 const SINCE = Date.UTC(2010, 0, 1) / 1000;
 const MIN_ROWS = 60;
+const FETCH_MS = 20_000;
+const BUDGET_MS = 300_000;   // the CI step stops at 6 minutes; past this, remaining listings keep their previous file
 
 // Country -> exchange code (matches GCC_EQUITY_VENUES), Yahoo suffix, price divisor to the
 // trading currency (Boursa Kuwait quotes in fils), and the listings bundled for that market.
@@ -127,15 +129,23 @@ function tameWicks(row, jump) {
 
 // Muscat Stock Exchange company chart rows -> [[YYYY-MM-DD, close, volume], ...]. Intraday ticks
 // (a time after the date) and rows without a positive close are dropped; the last row of a day wins.
+// Prices must be plain decimals: "0,300" (a decimal comma), "0x10" and "1e2" are refused, not guessed.
+// Volumes may carry thousands separators. Dates must be real calendar days.
+const PRICE = /^\d+(\.\d+)?$/;
+const COUNT = /^(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/;
+const realDay = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date;
+const safeDay = (date) => { try { return realDay(date); } catch { return false; } };
 export function msxRows(data) {
   const byDay = new Map();
   for (const row of Array.isArray(data) ? data : []) {
     const date = String(row?.Date ?? '');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
-    const close = Number(String(row.Value ?? '').replace(/,/g, ''));
+    if (!safeDay(date)) continue;
+    const value = String(row.Value ?? '').trim();
+    if (!PRICE.test(value)) continue;
+    const close = Number(value);
     if (!(Number.isFinite(close) && close > 0)) continue;
-    const volume = Number(String(row.Volume ?? '').replace(/,/g, ''));
-    byDay.set(date, [date, round(close), Number.isFinite(volume) && volume >= 0 && String(row.Volume ?? '') !== '' ? volume : null]);
+    const count = String(row.Volume ?? '').trim();
+    byDay.set(date, [date, round(close), COUNT.test(count) ? Number(count.replace(/,/g, '')) : null]);
   }
   return [...byDay.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
 }
@@ -144,6 +154,10 @@ export function msxRows(data) {
 // move clearly beyond it (one price tick and half a percent of slack) is a capital change: a split,
 // bonus issue or rights issue. Every earlier close is scaled by that ratio and volume by its inverse,
 // so the series is continuous. Cash dividends stay in the prices as traded. Rows are [date, close, volume].
+const beyondLimit = (close, prev, limit, tick) => Math.abs(close / prev - 1) > limit + tick / prev + 0.005;
+
+// A jump on the latest session has no later session to confirm it: it may be a real capital change or one bad
+// print. It is not used to rescale the history (and msxHistory holds that session back until the next one).
 export function adjustCapitalChanges(rows, { limit = 0.1, tick = 0.001 } = {}) {
   const out = rows.map((row) => [...row]);
   const events = [];
@@ -153,7 +167,7 @@ export function adjustCapitalChanges(rows, { limit = 0.1, tick = 0.001 } = {}) {
     out[i] = [rows[i][0], round(close * factor), volume == null ? null : Math.round(volume / factor)];
     if (i === 0) break;
     const ratio = close / rows[i - 1][1];
-    if (Math.abs(ratio - 1) > limit + tick / rows[i - 1][1] + 0.005) {
+    if (i < rows.length - 1 && beyondLimit(close, rows[i - 1][1], limit, tick)) {
       factor *= ratio;
       events.unshift({ day: rows[i][0], ratio: Math.round(ratio * 1e6) / 1e6 });
     }
@@ -164,13 +178,15 @@ export function adjustCapitalChanges(rows, { limit = 0.1, tick = 0.001 } = {}) {
 async function msxHistory(symbol) {
   const url = `https://www.msx.om/company-chart-data.aspx?s=${encodeURIComponent(symbol)}`;
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    const response = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (value-lever market history)', referer: 'https://www.msx.om/' } });
+    const response = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (value-lever market history)', referer: 'https://www.msx.om/' }, signal: AbortSignal.timeout(FETCH_MS) });
     if (response.status === 429 || response.status >= 500) { await sleep(5000 * (attempt + 1)); continue; }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const since = day(SINCE);
     // Bad one-off prints are removed with the same spike rule as Yahoo (on a 6-column copy).
     const closes = msxRows(await response.json()).filter(([date]) => date >= since);
-    const clean = dropSpikes(closes.map(([d, c, v]) => [d, c, c, c, c, v])).map(([d, , , , c, v]) => [d, c, v]);
+    let clean = dropSpikes(closes.map(([d, c, v]) => [d, c, c, c, c, v])).map(([d, , , , c, v]) => [d, c, v]);
+    // Hold back a latest session that jumps beyond the daily limit until the next session confirms it.
+    if (clean.length > 1 && beyondLimit(clean.at(-1)[1], clean.at(-2)[1], 0.1, 0.001)) clean = clean.slice(0, -1);
     return adjustCapitalChanges(clean).rows;
   }
   throw new Error('rate limited');
@@ -180,14 +196,28 @@ async function chart(symbol) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}`
     + `?period1=${SINCE}&period2=${Math.floor(Date.now() / 1000)}&interval=1d`;
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    const response = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (value-lever market history)' } });
+    const response = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (value-lever market history)' }, signal: AbortSignal.timeout(FETCH_MS) });
     if (response.status === 429) { await sleep(5000 * (attempt + 1)); continue; }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const result = (await response.json()).chart?.result?.[0];
     if (!result) throw new Error('empty result');
+    // Without adjusted closes the rows would be raw prices under an "adjusted" label: keep the previous file instead.
+    if (!result.indicators?.adjclose?.[0]?.adjclose?.some((v) => Number.isFinite(v) && v > 0)) throw new Error('no adjusted prices in the response');
     return result;
   }
   throw new Error('rate limited');
+}
+
+/**
+ * Why a refreshed history must not replace the previous file, or null when it may: too short, much shorter than
+ * before, or starting later than before (a truncated response). Rows are any row shape with the date first.
+ */
+export function historyProblem(rows, previousRows, { minRows = MIN_ROWS } = {}) {
+  if (rows.length < minRows) return `only ${rows.length} sessions`;
+  if (!previousRows?.length) return null;
+  if (rows.length < previousRows.length * 0.9) return `shorter than the previous file (${rows.length} vs ${previousRows.length} sessions)`;
+  if (Date.parse(rows[0][0]) - Date.parse(previousRows[0][0]) > 31 * 86_400_000) return `starts later than the previous file (${rows[0][0]} vs ${previousRows[0][0]})`;
+  return null;
 }
 
 async function previous(file) {
@@ -198,18 +228,23 @@ async function main() {
   await mkdir(OUT, { recursive: true });
   const instruments = [];
   const failed = [];
+  const writes = [];   // written together at the end, so files and catalog can never disagree
+  const started = Date.now();
   for (const [country, market] of Object.entries(MARKETS)) {
     for (const [symbol, name, sector] of market.listings) {
       const id = `${country.toLowerCase()}-${symbol}`;
       const meta = market.source === 'msx' ? MSX : YAHOO;
       let rows;
+      const before = await previous(`${id}.json`);
       try {
+        if (Date.now() - started > BUDGET_MS) throw new Error('time budget used');
         rows = market.source === 'msx' ? await msxHistory(symbol)
           : dropSpikes(toRows(await chart(symbol + market.suffix), market.divisor));
-        if (rows.length < MIN_ROWS) throw new Error(`only ${rows.length} sessions`);
-        await writeFile(`${OUT}${id}.json`, JSON.stringify(rows));
+        const problem = historyProblem(rows, before);
+        if (problem) throw new Error(problem);
+        writes.push([`${OUT}${id}.json`, JSON.stringify(rows)]);
       } catch (error) {
-        rows = await previous(`${id}.json`);
+        rows = before;
         failed.push(`${id} (${error.message}${rows ? ', kept previous file' : ''})`);
         if (!rows) continue;
       }
@@ -222,6 +257,7 @@ async function main() {
   if (!instruments.length) throw new Error('No GCC history could be fetched.');
   const keep = new Set(['catalog.json', ...instruments.map(({ id }) => `${id}.json`)]);
   for (const file of await readdir(OUT)) if (file.endsWith('.json') && !keep.has(file)) await rm(OUT + file);
+  for (const [file, body] of writes) await writeFile(file, body);
   const catalog = {
     source: 'https://finance.yahoo.com/ and https://www.msx.om/',
     provider: 'Yahoo Finance daily chart history (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain); Muscat Stock Exchange (Oman)',

@@ -4,7 +4,7 @@ Orientation for any coding agent or new contributor. Read this first; the skills
 
 ## The project
 
-A Dubai market and value-creation workspace with five tabs (Live Market, Market Tracker, Market Entry, Value Plan, Portfolio Lab), deployed to GitHub Pages at https://pemalahmad.github.io/ebitda-value-lever-simulator/.
+A Dubai market and value-creation workspace with seven tabs (Overview, Live Market, Market Tracker, Market Entry, Value Plan, Portfolio Lab, Quant Lab), deployed to GitHub Pages at https://pemalahmad.github.io/ebitda-value-lever-simulator/.
 
 - `src/engine/`: pure, zero-dependency JavaScript. Every number on screen comes from a tested function here.
 - `src/ui/`: React 18 and Vite 6. Shared design components live in `src/ui/components/Dots.jsx`.

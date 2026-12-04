@@ -1,27 +1,18 @@
 // URL (shareable scenarios) and local progress persistence.
-import { SECTORS, normalisePlan, examplePlan } from '../engine/index.js';
+import { normalisePlan, examplePlan } from '../engine/index.js';
+import { buildHash, parseHash } from './urlState.js';
 import { parseWorkspaceLink } from './sharedCaseClient.js';
 
 export function readHash() {
   const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-  const s = params.get('s');
-  const sector = SECTORS.find((x) => x.id === s) ? s : SECTORS[0].id;
-  const levers = {};
-  for (const [k, v] of params.entries()) if (!['s', 'tab', 'workspace', 'access'].includes(k) && Number.isFinite(Number(v))) levers[k] = Number(v);
-  return { sector, levers, tab: params.get('tab') || 'market', invitation: parseWorkspaceLink(params) };
+  return { ...parseHash(window.location.hash), invitation: parseWorkspaceLink(params) };
 }
 
 export function writeHash(sectorId, levers, base, tab) {
-  if (tab === 'market') {
-    if (window.location.hash) window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-    return;
-  }
-  const params = new URLSearchParams();
-  params.set('s', sectorId);
-  if (tab) params.set('tab', tab);
-  for (const [k, v] of Object.entries(levers)) if (base[k] !== v) params.set(k, String(+v.toFixed(4)));
-  const next = `#${params.toString()}`;
-  if (window.location.hash !== next) window.history.replaceState(null, '', next);
+  const next = buildHash(sectorId, levers, base, tab);
+  if (next === window.location.hash) return;
+  if (!next && !window.location.hash) return;
+  window.history.replaceState(null, '', next || `${window.location.pathname}${window.location.search}`);
 }
 
 const KEY = 'evls.progress.v1';

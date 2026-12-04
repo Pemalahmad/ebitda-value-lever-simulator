@@ -151,7 +151,7 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
         <button type="submit" className="btn primary" disabled={busy || !review.result || !name.trim()}>{shared ? 'Save shared case' : 'Save case'}</button>
       </form>}
       {writable && !review.result && <p className="neg">{review.error} <button className="lab-text-button" type="button"
-        onClick={() => document.getElementById('pl-investment')?.scrollIntoView({ block: 'start' })}>Open GCC proposal</button></p>}
+        onClick={() => document.getElementById('pl-investment')?.scrollIntoView({ block: 'start' })}>Open GCC investment review</button></p>}
       {message && <p role={message.error ? 'alert' : 'status'} className={message.error ? 'neg' : ''}>{message.text}</p>}
     </div>
 

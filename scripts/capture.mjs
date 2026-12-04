@@ -128,9 +128,10 @@ await shot('screenshot-quant-research', { hash: '#tab=quant', selector: '.quant-
   await page.getByRole('button', { name: 'Strategy research', exact: true }).click();
   await page.getByRole('button', { name: 'Backtest Methodology', exact: true }).click();
 } });
-await shot('screenshot-mobile', { width: 390, height: 844, hash: '#s=hospitality&occupancy=79&labourPOR=152' });
+await shot('screenshot-mobile', { width: 390, height: 844, hash: '#tab=value&s=hospitality&occupancy=79&labourPOR=152' });
 if (!process.argv.includes('--portfolio')) {
-  await shot('screenshot-market', { height: 1400 });
+  await shot('screenshot-overview', { height: 1500, colorScheme: 'dark', action: async (page) => { await page.getByText(/EMAAR (Strong buy|Buy|Neutral|Sell|Strong sell)/).first().waitFor(); } });
+  await shot('screenshot-market', { hash: '#tab=market', height: 1400 });
   await shot('screenshot-pulse', { height: 1400, tab: 'Live Market' });
   await shot('screenshot-entry', { height: 1300, tab: 'Market Entry' });
   await shot('screenshot-value', { hash: scenario, height: 1300 });
@@ -143,16 +144,16 @@ if (!process.argv.includes('--portfolio')) {
   await shot('screenshot-consolidation', { hash: '#tab=portfolio', selector: '#pl-ic', height: 1400, action: async (page) => { await page.getByRole('button', { name: 'Load typical flows' }).click(); await page.waitForTimeout(300); } });
   await shot('screenshot-newco', { hash: '#tab=portfolio', selector: '#pl-newco', height: 1500 });
   await shot('screenshot-checks', { height: 1000, action: async (page) => { await page.locator('.checks-btn').click(); await page.getByRole('tab', { name: /Missing data/ }).click(); await page.waitForTimeout(300); } });
-  await shot('screenshot-dark', { height: 1400, action: async (page) => {
+  await shot('screenshot-dark', { hash: '#tab=market', height: 1400, action: async (page) => {
     await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   } });
-  await shot('screenshot-scenarios', { selector: '.scenario-workspace', action: async (page) => {
+  await shot('screenshot-scenarios', { hash: '#tab=market', selector: '.scenario-workspace', action: async (page) => {
     const lightMode = page.getByRole('button', { name: 'Switch to light mode' });
     if (await lightMode.isVisible()) await lightMode.click();
     await page.getByRole('option', { name: /Growth/ }).click();
     await page.waitForTimeout(300);
   } });
-  await shot('screenshot-import-lab', { selector: '.import-lab', action: async (page) => {
+  await shot('screenshot-import-lab', { hash: '#tab=market', selector: '.import-lab', action: async (page) => {
     const lightMode = page.getByRole('button', { name: 'Switch to light mode' });
     if (await lightMode.isVisible()) await lightMode.click();
     await page.locator('#dld-import-file').setInputFiles('tests/fixtures/dld-synthetic.csv');
@@ -184,7 +185,8 @@ if (process.argv.includes('--gif')) {
       await frame();
     }
   };
-  await frame(8); // Market tracker landing
+  await page.getByRole('heading', { name: /Strategy overview/ }).waitFor();
+  await frame(10); // Strategy overview landing
   await page.getByRole('tab', { name: 'Live Market' }).click();
   await page.waitForTimeout(400);
   await frame(4);
@@ -197,7 +199,7 @@ if (process.argv.includes('--gif')) {
   await slide('subShare', 22, 6);
   await slide('dso', 76, 6);
   await frame(6);
-  await page.getByRole('button', { name: 'Play' }).first().click();
+  await page.getByRole('button', { name: /10% in the helpful direction/ }).first().click();
   await page.waitForTimeout(250);
   await frame(4);
   for (const id of ['vp-drivers', 'vp-scorecard', 'vp-case', 'vp-memo', 'vp-tracker']) {

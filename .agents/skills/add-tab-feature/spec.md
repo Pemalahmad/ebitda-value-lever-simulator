@@ -2,7 +2,7 @@
 
 ## Goal
 
-Add an analysis feature to one of the five tabs (Live Market, Market Tracker, Market Entry, Value Plan, Portfolio Lab) the way earlier features were built: a pure, tested engine function, workbook checks for its numbers, a view made from the shared Dots components, a share link and documentation.
+Add an analysis feature to one of the tabs (Overview, Live Market, Market Tracker, Market Entry, Value Plan, Portfolio Lab, Quant Lab) the way earlier features were built: a pure, tested engine function, workbook checks for its numbers, a view made from the shared Dots components, a share link and documentation.
 
 ## Outputs
 

@@ -16,6 +16,7 @@ test('bundled GCC history covers all six GCC markets, decodes cleanly and is rec
   assert.equal(version, 8);
   assert.deepEqual([...new Set(instruments.map(({ country }) => country))].sort(), ['AE', 'BH', 'KW', 'OM', 'QA', 'SA']);
   assert.ok(instruments.some(({ id }) => id === 'ae-EMAAR'), 'UAE default listing is bundled');
+  let recent = 0;
   for (const instrument of instruments) {
     assert.match(instrument.id, /^[a-z]{2}-[A-Z0-9]{1,12}$/);
     assert.ok(GCC_EQUITY_VENUES[instrument.venue], `${instrument.id} has a known venue`);
@@ -23,8 +24,10 @@ test('bundled GCC history covers all six GCC markets, decodes cleanly and is rec
     assert.ok(instrument.source && instrument.adjustment, `${instrument.id} names its source and adjustment`);
     const bars = decodeGccArchive(read(`${instrument.id}.json`), instrument);
     assert.equal(bars.length, instrument.count);
-    assert.ok(Date.parse(updated) - bars.at(-1).time < 21 * 86_400_000, `${instrument.id} reaches the catalog date`);
+    if (Date.parse(updated) - bars.at(-1).time < 21 * 86_400_000) recent += 1;
   }
+  // One suspended or renamed listing keeps its last good file and must not block every deploy; most must be current.
+  assert.ok(recent >= instruments.length * 0.9, `${recent} of ${instruments.length} listings reach the catalog date`);
   const oman = instruments.filter(({ country }) => country === 'OM');
   assert.ok(oman.length >= 5 && oman.every(({ venue, ohlc }) => venue === 'MSX' && ohlc === false), 'Oman is close-only, from the Muscat Stock Exchange');
   assert.throws(() => decodeGccArchive([], instruments[0]), /catalog/);
@@ -161,4 +164,35 @@ test('research topics pick a dataset that fits them: real GCC prices for equitie
   assert.equal(topicPreset('arbitrage', csv, { csvPair: false }).dataset, 'pair');
   // Leaving a spread for real single-listing data never keeps the spread signal.
   assert.equal(topicPreset('equity', { dataset: 'gcc', signal: 'spread', lookback: 20 }).signal, 'trend');
+});
+
+test('an unconfirmed jump on the latest session is not treated as a capital change', async () => {
+  const { adjustCapitalChanges } = await import('../scripts/fetch-gcc-history.mjs');
+  const rows = [...Array.from({ length: 5 }, (_, i) => [`2026-01-0${i + 1}`, 0.3, 100]), ['2026-01-06', 3, 100]];
+  const { rows: out, events } = adjustCapitalChanges(rows);
+  assert.deepEqual(events, []);
+  assert.equal(out[0][1], 0.3, 'earlier history keeps its scale until a later session confirms the new level');
+  // The same jump followed by a session at the new level is confirmed and adjusted.
+  assert.equal(adjustCapitalChanges([...rows, ['2026-01-07', 3.05, 100]]).events.length, 1);
+});
+
+test('Muscat rows reject values and dates that are not plain numbers and real days', async () => {
+  const { msxRows } = await import('../scripts/fetch-gcc-history.mjs');
+  const rows = msxRows([
+    { Date: '2026-12-01', Value: '0.400', Volume: '1,500' }, { Date: '2026-12-02', Value: '0,300', Volume: '10' },
+    { Date: '2026-12-03', Value: '0x10', Volume: '10' }, { Date: '9999-99-99', Value: '0.5', Volume: '10' },
+    { Date: '2026-12-04', Value: '1e2', Volume: '10' }, { Date: '2026-12-07', Value: '0.410', Volume: 'abc' },
+  ]);
+  assert.deepEqual(rows, [['2026-12-01', 0.4, 1500], ['2026-12-07', 0.41, null]]);
+});
+
+test('a refreshed history is rejected when it is unadjusted, shorter than before or starts later', async () => {
+  const { historyProblem } = await import('../scripts/fetch-gcc-history.mjs');
+  const make = (n, first = '2020-01-01') => Array.from({ length: n }, (_, i) => [new Date(Date.parse(first) + i * 864e5).toISOString().slice(0, 10), 1, 1, 1, 1, 1]);
+  const previous = make(1000);
+  assert.equal(historyProblem(make(1001), previous), null);
+  assert.equal(historyProblem(make(1001), null), null, 'a new listing has nothing to compare with');
+  assert.match(historyProblem(make(200), previous), /shorter/);
+  assert.match(historyProblem(make(1000, '2021-06-01'), previous), /starts later/);
+  assert.match(historyProblem(make(40), null), /only 40 sessions/);
 });

@@ -7,10 +7,11 @@ const TO_AED = { aed: 1, dh: 1, dhs: 1, usd: 3.6725, $: 3.6725, sar: .9793, qar:
 
 // "$1.2bn", "AED 3.5 billion", "Dh2bn", "SAR 5 billion", "$500m" → AED billions, or null.
 export function parseAmountAedBn(title) {
-  const m = String(title).match(/(\$|\b(?:aed|dhs?|usd|sar|qar|kwd|bhd|omr))\s?(\d+(?:[.,]\d+)?)\s?(bln|bn|billion|b\b|mln|mn|million|m\b)/i);
+  const m = String(title).match(/(\$|\b(?:aed|dhs?|usd|sar|qar|kwd|bhd|omr))\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)\s?(bln|bn|billion|b\b|mln|mn|million|m\b)/i);
   if (!m) return null;
   const rate = TO_AED[m[1].toLowerCase()];
-  const value = Number(m[2].replace(',', '.'));
+  // "1,200" is twelve hundred (a comma before groups of three digits); "12,5" is a decimal comma.
+  const value = Number(/^\d{1,3}(,\d{3})+/.test(m[2]) ? m[2].replace(/,/g, '') : m[2].replace(',', '.'));
   const scale = /^(bln|bn|billion|b)$/i.test(m[3]) ? 1 : .001;
   return Number((value * scale * rate).toFixed(4));
 }
@@ -69,7 +70,8 @@ export const sameStory = (a, b) => overlap(a, b) >= .6;
 
 // Distinctive names in a headline (Newcastle, xScale, GIC): capitalised words that are not place, fund or
 // publisher names. In Title Case headlines only mixed-case or all-caps words count, since every word is capitalised.
-const COMMON = new Set(['saudi', 'arabia', 'uae', 'dubai', 'abu', 'dhabi', 'sharjah', 'qatar', 'doha', 'kuwait', 'bahrain', 'oman', 'riyadh', 'jeddah',
+const COMMON = new Set(['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'january', 'february', 'march', 'april', 'june', 'july',
+  'august', 'september', 'october', 'november', 'december', 'saudi', 'arabia', 'uae', 'dubai', 'abu', 'dhabi', 'sharjah', 'qatar', 'doha', 'kuwait', 'bahrain', 'oman', 'riyadh', 'jeddah',
   'gulf', 'gcc', 'emirates', 'emirati', 'middle', 'east', 'pif', 'adia', 'adq', 'qia', 'kia', 'icd', 'mubadala', 'fund', 'funds', 'authority', 'investment',
   'group', 'holding', 'holdings', 'company', 'bank', 'capital', 'partners', 'global', 'international', 'national', 'us', 'uk', 'ft', 'reuters', 'bloomberg',
   'united', 'arab', 'ceo', 'ipo', 'aed', 'usd', 'sar', 'dh', 'the', 'new', 'state', 'public', 'sovereign', 'wealth']);

@@ -99,8 +99,12 @@ const ym = (d) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(
 export function aggregate(txns, { window = 90, minDeals = 20, top = 15 } = {}) {
   const valid = txns.filter((t) => t.date && Number.isFinite(t.amount) && t.amount > 0);
   if (!valid.length) throw new Error('No valid transactions found. Check the file matches the DLD Transactions CSV schema.');
-  const end = new Date(Math.max(...valid.map((t) => t.date.getTime())));
-  const start = new Date(Math.min(...valid.map((t) => t.date.getTime())));
+  // A loop, not Math.max(...array): spreading a file of 150,000+ rows overflows the call stack.
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const t of valid) { const time = t.date.getTime(); if (time < lo) lo = time; if (time > hi) hi = time; }
+  const end = new Date(hi);
+  const start = new Date(lo);
   const sales = valid.filter(isSale);
 
   const byMonth = {};

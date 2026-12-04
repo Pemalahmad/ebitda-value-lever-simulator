@@ -57,7 +57,10 @@ export function parseGccPriceCsv(text, adjusted = false) {
 export function lastYears(bars, years) {
   if (years === 'all' || !bars.length) return years === 'all' ? bars : [];
   const end = new Date(bars.at(-1).time);
-  const from = Date.UTC(end.getUTCFullYear() - Number(years), end.getUTCMonth(), end.getUTCDate());
+  // The same calendar day `years` earlier; 29 February maps to 28 February, not 1 March.
+  const year = end.getUTCFullYear() - Number(years);
+  const lastOfMonth = new Date(Date.UTC(year, end.getUTCMonth() + 1, 0)).getUTCDate();
+  const from = Date.UTC(year, end.getUTCMonth(), Math.min(end.getUTCDate(), lastOfMonth));
   return bars.filter(({ time }) => time >= from);
 }
 
@@ -69,6 +72,7 @@ function checkCatalog(rows, instrument) {
 // Rows are [date, close, volume] (legacy) or [date, open, high, low, close, volume] (catalog v7).
 export function decodeGccArchive(rows, instrument) {
   checkCatalog(rows, instrument);
+  if (rows.some((row) => row.length !== 3 && row.length !== 6)) throw new Error('The downloaded history failed its integrity checks.');
   const bars = rows.map((row) => ({ time: isoDay(row[0]), close: row.length >= 6 ? row[4] : row[1], volume: row.length >= 6 ? row[5] : row[2] }));
   const quality = priceDataQuality(bars);
   if (quality.invalid || quality.duplicates || quality.badOrder || rows.length < MIN_BARS) {

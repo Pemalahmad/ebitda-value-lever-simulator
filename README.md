@@ -3,7 +3,7 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-266%20passing-1b9a59)
+![Tests](https://img.shields.io/badge/tests-297%20passing-1b9a59)
 ![Checks](https://img.shields.io/badge/workbook%20checks-90-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
@@ -18,7 +18,7 @@
 ## Contents
 
 1. [What it does](#what-it-does)
-2. [The five tabs](#the-five-tabs)
+2. [The seven tabs](#the-seven-tabs)
 3. [Analysis toolkit](#analysis-toolkit)
 4. [Data and sources](#data-and-sources)
 5. [Quick start](#quick-start)
@@ -30,19 +30,32 @@
 
 ## What it does
 
-An investment or strategy team in Dubai needs answers to five questions. Each tab answers one of them.
+An investment or strategy team in Dubai builds a decision in stages. The app opens on an **Overview** that shows every stage at once; each other tab does the work for one stage.
 
 | Tab | The question it answers | Key tools |
 |---|---|---|
+| **Overview** | Where does the whole plan stand, and what should I do next? | Seven stages with live status, what connects them (signal → listed peer → business, deals → sector, plan → portfolio), prioritised next actions |
 | **Live Market** | What moved, and does it matter for a Dubai portfolio? | Headline chart, KPIs to watch with triggers, signal register, markets, shipping chokepoints, local news by theme, decision journal |
 | **Market Tracker** | How is Dubai real estate actually performing? | Official DLD value, volume and investors, volume-vs-price variance bridge, community ledger, scenario deck, DLD import lab |
 | **Market Entry** | What does it take to enter the UAE? | Regulator routing, company set-up procedure, VARA licensing stages, capital and fee calculator, cash-before-launch waterfall |
 | **Value Plan** | What is a business worth if we pull these levers? | EBITDA variance bridge, KPIs to watch, rolling 12 months, assumption sensitivity, balanced scorecard, business case, board memo, 100-day value-creation tracker |
-| **Portfolio Lab** | What drives value, and how does a proposed allocation hold up under stress? | Value and cash comparison, risk and return plot, scenario matrix, committee workflow, and the **Quant Lab**: GCC charts read through ten indicators, a signal board that tests them, backtests and fund moves |
+| **Portfolio Lab** | What drives value, and how does a proposed allocation hold up under stress? | Value and cash comparison, risk and return plot, scenario matrix, committee workflow |
+| **Quant Lab** | What are the listed peers' charts and indicators saying? | GCC charts with ten indicators, a signal board that tests them, strategy backtests, fund moves |
 
-A **Checks** button in the top bar runs 90 consistency checks across all five tabs and lists the data that is still missing.
+Every tab ends with a **Next step** link to the following stage and a way back to the Overview. A **Checks** button in the top bar runs 90 consistency checks across the tabs and lists the data that is still missing; each group of checks links to the tab that fixes it. Press ⌘K (Ctrl+K) to jump anywhere.
 
-## The five tabs
+## The seven tabs
+
+### Overview
+
+The landing page: the whole plan in one read. Everything on it is derived from the other tabs' own calculations, so nothing is typed in twice.
+
+- **What to do next:** the stages that need work, most urgent first, each with a button to the place that fixes it.
+- **Where the plan stands:** seven stages in the order a decision is built: read the market, check the evidence, plan the entry, build the value plan, run the first 100 days, test it in the portfolio, time it with charts. Each shows its current figure and a status (needs attention, watch, on track, not started, reference).
+- **How it connects:** links between stages, derived from data. A market signal reaches a business through the listed peer used to mark it; a deal through the sector its headline names; a value plan through its share of portfolio value and the state of its 100-day plan. Market alerts with no listed peer point to the stress matrix.
+- **Business in focus** picks which business the value and execution stages describe. The four listed Dubai peers (Emaar, Emaar Development, DEWA, Salik) each show a composite indicator read with a link to their chart.
+
+![Strategy overview: next actions, the seven stages and how they connect](docs/screenshot-overview.png)
 
 ### Live Market
 
@@ -122,7 +135,6 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 - **Stress matrix.** Compare up to 20 one-year scenarios in absolute return or against Hold. Select a cell to see the scenario P/L and the contribution of each factor.
 - **Saved cases.** Compare named snapshots in this browser or publish selected cases to a committee workspace. View-only links open the same value, cash and stress comparison on another device. Export the committee report or the underlying assumptions and results as JSON.
 - **Shared case reviews.** Set a voting deadline in Dubai time and send members a reminder through their workspace inbox. The chair opens sealed votes for discussion and records the final decision. Comparison exports include the final decisions for the selected cases.
-- **Quant Lab.** Charts, indicators and backtests on 49 GCC listings; see [Quant Lab](#quant-lab) below.
 - **Portfolio value:** each dot is 1% of portfolio EV. Hover a business to isolate it, click to open its value plan. Switch to the value bridge, the operating value or the plays.
 - **Consolidation:** an intercompany elimination helper with balance checks.
 - **Portfolio plays:** seven transparent corporate-finance plays (REIT carve-out, subsidiary IPO, land-bank JV, asset-light hospitality, platform consolidation, bolt-on M&A, master-planned launch).
@@ -146,7 +158,7 @@ Six illustrative operating models: real estate, hospitality, leisure, retail and
 
 ### Quant Lab
 
-**Portfolio Lab → Quant Lab** works on 49 listings across all six GCC markets: the UAE (Dubai Financial Market, 10), Saudi Arabia (10), Qatar (8), Kuwait (7), Bahrain (5) and Oman (Muscat Stock Exchange, 9). Daily history runs from 2010 and CI refreshes it every six hours, so no CSV is needed (import one for Abu Dhabi listings). Press ⌘K (Ctrl+K) anywhere to open any listing.
+The **Quant Lab** tab works on 49 listings across all six GCC markets: the UAE (Dubai Financial Market, 10), Saudi Arabia (10), Qatar (8), Kuwait (7), Bahrain (5) and Oman (Muscat Stock Exchange, 9). Daily history runs from 2010 and CI refreshes it every six hours, so no CSV is needed (import one for Abu Dhabi listings). Press ⌘K (Ctrl+K) anywhere to open any listing.
 
 - **Charts & signals** (opens first). Daily, weekly or monthly candles with volume, zoom and pan.
   - **Ten indicators in five families:** trend (price vs EMA 200, EMA 20/50, MACD 12/26/9, Supertrend 10/3, ADX/DMI 14), momentum (RSI 14, Stochastic 14/3), volatility (Bollinger %B 20/2), volume (on-balance volume) and market structure (SMC break of structure / change of character).
@@ -265,9 +277,9 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 266 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 297 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
-| `npm start` | Serves the build and the JSON API |
+| `npm start` | Serves the build and the JSON API on this computer (`HOST=0.0.0.0` to serve other machines) |
 | `npm run pulse` | Refreshes the Live Market snapshot |
 | `npm run gcc-history` | Refreshes the 49-listing GCC price history for the Quant Lab |
 | `npm run memo` | Writes a board memo from the command line |
@@ -312,7 +324,7 @@ After `npm run build && npm start`: `GET /api/health`, `GET /api/sectors`, `POST
 ## How it is built
 
 - **Engine** (`src/engine`): pure, zero-dependency JavaScript shared by the app, the API and the CLI. Every number on screen comes from a tested function.
-- **Interface** (`src/ui`): React and Vite, with one shared visual language in `components/Dots.jsx`:
+- **Interface** (`src/ui`): React and Vite, with one shared visual language in `components/Dots.jsx`. The shareable state (business, tab, moved levers) lives in the URL (`urlState.js`), each view sits inside an error boundary so one failure cannot blank the app, and the Quant Lab keeps its settings while you visit other tabs:
   - page header, numbered document sections and contents bar;
   - KPI strips that switch the chart below them;
   - dot-matrix line charts with hover read-outs, and waterfalls;
@@ -330,6 +342,7 @@ src/engine/              calculation engine (no dependencies)
   entry.js               UAE market-entry rules, VARA fees and capital
   pulse.js               market signals, news themes, decision journal rules
   plays.js               portfolio plays
+  overview.js            strategy overview: stage status, links between stages, next actions
   charts/                Quant Lab charts: indicators, signal board and scoring, SMC structure, levels, setups
   gccMarket.js           GCC price history decoding and strategy comparison
   quantResearch.js       strategy research backtests and metrics
@@ -340,7 +353,7 @@ public/market-history/   GCC daily price history (49 listings) and its catalog, 
 scripts/                 market and GCC price refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   266 tests, including security and tooling
+tests/                   297 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 

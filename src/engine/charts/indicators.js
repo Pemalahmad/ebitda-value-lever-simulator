@@ -24,7 +24,7 @@ export function ema(values, n) {
   let run = 0;
   let prev = null;
   values.forEach((v, i) => {
-    if (v == null || !Number.isFinite(v)) { run = 0; return; }
+    if (v == null || !Number.isFinite(v)) { run = 0; prev = null; return; }   // a gap re-seeds the average
     if (prev == null) {
       run += 1;
       if (run === n) {

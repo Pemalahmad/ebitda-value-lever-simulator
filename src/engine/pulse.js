@@ -6,10 +6,12 @@ const DAY = 864e5;
 
 // ---------- feeds ----------
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', hellip: '…' };
+// A numeric entity outside Unicode (or a lone surrogate) is dropped; String.fromCodePoint would throw and lose the feed.
+const codePoint = (n) => (Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : '');
 export const decode = (s) => s
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&#(\d+);/g, (_, n) => codePoint(Number(n)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => codePoint(parseInt(n, 16)))
   .replace(/&([a-z#0-9]+);/gi, (m, e) => ENTITIES[e.toLowerCase()] ?? m)
   .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
@@ -53,7 +55,7 @@ export const COUNTRIES = [
   { id: 'BH', label: 'Bahrain', words: ['bahrain', 'manama'] },
   { id: 'OM', label: 'Oman', words: ['oman$', 'omani', 'muscat'] },
   { id: 'IR', label: 'Iran', words: ['iran$', 'iranian', 'tehran'] },
-  { id: 'US', label: 'United States', words: ['us$', 'u.s.', 'united states', 'washington', 'federal reserve', 'fed$'] },
+  { id: 'US', label: 'United States', words: ['=US', 'u.s.', 'united states', 'washington', 'federal reserve', 'fed$'] },
   { id: 'CN', label: 'China', words: ['china', 'chinese', 'beijing'] },
 ];
 // Words match at the start of a word ("econom" → "economy", "economic"); a word ending in "$" must match whole
@@ -62,8 +64,10 @@ const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const patterns = new Map();
 const pattern = (w) => {
   if (!patterns.has(w)) {
-    const whole = w.endsWith('$'), core = esc((whole ? w.slice(0, -1) : w).trim());
-    patterns.set(w, new RegExp(`(?:^|[^a-z0-9])${core}${whole ? '(?![a-z0-9])' : ''}`, 'i'));
+    // "=US" is a whole word matched with its exact capitals, so the pronoun "us" is not a country.
+    const exact = w.startsWith('=');
+    const whole = exact || w.endsWith('$'), core = esc((exact ? w.slice(1) : whole ? w.slice(0, -1) : w).trim());
+    patterns.set(w, new RegExp(`(?:^|[^A-Za-z0-9])${core}${whole ? '(?![A-Za-z0-9])' : ''}`, exact ? '' : 'i'));
   }
   return patterns.get(w);
 };
@@ -73,6 +77,7 @@ export const classify = (title) => ({ themes: hits(title, THEMES), chokepoints: 
 // ---------- market statistics ----------
 /** Last value and its changes over 1 day, 1 week, 1 month and 3 months (trading-day offsets), plus 20-day volatility. */
 export function stats(series, inst = {}) {
+  if (!series?.length) return { last: undefined, asOf: null, d1: null, w1: null, m1: null, m3: null, vol: null, diff1m: null, stale: true };
   const v = series.map(([, x]) => x);
   const last = v.at(-1);
   const monthly = inst.interval === '1mo';   // monthly history: offsets are months, and the day move comes from the previous close

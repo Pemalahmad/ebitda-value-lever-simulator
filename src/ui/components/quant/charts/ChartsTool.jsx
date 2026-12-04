@@ -18,8 +18,9 @@ const withCandles = (catalog) => catalog?.instruments.filter((item) => item.ohlc
 const TIMEFRAMES = [['D', '1D'], ['W', '1W'], ['M', '1M']];
 export const CHART_LAYERS = [
   ['ema', 'EMA 20 / 50 / 200'], ['bollinger', 'Bollinger bands 20, 2'], ['supertrend', 'Supertrend 10, 3'], ['flips', 'Composite buy / sell flips'],
-  ['profile', 'Volume profile'], ['liquidity', 'Liquidity hunter'], ['levels', 'Level reader'],
-  ['smc', 'SMC signals'], ['zones', 'Confluence target zones'], ['targets', 'SMC targets'], ['cisd', 'HTF sweep + CISD'], ['trades', 'Backtest trades'],
+  ['profile', 'Volume profile'], ['liquidity', 'Liquidity pools (clusters of equal highs and lows)'], ['levels', 'Key levels'],
+  ['smc', 'Smart-money structure (SMC): breaks, order blocks, gaps'], ['zones', 'Target zones where levels cluster'], ['targets', 'Targets for the latest setup'],
+  ['cisd', 'Weekly sweep + change in state of delivery (CISD)'], ['trades', 'Backtest trades'],
 ];
 export const PANES = [['none', 'None'], ['rsi', 'RSI 14'], ['macd', 'MACD 12/26/9'], ['stoch', 'Stochastic 14, 3'], ['adx', 'ADX / DMI 14'], ['obv', 'On-balance volume']];
 export const CHART_DEFAULTS = { country: 'AE', id: 'ae-EMAAR', timeframe: 'D', costBps: 8, slippageBps: 5, split: .65, pane: 'macd', horizon: '10',
@@ -54,14 +55,19 @@ async function historyJson(file, signal) {
   return response.json();
 }
 
-function useListing(id) {
+function useListing(id, attempt) {
   const [catalog, setCatalog] = useState(null);
   const [state, setState] = useState({ loading: true });
   useEffect(() => {
+    if (catalog) return undefined;
     const controller = new AbortController();
-    historyJson('catalog.json', controller.signal).then(setCatalog).catch(() => setState({ error: 'Market history is unavailable.' }));
+    setState({ loading: true });
+    historyJson('catalog.json', controller.signal).then((data) => {
+      if (!Array.isArray(data?.instruments)) throw new Error('Missing archive catalog.');
+      setCatalog(data);
+    }).catch(() => { if (!controller.signal.aborted) setState({ error: 'Market history is unavailable.' }); });
     return () => controller.abort();
-  }, []);
+  }, [attempt, catalog]);
   useEffect(() => {
     if (!catalog) return undefined;
     const instrument = catalog.instruments.find((item) => item.id === id);
@@ -72,14 +78,15 @@ function useListing(id) {
       .then((rows) => setState({ instrument, bars: decodeGccBars(rows, instrument) }))
       .catch((error) => { if (!controller.signal.aborted) setState({ error: error.message }); });
     return () => controller.abort();
-  }, [catalog, id]);
+  }, [catalog, id, attempt]);
   return { catalog, ...state };
 }
 
 const live = (i, ...marks) => marks.every((m) => m == null || m > i);
 
 export function ChartsTool({ settings: s, update }) {
-  const listing = useListing(s.id);
+  const [attempt, setAttempt] = useState(0);
+  const listing = useListing(s.id, attempt);
   const daily = listing.bars;
   const bars = useMemo(() => (!daily ? null : s.timeframe === 'D' ? daily : resample(daily, s.timeframe)), [daily, s.timeframe]);
   // The view belongs to one bar series: a new listing or timeframe starts from its own latest
@@ -209,7 +216,8 @@ export function ChartsTool({ settings: s, update }) {
       </header>
       {bars && view ? <ChartCanvas bars={bars} overlays={overlays} view={view} onView={setView} height={540} label={label}
         paneShare={paneShare} onPaneShare={setPaneShare} />
-        : <div className="quant-charts-placeholder" role={listing.error ? 'alert' : 'status'}>{listing.error ?? 'Loading market history…'}</div>}
+        : <div className="quant-charts-placeholder" role={listing.error ? 'alert' : 'status'}>{listing.error ?? 'Loading market history…'}
+          {listing.error && <button type="button" className="btn" onClick={() => setAttempt((n) => n + 1)}>Try again</button>}</div>}
       <p className="quant-charts-hint">Click the chart, then scroll to zoom (or pinch), drag to pan, use the arrow keys and + / −; double-click to reset.
         {s.timeframe !== 'D' && ' HTF sweep + CISD and backtest trades confirm on daily bars; switch to 1D to see them.'}
         {bars && !enough && ' Not enough history on this timeframe for indicators, levels and zones.'}</p>
@@ -226,7 +234,7 @@ export function ChartsTool({ settings: s, update }) {
       <fieldset className="quant-charts-group quant-charts-layers"><legend>On the chart</legend>
         {CHART_LAYERS.map(([key, name]) => <label key={key}><input type="checkbox" checked={!!s.layers[key]} onChange={() => toggle(key)} />{name}</label>)}
       </fieldset>
-      <div className="quant-charts-group"><h5>Level reader</h5>
+      <div className="quant-charts-group"><h5>Key levels</h5>
         {levels.length ? <ol className="quant-levels">{levels.map((l) => <li key={`${l.type}${l.price}`}><span>{LEVEL_NAMES[l.type]}</span><b>{price(l.price)}</b><small>{decimal(l.score)}</small></li>)}</ol>
           : <p className="quant-charts-note">Not enough history.</p>}
       </div>
@@ -243,7 +251,7 @@ export function ChartsTool({ settings: s, update }) {
       <header><div><h5>Setup backtests</h5><p>Daily bars · fixed rules · after fees and slippage · {period === 'holdout' ? 'holdout trades' : 'all trades'}</p></div>
         <Segmented label="Backtest period" value={period} options={[['holdout', 'Holdout'], ['all', 'All trades']]} onChange={setPeriod} /></header>
       <table>
-        <thead><tr><th scope="col">Setup</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Avg R</th><th scope="col">Avg trade</th><th scope="col">Net return</th><th scope="col">Max drawdown</th><th scope="col">Profit factor</th><th scope="col">On chart</th></tr></thead>
+        <thead><tr><th scope="col">Setup</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col" title="Average result in multiples of the risk taken (1R = the distance from entry to stop)">Avg R (risk multiples)</th><th scope="col">Avg trade</th><th scope="col">Net return</th><th scope="col">Max drawdown</th><th scope="col">Profit factor</th><th scope="col">On chart</th></tr></thead>
         <tbody>{backtests.map((f) => {
           const st = period === 'holdout' ? f.holdout : f.stats;
           return <tr key={f.family}><th scope="row">{SETUP_FAMILIES.find(([id]) => id === f.family)[1]}</th>
@@ -258,7 +266,8 @@ export function ChartsTool({ settings: s, update }) {
         <Slider label="Slippage per turnover" min={0} max={100} value={s.slippageBps} onChange={(v) => update('slippageBps', v)} format={(x) => `${x} bps`} />
         <Slider label="Training share" min={.5} max={.85} step={.05} value={s.split} onChange={(v) => update('split', v)} format={pct} />
       </div>
-      <details><summary>Setup rules</summary>
+      <details><summary>Setup rules and terms</summary>
+        <p><b>Terms:</b> BOS is a break of structure (a close beyond the last swing in the trend's direction); CHoCH is a change of character (a close beyond it against the trend); an order block is the last opposite candle before a break; a sweep is a bar that trades through a liquidity pool and closes back inside; HTF is the higher (weekly) timeframe; R is the risk from entry to stop.</p>
         <p><b>HTF sweep + CISD:</b> a weekly bar sweeps the last weekly swing and closes back inside; within 10 sessions a daily close beyond the open of the run into the sweep confirms. Enter next open, stop beyond the sweep.</p>
         <p><b>BOS + order-block retest:</b> after a break of structure, enter when price first trades back into the order block; stop beyond the block.</p>
         <p><b>Liquidity sweep reversal:</b> a pool of equal highs or lows is swept and the bar closes back inside; enter next open, stop beyond the sweep wick.</p>
