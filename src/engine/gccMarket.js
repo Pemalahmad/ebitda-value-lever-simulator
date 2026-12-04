@@ -11,6 +11,16 @@ export const GCC_EQUITY_VENUES = {
   MSX: { name: 'Muscat Stock Exchange', currency: 'OMR', source: 'https://www.msx.om/market-watch-history.aspx' },
 };
 
+// The six GCC markets bundled in public/market-history, UAE first: [code, name, extra search words].
+export const GCC_COUNTRIES = [
+  ['AE', 'United Arab Emirates', 'UAE'], ['SA', 'Saudi Arabia', 'KSA'], ['QA', 'Qatar', ''],
+  ['KW', 'Kuwait', ''], ['BH', 'Bahrain', ''], ['OM', 'Oman', 'Muscat'],
+];
+export const countrySearchText = (code) => {
+  const country = GCC_COUNTRIES.find(([id]) => id === code);
+  return country ? `${country[1]} ${country[2]}`.trim() : '';
+};
+
 const DAY = 86_400_000;
 const MIN_BARS = 60;
 const number = (value) => /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value) ? Number(value) : NaN;
@@ -41,6 +51,14 @@ export function parseGccPriceCsv(text, adjusted = false) {
   if (quality.invalid) throw new Error('Use valid YYYY-MM-DD dates, positive prices and non-negative volume.');
   if (quality.duplicates) throw new Error('Use one row per trading date. Remove duplicate dates or split the export by ticker.');
   return bars;
+}
+
+/** The bars from the last `years` calendar years before the latest bar (inclusive), or all of them for 'all'. */
+export function lastYears(bars, years) {
+  if (years === 'all' || !bars.length) return years === 'all' ? bars : [];
+  const end = new Date(bars.at(-1).time);
+  const from = Date.UTC(end.getUTCFullYear() - Number(years), end.getUTCMonth(), end.getUTCDate());
+  return bars.filter(({ time }) => time >= from);
 }
 
 function checkCatalog(rows, instrument) {

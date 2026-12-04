@@ -1,14 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ListingPicker } from './ListingPicker.jsx';
 import { FileDrop } from './FileDrop.jsx';
-import { GCC_EQUITY_VENUES, compareGccStrategies, decodeGccArchive, parseGccPriceCsv, tradingDate } from '../../../engine/gccMarket.js';
+import { GCC_COUNTRIES, GCC_EQUITY_VENUES, compareGccStrategies, decodeGccArchive, parseGccPriceCsv, tradingDate } from '../../../engine/gccMarket.js';
+import { onNavigation } from '../../navigation.js';
 import { SIGNALS } from '../../../engine/quantResearch.js';
 import { Card, Segmented } from '../Dots.jsx';
 import { QuantChart, Select, Slider, decimal, pct } from './QuantChart.jsx';
 
 const SOURCES = [['archive', 'GCC market history'], ['csv', 'Import a CSV']];
 // Markets bundled in public/market-history (refreshed by scripts/fetch-gcc-history.mjs), UAE first.
-const MARKETS = [['AE', 'United Arab Emirates'], ['SA', 'Saudi Arabia'], ['QA', 'Qatar'], ['KW', 'Kuwait'], ['BH', 'Bahrain']];
+const MARKETS = GCC_COUNTRIES.map(([id, name]) => [id, name]);
 const ARCHIVE_ID = /^[a-z]{2}-[A-Z0-9]{1,12}$/;
 const PERIODS = [['holdout', 'Holdout'], ['full', 'Full window']];
 const VIEWS = [['equity', 'Net equity'], ['drawdowns', 'Drawdown'], ['close', 'Closing price']];
@@ -151,6 +152,15 @@ export function MarketReplay() {
     setPair('');
     resetRange();
   };
+  // The command palette opens close-only listings (Oman) here.
+  useEffect(() => onNavigation(['replayListing'], ({ replayListing: next }) => {
+    if (!ARCHIVE_ID.test(next)) return;
+    setSource('archive');
+    setCountry(next.slice(0, 2).toUpperCase());
+    setSymbol(next);
+    setPair('');
+    setDateRange(null);
+  }), []);
   // The spread partner stays in the same market, so picking a listing elsewhere clears it.
   const chooseListing = (instrument) => {
     if (instrument.country !== country) { setCountry(instrument.country); setPair(''); }
@@ -276,10 +286,11 @@ export function MarketReplay() {
       </Card>}
       <Card className="replay-source-notes">
         <h4>Data & methodology</h4>
-        {bundled ? <p>{archive.catalog?.instruments.length ?? 40} listings in the UAE (Dubai Financial Market), Saudi Arabia, Qatar, Kuwait and Bahrain.
-          Daily closes from <a href={archive.catalog?.source ?? 'https://finance.yahoo.com/'}>Yahoo Finance</a>, refreshed every six hours
-          {latestSession && <>; latest session {dayLabel.format(Date.parse(latestSession))}</>}. Prices are adjusted for dividends, splits and bonus shares.
-          {primary && <> {primary.symbol}: {primary.first} through {primary.last}.</>} For Muscat (Oman) or Abu Dhabi listings, import a CSV.</p>
+        {bundled ? <p>{archive.catalog?.instruments.length ?? 49} listings across all six GCC markets: the UAE (Dubai Financial Market), Saudi Arabia, Qatar, Kuwait,
+          Bahrain and Oman. Daily closes from <a href="https://finance.yahoo.com/">Yahoo Finance</a> (adjusted for dividends, splits and bonus shares) and, for Oman,
+          from the <a href="https://www.msx.om/">Muscat Stock Exchange</a>, refreshed every six hours
+          {latestSession && <>; latest session {dayLabel.format(Date.parse(latestSession))}</>}.
+          {primary && <> {primary.symbol}: {primary.first} through {primary.last}.{primary.adjustment && <> {primary.adjustment}.</>}</>} For Abu Dhabi listings, import a CSV.</p>
           : <p><a href={market.source}>{market.name} data</a>. Save your export as a CSV with Date (YYYY-MM-DD) and {adjusted ? 'Adjusted Close' : 'Close'}.
             Use one file per ticker and the local trading currency. Volume is optional.</p>}
         {model && <p>{model.summary.largestGap} calendar days in the largest interval.

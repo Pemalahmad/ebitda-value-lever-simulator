@@ -1,9 +1,9 @@
 {
- "source": "https://finance.yahoo.com/",
- "provider": "Yahoo Finance daily chart history",
- "version": 7,
- "updated": "2026-12-01",
- "adjustment": "Adjusted for dividends, splits and bonus shares",
+ "source": "https://finance.yahoo.com/ and https://www.msx.om/",
+ "provider": "Yahoo Finance daily chart history (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain); Muscat Stock Exchange (Oman)",
+ "version": 8,
+ "updated": "2026-12-04",
+ "adjustment": "Per listing: see each instrument. Yahoo listings are dividend and split adjusted; Oman is split, bonus and rights adjusted",
  "instruments": [
   {
    "id": "ae-EMAAR",
@@ -12,9 +12,12 @@
    "sector": "Real Estate",
    "country": "AE",
    "venue": "XDFM",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4037
+   "last": "2026-12-04",
+   "count": 4040
   },
   {
    "id": "ae-EMIRATESNBD",
@@ -23,9 +26,12 @@
    "sector": "Financials",
    "country": "AE",
    "venue": "XDFM",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-03-09",
-   "last": "2026-12-01",
-   "count": 4031
+   "last": "2026-12-04",
+   "count": 4034
   },
   {
    "id": "ae-DIB",
@@ -34,9 +40,12 @@
    "sector": "Financials",
    "country": "AE",
    "venue": "XDFM",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4037
+   "last": "2026-12-04",
+   "count": 4040
   },
   {
    "id": "ae-DEWA",
@@ -45,9 +54,12 @@
    "sector": "Utilities",
    "country": "AE",
    "venue": "XDFM",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2022-04-12",
-   "last": "2026-12-01",
-   "count": 924
+   "last": "2026-12-04",
+   "count": 927
   },
   {
    "id": "ae-SALIK",
@@ -56,9 +68,12 @@
    "sector": "Industrials",
    "country": "AE",
    "venue": "XDFM",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2022-10-03",
-   "last": "2026-12-01",
-   "count": 859
+   "last": "2026-12-04",
+   "count": 862
   },
   {
    "id": "ae-DU",
@@ -67,9 +82,12 @@
    "sector": "Telecommunications",
    "country": "AE",
    "venue": "XDFM",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4039
+   "last": "2026-12-04",
+   "count": 4042
   },
   {
    "id": "ae-AIRARABIA",
@@ -78,9 +96,12 @@
    "sector": "Industrials",
    "country": "AE",
    "venue": "XDFM",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4001
+   "last": "2026-12-04",
+   "count": 4004
   },
   {
    "id": "ae-ARMX",
@@ -89,9 +110,12 @@
    "sector": "Industrials",
    "country": "AE",
    "venue": "XDFM",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4039
+   "last": "2026-12-04",
+   "count": 4042
   },
   {
    "id": "ae-EMAARDEV",
@@ -100,9 +124,12 @@
    "sector": "Real Estate",
    "country": "AE",
    "venue": "XDFM",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2017-11-22",
-   "last": "2026-12-01",
-   "count": 2086
+   "last": "2026-12-04",
+   "count": 2089
   },
   {
    "id": "ae-PARKIN",
@@ -111,9 +138,12 @@
    "sector": "Industrials",
    "country": "AE",
    "venue": "XDFM",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2024-03-21",
-   "last": "2026-12-01",
-   "count": 552
+   "last": "2026-12-04",
+   "count": 555
   },
   {
    "id": "sa-2222",
@@ -122,9 +152,12 @@
    "sector": "Energy",
    "country": "SA",
    "venue": "XSAU",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2019-12-11",
-   "last": "2026-12-01",
-   "count": 1740
+   "last": "2026-12-03",
+   "count": 1742
   },
   {
    "id": "sa-1120",
@@ -133,9 +166,12 @@
    "sector": "Financials",
    "country": "SA",
    "venue": "XSAU",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-03-03",
-   "last": "2026-12-01",
-   "count": 4130
+   "last": "2026-12-03",
+   "count": 4132
   },
   {
    "id": "sa-1180",
@@ -144,9 +180,12 @@
    "sector": "Financials",
    "country": "SA",
    "venue": "XSAU",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2014-11-12",
-   "last": "2026-12-01",
-   "count": 3038
+   "last": "2026-12-03",
+   "count": 3040
   },
   {
    "id": "sa-2010",
@@ -155,9 +194,12 @@
    "sector": "Materials",
    "country": "SA",
    "venue": "XSAU",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-03-03",
-   "last": "2026-12-01",
-   "count": 4121
+   "last": "2026-12-03",
+   "count": 4123
   },
   {
    "id": "sa-7010",
@@ -166,9 +208,12 @@
    "sector": "Telecommunications",
    "country": "SA",
    "venue": "XSAU",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-03-04",
-   "last": "2026-12-01",
-   "count": 4114
+   "last": "2026-12-03",
+   "count": 4116
   },
   {
    "id": "sa-1211",
@@ -177,9 +222,12 @@
    "sector": "Materials",
    "country": "SA",
    "venue": "XSAU",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-03-03",
-   "last": "2026-12-01",
-   "count": 4114
+   "last": "2026-12-03",
+   "count": 4116
   },
   {
    "id": "sa-1150",
@@ -188,9 +236,12 @@
    "sector": "Financials",
    "country": "SA",
    "venue": "XSAU",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-03-03",
-   "last": "2026-12-01",
-   "count": 4131
+   "last": "2026-12-03",
+   "count": 4133
   },
   {
    "id": "sa-1010",
@@ -199,9 +250,12 @@
    "sector": "Financials",
    "country": "SA",
    "venue": "XSAU",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2012-04-01",
-   "last": "2026-12-01",
-   "count": 3645
+   "last": "2026-12-03",
+   "count": 3647
   },
   {
    "id": "sa-2280",
@@ -210,9 +264,12 @@
    "sector": "Consumer Staples",
    "country": "SA",
    "venue": "XSAU",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-03-04",
-   "last": "2026-12-01",
-   "count": 4111
+   "last": "2026-12-03",
+   "count": 4113
   },
   {
    "id": "sa-4013",
@@ -221,9 +278,12 @@
    "sector": "Health Care",
    "country": "SA",
    "venue": "XSAU",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2020-03-17",
-   "last": "2026-12-01",
-   "count": 1670
+   "last": "2026-12-03",
+   "count": 1672
   },
   {
    "id": "qa-QNBK",
@@ -232,9 +292,12 @@
    "sector": "Financials",
    "country": "QA",
    "venue": "DSMD",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4197
+   "last": "2026-12-03",
+   "count": 4199
   },
   {
    "id": "qa-IQCD",
@@ -243,9 +306,12 @@
    "sector": "Industrials",
    "country": "QA",
    "venue": "DSMD",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4192
+   "last": "2026-12-03",
+   "count": 4194
   },
   {
    "id": "qa-QIBK",
@@ -254,9 +320,12 @@
    "sector": "Financials",
    "country": "QA",
    "venue": "DSMD",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4192
+   "last": "2026-12-03",
+   "count": 4194
   },
   {
    "id": "qa-ORDS",
@@ -265,9 +334,12 @@
    "sector": "Telecommunications",
    "country": "QA",
    "venue": "DSMD",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4189
+   "last": "2026-12-03",
+   "count": 4191
   },
   {
    "id": "qa-MARK",
@@ -276,9 +348,12 @@
    "sector": "Financials",
    "country": "QA",
    "venue": "DSMD",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4192
+   "last": "2026-12-03",
+   "count": 4194
   },
   {
    "id": "qa-CBQK",
@@ -287,9 +362,12 @@
    "sector": "Financials",
    "country": "QA",
    "venue": "DSMD",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4192
+   "last": "2026-12-03",
+   "count": 4194
   },
   {
    "id": "qa-QGTS",
@@ -298,9 +376,12 @@
    "sector": "Energy",
    "country": "QA",
    "venue": "DSMD",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-02-22",
-   "last": "2026-12-01",
-   "count": 4190
+   "last": "2026-12-03",
+   "count": 4192
   },
   {
    "id": "qa-MPHC",
@@ -309,9 +390,12 @@
    "sector": "Materials",
    "country": "QA",
    "venue": "DSMD",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2014-02-26",
-   "last": "2026-12-01",
-   "count": 3202
+   "last": "2026-12-03",
+   "count": 3204
   },
   {
    "id": "kw-NBK",
@@ -320,9 +404,12 @@
    "sector": "Financials",
    "country": "KW",
    "venue": "XKUW",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-03",
-   "last": "2026-12-01",
-   "count": 4140
+   "last": "2026-12-03",
+   "count": 4142
   },
   {
    "id": "kw-KFH",
@@ -331,9 +418,12 @@
    "sector": "Financials",
    "country": "KW",
    "venue": "XKUW",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-03",
-   "last": "2026-12-01",
-   "count": 4140
+   "last": "2026-12-03",
+   "count": 4142
   },
   {
    "id": "kw-ZAIN",
@@ -342,9 +432,12 @@
    "sector": "Telecommunications",
    "country": "KW",
    "venue": "XKUW",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-03",
-   "last": "2026-12-01",
-   "count": 4185
+   "last": "2026-12-03",
+   "count": 4187
   },
   {
    "id": "kw-BOUBYAN",
@@ -353,9 +446,12 @@
    "sector": "Financials",
    "country": "KW",
    "venue": "XKUW",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-03",
-   "last": "2026-12-01",
-   "count": 4185
+   "last": "2026-12-03",
+   "count": 4187
   },
   {
    "id": "kw-MABANEE",
@@ -364,9 +460,12 @@
    "sector": "Real Estate",
    "country": "KW",
    "venue": "XKUW",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-03",
-   "last": "2026-12-01",
-   "count": 4183
+   "last": "2026-12-03",
+   "count": 4185
   },
   {
    "id": "kw-GBK",
@@ -375,9 +474,12 @@
    "sector": "Financials",
    "country": "KW",
    "venue": "XKUW",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-03",
-   "last": "2026-12-01",
-   "count": 4171
+   "last": "2026-12-03",
+   "count": 4173
   },
   {
    "id": "kw-HUMANSOFT",
@@ -386,9 +488,12 @@
    "sector": "Consumer Discretionary",
    "country": "KW",
    "venue": "XKUW",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-03",
-   "last": "2026-12-01",
-   "count": 4213
+   "last": "2026-12-03",
+   "count": 4215
   },
   {
    "id": "bh-NBB",
@@ -397,9 +502,12 @@
    "sector": "Financials",
    "country": "BH",
    "venue": "XBAH",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-04",
-   "last": "2026-11-30",
-   "count": 3395
+   "last": "2026-12-03",
+   "count": 3398
   },
   {
    "id": "bh-BBK",
@@ -408,9 +516,12 @@
    "sector": "Financials",
    "country": "BH",
    "venue": "XBAH",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-04",
-   "last": "2026-11-30",
-   "count": 3406
+   "last": "2026-12-03",
+   "count": 3409
   },
   {
    "id": "bh-ALBH",
@@ -419,9 +530,12 @@
    "sector": "Materials",
    "country": "BH",
    "venue": "XBAH",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-12-02",
-   "last": "2026-11-30",
-   "count": 3230
+   "last": "2026-12-03",
+   "count": 3233
   },
   {
    "id": "bh-GFH",
@@ -430,9 +544,12 @@
    "sector": "Financials",
    "country": "BH",
    "venue": "XBAH",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-04",
-   "last": "2026-11-30",
-   "count": 3391
+   "last": "2026-12-03",
+   "count": 3394
   },
   {
    "id": "bh-BISB",
@@ -441,9 +558,138 @@
    "sector": "Financials",
    "country": "BH",
    "venue": "XBAH",
+   "source": "Yahoo Finance daily chart history",
+   "adjustment": "Adjusted for dividends, splits and bonus shares",
+   "ohlc": true,
    "first": "2010-01-04",
-   "last": "2026-11-30",
-   "count": 3473
+   "last": "2026-12-03",
+   "count": 3476
+  },
+  {
+   "id": "om-BKMB",
+   "symbol": "BKMB",
+   "name": "Bank Muscat",
+   "sector": "Financials",
+   "country": "OM",
+   "venue": "MSX",
+   "source": "Muscat Stock Exchange company chart data",
+   "adjustment": "Back-adjusted on days that move beyond the 10% daily price limit (splits, bonus and rights issues, with any same-day cash dividend); other cash dividends are not added",
+   "ohlc": false,
+   "first": "2010-01-03",
+   "last": "2026-12-03",
+   "count": 4159
+  },
+  {
+   "id": "om-BKSB",
+   "symbol": "BKSB",
+   "name": "Sohar International Bank",
+   "sector": "Financials",
+   "country": "OM",
+   "venue": "MSX",
+   "source": "Muscat Stock Exchange company chart data",
+   "adjustment": "Back-adjusted on days that move beyond the 10% daily price limit (splits, bonus and rights issues, with any same-day cash dividend); other cash dividends are not added",
+   "ohlc": false,
+   "first": "2010-01-03",
+   "last": "2026-12-03",
+   "count": 3958
+  },
+  {
+   "id": "om-NBOB",
+   "symbol": "NBOB",
+   "name": "National Bank of Oman",
+   "sector": "Financials",
+   "country": "OM",
+   "venue": "MSX",
+   "source": "Muscat Stock Exchange company chart data",
+   "adjustment": "Back-adjusted on days that move beyond the 10% daily price limit (splits, bonus and rights issues, with any same-day cash dividend); other cash dividends are not added",
+   "ohlc": false,
+   "first": "2010-01-03",
+   "last": "2026-12-03",
+   "count": 3568
+  },
+  {
+   "id": "om-BKDB",
+   "symbol": "BKDB",
+   "name": "Bank Dhofar",
+   "sector": "Financials",
+   "country": "OM",
+   "venue": "MSX",
+   "source": "Muscat Stock Exchange company chart data",
+   "adjustment": "Back-adjusted on days that move beyond the 10% daily price limit (splits, bonus and rights issues, with any same-day cash dividend); other cash dividends are not added",
+   "ohlc": false,
+   "first": "2010-01-04",
+   "last": "2026-12-03",
+   "count": 2776
+  },
+  {
+   "id": "om-OTEL",
+   "symbol": "OTEL",
+   "name": "Oman Telecommunications (Omantel)",
+   "sector": "Telecommunications",
+   "country": "OM",
+   "venue": "MSX",
+   "source": "Muscat Stock Exchange company chart data",
+   "adjustment": "Back-adjusted on days that move beyond the 10% daily price limit (splits, bonus and rights issues, with any same-day cash dividend); other cash dividends are not added",
+   "ohlc": false,
+   "first": "2010-01-03",
+   "last": "2026-12-03",
+   "count": 4135
+  },
+  {
+   "id": "om-ORDS",
+   "symbol": "ORDS",
+   "name": "Ooredoo Oman",
+   "sector": "Telecommunications",
+   "country": "OM",
+   "venue": "MSX",
+   "source": "Muscat Stock Exchange company chart data",
+   "adjustment": "Back-adjusted on days that move beyond the 10% daily price limit (splits, bonus and rights issues, with any same-day cash dividend); other cash dividends are not added",
+   "ohlc": false,
+   "first": "2010-11-01",
+   "last": "2026-12-03",
+   "count": 3771
+  },
+  {
+   "id": "om-OQGN",
+   "symbol": "OQGN",
+   "name": "OQ Gas Networks",
+   "sector": "Utilities",
+   "country": "OM",
+   "venue": "MSX",
+   "source": "Muscat Stock Exchange company chart data",
+   "adjustment": "Back-adjusted on days that move beyond the 10% daily price limit (splits, bonus and rights issues, with any same-day cash dividend); other cash dividends are not added",
+   "ohlc": false,
+   "first": "2023-10-24",
+   "last": "2026-12-03",
+   "count": 768
+  },
+  {
+   "id": "om-OQEP",
+   "symbol": "OQEP",
+   "name": "OQ Exploration and Production",
+   "sector": "Energy",
+   "country": "OM",
+   "venue": "MSX",
+   "source": "Muscat Stock Exchange company chart data",
+   "adjustment": "Back-adjusted on days that move beyond the 10% daily price limit (splits, bonus and rights issues, with any same-day cash dividend); other cash dividends are not added",
+   "ohlc": false,
+   "first": "2024-10-28",
+   "last": "2026-12-03",
+   "count": 521
+  },
+  {
+   "id": "om-ASCO",
+   "symbol": "ASCO",
+   "name": "Asyad Shipping",
+   "sector": "Industrials",
+   "country": "OM",
+   "venue": "MSX",
+   "source": "Muscat Stock Exchange company chart data",
+   "adjustment": "Back-adjusted on days that move beyond the 10% daily price limit (splits, bonus and rights issues, with any same-day cash dividend); other cash dividends are not added",
+   "ohlc": false,
+   "first": "2025-03-12",
+   "last": "2026-12-03",
+   "count": 428
   }
  ]
 }

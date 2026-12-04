@@ -1,10 +1,9 @@
 // Searchable GCC listing picker: type a symbol, name, sector or country across every bundled market.
 import React, { useMemo, useRef, useState } from 'react';
-import { GCC_EQUITY_VENUES } from '../../../engine/gccMarket.js';
+import { GCC_EQUITY_VENUES, countrySearchText } from '../../../engine/gccMarket.js';
 import { SearchResults, listKeys, useListId, useSearchList } from '../SearchList.jsx';
 
-const COUNTRY = { AE: 'United Arab Emirates UAE', SA: 'Saudi Arabia KSA', QA: 'Qatar', KW: 'Kuwait', BH: 'Bahrain' };
-const listingText = (x) => `${x.symbol} ${x.name} ${x.sector ?? ''} ${COUNTRY[x.country] ?? ''}`;
+const listingText = (x) => `${x.symbol} ${x.name} ${x.sector ?? ''} ${countrySearchText(x.country)}`;
 const display = (x) => (x ? `${x.symbol} · ${x.name}` : '');
 
 // `country` orders that market's listings first when the box is empty.

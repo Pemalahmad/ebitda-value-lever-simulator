@@ -1,5 +1,8 @@
-// Refresh Quant Lab's GCC daily price history from Yahoo Finance's public chart endpoint.
-// Writes public/market-history/<id>.json as [[YYYY-MM-DD, close, volume], ...] plus catalog.json.
+// Refresh Quant Lab's GCC daily price history. Five markets come from Yahoo Finance's public chart
+// endpoint as adjusted OHLCV rows [[YYYY-MM-DD, open, high, low, close, volume], ...]. Oman is not on
+// Yahoo, so it comes from the Muscat Stock Exchange's own company chart data, which publishes daily
+// closes only: those files are [[YYYY-MM-DD, close, volume], ...]. Writes public/market-history/<id>.json
+// plus catalog.json.
 // Runs in CI every 6 hours (see .github/workflows/ci.yml). A listing that fails keeps its
 // previous file, so one bad request never empties the archive.
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -11,6 +14,13 @@ const MIN_ROWS = 60;
 
 // Country -> exchange code (matches GCC_EQUITY_VENUES), Yahoo suffix, price divisor to the
 // trading currency (Boursa Kuwait quotes in fils), and the listings bundled for that market.
+// `source: 'msx'` reads the Muscat Stock Exchange instead of Yahoo.
+const YAHOO = { source: 'Yahoo Finance daily chart history', adjustment: 'Adjusted for dividends, splits and bonus shares', ohlc: true };
+const MSX = {
+  source: 'Muscat Stock Exchange company chart data',
+  adjustment: 'Back-adjusted on days that move beyond the 10% daily price limit (splits, bonus and rights issues, with any same-day cash dividend); other cash dividends are not added',
+  ohlc: false,
+};
 export const MARKETS = {
   AE: { venue: 'XDFM', suffix: '.AE', divisor: 1, listings: [
     ['EMAAR', 'Emaar Properties', 'Real Estate'], ['EMIRATESNBD', 'Emirates NBD', 'Financials'],
@@ -42,6 +52,13 @@ export const MARKETS = {
     ['NBB', 'National Bank of Bahrain', 'Financials'], ['BBK', 'Bank of Bahrain and Kuwait', 'Financials'],
     ['ALBH', 'Aluminium Bahrain (Alba)', 'Materials'], ['GFH', 'GFH Financial Group', 'Financials'],
     ['BISB', 'Bahrain Islamic Bank', 'Financials'],
+  ] },
+  OM: { venue: 'MSX', source: 'msx', listings: [
+    ['BKMB', 'Bank Muscat', 'Financials'], ['BKSB', 'Sohar International Bank', 'Financials'],
+    ['NBOB', 'National Bank of Oman', 'Financials'], ['BKDB', 'Bank Dhofar', 'Financials'],
+    ['OTEL', 'Oman Telecommunications (Omantel)', 'Telecommunications'], ['ORDS', 'Ooredoo Oman', 'Telecommunications'],
+    ['OQGN', 'OQ Gas Networks', 'Utilities'], ['OQEP', 'OQ Exploration and Production', 'Energy'],
+    ['ASCO', 'Asyad Shipping', 'Industrials'],
   ] },
 };
 
@@ -108,6 +125,57 @@ function tameWicks(row, jump) {
   return [day, open, high > top * (1 + jump) ? top : high, low < bottom * (1 - jump) ? bottom : low, close, volume];
 }
 
+// Muscat Stock Exchange company chart rows -> [[YYYY-MM-DD, close, volume], ...]. Intraday ticks
+// (a time after the date) and rows without a positive close are dropped; the last row of a day wins.
+export function msxRows(data) {
+  const byDay = new Map();
+  for (const row of Array.isArray(data) ? data : []) {
+    const date = String(row?.Date ?? '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    const close = Number(String(row.Value ?? '').replace(/,/g, ''));
+    if (!(Number.isFinite(close) && close > 0)) continue;
+    const volume = Number(String(row.Volume ?? '').replace(/,/g, ''));
+    byDay.set(date, [date, round(close), Number.isFinite(volume) && volume >= 0 && String(row.Volume ?? '') !== '' ? volume : null]);
+  }
+  return [...byDay.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+}
+
+// The Muscat Stock Exchange caps a session's move at 10% from the previous close, so a close-to-close
+// move clearly beyond it (one price tick and half a percent of slack) is a capital change: a split,
+// bonus issue or rights issue. Every earlier close is scaled by that ratio and volume by its inverse,
+// so the series is continuous. Cash dividends stay in the prices as traded. Rows are [date, close, volume].
+export function adjustCapitalChanges(rows, { limit = 0.1, tick = 0.001 } = {}) {
+  const out = rows.map((row) => [...row]);
+  const events = [];
+  let factor = 1;
+  for (let i = out.length - 1; i >= 0; i -= 1) {
+    const [, close, volume] = rows[i];
+    out[i] = [rows[i][0], round(close * factor), volume == null ? null : Math.round(volume / factor)];
+    if (i === 0) break;
+    const ratio = close / rows[i - 1][1];
+    if (Math.abs(ratio - 1) > limit + tick / rows[i - 1][1] + 0.005) {
+      factor *= ratio;
+      events.unshift({ day: rows[i][0], ratio: Math.round(ratio * 1e6) / 1e6 });
+    }
+  }
+  return { rows: out, events };
+}
+
+async function msxHistory(symbol) {
+  const url = `https://www.msx.om/company-chart-data.aspx?s=${encodeURIComponent(symbol)}`;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const response = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (value-lever market history)', referer: 'https://www.msx.om/' } });
+    if (response.status === 429 || response.status >= 500) { await sleep(5000 * (attempt + 1)); continue; }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const since = day(SINCE);
+    // Bad one-off prints are removed with the same spike rule as Yahoo (on a 6-column copy).
+    const closes = msxRows(await response.json()).filter(([date]) => date >= since);
+    const clean = dropSpikes(closes.map(([d, c, v]) => [d, c, c, c, c, v])).map(([d, , , , c, v]) => [d, c, v]);
+    return adjustCapitalChanges(clean).rows;
+  }
+  throw new Error('rate limited');
+}
+
 async function chart(symbol) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}`
     + `?period1=${SINCE}&period2=${Math.floor(Date.now() / 1000)}&interval=1d`;
@@ -133,9 +201,11 @@ async function main() {
   for (const [country, market] of Object.entries(MARKETS)) {
     for (const [symbol, name, sector] of market.listings) {
       const id = `${country.toLowerCase()}-${symbol}`;
+      const meta = market.source === 'msx' ? MSX : YAHOO;
       let rows;
       try {
-        rows = dropSpikes(toRows(await chart(symbol + market.suffix), market.divisor));
+        rows = market.source === 'msx' ? await msxHistory(symbol)
+          : dropSpikes(toRows(await chart(symbol + market.suffix), market.divisor));
         if (rows.length < MIN_ROWS) throw new Error(`only ${rows.length} sessions`);
         await writeFile(`${OUT}${id}.json`, JSON.stringify(rows));
       } catch (error) {
@@ -144,6 +214,7 @@ async function main() {
         if (!rows) continue;
       }
       instruments.push({ id, symbol, name, sector, country, venue: market.venue,
+        source: meta.source, adjustment: meta.adjustment, ohlc: meta.ohlc,
         first: rows[0][0], last: rows.at(-1)[0], count: rows.length });
       await sleep(400);
     }
@@ -152,11 +223,11 @@ async function main() {
   const keep = new Set(['catalog.json', ...instruments.map(({ id }) => `${id}.json`)]);
   for (const file of await readdir(OUT)) if (file.endsWith('.json') && !keep.has(file)) await rm(OUT + file);
   const catalog = {
-    source: 'https://finance.yahoo.com/',
-    provider: 'Yahoo Finance daily chart history',
-    version: 7,
+    source: 'https://finance.yahoo.com/ and https://www.msx.om/',
+    provider: 'Yahoo Finance daily chart history (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain); Muscat Stock Exchange (Oman)',
+    version: 8,
     updated: new Date().toISOString().slice(0, 10),
-    adjustment: 'Adjusted for dividends, splits and bonus shares',
+    adjustment: 'Per listing: see each instrument. Yahoo listings are dividend and split adjusted; Oman is split, bonus and rights adjusted',
     instruments,
   };
   await writeFile(`${OUT}catalog.json`, `${JSON.stringify(catalog, null, 1)}\n`);

@@ -1,6 +1,6 @@
 // Type-to-find matching for the command palette and the listing picker.
 import { TABS, LAB_VIEWS, QUANT_WORKSPACES, EXPLORERS, RESEARCH_TOPICS } from './routes.js';
-import { GCC_EQUITY_VENUES } from '../engine/gccMarket.js';
+import { GCC_EQUITY_VENUES, countrySearchText } from '../engine/gccMarket.js';
 
 const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -30,7 +30,6 @@ export function rankItems(items, query, { text, limit = Infinity }) {
     .map((x) => x.item);
 }
 
-const COUNTRY = { AE: 'United Arab Emirates UAE', SA: 'Saudi Arabia KSA', QA: 'Qatar', KW: 'Kuwait', BH: 'Bahrain' };
 const quant = { tab: 'portfolio', lab: 'quant' };
 
 // Commands: { id, group, label, hint, text (searched), target (navigation request) }.
@@ -45,8 +44,11 @@ export function buildCommands({ catalog } = {}) {
   }
   for (const x of catalog?.instruments ?? []) {
     const venue = GCC_EQUITY_VENUES[x.venue]?.name ?? x.venue;
-    out.push({ id: `listing:${x.id}`, group: 'GCC listings', label: `${x.symbol} · ${x.name}`, hint: `${venue} · chart`,
-      keywords: `${x.sector ?? ''} ${COUNTRY[x.country] ?? ''}`, target: { ...quant, workspace: 'explore', tool: 'charts', listing: x.id } });
+    // Close-only listings (Oman) have no candles for Charts, so they open in Market Replay.
+    const charts = x.ohlc !== false;
+    out.push({ id: `listing:${x.id}`, group: 'GCC listings', label: `${x.symbol} · ${x.name}`, hint: `${venue} · ${charts ? 'chart' : 'backtest'}`,
+      keywords: `${x.sector ?? ''} ${countrySearchText(x.country)}`,
+      target: charts ? { ...quant, workspace: 'explore', tool: 'charts', listing: x.id } : { ...quant, workspace: 'replay', replayListing: x.id } });
   }
   return out.map((c) => ({ ...c, text: `${c.label} ${c.group} ${c.hint} ${c.keywords ?? ''}` }));
 }
