@@ -1,3 +1,4 @@
+import { pressable } from './Dots.jsx';
 import React, { useEffect, useMemo, useState } from 'react';
 import { MARK_PERIODS, marketMarks, sinceLastVisit, visitSnapshot } from '../../engine/marks.js';
 import { money } from '../../engine/format.js';
@@ -30,7 +31,7 @@ export function MarketMarks({ marks, period, setPeriod, onOpen, compact = false 
     </div>
     <div className="table-wrap"><table className="data marks-table">
       <thead><tr><th>Sector</th><th className="num">Modelled EV</th><th>Moves with</th><th className="num">Peer move</th><th aria-label="Move bar" /><th className="num">Marked EV</th><th className="num">Change</th></tr></thead>
-      <tbody>{marks.rows.map((r) => <tr key={r.id} className={onOpen ? 'clickable' : ''} onClick={onOpen ? () => onOpen(r.id) : undefined} title={r.why}>
+      <tbody>{marks.rows.map((r) => <tr key={r.id} className={onOpen ? 'clickable' : ''} {...(onOpen ? pressable(() => onOpen(r.id)) : {})} title={r.why}>
         <td>{r.name}</td>
         <td className="num">{money(r.baseEv)}</td>
         <td className="marks-proxy">{r.proxies.length ? r.proxies.map((p) => <span key={p.id}>{SHORT[p.id] ?? p.label}{r.proxies.length > 1 && <> <span className={tone(p.change)}>{pct(p.change)}</span></>}</span>) : <span className="muted">no data</span>}</td>

@@ -9,7 +9,7 @@
 //   POST /api/memo      {sector, levers}   -> board memo (text/markdown)
 import { CASE_BACKEND_ORIGIN } from '../src/config/caseBackend.js';
 import http from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, realpath, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SECTORS, getSector, evaluate, bridge, tornado, leverage, buildMemo, sanitize } from '../src/engine/index.js';
@@ -27,7 +27,7 @@ export const SECURITY_HEADERS = {
   'cross-origin-opener-policy': 'same-origin',
   'cross-origin-resource-policy': 'same-origin',
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
-  'content-security-policy': `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' ${CASE_BACKEND_ORIGIN}; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'`,
+  'content-security-policy': `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' ${CASE_BACKEND_ORIGIN}; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'`,
 };
 
 const json = (res, code, body) => {
@@ -45,8 +45,12 @@ function readBody(req) {
       chunks.push(c);
     });
     req.on('end', () => {
-      try { ok(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}); }
-      catch { fail(Object.assign(new Error('Invalid JSON'), { status: 400 })); }
+      let body;
+      try { body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}; }
+      catch { fail(Object.assign(new Error('Invalid JSON'), { status: 400 })); return; }
+      // Every route reads named fields, so the body must be a plain object (not null, an array or a scalar).
+      if (body === null || typeof body !== 'object' || Array.isArray(body)) { fail(Object.assign(new Error('The request body must be a JSON object'), { status: 400 })); return; }
+      ok(body);
     });
     req.on('error', fail);
   });
@@ -85,15 +89,31 @@ async function api(req, res, path) {
   }
 }
 
+/**
+ * The real file to serve for a decoded URL path, or null. The path is resolved through symlinks and
+ * must still be inside root, so neither "../" nor a link placed in the site folder can reach other files.
+ */
+export async function staticPath(root, decoded) {
+  const rel = normalize(decoded).replace(/^([/\\])+/, '');
+  try {
+    const base = await realpath(root);
+    let file = await realpath(join(base, rel || 'index.html'));
+    if ((await stat(file)).isDirectory()) file = await realpath(join(file, 'index.html'));
+    const inside = file.startsWith(base + sep);
+    return inside && (await stat(file)).isFile() ? file : null;
+  } catch { return null; }
+}
+
 async function staticFile(res, path) {
   let decoded;
   try { decoded = decodeURIComponent(path); } catch { return json(res, 400, { error: 'Bad request' }); }
   if (decoded.includes('\0')) return json(res, 400, { error: 'Bad request' });
   const rel = normalize(decoded).replace(/^([/\\])+/, '');
-  let file = join(ROOT, rel || 'index.html');
-  if (file !== ROOT && !file.startsWith(ROOT + sep)) return json(res, 403, { error: 'Forbidden' });
+  const lexical = join(ROOT, rel || 'index.html');
+  if (lexical !== ROOT && !lexical.startsWith(ROOT + sep)) return json(res, 403, { error: 'Forbidden' });
   try {
-    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    const file = await staticPath(ROOT, decoded);
+    if (!file) throw new Error('not found');
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
     res.end(body);
@@ -128,5 +148,7 @@ export function createServer() {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 8787;
-  createServer().listen(port, () => console.log(`Value Lever Simulator on http://localhost:${port}  (API at /api/sectors)`));
+  // This computer only by default; set HOST=0.0.0.0 to serve other machines (for example on a hosting platform).
+  const host = process.env.HOST || '127.0.0.1';
+  createServer().listen(port, host, () => console.log(`Value Lever Simulator on http://${host === '0.0.0.0' ? 'localhost' : host}:${port}  (API at /api/sectors)`));
 }

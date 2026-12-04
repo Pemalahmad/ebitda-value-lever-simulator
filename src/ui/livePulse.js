@@ -20,7 +20,8 @@ export function useLivePulse(initial, intervalMs = 60_000) {
           ? { pulse: next, checkedAt: Date.now(), changed: changedMarkets(cur.pulse, next), changedAt: Date.now(), status: 'live' }
           : { ...cur, checkedAt: Date.now(), status: 'live' }));
       } catch {
-        if (active) setState((cur) => ({ ...cur, checkedAt: Date.now(), status: cur.status === 'live' ? 'live' : 'offline' }));
+        // A failed check is not a check: keep the time of the last success and say the feed is offline.
+        if (active) setState((cur) => ({ ...cur, status: 'offline' }));
       }
     };
     check();

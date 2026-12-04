@@ -60,9 +60,18 @@ export function Segmented({ value, onChange, options, label }) {
 
 export function FolderTabs({ tabs, value, onChange, right }) {
   return (
-    <div className="folder-tabs" role="tablist">
+    <div className="folder-tabs" role="tablist" onKeyDown={(event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      const all = [...event.currentTarget.querySelectorAll('[role="tab"]')];
+      const at = all.indexOf(document.activeElement);
+      if (!step || at < 0) return;
+      event.preventDefault();
+      const next = all[(at + step + all.length) % all.length];
+      next.focus();
+      next.click();
+    }}>
       {tabs.map((t) => (
-        <button key={t.id} type="button" role="tab" aria-selected={value === t.id} className={value === t.id ? 'on' : ''} onClick={() => onChange(t.id)}>
+        <button key={t.id} type="button" role="tab" tabIndex={value === t.id ? 0 : -1} aria-selected={value === t.id} className={value === t.id ? 'on' : ''} onClick={() => onChange(t.id)}>
           {t.label}{t.count != null && <span>{t.count}</span>}
         </button>
       ))}
@@ -174,7 +183,7 @@ export function DotRows({ rows, valueWidth = 92, onRow }) {
   return (
     <div className="dot-rows" style={{ '--vw': `${valueWidth}px` }}>
       {rows.map((r) => (
-        <div key={r.id ?? r.label} className={`dot-row ${onRow ? 'clickable' : ''} ${r.dim ? 'dim' : ''}`} onClick={onRow ? () => onRow(r) : undefined} title={r.title ?? r.label}>
+        <div key={r.id ?? r.label} className={`dot-row ${onRow ? 'clickable' : ''} ${r.dim ? 'dim' : ''}`} {...(onRow ? pressable(() => onRow(r)) : {})} title={r.title ?? r.label}>
           <span className="dr-label">{r.label}</span>
           <DotTrack from={r.from ?? 0} to={r.to} tone={r.tone} marker={r.marker} slots={r.slots} />
           <span className={`dr-value ${r.tone === 'pos' || r.tone === 'neg' ? r.tone : ''}`}>{r.value}</span>
@@ -224,6 +233,17 @@ export function DotColumns({ cols, format, rows = 12 }) {
 }
 
 // Severity / status dot.
+/** Props that make a clickable row usable from the keyboard: focusable, and Enter or Space activates it. */
+export const pressable = (action) => ({
+  tabIndex: 0,
+  onClick: action,
+  onKeyDown: (event) => {
+    if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    action(event);
+  },
+});
+
 export const Dot = ({ tone }) => <i className={`sdot ${tone}`} aria-hidden="true" />;
 
 // Vertical waterfall for any bridge { start, end, steps }. Movements are filled with a dot texture,

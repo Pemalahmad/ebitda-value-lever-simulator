@@ -103,7 +103,7 @@ export function logicChecks({ bySector = {}, plays = {}, official, pulse, tracke
     add('Live market', 'Price series are in date order', !unsorted.length, unsorted.map((m) => m.label).join(', ') || `${pulse.markets.length} series.`);
     const nan = pulse.markets.filter((m) => m.series.some(([, v]) => !Number.isFinite(v)));
     add('Live market', 'No missing prices inside a series', !nan.length, nan.map((m) => m.label).join(', ') || 'All values numeric.');
-    const stale = pulse.markets.filter((m) => now - Date.parse(m.series.at(-1)[0]) > 4 * 864e5);
+    const stale = pulse.markets.filter((m) => !m.series.length || now - Date.parse(m.series.at(-1)[0]) > 4 * 864e5);
     add('Live market', 'Every market updated in the last 4 days', !stale.length, stale.length ? `Stale: ${stale.map((m) => m.label).join(', ')}` : 'All fresh.', 'warn');
     const down = pulse.sources.filter((s) => !s.ok);
     add('Live market', 'All sources returned data on the last refresh', !down.length, down.length ? `Fell back: ${down.map((s) => s.name).join(', ')}` : `${pulse.sources.length} sources live.`, 'warn');
@@ -115,7 +115,7 @@ export function logicChecks({ bySector = {}, plays = {}, official, pulse, tracke
 export function dataGaps({ official, pulse, aggregate, bySector = {}, intercompany = [] } = {}) {
   const gaps = [];
   const add = (area, item, why, fix, impact = 'medium') => gaps.push({ area, item, why, fix, impact });
-  if (!aggregate) add('Market tracker', 'Deal-level DLD transactions', 'Without monthly transactions the market rolling 12 months, price-per-m² trends and community momentum fall back to annual totals.', 'Download the DLD Transactions CSV and run scripts/ingest-dld.mjs, or load it in the import lab.', 'high');
+  if (!aggregate) add('Market tracker', 'Deal-level DLD transactions', 'Without monthly transactions the market rolling 12 months, price-per-m² trends and community momentum fall back to annual totals.', 'Download the DLD Transactions CSV and load it in the DLD import lab at the bottom of Market Tracker. (To bundle it with the site, run scripts/ingest-dld.mjs.)', 'high');
   if (official && official.periods.length < 4) add('Market tracker', 'Quarterly official releases', 'Only partial periods exist for the current year, so quarter-on-quarter variance cannot be bridged.', 'Add each DLD quarterly release (value and transactions) with its source.', 'medium');
   if (pulse) {
     const monthly = pulse.markets.filter((m) => m.interval === '1mo');

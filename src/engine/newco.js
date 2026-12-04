@@ -54,7 +54,9 @@ export function newcoPlan(input, years = 5) {
     const ebitda = revenue - cogs - opexTotal;
     const maint = revenue * p.maintPct / 100;
     const capex = (y === 1 ? setup : 0) + maint;
-    const da = setup / p.life + rows.reduce((a, r) => a + r.maint, maint) / p.life;
+    // Straight line per vintage: each year's capex is depreciated over `life` years from the year it is spent, then stops.
+    const vintages = [...rows.map((r) => r.capex), capex];
+    const da = vintages.reduce((a, spent, k) => a + (y - (k + 1) < p.life ? spent / p.life : 0), 0);
     const ebit = ebitda - da;
     const tax = Math.max(0, ebit - TAX_FREE) * UAE_CORPORATE_TAX;
     const wc = (revenue * p.debtorDays + cogs * p.stockDays - (cogs + opexTotal - staff) * p.creditorDays) / 365;

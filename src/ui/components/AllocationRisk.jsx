@@ -154,7 +154,7 @@ function ScenarioDetail({ result, option, scenario, index }) {
 
 export function AllocationRisk({ view, result, error, allocation, setAllocation, scenario, setScenario, measure, setMeasure }) {
   if (!result) return <div className="lab-invalid"><p role="alert">{error}</p><button type="button" className="ghost"
-    onClick={() => document.getElementById('pl-investment')?.scrollIntoView({ block: 'start' })}>Edit proposal assumptions</button></div>;
+    onClick={() => document.getElementById('pl-investment')?.scrollIntoView({ block: 'start' })}>Edit in GCC investment review</button></div>;
   const option = result.options.find(({ id }) => id === allocation) ?? result.options.find(({ id }) => id === result.recommendation);
   const scenarios = result.inputs.scenarios;
   const index = scenarios.findIndex(({ id }) => id === scenario);

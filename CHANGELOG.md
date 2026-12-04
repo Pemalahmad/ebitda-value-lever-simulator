@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.32.0 (2026-12-04): Strategy overview, simpler navigation and a whole-code review
+
+**New**
+
+- **Overview tab, and the app opens on it.** One page reads the whole plan: what to do next, where each of seven stages stands (market, evidence, entry, value plan, 100-day execution, portfolio, chart timing) with live figures, and how the stages connect. The connections come from the data: a market signal reaches a business through the listed peer used to mark it, a deal through the sector its headline names, a value plan through its share of portfolio value and the state of its 100-day plan.
+- **Quant Lab is its own tab** instead of a view inside Portfolio Lab, and it keeps your listing, timeframe, indicators and imported files while you visit other tabs.
+- **Next step on every tab:** a link to the following stage and back to the overview. The logo also returns to the overview.
+- **Checks link to their fix:** each group of checks opens the tab (and section) it is about.
+
+**Easier to use**
+
+- One name per page ("Live market"), plain-language chart layers ("Liquidity pools", "Smart-money structure (SMC)", "Weekly sweep + change in state of delivery (CISD)") with a glossary beside the setup rules, and "+10%" instead of "Play" on next best moves.
+- The top tabs and folder tabs work with the arrow keys; clickable table rows work from the keyboard.
+- The review calendar is built from today's date instead of being fixed on November 2026; Live Market says when the feed is offline and when it last answered.
+- Market Entry's readiness and timeline cards follow the Business and Zone you choose.
+
+**Fixed (from a review of the engine, interface, server and data scripts)**
+
+- **Backtests:** the order-block retest test no longer drops trades by looking at the fill bar's own close, which had removed only losing trades and flattered the result. Signal-board training scores no longer use prices from the holdout period.
+- **Deal and fund sizes:** "1,200 million" is read as 1,200, not 1.2. A bond or sukuk sale is a raise, raising a stake is a buy, unrelated fund stories that share a weekday or a Title Case word are no longer merged, and the pronoun "us" is not the United States.
+- **Models:** the lever bridge always reconciles exactly; a new company's assets stop depreciating at the end of their life; DLD files over 150,000 rows no longer overflow.
+- **Links and state:** lever values in a link are clamped to their range and unknown parameters dropped; opening the landing page no longer discards a scenario; a link pasted into an open tab is followed; a failed view shows a message instead of a blank app; a committee invitation survives a failed first connection; alert rules can be changed when the browser blocks storage.
+- **Data refresh:** an unconfirmed jump on the latest Muscat session is held back instead of rescaling a listing's whole history; malformed prices and dates are rejected; a refresh that comes back unadjusted, shorter or truncated keeps the previous file; fetches time out, and files and catalog are written together so a slow upstream cannot block deploys. A feed with an invalid character code no longer drops the whole feed.
+- **Server:** static files are confined through symlinks, a JSON body that is not an object returns 400, the policy forbids frames, and `npm start` listens on this computer only unless `HOST` is set.
+- Also: headline alert words such as "e&" match, an empty price series no longer throws, a plan with an unlinked initiative re-imports from its own CSV, leap-day windows keep 28 February, and an EMA re-seeds after a gap.
+
 ## 1.31.0 (2026-12-04): Quant Lab built around charts and indicators
 
 - **Charts & signals is now the first Quant Lab workspace** (it was one of the Explorers), and ⌘K opens listings there.

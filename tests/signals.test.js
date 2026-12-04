@@ -77,7 +77,10 @@ test('composite backtest goes long at a score threshold the next session, pays c
 test('hit rate also reports the training calls before the split', () => {
   const bars = Array.from({ length: 100 }, (_, i) => bar(i, 100 + i));
   const r = hitRate(bars, bars.map(() => 1), { horizon: 5, split: 0.5 });
-  assert.equal(r.train.calls, r.all.calls - r.holdout.calls);
+  // Calls on bars 45–49 are scored with holdout prices, so they are in neither group.
+  assert.equal(r.train.calls, 45);
+  assert.equal(r.holdout.calls, 45);
+  assert.equal(r.all.calls, 95);
   assert.equal(r.train.rate, 1);
 });
 

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { aggregate, DLD_COLUMNS, normalise, parseCsv } from '../../engine/market.js';
 import { Source } from './Source.jsx';
+import { releaseMonths } from '../calendar.js';
 
 const n0 = (value) => Math.round(value).toLocaleString('en-US');
 const bn = (value) => `AED ${value.toLocaleString('en-US', { maximumFractionDigits: 1 })}bn`;
@@ -13,41 +14,6 @@ export const MARKET_CASES = [
   { id: 'liquidity', title: 'Liquidity stress', factor: 0.75, volume: 0.76, investors: 0.85, tone: '#a76b00', signal: 'Capital availability tightens', posture: 'Escalate funding, collections and covenant review.' },
 ];
 
-const RELEASE_MONTHS = [
-  {
-    label: 'October 2026',
-    days: 31,
-    start: 4,
-    events: [
-      { day: 1, kind: 'source', title: 'Nine-month market tally', owner: 'Market intelligence', status: 'Published', note: 'Validate the media tally against DLD data and retain the source note.' },
-      { day: 12, kind: 'review', title: 'Annual review source check', owner: 'Data governance', status: 'Complete', note: 'Confirm definitions for value, transactions and active investors.' },
-      { day: 26, kind: 'decision', title: 'Scenario calibration', owner: 'Strategy', status: 'Complete', note: 'Refresh the five working cases before the next investment review.' },
-    ],
-  },
-  {
-    label: 'November 2026',
-    days: 30,
-    start: 0,
-    events: [
-      { day: 3, kind: 'source', title: 'Monthly transaction extract', owner: 'Market intelligence', status: 'Complete', note: 'Load the latest DLD extract and reconcile the published total.' },
-      { day: 10, kind: 'review', title: 'Evidence validation', owner: 'Data governance', status: 'Complete', note: 'Clear source, scope and partial-period labels through SOP gate one.' },
-      { day: 17, kind: 'model', title: 'Scenario refresh', owner: 'Strategy', status: 'In review', note: 'Update downside and liquidity cases using current volume signals.' },
-      { day: 24, kind: 'decision', title: 'Decision review', owner: 'Business owner', status: 'Next', note: 'Select the working case, record the action and assign an owner.' },
-      { day: 30, kind: 'record', title: 'Board memo cut-off', owner: 'PMO', status: 'Planned', note: 'Lock the evidence pack and schedule the next review date.' },
-    ],
-  },
-  {
-    label: 'December 2026',
-    days: 31,
-    start: 2,
-    events: [
-      { day: 2, kind: 'source', title: 'Monthly transaction extract', owner: 'Market intelligence', status: 'Planned', note: 'Run the local import and compare volume against November.' },
-      { day: 9, kind: 'review', title: 'Community momentum review', owner: 'Research', status: 'Planned', note: 'Inspect price movement only where the minimum deal threshold is met.' },
-      { day: 16, kind: 'model', title: 'Year-end case refresh', owner: 'Strategy', status: 'Planned', note: 'Rebase the scenario deck ahead of the preliminary annual release.' },
-    ],
-  },
-];
-
 const FIELD_CHECKS = [
   ['date', 'Transaction date'],
   ['type', 'Transaction type'],
@@ -58,7 +24,9 @@ const FIELD_CHECKS = [
 ];
 
 export function ReleaseCalendar() {
-  const [monthIndex, setMonthIndex] = useState(1);
+  // Built once per visit from today's date, so the calendar never opens on a month that has passed.
+  const { months: RELEASE_MONTHS, open } = useMemo(() => releaseMonths(new Date()), []);
+  const [monthIndex, setMonthIndex] = useState(open);
   const month = RELEASE_MONTHS[monthIndex];
   const [selectedDay, setSelectedDay] = useState(month.events.find((event) => event.status === 'Next')?.day ?? month.events[0].day);
   const selected = month.events.find((event) => event.day === selectedDay) ?? month.events[0];
@@ -178,7 +146,7 @@ export function ImportLab({ onImport, bundledAggregate }) {
         <i>{state.status === 'scanning' ? `${state.progress}%` : state.status === 'ready' ? 'Replace file' : 'Browse file'}</i>
       </label>
       <div className="field-inspector">
-        <div className="field-tabs"><b>Fields</b><span>Quality</span><span>Run</span></div>
+        <div className="field-tabs"><b>Required fields</b></div>
         {state.error && <p className="import-error">{state.error}</p>}
         {state.fields.length > 0 ? <ul>{state.fields.map((field) => <li key={field.key}><span>{field.found ? '✓' : '!'}</span><div><b>{field.label}</b><small>{field.source}</small></div></li>)}</ul> : <p className="import-empty">Required DLD fields appear here as the file is mapped.</p>}
       </div>
@@ -189,9 +157,9 @@ export function ImportLab({ onImport, bundledAggregate }) {
 
 export function MobileCommandDock() {
   const items = [
-    ['Pulse', 'market-pulse'],
-    ['Charts', 'market-history'],
-    ['Cases', 'market-scenarios'],
+    ['Overview', 'market-pulse'],
+    ['History', 'market-history'],
+    ['Scenarios', 'market-scenarios'],
     ['SOP', 'market-sop'],
     ['Import', 'market-import'],
   ];

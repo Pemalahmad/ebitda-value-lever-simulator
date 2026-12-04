@@ -1,7 +1,10 @@
 # User guide: from market signal to a board memo
 
-The app has five tabs that share one layout: a page header, numbered sections and a contents bar. The
-**Checks** button in the top bar is available everywhere.
+The app opens on the **Overview**: where each stage of the plan stands, how the stages connect and what to
+do next. Start there, open the stage it sends you to, and use the **Next step** link at the bottom of each
+tab to move on, or **Back to overview** to see everything together. The seven tabs share one layout: a page
+header, numbered sections and a contents bar. The **Checks** button in the top bar is available everywhere,
+and each group of checks links to the tab that fixes it.
 
 ## 1. Live Market: what moved
 
@@ -44,7 +47,7 @@ The app has five tabs that share one layout: a page header, numbered sections an
 1. Choose the business in the header, then move levers on the left (double-click to reset), or start from
    a scenario preset.
 2. **Value at stake:** pick EBITDA, EV, value created or cash to redraw the five-year path. Press
-   **Play** on a next best move to apply it.
+   **+10%** on a next best move to move that lever 10% of its baseline in the helpful direction.
 3. **Variance bridge:** read the waterfall by lever or by P&L line, and the **KPIs to watch** beside it.
 4. **Rolling 12 months:** see when the plan shows up in trailing results.
 5. **Sensitivity:** choose ±5%, ±10% or ±20% and click a driver for its share of risk, elasticity and
@@ -70,7 +73,7 @@ The app has five tabs that share one layout: a page header, numbered sections an
 
 ## Quant Lab
 
-Open **Portfolio Lab → Quant Lab**. It opens on **Charts & signals**.
+Open the **Quant Lab** tab. It opens on **Charts & signals**, and keeps your listing and settings while you visit other tabs.
 
 1. **Read the chart.** Pick a **Market** and a **Listing**, switch between 1D, 1W and 1M, and zoom or drag. Under **On the chart**, tick what to draw: EMA 20 / 50 / 200, Bollinger bands, Supertrend, the composite's buy and sell flips, volume profile, liquidity, key levels and the smart-money overlays. **Lower indicator pane** switches between RSI, MACD, Stochastic, ADX and on-balance volume.
 2. **Read the signal board** under the chart. Each of the ten indicators shows its reading and its call today (hover a name for its rule). **Composite now** combines them, balanced across the five families. The **holdout hit rate** column shows how often each call was right on later bars it was not fitted to; compare it with the **always-buy baseline** in the summary, because in a rising stock every bullish reading looks right.

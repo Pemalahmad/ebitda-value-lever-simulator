@@ -93,7 +93,7 @@ function ValueAtStake({ sector, levers, e, onNudge }) {
           <Card>
             <CardHead title="Next best moves" sub="A further 10% on each lever, by value created" />
             <ul className="movers">{lev.map((x) => (
-              <li key={x.id}><span className="mv-name">{x.label}<small>{x.owner}</small></span><span className={`mv-val ${toneOf(x.valueGain)}`}>{signed(x.valueGain)}</span><button type="button" className="play" onClick={() => onNudge(x.id)}>Play</button></li>
+              <li key={x.id}><span className="mv-name">{x.label}<small>{x.owner}</small></span><span className={`mv-val ${toneOf(x.valueGain)}`}>{signed(x.valueGain)}</span><button type="button" className="play" onClick={() => onNudge(x.id)} title={`Move ${x.label} 10% of its baseline in the helpful direction`} aria-label={`Move ${x.label} 10% in the helpful direction`}>+10%</button></li>
             ))}</ul>
           </Card>
         </div>
@@ -105,7 +105,11 @@ function ValueAtStake({ sector, levers, e, onNudge }) {
 function Drivers({ sector, levers, e, onNudge }) {
   const [view, setView] = useState('next');
   const [by, setBy] = useState('lever');
-  const br = useMemo(() => (by === 'lever' ? bridge(sector, levers) : lineBridge(sector, levers)), [sector, levers, by]);
+  // The engine keeps even a tiny interaction step so the bridge sums exactly; a step under AED 0.05m would draw as an empty bar.
+  const br = useMemo(() => {
+    const full = by === 'lever' ? bridge(sector, levers) : lineBridge(sector, levers);
+    return { ...full, steps: full.steps.filter((s) => s.id !== '_interaction' || Math.abs(s.delta) >= 0.05) };
+  }, [sector, levers, by]);
   const lev = useMemo(() => leverage(sector, levers), [sector, levers]);
   const tor = useMemo(() => tornado(sector, levers), [sector, levers]);
   const g = useMemo(() => grid(sector, levers, tor[0].id, tor[1].id), [sector, levers, tor]);
@@ -121,7 +125,7 @@ function Drivers({ sector, levers, e, onNudge }) {
       <FolderTabs value={view} onChange={setView} tabs={[{ id: 'next', label: 'Where to play next', count: lev.filter((x) => !x.atLimit).length }, { id: 'pl', label: 'P&L variance' }, { id: 'grid', label: 'Two-way sensitivity' }]} />
       <Card className="folder-body">
         {view === 'next' && <div className="table-wrap"><table className="data"><thead><tr><th>#</th><th>Lever</th><th className="r">EBITDA</th><th className="r">Value created</th><th className="r">Cost</th><th className="r">Payback</th><th>Owner</th><th /></tr></thead>
-          <tbody>{lev.map((x, i) => <tr key={x.id} className={x.atLimit ? 'dim' : ''}><td className="muted">#{i + 1}</td><td>{x.label}</td><td className="r"><Pill value={x.gain}>{signed(x.gain)}</Pill></td><td className={`r ${toneOf(x.valueGain)}`}>{signed(x.valueGain)}</td><td className="r">{money(x.cost)}</td><td className="r">{x.gain > 0 ? months((x.cost / x.gain) * 12) : x.cashGain > 0 ? 'cash only' : '—'}</td><td className="muted">{x.owner}</td><td><button className="play" disabled={x.atLimit} onClick={() => onNudge(x.id)}>{x.atLimit ? 'At limit' : 'Play'}</button></td></tr>)}</tbody></table></div>}
+          <tbody>{lev.map((x, i) => <tr key={x.id} className={x.atLimit ? 'dim' : ''}><td className="muted">#{i + 1}</td><td>{x.label}</td><td className="r"><Pill value={x.gain}>{signed(x.gain)}</Pill></td><td className={`r ${toneOf(x.valueGain)}`}>{signed(x.valueGain)}</td><td className="r">{money(x.cost)}</td><td className="r">{x.gain > 0 ? months((x.cost / x.gain) * 12) : x.cashGain > 0 ? 'cash only' : '—'}</td><td className="muted">{x.owner}</td><td><button type="button" className="play" disabled={x.atLimit} onClick={() => onNudge(x.id)} title={`Move ${x.label} 10% of its baseline in the helpful direction`} aria-label={x.atLimit ? `${x.label} is at its limit` : `Move ${x.label} 10% in the helpful direction`}>{x.atLimit ? 'At limit' : '+10%'}</button></td></tr>)}</tbody></table></div>}
         {view === 'pl' && <div className="table-wrap"><table className="data"><thead><tr><th>Line</th><th className="r">Baseline</th><th className="r">Scenario</th><th className="r">Variance</th><th className="r">Variance %</th></tr></thead>
           <tbody>{e.cmp.base.lines.map((l, i) => { const s2 = e.cmp.scn.lines[i].value; const d = s2 - l.value; return <tr key={l.label}><td>{l.label}</td><td className="r">{money(l.value)}</td><td className="r">{money(s2)}</td><td className="r">{Math.abs(d) < 0.05 ? '—' : <Pill value={d}>{signed(d)}</Pill>}</td><td className="r muted">{Math.abs(d) < 0.05 ? '—' : pct(d / Math.abs(l.value), { sign: true })}</td></tr>; })}
             <tr className="total"><td>EBITDA</td><td className="r">{money(e.cmp.base.ebitda)}</td><td className="r">{money(e.cmp.scn.ebitda)}</td><td className="r"><Pill value={e.cmp.dEbitda}>{signed(e.cmp.dEbitda)}</Pill></td><td className="r">{pct(e.cmp.dEbitdaPct, { sign: true })}</td></tr></tbody></table></div>}
@@ -233,7 +237,7 @@ function Scorecard({ e }) {
         {persp.map((x) => {
           const on = x.items.filter((k) => k.status === 'green').length;
           return (
-            <SpotCard key={x.name} className={`persp ${p === x.name ? 'on' : ''}`} role="button" tabIndex={0} onClick={() => setP(p === x.name ? 'all' : x.name)} onKeyDown={(ev) => ev.key === 'Enter' && setP(p === x.name ? 'all' : x.name)}>
+            <SpotCard key={x.name} className={`persp ${p === x.name ? 'on' : ''}`} role="button" tabIndex={0} aria-pressed={p === x.name} onClick={() => setP(p === x.name ? 'all' : x.name)} onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setP(p === x.name ? 'all' : x.name); } }}>
               <DotRing value={on / x.items.length} label={`${on}/${x.items.length}`} sub="on target" size={112} n={36} tone={x.status === 'green' ? 'pos' : x.status === 'amber' ? 'amber' : 'neg'} />
               <div><h4><Dot tone={x.status} /> {x.name}</h4><p>{OBJECTIVES[x.name]}</p></div>
             </SpotCard>
@@ -253,7 +257,7 @@ function Scorecard({ e }) {
 
 function Case({ sector, e }) {
   const bc = e.bc;
-  if (!bc.initiatives.length) return <Section id="vp-case" n={6} title="Business case" sub="Move a lever to turn it into an initiative with a business case."><Card className="empty-card">No initiatives yet. Move a lever on the left or press Play on a next best move.</Card></Section>;
+  if (!bc.initiatives.length) return <Section id="vp-case" n={6} title="Business case" sub="Move a lever to turn it into an initiative with a business case."><Card className="empty-card">No initiatives yet. Move a lever in the Operational levers panel, or press +10% on a next best move.</Card></Section>;
   return (
     <Section id="vp-case" n={6} title="Business case" sub={`Five years, after ${pct(UAE_CORPORATE_TAX, { dp: 0 })} UAE corporate tax, discounted at ${pct(bc.wacc)}.`}>
       <Card>

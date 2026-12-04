@@ -62,14 +62,16 @@ function stats(trades) {
 }
 
 // Candidate signals per family: { k (confirmation bar), side, stop, entryIndex, entry? }.
-function signals(bars, ctx, htf) {
+export function setupCandidates(bars, ctx, htf) {
   const out = { cisd: [], obRetest: [], sweepReversal: [] };
   for (const s of htfSweepCisd(bars, htf)) {
     out.cisd.push({ k: s.cisdIndex, side: s.side === 'bull' ? 'long' : 'short', stop: s.sweepExtreme, entryIndex: s.cisdIndex + 1 });
   }
   for (const e of ctx.events.filter((x) => x.kind === 'BOS')) {
     const block = ctx.blocks.find((b) => b.known === e.index && b.side === e.side);
-    if (!block || block.mitigated == null || (block.invalidated != null && block.invalidated <= block.mitigated)) continue;
+    // A block broken on an earlier bar is skipped. One broken by the fill bar's own close is still traded: that close is
+    // not known at the fill, and dropping those retests would remove only losing trades.
+    if (!block || block.mitigated == null || (block.invalidated != null && block.invalidated < block.mitigated)) continue;
     const long = e.side === 'bull';
     const k = block.mitigated;
     const edge = long ? block.top : block.bottom;
@@ -91,7 +93,7 @@ export function runSetups(bars, { costBps = 8, slippageBps = 5, split = .65, htf
   if (bars.length < MIN_BARS) return empty();
   const ctx = chartContext(bars);
   const holdoutStart = Math.floor(split * bars.length);
-  const all = signals(bars, ctx, htf);
+  const all = setupCandidates(bars, ctx, htf);
   return SETUP_FAMILIES.map(([family]) => {
     const trades = [];
     let freeFrom = 0;

@@ -115,7 +115,9 @@ export const scoreVotes = (scores, threshold = 0.2) => scores.map((s) => (s >= t
 
 /**
  * How often a call was right: a buy (sell) on bar i is a hit when close[i + horizon] is above (below) close[i].
- * Neutral bars are not calls. `train` counts calls before bar floor(n × split), `holdout` from it on.
+ * Neutral bars are not calls. `holdout` counts calls from bar floor(n × split) on. `train` counts calls whose outcome is
+ * also known before that bar (i + horizon < split), so no training score uses a holdout price; calls in between count
+ * only in `all`.
  */
 export function hitRate(bars, votes, { horizon = 10, split = 0.65 } = {}) {
   const start = Math.floor(bars.length * split);
@@ -127,7 +129,8 @@ export function hitRate(bars, votes, { horizon = 10, split = 0.65 } = {}) {
     const v = votes[i];
     if (!v) continue;
     const hit = sign(bars[i + horizon].close - bars[i].close) === v;
-    for (const t of [all, i >= start ? holdout : train]) { t.calls += 1; if (hit) t.hits += 1; }
+    const groups = i >= start ? [all, holdout] : i + horizon < start ? [all, train] : [all];
+    for (const t of groups) { t.calls += 1; if (hit) t.hits += 1; }
   }
   for (const t of [all, train, holdout]) t.rate = t.calls ? t.hits / t.calls : null;
   return { all, train, holdout, horizon };

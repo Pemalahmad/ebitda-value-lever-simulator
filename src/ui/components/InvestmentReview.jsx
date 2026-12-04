@@ -85,7 +85,7 @@ export function InvestmentReview({ state, setState, review, onExploreRisk }) {
     } catch (error) { note(error.message, true); }
   };
 
-  return <Section id="pl-investment" title="GCC investment review"
+  return <Section id="pl-investment" n={6} title="GCC investment review"
     sub="Compare allocation sizes under one set of stresses, then collect independent assessments before discussion.">
     <div className="invest-stack">
       <Card>

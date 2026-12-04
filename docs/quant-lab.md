@@ -1,6 +1,6 @@
 # Quant Lab
 
-Open **Portfolio Lab → Quant Lab**. It opens on **Charts & signals**: the trading chart, ten indicators and the signal board that scores them. Market Replay and Strategy research backtest the same bundled GCC history; Explorers use reproducible seeds.
+Open the **Quant Lab** tab. It opens on **Charts & signals**: the trading chart, ten indicators and the signal board that scores them. Market Replay and Strategy research backtest the same bundled GCC history; Explorers use reproducible seeds.
 
 ## GCC Market Replay
 

@@ -30,12 +30,12 @@ export function rankItems(items, query, { text, limit = Infinity }) {
     .map((x) => x.item);
 }
 
-const quant = { tab: 'portfolio', lab: 'quant' };
+const quant = { tab: 'quant' };
 
 // Commands: { id, group, label, hint, text (searched), target (navigation request) }.
 export function buildCommands({ catalog } = {}) {
   const out = [];
-  for (const t of TABS) out.push({ id: `tab:${t.id}`, group: 'Go to', label: t.label, hint: 'Tab', target: { tab: t.id } });
+  for (const t of TABS) out.push({ id: `tab:${t.id}`, group: 'Go to', label: t.label, hint: 'Tab', keywords: t.keywords, target: { tab: t.id } });
   for (const [id, label] of LAB_VIEWS) out.push({ id: `lab:${id}`, group: 'Portfolio Lab', label, hint: 'Portfolio Lab', target: { tab: 'portfolio', lab: id } });
   for (const [id, label] of QUANT_WORKSPACES) out.push({ id: `quant:${id}`, group: 'Quant Lab', label, hint: 'Quant Lab', target: { ...quant, workspace: id } });
   for (const [id, label] of EXPLORERS) out.push({ id: `explorer:${id}`, group: 'Explorers', label, hint: 'Quant Lab explorer', target: { ...quant, workspace: 'explore', tool: id } });

@@ -142,7 +142,8 @@ export function evaluateAlerts(rules, { pulse, rows = [] }) {
         return { reading, hits: Math.abs(mk.change * 100) >= r.minPct ? [{ key: `p-${r.period}`, kind: 'portfolio', title: reading }] : [] };
       }
       case 'headline': {
-        const re = new RegExp(`\\b(${wordList(r.words).map(escape).join('|')})\\b`, 'i');
+        // Lookarounds, not \\b: a word boundary never matches beside a symbol, so "e&" or "AI+" could not be found.
+        const re = new RegExp(`(?<![a-z0-9])(${wordList(r.words).map(escape).join('|')})(?![a-z0-9])`, 'i');
         const recent = pulse.news.filter((x) => { const age = now - Date.parse(x.published); return age >= 0 && age <= WINDOW_DAYS.headlines * DAY; });
         const hits = recent.filter((x) => re.test(x.title)).map((x) => ({ key: x.link, kind: 'headline', link: x.link, title: x.title, detail: x.source }));
         return { reading: `${recent.length} headlines in the last ${WINDOW_DAYS.headlines} days checked`, hits };

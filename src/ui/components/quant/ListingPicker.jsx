@@ -26,6 +26,8 @@ export function ListingPicker({ label = 'Listing', instruments = [], value, coun
       onChange={(e) => { setOpen(true); list.setQuery(e.target.value); }}
       onKeyDown={(e) => {
         if (!open && (e.key === 'ArrowDown' || e.key === 'Enter')) { e.preventDefault(); setOpen(true); return; }
+        // Typing after Escape starts a new search instead of appending to the shown listing name.
+        if (!open && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { list.setQuery(''); setOpen(true); return; }
         if (open) listKeys(e, { ...list, pick, close: () => { close(); } });
       }} />
     {open && <div className="listing-popup"><SearchResults id={id} label={`${label} results`} {...list} pick={pick}

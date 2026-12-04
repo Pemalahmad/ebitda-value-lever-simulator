@@ -61,6 +61,9 @@ export const FEEDS = [
   { name: 'GCC deals: property launches', url: gnews('(launches OR unveils) (project OR tower OR community OR hotel OR mall) (Dubai OR "Abu Dhabi" OR Riyadh OR Doha) when:7d'), kind: 'Deal flow (via Google News)', topic: true },
 ];
 
+const MAX_FEED_CHARS = 2_000_000;
+const BUDGET_MS = 170_000;   // the CI step stops at 4 minutes
+
 async function get(url, ms = 20000) {
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(ms) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -87,7 +90,9 @@ async function market(inst) {
 }
 
 async function feed(f, now) {
-  const items = parseFeed(await (await get(f.url)).text())
+  const xml = await (await get(f.url)).text();
+  if (xml.length > MAX_FEED_CHARS) throw new Error(`feed too large (${xml.length} characters)`);   // parsing cost grows fast with size
+  const items = parseFeed(xml)
     .filter((x) => x.published && now - Date.parse(x.published) <= 7 * DAY)
     .slice(0, 40)
     // Site searches are credited to the newspaper; topic searches keep each article's own publisher.
@@ -108,8 +113,11 @@ const markets = await Promise.all(INSTRUMENTS.map(async (inst) => {
 const news = [];
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const f of FEEDS) {
-  if (f.url.includes('news.google.com')) await pause(2500);   // Google News rate-limits bursts
+  // Past the time budget, keep each remaining feed's previous headlines so the snapshot is still written.
+  const overBudget = Date.now() - now > BUDGET_MS;
+  if (!overBudget && f.url.includes('news.google.com')) await pause(2500);   // Google News rate-limits bursts
   try {
+    if (overBudget) throw new Error('time budget used; kept previous headlines');
     let items;
     try { items = await feed(f, now); }
     catch (e) { if (!/429/.test(e.message)) throw e; await pause(8000); items = await feed(f, now); } news.push(...items); sources.push({ name: f.name, kind: f.kind, ok: true, count: items.length }); }

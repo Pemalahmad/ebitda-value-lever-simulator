@@ -2,6 +2,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { logicChecks, dataGaps } from '../../engine/index.js';
 import { FolderTabs, Dot, Status } from './Dots.jsx';
+import { checkAreaTarget } from '../routes.js';
 import OFFICIAL from '../../../data/market/dld-official.json';
 import PULSE from '../../../data/pulse/pulse.json';
 
@@ -25,7 +26,7 @@ export function ChecksButton({ result, onOpen }) {
   );
 }
 
-export function ChecksDrawer({ open, onClose, result }) {
+export function ChecksDrawer({ open, onClose, result, onOpen }) {
   const [view, setView] = useState('issues');
   const dialog = useRef(null);
   // Native modal <dialog>: the browser traps focus, makes the page behind inert,
@@ -52,10 +53,12 @@ export function ChecksDrawer({ open, onClose, result }) {
         <div className="drawer-body">
           {view === 'gaps' ? (
             <ul className="gap-list">{result.gaps.map((g) => (
-              <li key={g.item}><div className="gap-top"><span className={`impact ${g.impact}`}>{g.impact} impact</span><span className="muted sm">{g.area}</span></div><b>{g.item}</b><p>{g.why}</p><p className="gap-fix"><span>Fix</span>{g.fix}</p></li>
+              <li key={g.item}><div className="gap-top"><span className={`impact ${g.impact}`}>{g.impact} impact</span>{checkAreaTarget(g.area) && onOpen
+                ? <button type="button" className="check-area sm" onClick={() => { onClose(); onOpen(checkAreaTarget(g.area)); }}>{g.area} <span aria-hidden="true">→</span></button> : <span className="muted sm">{g.area}</span>}</div><b>{g.item}</b><p>{g.why}</p><p className="gap-fix"><span>Fix</span>{g.fix}</p></li>
             ))}</ul>
           ) : list.length === 0 ? <p className="empty-card">No issues. Every check passes.</p> : areas.map((a) => (
-            <section key={a} className="check-group"><h4>{a}</h4>
+            <section key={a} className="check-group"><h4>{checkAreaTarget(a) && onOpen
+              ? <button type="button" className="check-area" onClick={() => { onClose(); onOpen(checkAreaTarget(a)); }} title={`Open ${a}`}>{a} <span aria-hidden="true">→</span></button> : a}</h4>
               <ul>{list.filter((c) => c.area === a).map((c) => <li key={c.title}><Status s={c.status} /><div><b>{c.title}</b><span>{c.detail}</span></div></li>)}</ul>
             </section>
           ))}
