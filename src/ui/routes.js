@@ -11,6 +11,10 @@ export const TABS = [
   { id: 'portfolio', label: 'Portfolio Lab', compact: 'Portfolio' },
   { id: 'quant', label: 'Quant Lab', compact: 'Quant', keywords: 'charts indicators signals backtest' },
 ];
+/** The tab a number key opens: 1 is the first tab, in the order of the tab bar. Null for any other key. */
+export function tabForKey(key) {
+  return /^[1-9]$/.test(key) ? TABS[Number(key) - 1]?.id ?? null : null;
+}
 // The planning flow from tab to tab: what to open next, and why.
 const FLOW = [
   ['pulse', 'market', 'Check the move against official Dubai real-estate evidence.'],

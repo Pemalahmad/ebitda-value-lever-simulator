@@ -3,13 +3,13 @@
 **A decision workspace for investing and creating value in Dubai: live market signals, official real-estate evidence, a UAE market-entry roadmap, operating value plans and a portfolio lab, all in one consistent design and every figure traceable to its source or its formula.**
 
 [![CI](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Pemalahmad/ebitda-value-lever-simulator/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-318%20passing-1b9a59)
+![Tests](https://img.shields.io/badge/tests-323%20passing-1b9a59)
 ![Checks](https://img.shields.io/badge/workbook%20checks-90-121212)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Engine](https://img.shields.io/badge/engine-zero%20dependencies-f05a28)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**[▶ Open the live app](https://pemalahmad.github.io/ebitda-value-lever-simulator/)** · **[Read a worked case study](docs/case-study.md)**: which value plan a Dubai hotel portfolio should back, and why.
+**[▶ Open the live app](https://pemalahmad.github.io/ebitda-value-lever-simulator/)** · **[Read a worked case study](docs/case-study.md)**: which value plan a Dubai hotel portfolio should back, and why. · **[Second case: a master developer](docs/case-study-real-estate.md)**
 
 ![Demo](docs/demo.gif)
 
@@ -42,7 +42,7 @@ An investment or strategy team in Dubai builds a decision in stages. The app ope
 | **Portfolio Lab** | What drives value, and how does a proposed allocation hold up under stress? | Value and cash comparison, risk and return plot, scenario matrix, committee workflow |
 | **Quant Lab** | What are the listed peers' charts and indicators saying? | GCC charts with ten indicators, a signal board that tests them on one listing and across all of them, market breadth for six markets, strategy backtests, fund moves |
 
-Every tab ends with a **Next step** link to the following stage and a way back to the Overview. A **Checks** button in the top bar runs 90 consistency checks across the tabs and lists the data that is still missing; each group of checks links to the tab that fixes it. Press ⌘K (Ctrl+K) to jump anywhere.
+Every tab ends with a **Next step** link to the following stage and a way back to the Overview. Number keys **1** to **7** open the tabs in order, and **⌘K** or **/** searches everything. A **Checks** button in the top bar runs 90 consistency checks across the tabs and lists the data that is still missing; each group of checks links to the tab that fixes it. Press ⌘K (Ctrl+K) to jump anywhere.
 
 ## The seven tabs
 
@@ -292,7 +292,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server |
-| `npm test` | 318 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
+| `npm test` | 323 Node tests (engine, variance, checks, 100-day tracker, market, entry, pulse, API, security, tooling) |
 | `npm run check` | Tests plus the production build in `dist/` |
 | `npm start` | Serves the build and the JSON API on this computer (`HOST=0.0.0.0` to serve other machines) |
 | `npm run pulse` | Refreshes the Live Market snapshot |
@@ -334,7 +334,10 @@ Older links to the former Simulator, Scorecard, Business Case and Memo tabs open
 ```bash
 npm run memo -- --sector hospitality --scenario "Peak season push"
 npm run memo -- --sector realEstate --set units=2200,price=1900,cycle=26 --summary
+npm run memo -- --sector realEstate --scenario "Value engineering" --json
 ```
+
+`--json` prints the same figures as data (baseline, scenario, bridge, lever ranking, NPV, IRR and payback, in AED millions) for other tools.
 
 After `npm run build && npm start`: `GET /api/health`, `GET /api/sectors`, `POST /api/simulate`, `POST /api/sensitivity`, `POST /api/memo`.
 
@@ -370,7 +373,7 @@ public/market-history/   GCC daily price history (49 listings) and its catalog, 
 scripts/                 market and GCC price refresh, DLD ingest, screenshot capture, ship-check, skill linter, papercuts
 .agents/skills/          agent skills: release, add-tab-feature
 server/  bin/            static server and API; board-memo CLI
-tests/                   318 tests, including security and tooling
+tests/                   323 tests, including security and tooling
 docs/                    methods, user guide, screenshots
 ```
 

@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { buildCommands } from '../search.js';
 import { requestNavigation } from '../navigation.js';
+import { tabForKey } from '../routes.js';
 import { Icon } from './Icons.jsx';
 import { SearchResults, listKeys, useListId, useSearchList } from './SearchList.jsx';
 
@@ -31,6 +32,24 @@ export function usePaletteShortcut(setOpen) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [setOpen]);
+}
+
+// Number keys open the tabs in bar order (1 is the first), unless focus is in a field or a dialog is open.
+export function useTabKeys(go) {
+  const latest = useRef(go);
+  latest.current = go;
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+      if (event.target.closest?.('input, textarea, select, [contenteditable="true"], [role="dialog"], [role="slider"]')) return;
+      const id = tabForKey(event.key);
+      if (!id) return;
+      event.preventDefault();
+      latest.current(id);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 }
 
 function useCatalog(open) {
