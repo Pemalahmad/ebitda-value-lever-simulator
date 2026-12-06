@@ -89,7 +89,7 @@ Open the **Quant Lab** tab. It opens on **Charts & signals**, and keeps your lis
 
 Use **Private GCC feed** with a licensed committee workspace to query all six countries on demand, including Abu Dhabi and Muscat. Open the workspace editor link under **Saved cases** first. [Private feed setup](quant-lab.md#enable-the-private-feed)
 
-Press **⌘K** (Ctrl+K on Windows) or **/** anywhere to search tabs, Quant Lab tools, research topics and all 49 GCC listings; Enter opens the highlighted result. The **Listing** box searches every market by symbol, company, sector or country. You can also drop a price CSV onto either import box.
+Press **1** to **7** to open a tab (in the order of the tab bar) when you are not typing in a field. Press **⌘K** (Ctrl+K on Windows) or **/** anywhere to search tabs, Quant Lab tools, research topics and all 49 GCC listings; Enter opens the highlighted result. The **Listing** box searches every market by symbol, company, sector or country. You can also drop a price CSV onto either import box.
 
 **Strategy research** has 17 topics. Equity topics open on real GCC prices: pick a listing and a window of 3, 5 or 10 years or the full history. Intraday, crypto and pair topics use synthetic series. Tune the rule, position limit, costs and time split; the dashed vertical line marks the holdout boundary. **Data Quality** accepts price CSV files and shows why an invalid dataset was rejected. **Explorers** change one assumption at a time (Monte Carlo, efficient frontier and more); a seed reproduces the same experiment. [Quant Lab methods and CSV format](quant-lab.md)
 

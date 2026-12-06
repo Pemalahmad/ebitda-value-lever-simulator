@@ -4,9 +4,10 @@
 //   node bin/value-memo.js --sector hospitality --set occupancy=78,adr=1200 > memo.md
 //   node bin/value-memo.js --sector retail --scenario "Destination upgrade"
 //   node bin/value-memo.js --sector urbanServices --file data/scenarios/fm-utilisation.json
+//   node bin/value-memo.js --sector realEstate --scenario "Value engineering" --json
 //   node bin/value-memo.js --list
 import { readFileSync } from 'node:fs';
-import { SECTORS, getSector, buildMemo, evaluate, fmt } from '../src/engine/index.js';
+import { SECTORS, getSector, buildMemo, memoData, evaluate, fmt } from '../src/engine/index.js';
 
 function parseArgs(argv) {
   const a = {};
@@ -24,7 +25,7 @@ function parseArgs(argv) {
 const args = parseArgs(process.argv.slice(2));
 
 if (args.list || args.help || !args.sector) {
-  if (!args.list) console.error('Usage: value-memo --sector <id> [--set k=v,k=v] [--scenario "<name>"] [--file scenario.json] [--summary]\n');
+  if (!args.list) console.error('Usage: value-memo --sector <id> [--set k=v,k=v] [--scenario "<name>"] [--file scenario.json] [--summary | --json]\n');
   for (const s of SECTORS) {
     console.log(`${s.id.padEnd(15)} ${s.name}`);
     console.log(`  levers:    ${s.levers.map((l) => `${l.id}=${l.base}`).join(', ')}`);
@@ -52,7 +53,9 @@ try {
       levers[k] = Number(v);
     }
   }
-  if (args.summary) {
+  if (args.json) {
+    console.log(JSON.stringify(memoData(sector, levers), null, 2));
+  } else if (args.summary) {
     const e = evaluate(sector, levers);
     console.log(`${sector.name}: EBITDA ${fmt.money(e.cmp.scn.ebitda)} (${fmt.money(e.cmp.dEbitda, { sign: true })}), value created ${fmt.money(e.cmp.valueCreated, { sign: true })}, NPV ${fmt.money(e.bc.npv, { sign: true })}, confidence ${e.confidence}, rank ${e.rank.name}`);
   } else {

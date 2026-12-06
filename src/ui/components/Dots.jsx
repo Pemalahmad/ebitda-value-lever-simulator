@@ -2,6 +2,7 @@
 // Every tab is built from these, so moving between tabs keeps one design.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { HeaderGrid, CountMoney, CountNumber } from './Effects.jsx';
+import { waterfallRows } from '../waterfallRows.js';
 
 /* ---------- Document structure ---------- */
 
@@ -258,10 +259,9 @@ export function Waterfall({ bridge, startLabel = 'Start', endLabel = 'End', form
     ro.observe(box.current);
     return () => ro.disconnect();
   }, []);
-  const bars = [{ label: startLabel, from: 0, to: bridge.start, kind: 'total' }];
-  let cum = bridge.start;
-  for (const s of bridge.steps) { bars.push({ label: s.label, from: cum, to: cum + s.delta, kind: Math.abs(s.delta) < 1e-9 ? 'flat' : s.delta > 0 ? 'up' : 'down', delta: s.delta }); cum += s.delta; }
-  bars.push({ label: endLabel, from: 0, to: bridge.end, kind: 'end' });
+  const rows = waterfallRows(bridge, startLabel, endLabel);
+  const bars = rows.map((r) => (r.change == null ? { label: r.label, from: 0, to: r.total, kind: r.kind } : { label: r.label, from: r.total - r.change, to: r.total, kind: r.kind, delta: r.change }));
+  const signed = (v) => (Math.abs(v) < 1e-9 ? 'No change' : `${v > 0 ? '+' : '−'}${format(Math.abs(v))}`);
   const vals = bars.flatMap((b) => [b.from, b.to]);
   const max = Math.max(0, ...vals), minV = Math.min(0, ...vals);
   const moves = bars.filter((b) => b.kind === 'up' || b.kind === 'down').flatMap((b) => [b.from, b.to]);
@@ -273,7 +273,7 @@ export function Waterfall({ bridge, startLabel = 'Start', endLabel = 'End', form
   const tone = { total: 'var(--text)', end: 'var(--gold)', up: 'var(--pos)', down: 'var(--neg)', flat: 'var(--line-2)' };
   return (
     <div className="waterfall-v" ref={box} onMouseLeave={() => setHover(null)}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Waterfall from ${startLabel} to ${endLabel}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         <defs>{['up', 'down'].map((k) => <pattern key={k} id={`${id}-${k}`} width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill={tone[k]} opacity=".14" /><circle cx="3" cy="3" r="1.7" fill={tone[k]} /></pattern>)}</defs>
         {lo > 0 && <text x="0" y={H - padB + 36} className="dl-axis">Axis from {format(lo)}</text>}
         <line x1="0" x2={W} y1={y(Math.max(lo, 0))} y2={y(Math.max(lo, 0))} className="wf-axis" />
@@ -292,6 +292,11 @@ export function Waterfall({ bridge, startLabel = 'Start', endLabel = 'End', form
           );
         })}
       </svg>
+      <div className="visually-hidden"><table>
+        <caption>{`Waterfall from ${startLabel} to ${endLabel}`}</caption>
+        <thead><tr><th scope="col">Step</th><th scope="col">Change</th><th scope="col">Running total</th></tr></thead>
+        <tbody>{rows.map((r, i) => <tr key={i}><th scope="row">{r.label}</th><td>{r.change == null ? '' : signed(r.change)}</td><td>{format(r.total)}</td></tr>)}</tbody>
+      </table></div>
     </div>
   );
 }
