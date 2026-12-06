@@ -7,7 +7,7 @@ import { ErrorBoundary } from './components/ErrorBoundary.jsx';
 import { Card } from './components/Dots.jsx';
 import { Icon } from './components/Icons.jsx';
 import { ChecksButton, ChecksDrawer, useChecks } from './components/ChecksDrawer.jsx';
-import { CommandPalette, PaletteButton, usePaletteShortcut } from './components/CommandPalette.jsx';
+import { CommandPalette, PaletteButton, usePaletteShortcut, useTabKeys } from './components/CommandPalette.jsx';
 import { onNavigation, requestNavigation } from './navigation.js';
 import { Sparks } from './components/Effects.jsx';
 import { readHash, writeHash, loadTrackers, saveTrackers } from './state.js';
@@ -112,6 +112,7 @@ export default function App({ initialPulse }) {
     }
   }, [initial.tab]);
   const go = (id) => { setInvestmentLink(false); setTab(id); window.scrollTo({ top: 0 }); };
+  useTabKeys(go);
   // Overview and next-step links: { tab, sector?, lab?, anchor?, workspace?, listing? }. Quant Lab fields go through the
   // shared navigation request so the lab picks them up even when it mounts after this call.
   const openTarget = (target) => {

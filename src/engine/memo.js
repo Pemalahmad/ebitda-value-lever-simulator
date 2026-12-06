@@ -35,6 +35,34 @@ export function memoVerdict({ cmp, bc }) {
   return 'Do not approve as framed';
 }
 
+/**
+ * The memo's figures as plain data, for other tools: the same baseline, scenario, bridge, lever ranking and
+ * business case the Markdown memo prints. Money is in AED millions, ratios are fractions. A value JSON cannot
+ * carry (no IRR, or an infinite one) is null.
+ */
+export function memoData(sector, levers) {
+  const e = evaluate(sector, levers);
+  const { cmp, bc } = e;
+  const side = (r) => ({ revenue: r.revenue, ebitda: r.ebitda, margin: r.margin, enterpriseValue: r.ev, workingCapital: r.wc });
+  const br = bridge(sector, levers);
+  const finite = (v) => (Number.isFinite(v) ? v : null);
+  return {
+    sector: { id: sector.id, name: sector.name },
+    unit: 'AED millions',
+    levers: cmp.scn.levers,
+    verdict: bc.initiatives.length ? memoVerdict(e) : 'Baseline',
+    baseline: side(cmp.base),
+    scenario: side(cmp.scn),
+    change: { revenue: cmp.dRevenue, ebitda: cmp.dEbitda, ebitdaPct: cmp.dEbitdaPct, marginPts: cmp.dMarginPts, enterpriseValue: cmp.dEv, cashRelease: cmp.cashRelease, valueCreated: cmp.valueCreated },
+    bridge: { start: br.start, end: br.end, steps: br.steps.map(({ id, label, delta }) => ({ id, label, delta })) },
+    leverRanking: leverage(sector, levers).filter((x) => !x.atLimit && x.valueGain > 0)
+      .map((x, i) => ({ rank: i + 1, id: x.id, label: x.label, owner: x.owner, ebitdaGain: x.gain, valueCreated: x.valueGain, cost: x.cost })),
+    businessCase: { npv: bc.npv, irr: finite(bc.irr), paybackMonths: finite(bc.paybackMonths), wacc: bc.wacc, investment: bc.invest },
+    confidence: e.confidence,
+    riskFlags: cmp.scn.flags.length,
+  };
+}
+
 export function buildMemo(sector, levers, { date = new Date().toISOString().slice(0, 10), title } = {}) {
   const e = evaluate(sector, levers);
   const { cmp, bc, sc } = e;

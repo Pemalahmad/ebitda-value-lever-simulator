@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.36.0 (2026-12-06): Four first issues
+
+- **Memo as data.** `value-memo --json` prints the memo's figures as JSON: baseline, scenario, EBITDA bridge, lever ranking, NPV, IRR and payback, in AED millions. (#17)
+- **Number keys open tabs.** 1 to 7 follow the tab bar, and do nothing while you type in a field or a dialog is open. (#18)
+- **A second case study.** [A Dubai master developer](docs/case-study-real-estate.md) choosing between growth and cost, on the real-estate model. (#19)
+- **Waterfall charts read aloud.** Every waterfall now carries a table for screen readers with the start, each step's change and running total, and the end. (#20)
+
 ## 1.35.1 (2026-12-05): Fixes from the first code scan
 
 - **Fix:** a headline that repeats a word after "wins" (for example a feed item with a stuck title) could make the deal filter take exponentially long and freeze Live Market. The prize pattern now allows a fixed number of words and runs in linear time.
