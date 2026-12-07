@@ -50,8 +50,6 @@ jobs:
         timeout-minutes: 2
         run: npm run market-study
       - run: npm test
-      - name: Lint agent skills
-        run: npm run lint:skills
       - run: npm run build
       - name: Smoke-test CLI
         run: node bin/value-memo.js --sector hospitality --scenario "Margin discipline" --summary

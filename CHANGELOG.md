@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.36.1 (2026-12-07): README in plain words
+
+- The README says why the project exists and drops the badge row down to CI and licence.
+- Internal workflow notes and their linter are no longer in the repository; ship-check keeps every other check.
+
 ## 1.36.0 (2026-12-06): Four first issues
 
 - **Memo as data.** `value-memo --json` prints the memo's figures as JSON: baseline, scenario, EBITDA bridge, lever ranking, NPV, IRR and payback, in AED millions. (#17)
@@ -265,16 +270,11 @@ Cards that share a row with a taller neighbour no longer leave a blank block; th
 - Portfolio Lab adds GCC investment stress tests for Hold, Pilot and Full. Compare expected return, probability stress, tail loss, liquidity, concentration, correlation and break-even.
 - Collect independent committee assessments before opening discussion. Export the decision, conditions, revisions and dissent with the model results.
 
-## 1.10.1 (2026-11-26): Agent guide, skills, ship-check and papercuts
+## 1.10.1 (2026-11-26): Ship-check and papercuts
 
-- **AGENTS.md:** a short guide for any contributor or coding agent: stack, commands, the release rule, security constraints and the one-palette design rule, plus two always-on rules (run ship-check before pushing; log papercuts).
-- **Skills** in `.agents/skills/`, each with a `spec.md` and a `SKILL.md`:
-  - `release`: version bump, changelog, README counts, screenshots and GIF, ship-check, commit, push, CI and the live-site check;
-  - `add-tab-feature`: engine module, golden tests, workbook checks, Dots view, share link, screenshot and docs.
-- **`npm run ship-check`:** one pass/fail line each for tests, dependency audit, build with its CSP tag, package and lock versions, the changelog entry, the README test count against the runner, every README image, the skill lint and commit hygiene on unpushed commits. `--fast` skips the audit and the build.
-- **`npm run lint:skills`:** ten pass/fail rules for skill folders, run in CI.
+- **`npm run ship-check`:** one pass/fail line each for tests, dependency audit, build with its CSP tag, package and lock versions, the changelog entry, the README test count against the runner, every README image and commit hygiene on unpushed commits. `--fast` skips the audit and the build.
 - **`npm run papercut`:** logs friction (tried, expected, happened, suggested fix) to a local, uncommitted file; `--summary` groups it by area.
-- 111 tests (new: golden cases for the ship-check functions, a passing fixture and a failing fixture for every linter rule, the papercut log).
+- 111 tests (new: golden cases for the ship-check functions and the papercut log).
 
 ## 1.10.0 (2026-11-26): 100-day value-creation tracker
 

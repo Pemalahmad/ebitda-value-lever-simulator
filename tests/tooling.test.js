@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseTestSummary, readmeTestCounts, versionsMatch, changelogHasEntry, readmeImagePaths, attributionLines, formatResults } from '../scripts/ship-check.mjs';
-import { lintSkill, lintSkillText, lintAll, RULES, estimateTokens } from '../scripts/lint-skills.mjs';
 import { makeEntry, parseLog, summarise } from '../scripts/log-papercut.mjs';
 
 const FIX = fileURLToPath(new URL('./fixtures/skills/', import.meta.url));
@@ -24,7 +23,7 @@ test('ship-check: every README test count is found', () => {
 
 test('ship-check: the real README agrees with itself', () => {
   const counts = readmeTestCounts(readFileSync(new URL('../README.md', import.meta.url), 'utf8'));
-  assert.equal(counts.length, 3);
+  assert.equal(counts.length, 2);
   assert.equal(new Set(counts.map((c) => c.n)).size, 1, JSON.stringify(counts));
 });
 
@@ -64,39 +63,6 @@ test('ship-check: commit attribution lines are caught, ordinary messages pass', 
 test('ship-check: result block and its last line', () => {
   const out = formatResults([{ name: 'tests', ok: true, detail: '9/9 pass' }, { name: 'audit', ok: true, detail: 'skipped', skipped: true }, { name: 'versions', ok: false, detail: 'x' }], { version: '1.0.0', fast: true });
   assert.equal(out, 'ship-check v1.0.0 (fast)\nPASS  tests     9/9 pass\nSKIP  audit     skipped\nFAIL  versions  x\nship-check: FAIL 1/2 (failed: versions)');
-});
-
-test('lint-skills: the passing fixture passes every rule', () => {
-  assert.deepEqual(lintSkill(`${FIX}pass/good-skill`), []);
-});
-
-test('lint-skills: there is one failing fixture for every rule', () => {
-  assert.deepEqual(readdirSync(`${FIX}fail`).sort(), [...RULES].sort());
-});
-
-for (const rule of RULES) {
-  test(`lint-skills: failing fixture breaks only "${rule}"`, () => {
-    const errors = lintSkill(`${FIX}fail/${rule}`);
-    assert.ok(errors.length > 0, `${rule} fixture should fail`);
-    assert.deepEqual([...new Set(errors.map((e) => e.rule))], [rule], JSON.stringify(errors));
-  });
-}
-
-test('lint-skills: long descriptions and vague fixes fail; a missing SKILL.md fails', () => {
-  const good = readFileSync(`${FIX}pass/good-skill/SKILL.md`, 'utf8');
-  const spec = readFileSync(`${FIX}pass/good-skill/spec.md`, 'utf8');
-  const long = good.replace(/^description: .*$/m, `description: Use when ${'testing the linter with a very long description '.repeat(12)}`);
-  assert.ok(estimateTokens('Use when ' + 'word '.repeat(90)) > 100);
-  assert.deepEqual(lintSkillText({ name: 'good-skill', skill: long, spec }).map((e) => e.rule), ['description']);
-  const retry = good.replace(/\| `greeting.txt` is empty \| .* \|/, '| `greeting.txt` is empty | Retry |');
-  assert.deepEqual(lintSkillText({ name: 'good-skill', skill: retry, spec }).map((e) => e.rule), ['error-recovery']);
-  assert.deepEqual(lintSkill(`${FIX}fail`).map((e) => e.rule), ['frontmatter-name']);
-});
-
-test('lint-skills: the repo skills pass', () => {
-  const results = lintAll(`${ROOT}.agents/skills`);
-  assert.ok(results.length >= 2);
-  for (const r of results) assert.deepEqual(r.errors, [], r.name);
 });
 
 test('papercuts: an entry needs an area and all four fields', () => {
