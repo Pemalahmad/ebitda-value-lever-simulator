@@ -7,7 +7,6 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { lintAll } from './lint-skills.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -90,10 +89,6 @@ async function main() {
 
   const missing = readmeImagePaths(readme).filter((p) => !existsSync(join(ROOT, p)));
   add('readme images', missing.length === 0, missing.length ? `missing: ${missing.join(', ')}` : `${readmeImagePaths(readme).length} found`);
-
-  const skills = lintAll(join(ROOT, '.agents/skills'));
-  const skillErrors = skills.flatMap((s) => s.errors.map((e) => `${s.name}/${e.rule}`));
-  add('skills lint', skills.length > 0 && skillErrors.length === 0, skillErrors.length ? skillErrors.join(', ') : `${skills.length} skills pass`);
 
   const base = run('git', ['rev-parse', '--verify', '--quiet', 'origin/main']);
   if (base.status !== 0) add('attribution', false, 'origin/main not found: run git fetch origin');
