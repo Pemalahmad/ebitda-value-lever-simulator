@@ -4,24 +4,15 @@ import {
   briefGaps, briefMetrics, decisionBriefMarkdown, decisionEvidenceCsv, EVIDENCE_TYPES, WORK_STATUS,
 } from '../../engine/decisionBrief.js';
 import { decisionOfficeData } from '../../engine/decisionOfficeData.js';
+import { briefStorageKey, restoreDecisionBrief } from '../decisionBriefStorage.js';
 import { Card, CardHead } from './Dots.jsx';
 
-const empty = { question: '', answer: '', sponsor: '', deadline: '', hypotheses: [], evidence: [] };
 const newIssue = () => ({
   id: crypto.randomUUID(), claim: '', test: '', owner: '', due: '', impact: 2, influence: 2, status: 'open',
 });
 const newEvidence = (issue) => ({
   id: crypto.randomUUID(), issue, label: '', value: '', unit: '', period: '', type: 'missing', reference: '', locator: '',
 });
-
-function restore(key) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (saved && ['question', 'answer', 'sponsor', 'deadline'].every((field) => typeof saved[field] === 'string')
-      && Array.isArray(saved.hypotheses) && Array.isArray(saved.evidence)) return saved;
-  } catch { /* The brief remains available in memory when storage is disabled. */ }
-  return empty;
-}
 
 function fileDownload(filename, type, content) {
   const url = URL.createObjectURL(new Blob([content], { type }));
@@ -43,12 +34,12 @@ function Choices({ label, value, onChange, choices }) {
 }
 
 export function DecisionBrief({ input, result }) {
-  const storageKey = `ebitda:decision-brief:v1:${JSON.stringify([input.country, input.name, input.asOf])}`;
+  const storageKey = briefStorageKey(input);
   return <BriefForm key={storageKey} storageKey={storageKey} result={result} proposalName={input.name} />;
 }
 
 function BriefForm({ storageKey, result, proposalName }) {
-  const [brief, setBrief] = useState(() => restore(storageKey));
+  const [brief, setBrief] = useState(() => restoreDecisionBrief(storageKey));
   const [officeExport, setOfficeExport] = useState("");
   const [exportError, setExportError] = useState("");
   const [storageFailed, setStorageFailed] = useState(false);
