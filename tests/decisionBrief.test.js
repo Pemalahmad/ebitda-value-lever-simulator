@@ -35,3 +35,11 @@ test('exports carry the headline, open items and model calculations without exec
   assert.ok(markdown.indexOf('Pilot subject to funding') < markdown.indexOf('Supporting figures'));
   assert.match(markdown, /needs traceable evidence/);
 });
+
+test('Markdown escapes backslashes, table separators and active Markdown from sources', () => {
+  const source = String.raw`annual\|report ![x](tracking) <table>`;
+  const markdown = decisionBriefMarkdown({
+    ...brief, evidence: [{ ...evidence, reference: source }],
+  }, result, 'Pilot proposal');
+  assert.ok(markdown.includes(String.raw`annual\\\|report \!\[x\](tracking) &lt;table&gt;`));
+});

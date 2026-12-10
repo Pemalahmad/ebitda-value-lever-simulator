@@ -44,8 +44,11 @@ function isSourced(entry) {
     && entry.reference.trim() && entry.locator.trim());
 }
 
-const inline = (value) => String(value ?? '').replace(/[\r\n]+/g, ' ').replace(/[|<>]/g, (character) =>
-  ({ '|': '\\|', '<': '&lt;', '>': '&gt;' })[character]).trim() || 'Open';
+const inline = (value) => String(value ?? '').replace(/[\r\n]+/g, ' ')
+  .replace(/[\\|<>&\[\]*_!~`]/g, (character) => {
+    const html = { '<': '&lt;', '>': '&gt;', '&': '&amp;' };
+    return html[character] ?? '\\' + character;
+  }).trim() || 'Open';
 
 export function decisionBriefMarkdown(brief, result, proposalName) {
   const metrics = briefMetrics(result);
