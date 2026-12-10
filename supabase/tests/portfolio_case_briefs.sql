@@ -12,6 +12,9 @@ declare
   draft jsonb := '{"question":"Proceed?","answer":"Pilot","sponsor":"Treasury","deadline":"","hypotheses":[],"evidence":[]}'::jsonb;
   office text := encode(decode('504b0304' || repeat('00',20), 'hex'), 'base64');
   request jsonb;
+  revision jsonb;
+  inbox jsonb;
+  office2 text := encode(decode('504b0304' || repeat('01',20), 'hex'), 'base64');
 begin
   perform public.portfolio_case_workspace('create', workspace, editor);
   perform public.portfolio_case_workspace('invite', workspace, editor, to_jsonb(viewer));
@@ -37,6 +40,35 @@ begin
   begin
     perform public.portfolio_case_brief('open',workspace,repeat('d',64),'{"id":"brief-test"}');
     raise exception 'Invalid token read a brief';
+  exception when insufficient_privilege then null;
+  end;
+  revision := request || jsonb_build_object('version',1,'note','Updated treasury evidence',
+    'brief',draft || '{"answer":"Hold"}'::jsonb,'powerpoint',office2,'workbook',office2);
+  perform public.portfolio_case_brief('revise',workspace,editor,revision);
+  if public.portfolio_case_brief('open',workspace,member,'{"id":"brief-test"}')->>'version' <> '2'
+    or public.portfolio_case_brief('powerpoint',workspace,member,'{"id":"brief-test","version":1}')->>'file' is distinct from office
+    or public.portfolio_case_brief('workbook',workspace,member,'{"id":"brief-test","version":2}')->>'file' is distinct from office2 then
+    raise exception 'Revision did not preserve both versions and downloads';
+  end if;
+  inbox := public.portfolio_case_workspace('list',workspace,member);
+  if inbox->'briefVersions'->>'brief-test' <> '2' or jsonb_array_length(inbox->'notifications') <> 1
+    or inbox->'notifications'->0->>'briefVersion' <> '2' or inbox->'notifications'->0->>'kind' <> 'brief_revised' then
+    raise exception 'Revision notice did not identify the new version';
+  end if;
+  perform public.portfolio_case_review('read_notice',workspace,member,
+    jsonb_build_object('id',inbox->'notifications'->0->>'id'));
+  if public.portfolio_case_workspace('list',workspace,member)->>'unreadNotifications' <> '0' then
+    raise exception 'Revision notice did not mark read';
+  end if;
+  begin
+    perform public.portfolio_case_brief('revise',workspace,editor,revision);
+    raise exception 'Outdated revision accepted';
+  exception when raise_exception then
+    if sqlerrm <> 'A newer Decision Brief has been published. Open the latest version before revising.' then raise; end if;
+  end;
+  begin
+    perform public.portfolio_case_brief('revise',workspace,member,revision || '{"version":2}'::jsonb);
+    raise exception 'Member published a revision';
   exception when insufficient_privilege then null;
   end;
   perform public.portfolio_case_workspace('revoke',workspace,editor);

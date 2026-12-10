@@ -6,17 +6,19 @@ const titles = {
   vote_reminder: 'Voting reminder',
   all_voted: 'Everyone has voted',
   deadline_passed: 'Voting deadline passed',
+  brief_revised: 'Decision Brief revised',
   decision_recorded: 'Final decision recorded',
 };
 
 function detail(notice) {
+  if (notice.kind === 'brief_revised') return `The chair published Decision Brief version ${notice.briefVersion}.`;
   if (notice.kind === 'vote_reminder') return `Vote by ${votingDeadlineLabel(notice.deadlineAt)}.`;
   if (notice.kind === 'decision_recorded') return 'The chair recorded the final outcome.';
   const count = `${notice.submitted} of ${notice.eligible} active members submitted a vote.`;
   return notice.kind === 'deadline_passed' ? `${votingDeadlineLabel(notice.deadlineAt)} · ${count}` : count;
 }
 
-export function CommitteeInbox({ workspace, openCase }) {
+export function CommitteeInbox({ workspace, openCase, openBrief }) {
   const notices = workspace.data.notifications ?? [];
   const unread = workspace.data.unreadNotifications ?? 0;
   const [error, setError] = useState('');
@@ -42,9 +44,10 @@ export function CommitteeInbox({ workspace, openCase }) {
             <div><strong>{titles[notice.kind]}</strong>{item && <span> · {item.name}</span>}<p>{detail(notice)}</p>
               <small>{votingDeadlineLabel(notice.createdAt)}</small></div>
             {item && <button className="ghost sm" type="button" onClick={() => {
-              openCase(item.id);
+              if (notice.kind === 'brief_revised') openBrief(item.id, notice.briefVersion);
+              else openCase(item.id);
               if (!notice.readAt) void read(notice);
-            }}>Open review</button>}
+            }}>{notice.kind === 'brief_revised' ? 'Open brief version' : 'Open review'}</button>}
           </li>;
         })}
       </ul>}
