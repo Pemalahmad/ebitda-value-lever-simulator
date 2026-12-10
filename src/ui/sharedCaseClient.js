@@ -68,6 +68,8 @@ async function request(endpoint, session, action, value, signal) {
       'This case has reached its discussion comment limit.', 'Open discussion before recording a final decision.',
       'Enter the decision, chair name, rationale and any required conditions.', 'Enter a valid follow-up date.',
       'The voting deadline has passed.', 'Choose a future voting deadline.', 'Choose a valid voting deadline and reminder.',
+      'This case has no saved Decision Brief.', 'The Decision Brief or exports exceed the shared case size limit.',
+      'Load the shared case before attaching its brief.', 'A Decision Brief is already saved to this case.',
       'Choose a valid voting reminder.', 'The deadline can only change while votes are sealed.'];
     throw new Error(safe.includes(problem.message) ? problem.message : 'The workspace could not complete the request. Try again.');
   }
@@ -79,3 +81,6 @@ export const workspaceRequest = (session, action, value = null, signal) =>
 
 export const caseReviewRequest = (session, action, value, signal) =>
   request('portfolio_case_review', session, action, value, signal);
+
+export const caseBriefRequest = (session, action, value, signal) =>
+  request('portfolio_case_brief', session, action, value, signal);
