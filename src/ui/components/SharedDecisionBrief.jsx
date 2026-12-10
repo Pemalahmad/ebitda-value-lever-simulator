@@ -3,6 +3,7 @@ import { decisionOfficeData } from '../../engine/decisionOfficeData.js';
 import { readDecisionBrief } from '../decisionBriefStorage.js';
 import { caseBriefRequest } from '../sharedCaseClient.js';
 import { downloadBriefFile } from '../sharedBrief.js';
+import { DecisionBriefComparison } from './DecisionBriefComparison.jsx';
 import { Card, CardHead } from './Dots.jsx';
 
 export function SharedDecisionBrief({ item, session, close, requestedVersion, latestVersion, chooseVersion, revise, loadDraft }) {
@@ -11,6 +12,7 @@ export function SharedDecisionBrief({ item, session, close, requestedVersion, la
   const [busy, setBusy] = useState('');
   const [revisionNote, setRevisionNote] = useState('');
   const [status, setStatus] = useState('');
+  const [comparing, setComparing] = useState(false);
   const version = requestedVersion ?? latestVersion;
   const visible = snapshot?.version === version ? snapshot : null;
   useEffect(() => {
@@ -58,6 +60,9 @@ export function SharedDecisionBrief({ item, session, close, requestedVersion, la
         Version {entry.version}{entry.version === latestVersion ? ' · Latest' : ''} · {entry.savedAt.slice(0, 10)}
       </option>)}</select>
     </label>}
+    {snapshot?.versions.length > 1 && <button className="ghost" type="button" aria-expanded={comparing}
+      onClick={() => setComparing((open) => !open)}>Compare versions</button>}
+    {comparing && snapshot?.versions.length > 1 && <DecisionBriefComparison item={item} session={session} versions={snapshot.versions} />}
     {!data && !error && <p role="status">Loading saved brief…</p>}
     {data && <>
       {visible.note && <p className="brief-text"><strong>Revision note</strong> · {visible.note}</p>}

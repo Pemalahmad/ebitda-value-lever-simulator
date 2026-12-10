@@ -2551,3 +2551,21 @@ main.layout[hidden] { display: none; }
 .shared-decision-brief summary { cursor: pointer; }
 .brief-version-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); }
 .brief-version-picker select { padding: 7px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font: inherit; }
+
+.brief-version-comparison { display: grid; gap: 13px; margin: 12px 0 18px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.brief-compare-controls { display: flex; flex-wrap: wrap; gap: 10px; }
+.brief-compare-controls label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+.brief-compare-controls select { max-width: 100%; padding: 6px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; }
+.brief-compare-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; }
+.brief-compare-table caption { text-align: start; font-weight: 650; padding-bottom: 7px; }
+.brief-compare-table :is(th, td) { border-bottom: 1px solid var(--line); padding: 7px; text-align: start; vertical-align: top; overflow-wrap: anywhere; white-space: pre-wrap; }
+.brief-compare-table th:first-child { width: 24%; }
+.brief-compare-table thead th { background: var(--panel-2); }
+.brief-compare-table tr[data-change]:not([data-change="Unchanged"]) > th { box-shadow: inset 3px 0 var(--gold); }
+.brief-compare-table tr[data-change="Changed"] > td:last-child { background: var(--panel-2); }
+.brief-compare-table :is(dl, dd) { margin: 0; }
+.brief-compare-table dl > div + div { margin-top: 5px; }
+.brief-compare-table :is(dt, small) { display: block; color: var(--muted); font-size: 11px; }
+.brief-compare-table mark { color: var(--text); background: var(--panel-2); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
+.brief-compare-table .brief-change-label { font-weight: 600; margin-top: 4px; }
+.brief-show-unchanged { display: flex; align-items: center; gap: 6px; font-size: 13px; }

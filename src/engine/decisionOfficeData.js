@@ -15,6 +15,16 @@ function modelInputs(value, source, period, path = []) {
   return [[path.join('.'), value, source, period]];
 }
 
+export function officeEvidenceRecord(entry, hypothesis) {
+  if (entry.type === 'missing' || !entry.label.trim() || !entry.value.trim() || !entry.period.trim()
+    || !entry.reference.trim() || !entry.locator.trim()) return null;
+  const raw = entry.value.trim();
+  const asNumber = /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(raw) ? Number(raw) : NaN;
+  const value = /^[\d.-]{1,15}$/.test(raw) && Number.isFinite(asNumber) ? asNumber : entry.value;
+  return { label: entry.label, value, unit: entry.unit, period: entry.period, source: entry.reference,
+    locator: entry.locator, type: EVIDENCE_TYPES[entry.type], usedOn: 'Evidence register', hypothesis };
+}
+
 export function decisionOfficeData(brief, result, proposalName) {
   const figures = [];
   const addFigure = (row) => {
@@ -38,16 +48,9 @@ export function decisionOfficeData(brief, result, proposalName) {
   const evidenceGaps = [];
   for (const entry of brief.evidence) {
     const hypothesis = brief.hypotheses.find(({ id }) => id === entry.issue)?.claim ?? '';
-    if (entry.type === 'missing' || !entry.label.trim() || !entry.value.trim() || !entry.period.trim()
-      || !entry.reference.trim() || !entry.locator.trim()) {
-      evidenceGaps.push([entry.label || 'Unnamed evidence', hypothesis, 'Supply the value, period, source and source location.']);
-      continue;
-    }
-    const raw = entry.value.trim();
-    const asNumber = /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(raw) ? Number(raw) : NaN;
-    const value = /^[\d.-]{1,15}$/.test(raw) && Number.isFinite(asNumber) ? asNumber : entry.value;
-    addFigure({ label: entry.label, value, unit: entry.unit, period: entry.period, source: entry.reference,
-      locator: entry.locator, type: EVIDENCE_TYPES[entry.type], usedOn: 'Evidence register', hypothesis });
+    const sourceRecord = officeEvidenceRecord(entry, hypothesis);
+    if (sourceRecord) addFigure(sourceRecord);
+    else evidenceGaps.push([entry.label || 'Unnamed evidence', hypothesis, 'Supply the value, period, source and source location.']);
   }
 
   return {
