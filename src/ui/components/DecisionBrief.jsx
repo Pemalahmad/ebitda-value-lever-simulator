@@ -3,6 +3,7 @@ import { ALLOCATION_LABELS } from '../../engine/investment.js';
 import {
   briefGaps, briefMetrics, decisionBriefMarkdown, decisionEvidenceCsv, EVIDENCE_TYPES, WORK_STATUS,
 } from '../../engine/decisionBrief.js';
+import { decisionOfficeData } from '../../engine/decisionOfficeData.js';
 import { Card, CardHead } from './Dots.jsx';
 
 const empty = { question: '', answer: '', sponsor: '', deadline: '', hypotheses: [], evidence: [] };
@@ -48,6 +49,8 @@ export function DecisionBrief({ input, result }) {
 
 function BriefForm({ storageKey, result, proposalName }) {
   const [brief, setBrief] = useState(() => restore(storageKey));
+  const [officeExport, setOfficeExport] = useState("");
+  const [exportError, setExportError] = useState("");
   const [storageFailed, setStorageFailed] = useState(false);
   useEffect(() => {
     try { localStorage.setItem(storageKey, JSON.stringify(brief)); }
@@ -61,6 +64,22 @@ function BriefForm({ storageKey, result, proposalName }) {
   }));
   const add = (key, entry) => setBrief((current) => ({ ...current, [key]: [...current[key], entry] }));
   const scores = { 1: 'Low', 2: 'Medium', 3: 'High' };
+
+  async function exportOffice(kind) {
+    setOfficeExport(kind);
+    setExportError('');
+    try {
+      const data = decisionOfficeData(brief, result, proposalName);
+      const blob = kind === 'pptx'
+        ? await (await import('../committeePowerpoint.js')).committeePowerpoint(data)
+        : await (await import('../committeeExcel.js')).committeeExcel(data);
+      fileDownload(kind === 'pptx' ? 'decision-brief.pptx' : 'decision-evidence.xlsx', blob.type, blob);
+    } catch {
+      setExportError('The export could not be created. Try again.');
+    } finally {
+      setOfficeExport('');
+    }
+  }
 
   return <Card className="decision-brief" id="pl-decision-brief">
     <CardHead title="Decision brief" sub="Draft the answer, test the assumptions, and give the committee the evidence behind each figure." />
@@ -124,9 +143,16 @@ function BriefForm({ storageKey, result, proposalName }) {
         : <p>Required fields and evidence references are present. Review them before sharing.</p>}
     </details>
     <div className="invest-tools">
+      <button type="button" className="ghost" disabled={Boolean(officeExport)} onClick={() => void exportOffice('pptx')}>
+        {officeExport === 'pptx' ? 'Creating PowerPoint…' : 'Download committee PowerPoint'}
+      </button>
+      <button type="button" className="ghost" disabled={Boolean(officeExport)} onClick={() => void exportOffice('xlsx')}>
+        {officeExport === 'xlsx' ? 'Creating Excel…' : 'Download evidence workbook'}
+      </button>
       <button type="button" className="ghost" onClick={() => fileDownload('decision-brief.md', 'text/markdown;charset=utf-8', decisionBriefMarkdown(brief, result, proposalName))}>Download brief</button>
       <button type="button" className="ghost" onClick={() => fileDownload('decision-evidence.csv', 'text/csv;charset=utf-8', decisionEvidenceCsv(brief, result))}>Download evidence CSV</button>
     </div>
+    {exportError && <p role="alert">{exportError}</p>}
     {storageFailed && <p role="status">Browser storage is unavailable. Download the brief to keep a copy.</p>}
   </Card>;
 }
