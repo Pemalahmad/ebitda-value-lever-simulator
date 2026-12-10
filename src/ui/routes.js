@@ -63,6 +63,7 @@ export const RESEARCH_TOPICS = [
 
 const AREA_TARGETS = {
   'portfolio plays': { tab: 'portfolio', anchor: 'pl-plays' }, 'portfolio lab': { tab: 'portfolio' }, 'quant lab': { tab: 'quant' },
+  'decision brief': { tab: 'portfolio', anchor: 'pl-decision-brief' },
   'gcc investment review': { tab: 'portfolio', anchor: 'pl-investment' }, 'market tracker': { tab: 'market' }, 'live market': { tab: 'pulse' },
   'value plan': { tab: 'value' }, 'market entry': { tab: 'entry' },
 };

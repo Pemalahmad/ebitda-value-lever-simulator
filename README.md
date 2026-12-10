@@ -41,8 +41,10 @@ An investment or strategy team in Dubai builds a decision in stages. The app ope
 | **Market Tracker** | How is Dubai real estate actually performing? | Official DLD value, volume and investors, volume-vs-price variance bridge, community ledger, scenario deck, DLD import lab |
 | **Market Entry** | What does it take to enter the UAE? | Regulator routing, company set-up procedure, VARA licensing stages, capital and fee calculator, cash-before-launch waterfall |
 | **Value Plan** | What is a business worth if we pull these levers? | EBITDA variance bridge, KPIs to watch, rolling 12 months, assumption sensitivity, balanced scorecard, business case, board memo, 100-day value-creation tracker |
-| **Portfolio Lab** | What drives value, and how does a proposed allocation hold up under stress? | Value and cash comparison, risk and return plot, scenario matrix, committee workflow |
+| **Portfolio Lab** | What drives value, and how does a proposed allocation hold up under stress? | Value and cash comparison, risk and return plot, scenario matrix, decision brief and evidence register, committee workflow |
 | **Quant Lab** | What are the listed peers' charts and indicators saying? | GCC charts with ten indicators, a signal board that tests them on one listing and across all of them, market breadth for six markets, strategy backtests, fund moves |
+
+In **Portfolio Lab → Decision brief**, lead with the answer, record the question and decision owner, then rank hypotheses by impact and ability to influence. Link supporting figures to their source and location. The brief reads the GCC allocation model directly and flags missing evidence. Export the brief as Markdown and the evidence register as CSV. Drafts stay in the browser for the named proposal, market and assumptions date. The workflow draws on [hire-your-mck](https://github.com/brianlee0113/hire-your-mck).
 
 Every tab ends with a **Next step** link to the following stage and a way back to the Overview. Number keys **1** to **7** open the tabs in order, and **⌘K** or **/** searches everything. A **Checks** button in the top bar runs 90 consistency checks across the tabs and lists the data that is still missing; each group of checks links to the tab that fixes it. Press ⌘K (Ctrl+K) to jump anywhere.
 
