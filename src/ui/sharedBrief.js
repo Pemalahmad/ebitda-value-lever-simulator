@@ -14,20 +14,20 @@ function toBase64(blob) {
   });
 }
 
-export function downloadBriefFile(kind, encoded) {
+export function downloadBriefFile(kind, encoded, version) {
   const [filename, type] = briefFiles[kind];
   const content = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0));
   const href = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement('a');
   link.href = href;
-  link.download = filename;
+  link.download = version > 1 ? filename.replace(/\.(pptx|xlsx)$/, `-v${version}.$1`) : filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
 
-export async function briefAttachment(item, brief) {
+export async function briefAttachment(item, brief, version = 1) {
   const investment = item.assumptions.investment;
-  const data = decisionOfficeData(brief, { ...item.stress, inputs: investment }, item.name);
+  const data = decisionOfficeData(brief, { ...item.stress, inputs: investment }, version > 1 ? `${item.name} · Version ${version}` : item.name);
   const [{ committeePowerpoint }, { committeeExcel }] = await Promise.all([
     import('./committeePowerpoint.js'), import('./committeeExcel.js'),
   ]);

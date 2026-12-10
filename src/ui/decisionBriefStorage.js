@@ -25,3 +25,10 @@ export function restoreDecisionBrief(key) {
 
 export const hasDecisionBrief = (brief) => [brief.answer, brief.question, brief.sponsor, brief.deadline].some((s) => s.trim())
   || brief.hypotheses.length > 0 || brief.evidence.length > 0;
+
+export const BRIEF_DRAFT_EVENT = 'decision-brief-draft';
+
+export function writeDecisionBriefDraft(key, brief) {
+  localStorage.setItem(key, JSON.stringify(brief));
+  window.dispatchEvent(new CustomEvent(BRIEF_DRAFT_EVENT, { detail: { key, brief } }));
+}

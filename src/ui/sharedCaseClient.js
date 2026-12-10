@@ -70,7 +70,8 @@ async function request(endpoint, session, action, value, signal) {
       'The voting deadline has passed.', 'Choose a future voting deadline.', 'Choose a valid voting deadline and reminder.',
       'This case has no saved Decision Brief.', 'The Decision Brief or exports exceed the shared case size limit.',
       'Load the shared case before attaching its brief.', 'A Decision Brief is already saved to this case.',
-      'Choose a valid voting reminder.', 'The deadline can only change while votes are sealed.'];
+      'A newer Decision Brief has been published. Open the latest version before revising.',
+      'Keep the revision note within 300 characters.', 'Choose a valid voting reminder.', 'The deadline can only change while votes are sealed.'];
     throw new Error(safe.includes(problem.message) ? problem.message : 'The workspace could not complete the request. Try again.');
   }
   return response.json();

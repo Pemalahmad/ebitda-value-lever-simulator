@@ -2549,3 +2549,5 @@ main.layout[hidden] { display: none; }
 .shared-decision-brief .brief-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .shared-decision-brief details { margin-top: 13px; }
 .shared-decision-brief summary { cursor: pointer; }
+.brief-version-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); }
+.brief-version-picker select { padding: 7px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font: inherit; }

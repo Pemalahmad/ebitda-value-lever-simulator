@@ -6,7 +6,7 @@ import { caseCommitteeReport, caseComparisonJson, caseComparisonRows, casePercen
 import { Pill, Segmented } from './Dots.jsx';
 import { CommitteeWorkspace, useCommitteeWorkspace } from './CommitteeWorkspace.jsx';
 import { SharedDecisionBrief } from './SharedDecisionBrief.jsx';
-import { briefStorageKey, hasDecisionBrief, restoreDecisionBrief } from '../decisionBriefStorage.js';
+import { briefStorageKey, hasDecisionBrief, restoreDecisionBrief, writeDecisionBriefDraft } from '../decisionBriefStorage.js';
 import { caseBriefRequest } from '../sharedCaseClient.js';
 import { briefAttachment } from '../sharedBrief.js';
 import { CaseReview } from './CaseReview.jsx';
@@ -43,7 +43,9 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
   const [localCases, setLocalCases] = useState(loadPortfolioCases);
   const [busy, setBusy] = useState(false);
   const [includeBrief, setIncludeBrief] = useState(true);
-  const [briefId, setBriefId] = useState(null);
+  const [briefSelection, setBriefSelection] = useState(null);
+  const briefId = briefSelection?.id;
+  const setBriefId = (id) => setBriefSelection(id ? { id, version: null } : null);
   const [name, setName] = useState('');
   const [excluded, setExcluded] = useState([]);
   const [baseline, setBaseline] = useState(null);
@@ -64,7 +66,7 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
   const briefItem = shared && cases.find((item) => item.id === briefId && savedBriefIds.includes(item.id));
   useEffect(() => {
     if (briefItem) document.getElementById('pl-shared-brief')?.scrollIntoView({ block: 'start' });
-  }, [briefItem?.id]);
+  }, [briefItem?.id, briefSelection?.version]);
   const reviewItem = shared && cases.find((item) => item.id === caseId);
   useEffect(() => {
     if (reviewItem) document.getElementById('pl-case-review')?.scrollIntoView({ block: 'start' });
@@ -141,6 +143,28 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
       setBusy(false);
     }
   };
+  const reviseBrief = async (item, version, note) => {
+    if (JSON.stringify(investmentInputs(draft.investment)) !== JSON.stringify(item.assumptions.investment)) {
+      throw new Error('Load this case into the Lab before publishing its revised Decision Brief.');
+    }
+    const brief = restoreDecisionBrief(briefStorageKey(draft.investment));
+    if (!hasDecisionBrief(brief)) throw new Error('Fill in the working draft before publishing a revision.');
+    const attachment = await briefAttachment(item, brief, version + 1);
+    const saved = await caseBriefRequest(workspace.session, 'revise', { ...attachment, version, note });
+    workspace.refresh();
+    setBriefSelection({ id: item.id, version: saved.version });
+    return saved.version;
+  };
+  const loadBriefDraft = (item, brief) => {
+    const key = briefStorageKey(item.assumptions.investment);
+    const current = restoreDecisionBrief(key);
+    if (hasDecisionBrief(current) && JSON.stringify(current) !== JSON.stringify(brief)
+      && !window.confirm('Replace the working draft in this browser with this saved version? Published versions stay available.')) return false;
+    onLoad(item);
+    writeDecisionBriefDraft(key, brief);
+    requestAnimationFrame(() => document.getElementById('pl-decision-brief')?.scrollIntoView({ block: 'start' }));
+    return true;
+  };
   const remove = async (item) => {
     setBusy(true);
     try {
@@ -170,7 +194,10 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
 
   return <div className="case-workspace">
     <CommitteeWorkspace workspace={workspace} showShared={showShared} />
-    {connected && (editor || workspace.data?.role === 'member') && <CommitteeInbox workspace={workspace} openCase={(id) => {
+    {connected && (editor || workspace.data?.role === 'member') && <CommitteeInbox workspace={workspace} openBrief={(id, version) => {
+      if (!shared) showShared(true);
+      setBriefSelection({ id, version });
+    }} openCase={(id) => {
       if (shared && id === caseId) document.getElementById('pl-case-review')?.scrollIntoView({ block: 'start' });
       else { showShared(true); setCaseId(id); }
     }} />}
@@ -219,7 +246,7 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
               : <button type="button" className="ghost sm" disabled={busy} aria-label={`Publish ${item.name}`} onClick={() => publish(item)}>Publish</button>)}
             {savedBriefIds.includes(item.id) ? <button type="button" className="ghost sm"
               aria-expanded={briefId === item.id} aria-label={`Open Decision Brief for ${item.name}`}
-              onClick={() => setBriefId((current) => current === item.id ? null : item.id)}>Open Decision Brief</button>
+              onClick={() => setBriefId(briefId === item.id ? null : item.id)}>Open Decision Brief</button>
               : shared && editor && <button type="button" className="ghost sm" disabled={busy}
                 aria-label={`Attach Decision Brief to ${item.name}`} onClick={() => void attachBrief(item)}>Attach Decision Brief</button>}
             {shared && (editor || reviews[item.id]) && <button type="button" className="ghost sm"
@@ -234,7 +261,12 @@ export function PortfolioCases({ draft, portfolio, review, canLoad, onLoad, invi
     </div>
 
     {briefItem && connected && <SharedDecisionBrief key={`${workspace.session.workspace}:${briefItem.id}`}
-      item={briefItem} session={workspace.session} close={() => setBriefId(null)} />}
+      item={briefItem} session={workspace.session} close={() => setBriefId(null)}
+      requestedVersion={briefSelection.version}
+      latestVersion={workspace.data.briefVersions?.[briefItem.id] ?? 1}
+      chooseVersion={(version) => setBriefSelection({ id: briefItem.id, version })}
+      revise={editor ? (version, note) => reviseBrief(briefItem, version, note) : null}
+      loadDraft={editor ? (brief) => loadBriefDraft(briefItem, brief) : null} />}
 
     {reviewItem && connected && <CaseReview key={`${workspace.session.workspace}:${reviewItem.id}`}
       item={reviewItem} workspace={workspace} close={() => setCaseId(null)} />}

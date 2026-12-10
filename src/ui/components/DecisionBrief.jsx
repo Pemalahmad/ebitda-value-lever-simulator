@@ -4,7 +4,7 @@ import {
   briefGaps, briefMetrics, decisionBriefMarkdown, decisionEvidenceCsv, EVIDENCE_TYPES, WORK_STATUS,
 } from '../../engine/decisionBrief.js';
 import { decisionOfficeData } from '../../engine/decisionOfficeData.js';
-import { briefStorageKey, restoreDecisionBrief } from '../decisionBriefStorage.js';
+import { BRIEF_DRAFT_EVENT, briefStorageKey, restoreDecisionBrief } from '../decisionBriefStorage.js';
 import { Card, CardHead } from './Dots.jsx';
 
 const newIssue = () => ({
@@ -47,6 +47,13 @@ function BriefForm({ storageKey, result, proposalName }) {
     try { localStorage.setItem(storageKey, JSON.stringify(brief)); }
     catch { setStorageFailed(true); }
   }, [brief, storageKey]);
+  useEffect(() => {
+    const replaceDraft = (event) => {
+      if (event.detail.key === storageKey) setBrief(event.detail.brief);
+    };
+    window.addEventListener(BRIEF_DRAFT_EVENT, replaceDraft);
+    return () => window.removeEventListener(BRIEF_DRAFT_EVENT, replaceDraft);
+  }, [storageKey]);
   const metrics = briefMetrics(result);
   const gaps = briefGaps(brief, result);
   const change = (key, value) => setBrief((current) => ({ ...current, [key]: value }));
