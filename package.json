@@ -27,11 +27,20 @@
   },
   "dependencies": {
     "motion": "^15.0.1",
+    "pptxgenjs": "4.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "write-excel-file": "4.1.10"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",
     "vite": "^8.4.1"
+  },
+  "overrides": {
+    "pptxgenjs": {
+      "image-size": "2.3.0"
+    },
+    "write-excel-file": {},
+    "minimatch": "11.0.12"
   }
 }
