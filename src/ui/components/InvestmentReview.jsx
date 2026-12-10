@@ -3,6 +3,7 @@ import {
   GCC_MARKETS, STRESS_FACTORS, ALLOCATION_LABELS, INVESTMENT_SCHEMA, exampleInvestment, investmentInputs,
   evaluateInvestment, investmentBallot, addInvestmentBallot, orderedAssessments, investmentMinutes,
 } from '../../engine/index.js';
+import { DecisionBrief } from './DecisionBrief.jsx';
 import { Section, Card, CardHead, Pill } from './Dots.jsx';
 import { initialInvestmentReview, newMinute } from '../investmentState.js';
 
@@ -88,6 +89,7 @@ export function InvestmentReview({ state, setState, review, onExploreRisk }) {
   return <Section id="pl-investment" n={6} title="GCC investment review"
     sub="Compare allocation sizes under one set of stresses, then collect independent assessments before discussion.">
     <div className="invest-stack">
+      <DecisionBrief input={input} result={result} />
       <Card>
         <CardHead title="Proposal assumptions" sub="One-year returns in AED. The example uses synthetic inputs, including scenario probabilities." />
         <div className="invest-tools">

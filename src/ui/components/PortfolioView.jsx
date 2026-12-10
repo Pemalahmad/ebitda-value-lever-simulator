@@ -26,7 +26,7 @@ export function PortfolioView({ live, investment, setInvestment, bySector, plays
 
   const maxPlay = Math.max(1, ...portfolio.playRows.map(({ result }) => Math.abs(result.value)));
   const links = [['pl-impact', 'Value and risk analysis'], ['pl-value', 'Portfolio value'], ['pl-ic', 'Consolidation'],
-    ['pl-plays', 'Portfolio plays'], ['pl-newco', 'New company case'], ['pl-investment', 'GCC investment review']];
+    ['pl-plays', 'Portfolio plays'], ['pl-newco', 'New company case'], ['pl-decision-brief', 'Decision brief'], ['pl-investment', 'GCC investment review']];
   const showRisk = () => {
     setLabView('risk');
     document.getElementById('pl-impact')?.scrollIntoView({ block: 'start' });
